@@ -1,0 +1,598 @@
+% Clase 29, 25/11/2026. Estable1125.pdf, P01--P19 y Transcripciones/C29.txt.
+¿Por qué no basta invertir los $\pi_*$-isomorfismos de espectros simétricos? La prolongación de $F_1^{\mathbb N}S^1$ introduce en cada nivel nuevas copias de la esfera que sobreviven al estabilizar. Para obtener la noción adecuada de equivalencia estable probaremos los morfismos contra $\Omega$-espectros. La comparación directa entre la suspensión y el desplazamiento nos permitirá demostrar que todo $\pi_*$-isomorfismo es una equivalencia estable.
+
+El ejemplo de los espectros libres, el telescopio y el argumento por retractos se desarrollan en \cite[§~6.1.4, pp.~373--376]{malkiewich}, con una prueba alternativa de la obstrucción en el ejercicio~6.6.7. Para la dificultad que presenta el desplazamiento de espectros simétricos, véase \cite[p.~103]{schwede2007symmetric}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Qué equivalencias debemos invertir}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{La prolongación de un espectro libre}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% P01--P03
+Recordemos que $\pi_k(X)$ se calcula sobre el espectro secuencial subyacente, tanto para espectros simétricos como para ortogonales. Un \emph{$\pi_*$-isomorfismo} induce isomorfismos en estos grupos para todo $k\in\mathbb Z$. Para espectros secuenciales ésta es la definición de equivalencia estable.
+
+En la clase~28 construimos la prolongación simétrica como extensión de Kan izquierda. Si $D$ es el diagrama basado sobre $\mathcal S$ correspondiente a $X$, escribimos
+\[
+\mathcal P_{\mathbb N}^{\Sigma}X=\mathcal S^\Sigma\otimes_{\mathcal S}D.
+\]
+Es el espectro simétrico generado por $X$, en el sentido de la adjunción
+\[
+\begin{tikzcd}[column sep=huge]
+\Sp^{\mathbb N}\arrow[r,shift left=1.5ex,"\mathcal P_{\mathbb N}^{\Sigma}"]
+ \arrow[r,phantom,"\dashv" description]
+ & \Sp^\Sigma\arrow[l,shift left=1.5ex,"U"].
+\end{tikzcd}
+\]
+Aquí $U$ olvida las acciones. Como el olvido conserva los niveles, para cualquier espacio punteado $A$ tenemos
+\[
+\begin{aligned}
+\hom_{\Sp^\Sigma}(\mathcal P_{\mathbb N}^{\Sigma}F_m^{\mathbb N}A,Y)
+&\cong\hom_{\Sp^{\mathbb N}}(F_m^{\mathbb N}A,UY)\\
+&\cong\hom_{\Topstar}(A,Y_m)
+\cong\hom_{\Sp^\Sigma}(F_m^\Sigma A,Y).
+\end{aligned}
+\]
+Por Yoneda, $\mathcal P_{\mathbb N}^{\Sigma}F_m^{\mathbb N}A\cong F_m^\Sigma A$. Si $A$ es un CW complejo punteado con el punto base como subcomplejo, $F_m^{\mathbb N}A$ es cofibrante.
+
+\begin{ejem}\label{ejem:c29-libre}
+Tomemos $m=1$ y $A=S^1$. El espectro $F_1^{\mathbb N}S^1=\sh^{-1}\Sigma^\infty S^1$ coincide con la esfera a partir del nivel uno. En particular,
+\[
+\pi_0(F_1^{\mathbb N}S^1)\cong\pi_0(\Sph)\cong\mathbb Z.
+\]
+En cambio, para $n\geq1$,
+\[
+(F_1^\Sigma S^1)_n
+=S^1\wedge(\Sigma_n)_+\wedge_{\Sigma_{n-1}}S^{n-1}
+\cong\bigvee_{a=1}^n S^n.
+\]
+En efecto, el encaje de un conjunto de un elemento en $\underline n$ queda determinado por su imagen $a$. Cada sumando tiene una coordenada de $S^1$ y las $n-1$ coordenadas restantes del complemento del encaje. Los tres primeros niveles positivos son $S^1$, $S^2\vee S^2$ y $S^3\vee S^3\vee S^3$.
+
+La inclusión inicial $\underline n\hookrightarrow\underline{n+1}$ conserva la imagen $a$ y agrega al final una coordenada de suspensión. Si ordenamos los complementos de manera creciente, cada generador se envía al generador con la misma etiqueta. El sumando de etiqueta $n+1$ no recibe ningún generador. Para $n\geq2$ usamos Hurewicz en la cuña de $n$-esferas y para $n=1$ usamos $\pi_1(S^1)$. Así,
+\[
+\begin{aligned}
+\pi_0(UF_1^\Sigma S^1)
+&\cong\varinjlim\bigl(\pi_1(S^1)\longrightarrow
+ \pi_2(S^2)^{\oplus2}\longrightarrow\pi_3(S^3)^{\oplus3}\longrightarrow\cdots\bigr)\\
+&\cong\varinjlim\bigl(\mathbb Z\longrightarrow\mathbb Z^2
+ \longrightarrow\mathbb Z^3\longrightarrow\cdots\bigr)
+\cong\bigoplus_{a\geq1}\mathbb Z.
+\end{aligned}
+\]
+La unidad de la adjunción incluye la primera copia de $\mathbb Z$. En particular, los dos espectros secuenciales tienen grupos de homotopía distintos.
+\end{ejem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{La obstrucción a la equivalencia de categorías}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Si invertimos los $\pi_*$-isomorfismos de espectros simétricos, el olvido pasa directamente a la localización. Queremos entender por qué el funtor resultante
+\[
+\begin{tikzcd}[column sep=huge]
+\Sp^\Sigma[(\pi_*\text{-isomorfismos})^{-1}]
+ \arrow[r,"U"]&\Ho(\Sp^{\mathbb N})
+\end{tikzcd}
+\]
+no es una equivalencia. Supongamos que lo fuera. Su adjunto izquierdo sería un cuasiinverso. La idea de clase consiste en calcular ese adjunto por la prolongación derivada. Si se pudiera calcular aplicando la prolongación a los espectros cofibrantes, tendríamos
+\[
+U\mathrm L\mathcal P_{\mathbb N}^{\Sigma}(F_1^{\mathbb N}S^1)
+\cong UF_1^\Sigma S^1,
+\]
+en contradicción con el \myref{ejem:c29-libre}.
+
+\begin{nota}
+El argumento presentado en clase presupone que se puede derivar así la prolongación para esta localización. Hay una dificultad precisamente en ese paso. El mapa $F_1^{\mathbb N}S^1\to F_0^{\mathbb N}S^0$ adjunto a la identidad de $S^1$ es una equivalencia estable entre cofibrantes. Su prolongación
+\[
+\lambda\colon F_1^\Sigma S^1\longrightarrow F_0^\Sigma S^0
+\]
+no es un $\pi_*$-isomorfismo por el cálculo anterior. Por tanto, la prolongación no preserva las equivalencias entre esos cofibrantes para la clase de morfismos que estamos ensayando.
+\end{nota}
+
+Podemos completar el argumento con el mismo ejemplo usando el desplazamiento, como en \cite[ejercicios~6.6.5 y~6.6.7]{malkiewich}. El desplazamiento $\sh$ olvida el primer nivel y restringe la acción a las últimas $n$ letras en el nuevo nivel $n$. Su adjunto izquierdo se denota por $\sh^{-1}$, aunque esta notación no implica que sea un inverso estricto. En espectros simétricos viene dado por
+\[
+(\sh^{-1}X)_0=*,\qquad
+(\sh^{-1}X)_n=(\Sigma_n)_+\wedge_{\Sigma_{n-1}}X_{n-1}\quad(n\geq1),
+\]
+donde $\Sigma_{n-1}$ fija la primera letra. Las funciones estructurales proceden de las de $X$ extendiendo las permutaciones por la identidad en la última coordenada. Un mapa hacia $Y$ queda determinado al restringir a $[1,x]$ en cada nivel. Recíprocamente, un mapa $a\colon X\to\sh Y$ da $[\sigma,x]\mapsto\sigma a_{n-1}(x)$. La condición de equilibrio es la equivariancia de $a_{n-1}$ y la compatibilidad estructural es la de $a$.
+
+Ambos funtores preservan los $\pi_*$-isomorfismos. Para $\sh$ se sigue del cambio de índice. Para $\sh^{-1}$, el nivel $n$ es una cuña de $n$ copias de $X_{n-1}$, indizadas por la imagen de la primera letra. Las funciones estructurales conservan las etiquetas anteriores. Por tanto, el espectro secuencial subyacente es una cuña de copias de $\sh^{-1}UX$ en las que la copia $a$ se reemplaza por el punto en los niveles $n<a$. Quitar esos niveles iniciales no cambia los grupos estables. El \myref{ejer:c14-coproductos} permite concluir.
+
+La unidad y la counidad pasan a las localizaciones. Como $\sh$ conmuta con $U$, si $U$ fuera una equivalencia también identificaría los adjuntos izquierdos por unicidad. Aplicándolos a la suspensión de la esfera obtendríamos
+\[
+U\sh^{-1}F_0^\Sigma S^1\cong\sh^{-1}F_0^{\mathbb N}S^1.
+\]
+Ahora bien, en ambas categorías $\sh^{-1}F_0S^1\cong F_1S^1$ por la adjunción de evaluación en el nivel uno. Esto contradice el cálculo de $\pi_0$ sin suponer nada sobre la prolongación derivada.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Equivalencias detectadas por los \texorpdfstring{$\Omega$}{Omega}-espectros}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% P04--P05
+Escribimos $[X,Y]_\ell$ para el conjunto de morfismos en la categoría correspondiente con las equivalencias nivel a nivel invertidas. Por ejemplo, para espectros simétricos,
+\[
+[X,Y]_\ell=\hom_{\Ho(\Sp^\Sigma_\ell)}(X,Y).
+\]
+Un \emph{$\Omega$-espectro} simétrico u ortogonal es aquel cuyo espectro secuencial subyacente es un $\Omega$-espectro.
+
+\begin{defi}
+Un morfismo $f\colon X\to Y$ de espectros simétricos u ortogonales es una \emph{equivalencia estable} si, para todo $\Omega$-espectro $Z$ de la misma categoría, la precomposición
+\[
+f^*\colon[Y,Z]_\ell\longrightarrow[X,Z]_\ell
+\]
+es una biyección.
+\end{defi}
+
+Veamos dos motivos para esta definición. En primer lugar, para espectros secuenciales recuperamos el criterio habitual. La cadena de equivalencias siguiente se entiende para todo $Z$ y, en la última fila, para todo $\Omega$-espectro $W$.
+\[
+\begin{tikzcd}[column sep=14mm,row sep=12mm]
+X\arrow[rr,"f"] & {}\arrow[d,phantom,"\Updownarrow"{description,yshift=1mm}] & Y\\
+{[Y,Z]_s}\arrow[rr,"f^*","\cong"'] & {}\arrow[d,phantom,"\Updownarrow"{description,yshift=0.6mm}] & {[X,Z]_s}\\
+{[Y,RZ]_\ell}\arrow[rr,"f^*","\cong"'] & {}\arrow[d,phantom,"\Updownarrow"{description,yshift=0.6mm}] & {[X,RZ]_\ell}\\
+{[Y,W]_\ell}\arrow[rr,"f^*","\cong"'] & {} & {[X,W]_\ell}.
+\end{tikzcd}
+\]
+La primera condición es que $f$ sea un $\pi_*$-isomorfismo. La primera equivalencia se sigue de Yoneda en la categoría estable. Para la segunda, tomamos un reemplazo celular nivel a nivel en la fuente y el reemplazo $Z\to RZ$ en el codominio. Al tener codominio fibrante estable, las clases estables se calculan por homotopías globales, igual que las clases nivel a nivel. Por último, $RZ$ es un $\Omega$-espectro y, por la \myref{prop:c10-omega-equivalencias}, $W\to RW$ es una equivalencia nivel a nivel para todo $\Omega$-espectro $W$.
+
+En segundo lugar, queremos que $\lambda$ sea una equivalencia estable. Como los espectros libres de las esferas son cofibrantes, las adjunciones de evaluación y de suspensión dan
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+{[F_0^\Sigma S^0,Z]_\ell}\arrow[r,"\lambda^*"]\arrow[d,"\cong"']
+ & {[F_1^\Sigma S^1,Z]_\ell}\arrow[d,"\cong"]\\
+{[S^0,Z_0]_*}\arrow[r,"(\xi_0^\perp)_*"'] & {[S^0,\Omega Z_1]_*}.
+\end{tikzcd}
+\]
+Aquí $[-,-]_*$ denota clases de homotopía punteada de espacios. La columna derecha pasa por $[S^1,Z_1]_*$ y el cuadrado conmuta porque $\lambda$ corresponde a la identidad de $S^1$. Si $Z$ es un $\Omega$-espectro, la flecha inferior es biyectiva. Así, $\lambda$ es una equivalencia estable aunque $\pi_0(\lambda)$ envía una suma directa infinita de copias de $\mathbb Z$ a un solo grupo cíclico.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{La suspensión y el desplazamiento}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{La posición del bloque fijo}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% P06--P07
+Para espectros secuenciales, la comparación entre $\Sigma X$ y $\sh X$ de la clase~9 requirió un zigzag. En el caso ortogonal podemos construir directamente un morfismo natural. La acción de las matrices ortogonales permitirá intercambiar dos coordenadas de suspensión sin cambiar de espectro.
+
+Sea $X$ un espectro ortogonal. En $(\Sigma X)_n=S^1\wedge X_n$ el grupo $O_n$ actúa en $X_n$ y la función estructural es $1\wedge\xi_n$. En cambio, en
+\[
+(\sh X)_n=X_{1+n},\qquad \xi'_n=\xi_{1+n},
+\]
+restringimos la acción mediante la inclusión
+\[
+O_n\lhook\joinrel\longrightarrow O_{1+n},
+\qquad A\longmapsto
+\begin{pmatrix}1&0\\0&A\end{pmatrix}.
+\]
+El orden $1+n$ recuerda que se deja fija la primera coordenada. Para $A\in O_n$, $b\in O_1$, $x\in X_{1+n}$ y $z\in S^1$, la equivariancia en $X$ da
+\[
+\begin{aligned}
+\xi'_n[(1\oplus A)x,bz]
+&=\xi_{1+n}[(1\oplus A)x,bz]\\
+&=((1\oplus A)\oplus b)\,\xi_{1+n}[x,z]\\
+&=(1\oplus(A\oplus b))\,\xi'_n[x,z].
+\end{aligned}
+\]
+Ésta es la acción requerida en el nivel $n+1$ del desplazamiento. El mismo cálculo con $B\in O_r$ en vez de $b$ prueba la equivariancia de todas las iteraciones. Si fijáramos la última coordenada, aparecerían $A\oplus1\oplus b$ y $A\oplus b\oplus1$ en los dos recorridos, pues las funciones estructurales agregan coordenadas a la derecha.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{La permutación que corrige la transposición}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% P07--P08
+Sea $P_n$ la matriz de $O_{n+1}$ que pasa la última coordenada al principio,
+\[
+P_n=\begin{pmatrix}0&1\\ I_n&0\end{pmatrix},
+\qquad P_n(v_1,\ldots,v_n,w)=(w,v_1,\ldots,v_n).
+\]
+Definimos $f_X\colon\Sigma X\to\sh X$ por el diagrama siguiente. Escribimos $f_n$ para su componente en el nivel $n$ y $L_{P_n}$ para la acción de $P_n$.
+\[
+\begin{tikzcd}[column sep=huge,row sep=8mm]
+S^1\wedge X_n\arrow[r,"B"]\arrow[ddr,bend right=30,"f_n"',rojoCIMATdiagramas]
+ & X_n\wedge S^1\arrow[d,"\xi_n"]\\
+ & X_{n+1}\arrow[d,"L_{P_n}"]\\
+ & X_{1+n}.
+\end{tikzcd}
+\qquad f_n[w,x]=P_n\cdot\xi_n[x,w].
+\]
+La trenza $B$ coloca el círculo a la derecha para aplicar $\xi_n$. La acción de $P_n$ lo devuelve al primer lugar en el bloque de coordenadas del codominio.
+
+\begin{prop}\label{prop:c29-comparacion}
+Las aplicaciones $f_n$ definen un morfismo natural de espectros ortogonales.
+\end{prop}
+\begin{proof}
+Primero comprobamos la compatibilidad con las funciones estructurales. Conservamos los dos recorridos completos y omitimos los asociadores del smash.
+\[
+\begin{tikzcd}[column sep=15mm,row sep=18mm,cramped]
+S^1\wedge X_n\wedge S^1
+ \arrow[r,"B\wedge1"]\arrow[d,"1\wedge\xi_n"']
+ \arrow[rrr,bend left=24,"f_n\wedge1",rojoCIMATdiagramas]
+ & X_n\wedge S^1\wedge S^1\arrow[r,"\xi_n\wedge1"]
+ & X_{n+1}\wedge S^1\arrow[r,"L_{P_n}\wedge1"]
+ & X_{1+n}\wedge S^1\arrow[d,"\xi_{1+n}"]\\
+S^1\wedge X_{n+1}\arrow[r,"B"']
+ \arrow[rrr,bend right=24,"f_{n+1}"',rojoCIMATdiagramas]
+ & X_{n+1}\wedge S^1\arrow[r,"\xi_{n+1}"']
+ & X_{n+2}\arrow[r,"L_{P_{n+1}}"']
+ & X_{1+n+1}.
+\arrow[phantom,from=1-1,to=1-4,"\color{grisCIMAT}\mathrm{(i)}"{description,fill=none,yshift=8mm}]
+\arrow[phantom,from=1-2,to=2-3,start anchor=center,end anchor=center,"\color{grisCIMAT}\mathrm{(ii)}"{description,fill=none}]
+\arrow[phantom,from=2-1,to=2-4,"\color{grisCIMAT}\mathrm{(iii)}"{description,fill=none,yshift=-8mm}]
+\end{tikzcd}
+\]
+\begin{enumerate}[label=\textup{(\roman*)},font=\color{grisCIMAT},leftmargin=2.6em,itemsep=2pt]
+\item El arco superior es la definición de $f_n$ con la identidad en la última coordenada.
+\item Partamos de $[w,x,z]$. Al bajar primero y recorrer la fila inferior obtenemos
+\[
+P_{n+1}\cdot\xi_{n+1}[\xi_n[x,z],w]
+=P_{n+1}\cdot\xi_{n,2}[x,[z,w]].
+\]
+Por la fila superior y la flecha derecha obtenemos, en cambio,
+\[
+\begin{aligned}
+\xi_{n+1}[P_n\cdot\xi_n[x,w],z]
+&=(P_n\oplus1)\cdot\xi_{n,2}[x,[w,z]]\\
+&=(P_n\oplus1)(I_n\oplus T)\cdot\xi_{n,2}[x,[z,w]],
+\end{aligned}
+\]
+donde $T=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$. En la primera igualdad usamos la equivariancia respecto de $O_{n+1}\times O_1$. En la segunda usamos la de $\xi_{n,2}$ respecto de $O_n\times O_2$. Los dos resultados coinciden por la identidad matricial que verificamos a continuación.
+\item El arco inferior es la definición de $f_{n+1}$.
+\end{enumerate}
+
+\begin{ejer}
+Comprobar sobre los vectores de la base canónica que
+\[
+(P_n\oplus1)(I_n\oplus T)=P_{n+1}.
+\]
+\end{ejer}
+\begin{sol}
+La matriz de la derecha en el producto intercambia $e_{n+1}$ y $e_{n+2}$. La de la izquierda permuta cíclicamente los primeros $n+1$ vectores y deja fijo el último.
+\[
+\begin{tikzcd}[column sep=large,row sep=3mm]
+e_i\arrow[r,mapsto,"I_n\oplus T"] & e_i\arrow[r,mapsto,"P_n\oplus1"] & e_{i+1} & (1\leq i\leq n)\\
+e_{n+1}\arrow[r,mapsto]&e_{n+2}\arrow[r,mapsto]&e_{n+2}&\\
+e_{n+2}\arrow[r,mapsto]&e_{n+1}\arrow[r,mapsto]&e_1.&
+\end{tikzcd}
+\]
+La última columna de vectores da precisamente las imágenes por $P_{n+1}$.
+\end{sol}
+
+% P11
+Falta comprobar que $f_n$ es $O_n$-equivariante. Para $A\in O_n$ tenemos
+\[
+\begin{aligned}
+f_n[w,Ax]&=P_n\cdot\xi_n[Ax,w]
+=P_n(A\oplus1)\cdot\xi_n[x,w],\\
+A\cdot f_n[w,x]&=(1\oplus A)P_n\cdot\xi_n[x,w].
+\end{aligned}
+\]
+La igualdad se reduce a
+\[
+\begin{pmatrix}1&0\\0&A\end{pmatrix}
+\begin{pmatrix}0&1\\I_n&0\end{pmatrix}
+=\begin{pmatrix}0&1\\A&0\end{pmatrix}
+=\begin{pmatrix}0&1\\I_n&0\end{pmatrix}
+\begin{pmatrix}A&0\\0&1\end{pmatrix}.
+\]
+Por último, los morfismos de espectros ortogonales conmutan tanto con $\xi_n$ como con la acción de $P_n$. Esto prueba la naturalidad en $X$.
+\end{proof}
+
+\begin{nota}
+Para espectros simétricos se usa la permutación que envía $e_i$ a $e_{i+1}$ para $i\leq n$ y $e_{n+1}$ a $e_1$. La advertencia de clase sobre la inversa se refiere al paso de los vectores de la base a las coordenadas. Si $\sigma e_i=e_{\sigma(i)}$, entonces $(\sigma v)_i=v_{\sigma^{-1}(i)}$. En espectros secuenciales arbitrarios falta la acción que permite aplicar $P_n$. El intercambio de los dos círculos tiene grado $-1$ en $S^2$, de ahí la dificultad que encontramos en la clase~9.
+\end{nota}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{El adjunto para un \texorpdfstring{$\Omega$}{Omega}-espectro}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% P12--P13
+\begin{prop}\label{prop:c29-omega}
+Si $X$ es un $\Omega$-espectro ortogonal o simétrico, entonces $f_X^\perp\colon X\to\Omega\sh X$ es una equivalencia nivel a nivel y $f_X$ es un $\pi_*$-isomorfismo.
+\end{prop}
+\begin{proof}
+En el nivel $n$, la adjunta envía $x$ al lazo $z\mapsto P_n\cdot\xi_n[x,z]$ y se factoriza como
+\[
+\begin{tikzcd}[column sep=huge]
+X_n\arrow[r,"\xi_n^\perp","\simeq"']
+ & \Omega X_{n+1}\arrow[r,"\Omega L_{P_n}","\cong"']
+ & \Omega X_{1+n}.
+\end{tikzcd}
+\]
+La primera flecha es una equivalencia débil por hipótesis y la segunda es un homeomorfismo. Para estudiar $f_X$ consideramos, en los espectros secuenciales subyacentes, el siguiente diagrama para cada $j\in\mathbb Z$.
+\[
+\begin{tikzcd}[column sep=huge,row sep=12mm]
+\pi_j(X)\arrow[r,"(f_X^\perp)_*"]\arrow[d,"\cong"']
+ &\pi_j(\Omega\sh X)\arrow[d,"\cong"]\\
+{[\sh^j\Sph,X]_s}\arrow[r,"(f_X^\perp)_*"]\arrow[d,"\Sigma"']
+ &{[\sh^j\Sph,\Omega\sh X]_s}\arrow[d,"\cong"]\\
+{[\Sigma\sh^j\Sph,\Sigma X]_s}\arrow[r,"(f_X)_*"]\arrow[d,"\cong"']
+ &{[\Sigma\sh^j\Sph,\sh X]_s}\arrow[d,"\cong"]\\
+\pi_{j+1}(\Sigma X)\arrow[r,"(f_X)_*"'] &\pi_{j+1}(\sh X).
+\arrow[phantom,from=1-1,to=2-2,start anchor=center,end anchor=center,"\color{grisCIMAT}\mathrm{(i)}"{description,fill=none,yshift=1mm}]
+\arrow[phantom,from=2-1,to=3-2,start anchor=center,end anchor=center,"\color{grisCIMAT}\mathrm{(ii)}"{description,fill=none,yshift=1mm}]
+\arrow[phantom,from=3-1,to=4-2,start anchor=center,end anchor=center,"\color{grisCIMAT}\mathrm{(iii)}"{description,fill=none,yshift=1mm}]
+\end{tikzcd}
+\]
+\begin{enumerate}[label=\textup{(\roman*)},font=\color{grisCIMAT},leftmargin=2.6em,itemsep=0pt]
+\item La representación de $\pi_j$ por la esfera desplazada es natural.
+\item El adjunto de $f_X^\perp a$ es $f_X\circ\Sigma a$. Suspender induce una biyección porque la suspensión es una equivalencia de la categoría estable secuencial.
+\item La identificación $\Sigma\sh^j\Sph\simeq_s\sh^{j+1}\Sph$ es la comparación secuencial de la clase~9 aplicada a la esfera desplazada.
+\end{enumerate}
+Por tanto, la biyectividad de la flecha superior implica la de la inferior.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{El telescopio y los \texorpdfstring{$\pi_*$}{pi estrella}-isomorfismos}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Qué se calcula en un nivel del telescopio}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% P13--P15
+Para un espectro simétrico u ortogonal cualquiera formamos el telescopio punteado
+\[
+LX=\operatorname{hocolim}\bigl(
+X\xrightarrow{f_X^\perp}\Omega\sh X
+ \xrightarrow{\Omega\sh(f_X^\perp)}\Omega^2\sh^2 X
+ \longrightarrow\cdots\bigr).
+\]
+Denotemos por $\iota_X\colon X\to LX$ la inclusión de la primera etapa. Para calcular los grupos basta mirar el espectro secuencial subyacente. Para aplicar $L$ a morfismos en la categoría homotópica nivel a nivel conservamos además las acciones. En $\Omega X_n$ el grupo actúa por poscomposición, y en el telescopio actúa en cada etapa dejando fijo el parámetro del cilindro. La equivariancia de $f_X$ hace compatibles las pegaduras. Obtenemos así un funtor $L$ y una transformación natural $\iota\colon\id\Rightarrow L$.
+
+Por la conmutación de los grupos estables con telescopios secuenciales,
+\[
+\pi_k(LX)\cong\varinjlim\bigl(
+\pi_k(X)\longrightarrow\pi_k(\Omega\sh X)
+\longrightarrow\pi_k(\Omega^2\sh^2X)\longrightarrow\cdots\bigr).
+\]
+Cada grupo de la sucesión ya es un colímite. Para $q=n+k\geq 1$, dos niveles consecutivos del diagrama que resulta son
+\[
+\begin{tikzcd}[column sep=10mm,row sep=14mm]
+\pi_q(X_n)\arrow[r,"(f_n^\perp)_*"]\arrow[d]
+ &\pi_q(\Omega X_{n+1})\arrow[r,"(\Omega f_{n+1}^\perp)_*"]\arrow[d]
+ &\pi_q(\Omega^2 X_{n+2})\arrow[r]\arrow[d] &\cdots\\
+\pi_{q+1}(X_{n+1})\arrow[r,"(f_{n+1}^\perp)_*"']
+ &\pi_{q+1}(\Omega X_{n+2})\arrow[r,"(\Omega f_{n+2}^\perp)_*"']
+ &\pi_{q+1}(\Omega^2 X_{n+3})\arrow[r]&\cdots .
+\arrow[phantom,from=1-1,to=2-2,start anchor=center,end anchor=center,"\color{grisCIMAT}\mathrm{(i)}"{description,fill=none}]
+\arrow[phantom,from=1-2,to=2-3,start anchor=center,end anchor=center,"\color{grisCIMAT}\mathrm{(ii)}"{description,fill=none}]
+\end{tikzcd}
+\]
+\begin{enumerate}[label=\textup{(\roman*)},font=\color{grisCIMAT},leftmargin=2.6em,itemsep=0pt]
+\item Las verticales son las estabilizaciones de cada espectro. El primer cuadrado conmuta porque $f_X^\perp$ es un morfismo de espectros.
+\item El segundo conmuta por la misma propiedad para $\Omega\sh(f_X^\perp)$, y así sucesivamente.
+\end{enumerate}
+
+Para estudiar $Lg$ nivel a nivel necesitamos calcular el colímite de una \emph{fila fija}, antes de tomar el colímite vertical.
+
+\begin{prop}\label{prop:c29-nivel}
+Para $n,q\geq0$ hay identificaciones naturales
+\[
+\pi_q((LX)_n)\cong\pi_q((RX)_n)\cong\pi_{q-n}(X),
+\]
+donde $R$ se aplica al espectro secuencial subyacente. En grado cero la identificación se entiende sobre las componentes.
+\end{prop}
+\begin{proof}
+Como el telescopio se forma en cada nivel, sus dos primeras transiciones se descomponen en los triángulos
+\[
+\begin{tikzcd}[column sep=24mm,row sep=20mm]
+\pi_q(X_n)\arrow[r,"(f_n^\perp)_*"]\arrow[dr,"(\xi_n^\perp)_*"{swap,sloped}]
+ &\pi_q(\Omega X_{n+1})\arrow[r,"(\Omega f_{n+1}^\perp)_*"]
+ \arrow[dr,"(\Omega\xi_{n+1}^\perp)_*"{swap,sloped}]
+ &\pi_q(\Omega^2 X_{n+2})\\
+ &\pi_q(\Omega X_{n+1})\arrow[u,"(\Omega L_{P_n})_*" description]
+ &\pi_q(\Omega^2 X_{n+2})\arrow[u,"(\Omega^2 L_{P_{n+1}})_*"' ] .
+\arrow[phantom,from=1-1,to=2-2,start anchor=center,end anchor=center,"\color{grisCIMAT}\mathrm{(i)}"{description,fill=none,xshift=6mm,yshift=6mm}]
+\arrow[phantom,from=1-2,to=2-3,start anchor=center,end anchor=center,"\color{grisCIMAT}\mathrm{(ii)}"{description,fill=none,xshift=6mm,yshift=6mm}]
+\end{tikzcd}
+\]
+\begin{enumerate}[label=\textup{(\roman*)},font=\color{grisCIMAT},leftmargin=2.6em,itemsep=0pt]
+\item La primera factorización es la fórmula $f_n^\perp=\Omega L_{P_n}\circ\xi_n^\perp$.
+\item La segunda se obtiene aplicando $\Omega$ a la misma fórmula en el nivel $n+1$. Ambas verticales son isomorfismos.
+\end{enumerate}
+
+\begin{nota}
+En clase se propuso intercalar estas factorizaciones y quitar después los isomorfismos por cofinalidad. Intercalar las etapas sí conserva el colímite. Para quitar las permutaciones hay que comprobar también cómo cambian las flechas siguientes. Detallamos este paso de la demostración de \cite[proposición~6.1.4.7]{malkiewich}.
+\end{nota}
+
+Fijado $n$, definimos permutaciones de las coordenadas de $\mathbb R^{n+r}$ por
+\[
+C_0=I_n,\qquad C_{r+1}=(C_r\oplus1)P_{n+r}^{-1}.
+\]
+La acción de $C_r$ en el nivel $n+r$ induce un homeomorfismo de la etapa $r$ tras aplicar $\Omega^r$. Estos homeomorfismos identifican la sucesión que define $(LX)_n$ con la que define $(RX)_n$,
+\[
+\begin{tikzcd}[column sep=huge,row sep=14mm]
+\Omega^r X_{n+r}\arrow[r,"\Omega^r f_{n+r}^\perp"]
+ \arrow[d,"\Omega^r L_{C_r}"']
+ &\Omega^{r+1}X_{n+r+1}\arrow[d,"\Omega^{r+1} L_{C_{r+1}}"]\\
+\Omega^r X_{n+r}\arrow[r,"\Omega^r\xi_{n+r}^\perp"']
+ &\Omega^{r+1}X_{n+r+1}.
+\end{tikzcd}
+\]
+En efecto, antes de aplicar $\Omega^r$ tenemos
+\[
+\Omega L_{C_{r+1}}\circ f_{n+r}^\perp
+=\Omega L_{C_r\oplus1}\circ\xi_{n+r}^\perp
+=\xi_{n+r}^\perp\circ L_{C_r}.
+\]
+La primera igualdad usa la recurrencia y la segunda la equivariancia de la función estructural. Los homeomorfismos conmutan con los morfismos de espectros por equivariancia y en la etapa inicial son la identidad. Pasando a los telescopios obtenemos, para cada $n$, un homeomorfismo natural de espacios punteados $(LX)_n\cong(RX)_n$.
+
+Finalmente, por el cálculo de la clase~10,
+\[
+\pi_q((RX)_n)\cong\varinjlim_r\pi_{q+r}(X_{n+r})
+\cong\pi_{q-n}(X).
+\]
+En el último paso basta tomar la cola de la sucesión que empieza en el nivel $n$. Para $q=0$ podemos omitir las primeras etapas y trabajar ya con grupos.
+\end{proof}
+
+\begin{nota}
+El cambio de coordenadas depende del nivel que se fija. No hemos construido un isomorfismo de espectros $LX\cong RX$. En particular, que los grupos de dos niveles consecutivos sean abstractamente isomorfos no prueba que la adjunta de la función estructural induzca ese isomorfismo. En general $LX$ puede no ser un $\Omega$-espectro.
+\end{nota}
+
+\begin{nota}
+En la pizarra se identificó además $\pi_k(LX)$ con $\pi_k(RX)$ de forma compatible con las inclusiones de $X$. El triángulo propuesto era
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\pi_k(X)\arrow[r,"(\iota_X)_*"]\arrow[dr,"(h_X)_*"',"\cong"]
+ &\pi_k(LX)\arrow[d,dashed,"{?}"]\\
+ &\pi_k(RX).
+\end{tikzcd}
+\]
+El cálculo de una fila no justifica la flecha discontinua. De hecho, para $X=F_1^\Sigma S^1$ la transición de la primera a la segunda etapa en $\pi_0$ envía la etiqueta $a$ a $a+1$, pues $P_n$ desplaza las primeras $n$ posiciones. La etiqueta $1$ de la segunda etapa no se alcanza. En las etapas siguientes las transiciones siguen siendo inyectivas, ya que se obtienen aplicando lazos y desplazamientos al mismo mapa. Por tanto, $(\iota_X)_*$ no es sobreyectiva en este ejemplo. La demostración que sigue utiliza únicamente la identificación natural en cada nivel.
+\end{nota}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{El argumento por retractos}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% P16--P17
+\begin{prop}\label{prop:c29-pi-estable}
+Todo $\pi_*$-isomorfismo de espectros simétricos u ortogonales es una equivalencia estable.
+\end{prop}
+\begin{proof}
+El funtor $L$ preserva equivalencias nivel a nivel. En efecto, los lazos y el desplazamiento las preservan, y un mapa entre telescopios que es una equivalencia débil en cada etapa induce una equivalencia débil. Por ello podemos aplicar $L$ a los morfismos de la categoría homotópica nivel a nivel.
+
+Sea $Z$ un $\Omega$-espectro. Por la \myref{prop:c29-omega}, todas las transiciones del telescopio de $Z$ son equivalencias nivel a nivel. Así, $\iota_Z\colon Z\to LZ$ también lo es. Para cualquier $X$ tenemos el diagrama
+\[
+\begin{tikzcd}[column sep=huge,row sep=21mm]
+{[LX,Z]_\ell}\arrow[d,"(\iota_Z)_*"',"\cong"]
+ &{[X,Z]_\ell}\arrow[d,"(\iota_Z)_*","\cong"']
+ \arrow[dl,"L" description,rojoCIMATdiagramas]\\
+{[LX,LZ]_\ell}\arrow[r,"\iota_X^*"']
+ &{[X,LZ]_\ell}.
+\end{tikzcd}
+\]
+El triángulo conmuta por naturalidad de $\iota$. Para $a\in[X,Z]_\ell$ tenemos $La\circ\iota_X=\iota_Z\circ a$. Las dos flechas verticales son biyectivas por la hipótesis sobre $Z$. En particular,
+\[
+\begin{tikzcd}[column sep=38mm]
+{[X,Z]_\ell}\arrow[r,shift left=1.2ex,"L"]
+ &{[LX,LZ]_\ell}\arrow[l,shift left=1.2ex,"{((\iota_Z)_*)^{-1}\circ\iota_X^*}"].
+\end{tikzcd}
+\]
+La composición de ida y vuelta es la identidad. Mediante la vertical izquierda obtenemos una sección $s_X(a)=\iota_Z^{-1}\circ La$ de la restricción $\iota_X^*\colon[LX,Z]_\ell\to[X,Z]_\ell$. Ambas aplicaciones son naturales en $X$.
+
+Sea ahora $g\colon X\to Y$ un $\pi_*$-isomorfismo. Comparemos el cuadrado de naturalidad con el que proporciona la \myref{prop:c29-nivel} para $n,q\geq0$.
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+X\arrow[r,"g"]\arrow[d,"\iota_X"'] &Y\arrow[d,"\iota_Y"]\\
+LX\arrow[r,"Lg"']&LY
+\end{tikzcd}
+\qquad
+\begin{tikzcd}[column sep=large,row sep=large]
+\pi_{q-n}(X)\arrow[r,"g_*","\cong"']\arrow[d,"\cong"']
+ &\pi_{q-n}(Y)\arrow[d,"\cong"]\\
+\pi_q((LX)_n)\arrow[r,"((Lg)_n)_*"',rojoCIMATdiagramas]
+ &\pi_q((LY)_n).
+\end{tikzcd}
+\]
+El segundo cuadrado muestra que $(Lg)_n$ induce isomorfismos en todos los grados. Para incluir todos los puntos base, obsérvese que cada componente del telescopio tiene un representante en una etapa de lazos. En esas etapas la traslación por un lazo identifica, salvo homotopía, su componente con la del lazo constante. Las transiciones y los mapas inducidos por $g$ son aplicaciones de lazos a partir de la primera etapa de lazos. Así, el cálculo sobre la componente base y la biyección en componentes dan una equivalencia débil en cada nivel.
+
+\begin{nota}
+En clase quedó pendiente justificar que $\iota_X$ e $\iota_Y$ fueran equivalencias nivel a nivel. Para $X$ arbitrario esto es falso. Basta tomar $X=F_1^\Sigma S^1$. Su nivel cero es trivial, mientras que $\pi_0((LX)_0)$ es la suma directa de copias de $\mathbb Z$ del \myref{ejem:c29-libre}. La flecha que debe ser una equivalencia nivel a nivel es $Lg$, como acabamos de comprobar. La hipótesis de $\Omega$-espectro se usó únicamente para invertir $\iota_Z$.
+\end{nota}
+
+Puesto que $Lg$ es invertible en la categoría homotópica nivel a nivel, $(Lg)^*$ es una biyección. El retracto natural anterior da
+\[
+\begin{tikzcd}[column sep=large,row sep=14mm]
+{[Y,Z]_\ell}\arrow[r,"s_Y"]\arrow[d,"g^*"']
+ &{[LY,Z]_\ell}\arrow[r,"\iota_Y^*"]\arrow[d,"(Lg)^*","\cong"']
+ &{[Y,Z]_\ell}\arrow[d,"g^*"]\\
+{[X,Z]_\ell}\arrow[r,"s_X"']
+ &{[LX,Z]_\ell}\arrow[r,"\iota_X^*"']
+ &{[X,Z]_\ell}.
+\arrow[phantom,from=1-1,to=2-2,start anchor=center,end anchor=center,"\color{grisCIMAT}\mathrm{(i)}"{description,fill=none}]
+\arrow[phantom,from=1-2,to=2-3,start anchor=center,end anchor=center,"\color{grisCIMAT}\mathrm{(ii)}"{description,fill=none}]
+\end{tikzcd}
+\]
+\begin{enumerate}[label=\textup{(\roman*)},font=\color{grisCIMAT},leftmargin=2.6em,itemsep=0pt]
+\item El primer cuadrado conmuta porque $L(ag)=La\circ Lg$.
+\item El segundo conmuta porque $Lg\circ\iota_X=\iota_Y\circ g$.
+\end{enumerate}
+Las dos filas componen a la identidad. Luego $g^*$ es retracto de una biyección y su inversa es $\iota_Y^*\circ((Lg)^*)^{-1}\circ s_X$. Esto vale para todo $\Omega$-espectro $Z$ y prueba la afirmación.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Consecuencias y límites de la comparación}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Las tres nociones de equivalencia}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% P18
+Tenemos las implicaciones
+\[
+\text{equivalencia nivel a nivel}
+\ \Longrightarrow\ \pi_*\text{-isomorfismo}
+\ \Longrightarrow\ \text{equivalencia estable}.
+\]
+La primera se sigue de la definición de los grupos estables del espectro secuencial subyacente. La segunda es el contenido de la \myref{prop:c29-pi-estable}.
+
+\begin{coro}
+Entre $\Omega$-espectros simétricos u ortogonales las tres condiciones son equivalentes.
+\end{coro}
+\begin{proof}
+Sea $f\colon Z\to W$ una equivalencia estable entre $\Omega$-espectros. Por definición,
+\[
+f^*\colon[W,X]_\ell\longrightarrow[Z,X]_\ell
+\]
+es una biyección para todo $\Omega$-espectro $X$. Con $X=Z$ obtenemos $b\colon W\to Z$ en la localización tal que $bf=\id_Z$. Con $X=W$, la igualdad $(fb)f=f=\id_W f$ implica $fb=\id_W$ por inyectividad. Éste es el argumento de Yoneda en la subcategoría plena de los $\Omega$-espectros. Por tanto, $f$ es invertible en la categoría homotópica nivel a nivel. Al evaluar en cada nivel obtenemos una equivalencia débil de espacios.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Alcance de la comparación con el desplazamiento}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% P19
+Para un $\Omega$-espectro $Z$ ya podemos concluir que $f_Z\colon\Sigma Z\to\sh Z$ es una equivalencia estable. En efecto, la \myref{prop:c29-omega} da un $\pi_*$-isomorfismo y acabamos de probar la segunda implicación.
+
+\begin{coro}
+Si $X$ es ortogonal, $f_X\colon\Sigma X\to\sh X$ es una equivalencia estable.
+\end{coro}
+\begin{proof}
+La idea de clase es tomar un reemplazo fibrante estable $a\colon X\to Z$ con $Z$ un $\Omega$-espectro ortogonal y usar el cuadrado de naturalidad
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+\Sigma X\arrow[r,"f_X",rojoCIMATdiagramas]\arrow[d,"\Sigma a"',"\simeq_s"]
+ &\sh X\arrow[d,"\sh a","\simeq_s"']\\
+\Sigma Z\arrow[r,"f_Z"'," \simeq_s"]&\sh Z.
+\end{tikzcd}
+\]
+Precisemos los resultados que se anticipan en este argumento. Usamos la estructura de modelos estable y el hecho de que toda equivalencia estable ortogonal es un $\pi_*$-isomorfismo \cite[teorema~6.1.6.2 y proposición~6.1.6.5]{malkiewich}. Así, $a$ induce isomorfismos en los grupos del espectro subyacente. Tanto la suspensión como el desplazamiento conservan estos isomorfismos. Por la \myref{prop:c29-pi-estable}, las dos verticales son equivalencias estables. La flecha inferior también lo es, y la conclusión se sigue por dos de tres.
+\end{proof}
+
+\begin{nota}
+El corolario se presentó en clase al término de un argumento común a ambas categorías. El paso al reemplazo fibrante requiere cuidado en el caso simétrico. El desplazamiento conserva los $\pi_*$-isomorfismos, pero puede destruir una equivalencia estable. Veamos el contraejemplo de \cite[p.~103]{schwede2007symmetric} en la notación de la clase.
+
+Tomemos de nuevo $\lambda\colon F_1^\Sigma S^1\to\Sph$. Al desplazar, las etiquetas de los sumandos de la cuña se separan en la primera letra, fija por la acción, y las $n$ letras restantes. Esta separación es compatible con las funciones estructurales y da
+\[
+\sh(F_1^\Sigma S^1)\cong F_0^\Sigma S^1\vee F_1^\Sigma S^2,
+\qquad \sh\Sph\cong F_0^\Sigma S^1.
+\]
+La restricción de $\sh\lambda$ al primer sumando es un isomorfismo. El segundo sumando es establemente equivalente a $F_0^\Sigma S^1$ por la suspensión de $\lambda$ \cite[teorema~6.1.5.5]{malkiewich}. Así, la inclusión del primero no puede ser una equivalencia estable, pues su cofibra es ese segundo sumando no trivial. Por dos de tres, $\sh\lambda$ tampoco lo es.
+
+En particular, $f_X$ no puede ser una equivalencia estable para todo espectro simétrico. Si lo fuera, la naturalidad aplicada a $\lambda$ y la estabilidad de $\Sigma\lambda$ implicarían que $\sh\lambda$ también lo es. Para los espectros simétricos \emph{semiestables}, $f_X^\perp$ es un $\pi_*$-isomorfismo y se recupera la conclusión por la misma adjunción de la \myref{prop:c29-omega}. Entre ellos coinciden las equivalencias estables y los $\pi_*$-isomorfismos \cite[observación~6.1.6.6]{malkiewich}.
+\end{nota}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{El desplazamiento inverso y la elección de los grupos}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Para un espectro secuencial basta desplazar los niveles hacia atrás y colocar un punto en el nivel cero. En el caso ortogonal $X_{n-1}$ solo trae una acción de $O_{n-1}$. Para obtener la de $O_n$ la inducimos a lo largo de la inclusión que fija la primera coordenada,
+\[
+(\sh^{-1}X)_0=*,\qquad
+(\sh^{-1}X)_n=(O_n)_+\wedge_{O_{n-1}}X_{n-1}\quad(n\geq1).
+\]
+La restricción posterior a $O_n$ en el nivel $n+1$ no deshace estrictamente esta inducción. Por ejemplo, para $X=\Sph$, el nivel cero de $\sh\sh^{-1}X$ es $(O_1)_+\wedge S^0$, que tiene dos puntos distintos del punto base, mientras que $X_0=S^0$ solo tiene uno.
+
+La comparación estable anunciada en clase es la unidad $X\to\sh\sh^{-1}X$, dada por $x\mapsto[I_{n+1},x]$ en el nivel $n$. Para ver el papel de la conectividad, el cociente $O_{n+1}/O_n$ se identifica con $S^n$ por la primera columna. La unidad incluye la fibra sobre $e_1$ en el haz asociado con fibra $X_n$ y con la sección de puntos base colapsada. Sobre la celda abierta de dimensión $n$ el haz se trivializa. Para niveles bien punteados, al colapsar además la fibra sobre $e_1$ se obtiene $S^n\wedge X_n$. En particular, si $X_n$ es cada vez más conexo, el efecto de esta cofibra acaba desapareciendo en cada grado estable fijo.
+
+\begin{nota}
+La comparación ortogonal $\sh\sh^{-1}X\simeq_s X$ se enunció sin demostración. Una justificación general usa la adjunción $\sh^{-1}\dashv\sh$ de \cite[ejercicios~6.6.5--6.6.6]{malkiewich}. El adjunto izquierdo preserva las equivalencias estables porque el derecho preserva los $\Omega$-espectros y la adjunción pasa a la localización nivel a nivel. El derecho preserva las equivalencias estables ortogonales por el criterio de los $\pi_*$-isomorfismos. En la categoría estable, $\sh$ es isomorfo a la suspensión por el corolario anterior. Como ésta es una equivalencia, la unidad de la adjunción es invertible allí.
+\end{nota}
+
+En la discusión final se contrastaron los espacios de encajes de ambas teorías. Para $m$ fijo, la conectividad de la variedad de Stiefel $O(m,n)$ crece con $n$, mientras que los encajes de $\underline m$ en $\underline n$ forman un conjunto discreto. Esta diferencia explica el papel de las copias de la esfera en el primer ejemplo. La demostración del criterio ortogonal quedó para la clase siguiente.
+
+También se planteó qué ocurre al sustituir estas familias por los grupos unitarios o alternantes. Las inclusiones por bloques siguen disponibles. Sin embargo, la representación natural de $U_n$ en $\mathbb C^n$ tiene dimensión real $2n$, de modo que su compactificación da $S^{2n}$ y conduce a índices pares. Los grupos alternantes actúan en $\mathbb R^n$ por permutaciones, pero el intercambio de dos coordenadas ya no pertenece a $A_n$. Quedó abierta la pregunta de qué teoría se obtiene con estas elecciones.

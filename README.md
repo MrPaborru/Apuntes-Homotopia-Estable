@@ -8,7 +8,15 @@ La versión compilada más reciente está disponible en [`build/main.pdf`](build
 
 ## Contenido y estado actual
 
-El documento reúne las **clases 1–28**. La última incorporada es la **clase 28, del 19 de noviembre de 2026**, y el PDF completo tiene **415 páginas**. La clase 28 ocupa las páginas 400–413 del visor, incluida su portadilla. La bibliografía se encuentra en las páginas 414–415.
+El documento reúne las **clases 1–29**. La última incorporada es la **clase 29, del 25 de noviembre de 2026**, y el PDF completo tiene **430 páginas**. La clase 29 ocupa las páginas 415–428 del visor, incluida su portadilla. La bibliografía se encuentra en las páginas 429–430.
+
+La [clase 29](Apuntes/C29.tex) desarrolla estos temas.
+
+- El ejemplo del espectro simétrico libre y la obstrucción a invertir solo los π*-isomorfismos.
+- Detección de equivalencias estables mediante Ω-espectros.
+- Comparación de la suspensión con el desplazamiento y solución del ejercicio 64.
+- Cálculo de los niveles del telescopio y demostración por retractos de que todo π*-isomorfismo es una equivalencia estable.
+- Alcance de la comparación en los casos ortogonal y simétrico.
 
 La [clase 28](Apuntes/C28.tex) desarrolla estos temas.
 
@@ -17,7 +25,7 @@ La [clase 28](Apuntes/C28.tex) desarrolla estos temas.
 - Pegado de celdas estables, acciones en los niveles superiores y grupos de homotopía del espectro subyacente.
 - Extensión de Kan izquierda y prolongación de un espectro secuencial a uno simétrico.
 
-Los ejercicios 60–63 incluyen sus soluciones. La explicación de por qué los isomorfismos en los grupos de homotopía subyacentes no bastan para los espectros simétricos quedó pendiente en clase.
+Los ejercicios 60–63 incluyen sus soluciones. La clase 29 explica por qué los isomorfismos en los grupos de homotopía subyacentes no bastan para los espectros simétricos.
 
 La [clase 27](Apuntes/C27.tex) desarrolla estos temas.
 
@@ -30,7 +38,7 @@ La demostración corrige el cálculo de equivariancia que quedó pendiente en cl
 
 Las clases 26 y 27 se revisaron el 13 de noviembre de 2026. La revisión corrigió la notación de un rótulo en la clase 26, restituyó dos motivaciones de clase y recompuso los diagramas de la clase 27 con nodos de una sola línea, de modo que las flechas guarden proporción con los objetos que conectan. El PDF de este repositorio incorpora esa revisión.
 
-La clase 21 mantiene una versión elaborada únicamente a partir de las pizarras, pendiente de ampliación cuando se disponga de su transcripción. Las pizarras y transcripciones originales se conservan por separado del repositorio de apuntes. Para la clase 28 se cotejaron las dos versiones disponibles de la primera hora y se completó la transcripción con el resto de la grabación procesada.
+La clase 21 mantiene una versión elaborada únicamente a partir de las pizarras, pendiente de ampliación cuando se disponga de su transcripción. Las pizarras y transcripciones originales se conservan por separado del repositorio de apuntes. Para la clase 28 se cotejaron las dos versiones disponibles de la primera hora y se completó la transcripción con el resto de la grabación procesada. Para la clase 29 se reunieron las tres partes de la grabación 1125 y se indicó el intervalo de cada una en el audio procesado.
 
 ## Criterios editoriales
 

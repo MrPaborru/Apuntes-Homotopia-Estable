@@ -94,7 +94,7 @@
 \newcommand{\Alumno}{Pablo Jair Aranda Pérez}
     \newcommand{\abvAlumno}{Pablo J. Aranda P.}
 \newcommand{\Correo}{pablo\_p1@live.com}
-\newcommand{\NumClases}{28}
+\newcommand{\NumClases}{29}
 
 
 
@@ -136,7 +136,9 @@
 % La portada y el cuerpo se cargan con \input. Cuerpo.tex conserva un \include
 % por clase; sus auxiliares se generan en build/Apuntes/ con la configuración
 % actual de latexmkrc. No cambiar esta estructura por indicaciones antiguas.
+\hypersetup{pageanchor=false} % La portada y el índice empiezan con el contador en 1.
 \input{Portada/Portada}
+\hypersetup{pageanchor=true}
 \pagestyle{plain}
 \hypertarget{toc}{}
 \tableofcontents\clearpage % \clearpage para conservar \pagestyle{plain} en todas las pag. del TOC
