@@ -8,7 +8,16 @@ La versión compilada más reciente está disponible en [`build/main.pdf`](build
 
 ## Contenido y estado actual
 
-El documento reúne las **clases 1–27**. La última incorporada es la **clase 27, del 12 de noviembre de 2026**, y el PDF completo tiene **401 páginas**. La clase 27 ocupa las páginas 390–399 del visor, incluida su portadilla. La bibliografía se encuentra en las páginas 400–401.
+El documento reúne las **clases 1–28**. La última incorporada es la **clase 28, del 19 de noviembre de 2026**, y el PDF completo tiene **415 páginas**. La clase 28 ocupa las páginas 400–413 del visor, incluida su portadilla. La bibliografía se encuentra en las páginas 414–415.
+
+La [clase 28](Apuntes/C28.tex) desarrolla estos temas.
+
+- El haz de complementos ortogonales sobre la variedad de Stiefel y la composición en los espacios de Thom.
+- Espectros ortogonales, diagramas libres y acciones sobre los espectros de suspensión.
+- Pegado de celdas estables, acciones en los niveles superiores y grupos de homotopía del espectro subyacente.
+- Extensión de Kan izquierda y prolongación de un espectro secuencial a uno simétrico.
+
+Los ejercicios 60–63 incluyen sus soluciones. La explicación de por qué los isomorfismos en los grupos de homotopía subyacentes no bastan para los espectros simétricos quedó pendiente en clase.
 
 La [clase 27](Apuntes/C27.tex) desarrolla estos temas.
 
@@ -21,7 +30,7 @@ La demostración corrige el cálculo de equivariancia que quedó pendiente en cl
 
 Las clases 26 y 27 se revisaron el 13 de noviembre de 2026. La revisión corrigió la notación de un rótulo en la clase 26, restituyó dos motivaciones de clase y recompuso los diagramas de la clase 27 con nodos de una sola línea, de modo que las flechas guarden proporción con los objetos que conectan. El PDF de este repositorio incorpora esa revisión.
 
-La clase 21 mantiene una versión elaborada únicamente a partir de las pizarras, pendiente de ampliación cuando se disponga de su transcripción. Las pizarras y transcripciones originales se conservan por separado del repositorio de apuntes. La transcripción de la clase 27 se fusionó a partir de tres tramos, con cortes en los minutos 30 y 60.
+La clase 21 mantiene una versión elaborada únicamente a partir de las pizarras, pendiente de ampliación cuando se disponga de su transcripción. Las pizarras y transcripciones originales se conservan por separado del repositorio de apuntes. Para la clase 28 se cotejaron las dos versiones disponibles de la primera hora y se completó la transcripción con el resto de la grabación procesada.
 
 ## Criterios editoriales
 

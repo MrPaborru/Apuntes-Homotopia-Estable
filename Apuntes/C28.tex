@@ -1,0 +1,598 @@
+% Clase 28, 19/11/2026. P01--P18 y C28-fusionada.txt.
+% La inclusión final presenta el cociente. La inicial da la estructura secuencial.
+¿Qué cambia si en la construcción de la clase~27 sustituimos las permutaciones por matrices ortogonales? Los encajes varían ahora en una variedad de Stiefel y sus complementos forman un haz vectorial. Su espacio de Thom permite describir los espectros ortogonales como diagramas basados. Usaremos los diagramas libres para construir espectros de suspensión y pegar celdas. Por último, veremos cómo generar un espectro simétrico a partir de uno secuencial.
+
+Para el haz de complementos, la composición y el paso a diagramas, véase \cite[definición~6.1.2.4, lema~6.1.2.5 y ejercicio~6.6.4]{malkiewich}. En el mismo texto, los §§6.1.3--6.1.4 tratan las celdas, la prolongación y los $\pi_*$-isomorfismos, y el lema~5.4.3.3 y la fórmula~(5.4.3.9) explican la adjunción y su versión punteada.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{La categoría esfera ortogonal}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{De las permutaciones a las isometrías}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% P01--P02
+Recordemos que en un espectro simétrico cada $X_m$ tiene una acción punteada de $\Sigma_m$. Al iterar las funciones estructurales obtenemos mapas
+\[
+\xi_{m,n}\colon X_m\wedge S^n\longrightarrow X_{m+n}
+\]
+equivariantes respecto de $\Sigma_m\times\Sigma_n$. El primer grupo actúa en $X_m$ y el segundo permuta las coordenadas de $S^n$. En el codominio usamos la inclusión por bloques en $\Sigma_{m+n}$. Esta descripción equivale a dar un diagrama basado sobre $\mathcal S^\Sigma$.
+
+\begin{nota}
+Al comienzo de la clase el profesor anunció que enviaría por escrito la corrección del argumento de la clase~27. En estos apuntes ya se distinguieron allí las inclusiones inicial y final. Mantendremos esa distinción al pasar a los grupos ortogonales.
+\end{nota}
+
+Las categorías $\mathcal S^\Sigma$ y $\mathcal S^O$ tienen por objetos los enteros no negativos. Si $m>n$, el espacio de morfismos de $m$ a $n$ es un punto en ambas. Para $m\leq n$ tenemos
+\[
+\begin{aligned}
+\hom_{\mathcal S^\Sigma}(m,n)&=(\Sigma_n)_+\wedge_{\Sigma_{n-m}}S^{n-m},\\
+\hom_{\mathcal S^O}(m,n)&=(O_n)_+\wedge_{O_{n-m}}S^{n-m}.
+\end{aligned}
+\]
+En la segunda línea incluimos $O_{n-m}$ en $O_n$ por $B\mapsto B\oplus I_m$, de modo que fija los últimos $m$ vectores de la base canónica. La acción lineal en $\mathbb R^{n-m}$ se extiende fijando el infinito a su compactificación por un punto $S^{n-m}$. La esfera unitaria de $\mathbb R^{n-m}$ tendría dimensión $n-m-1$. La relación del smash balanceado es
+\[
+[A(B\oplus I_m),v]=[A,Bv].
+\]
+
+Para describir la composición, consideremos el espacio de encajes isométricos lineales
+\[
+O(m,n)=\{f\colon\mathbb R^m\to\mathbb R^n\mid f\text{ lineal},\ f^{\mathsf T}f=I_m\}.
+\]
+Las columnas de la matriz de $f$ forman un sistema ortonormal de $m$ vectores. Así obtenemos la variedad de Stiefel $V_m(\mathbb R^n)$, compacta por ser cerrada y acotada en el espacio de matrices.
+
+La acción de $O_n$ por $A\cdot f=Af$ es transitiva. En efecto, dados $f,g\in O(m,n)$, completemos sus respectivas columnas a bases ortonormales
+\[
+\begin{aligned}
+&f(e_1),\ldots,f(e_m),v_{m+1},\ldots,v_n,\\
+&g(e_1),\ldots,g(e_m),w_{m+1},\ldots,w_n.
+\end{aligned}
+\]
+La matriz $A$ que lleva la primera base a la segunda es ortogonal y satisface $Af=g$. El estabilizador de la inclusión final
+\[
+\operatorname{fin}_{m,n}\colon\mathbb R^m\longrightarrow\mathbb R^n,
+\qquad e_i\longmapsto e_{n-m+i},
+\]
+es precisamente $O_{n-m}$ en el bloque indicado. La biyección continua $O_n/O_{n-m}\to O(m,n)$ que envía la clase de $A$ a $A\operatorname{fin}_{m,n}$ es un homeomorfismo por compacidad del dominio y separación del codominio.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{El haz de complementos ortogonales}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% P03--P04
+La representación natural de $O_{n-m}$ asocia al haz principal de la izquierda el haz vectorial de la derecha, de rango~$n-m$.
+\[
+\begin{tikzcd}[column sep=large]
+O_{n-m}\arrow[r,hook]& O_n\arrow[r,two heads]& O_n/O_{n-m}
+\end{tikzcd}
+\qquad
+O_n\times_{O_{n-m}}\mathbb R^{n-m}\longrightarrow O_n/O_{n-m}.
+\]
+Podemos describirlo directamente sobre los encajes. Pongamos
+\[
+E(m,n)=\{(f,v)\in O(m,n)\times\mathbb R^n\mid v\perp\operatorname{im} f\},
+\qquad q(f,v)=f.
+\]
+La fibra $q^{-1}(f)$ se identifica con $(\operatorname{im} f)^\perp$. Escribiremos también $\mathbb R^n-f(\mathbb R^m)$ para este complemento ortogonal. El signo menos aquí no designa la diferencia de conjuntos.
+
+Incluyamos $\mathbb R^{n-m}$ en las primeras coordenadas de $\mathbb R^n$. Los dos modelos del haz se relacionan mediante el cuadrado
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+O_n\times_{O_{n-m}}\mathbb R^{n-m}
+ \arrow[r,"\Phi","\cong"']\arrow[d]
+ & E(m,n)\arrow[d,"q"]\\
+O_n/O_{n-m}\arrow[r,"\cong"'] & O(m,n).
+\end{tikzcd}
+\qquad
+\Phi[A,w]=(A\operatorname{fin}_{m,n},Aw).
+\]
+En efecto, $\langle Aw,Ae_i\rangle=\langle w,e_i\rangle=0$ si $i>n-m$. Reemplazar $A$ por $A(B\oplus I_m)$ conserva el encaje y cambia $Aw$ por $A(Bw)$, como exige la relación del haz asociado. El cuadrado conmuta porque ambas composiciones olvidan el vector y conservan $A\operatorname{fin}_{m,n}$.
+
+Para invertir $\Phi$ en $(f,v)$ elegimos $A$ con $A\operatorname{fin}_{m,n}=f$ y tomamos $[A,A^{-1}v]$. El cambio de representante se cancela en el cociente. Localmente podemos elegir $A$ de manera continua completando las columnas de $f$ con vectores fijos y aplicando Gram--Schmidt donde el sistema siga siendo independiente. Esto prueba la continuidad de la inversa.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Espacios de Thom y composición}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% P04--P05
+Para $m\leq n\leq k$ definimos
+\[
+\begin{aligned}
+E(m,n)\times E(n,k)&\longrightarrow E(m,k),\\
+((f,v),(g,w))&\longmapsto(gf,w+g(v)).
+\end{aligned}
+\]
+El vector $w$ es ortogonal a toda la imagen de $g$, mientras que $g(v)$ es ortogonal a la imagen de $gf$ porque $g$ preserva el producto interior. De hecho, tenemos la descomposición ortogonal
+\[
+(\operatorname{im}gf)^\perp
+=(\operatorname{im}g)^\perp\oplus g\bigl((\operatorname{im}f)^\perp\bigr).
+\]
+En particular, la aplicación es una isometría lineal en cada par de fibras.
+
+\begin{ejer}
+Comprobar que la fórmula anterior induce una composición continua en las compactificaciones por un punto y que éstas son los espacios de morfismos de $\mathcal S^O$.
+\end{ejer}
+\begin{sol}
+La fórmula es continua y satisface
+$\|w+g(v)\|^2=\|w\|^2+\|v\|^2$. La preimagen de un compacto es cerrada y ambos vectores quedan acotados. Como las variedades de Stiefel son compactas, esa preimagen es compacta. La aplicación es propia y se extiende continuamente enviando el infinito al infinito.
+
+Escribamos $E(m,n)^+$ para la compactificación por un punto del espacio total. Como la base es compacta, obtenemos el espacio de Thom del haz. En el modelo asociado, el grupo compacto $O_{n-m}$ actúa sobre $O_n\times\mathbb R^{n-m}$ y fija el punto añadido. El cociente de la compactificación es compacto y Hausdorff, y fuera del punto añadido coincide con el haz asociado. Por tanto,
+\[
+\begin{aligned}
+E(m,n)^+
+&\cong\bigl(O_n\times_{O_{n-m}}\mathbb R^{n-m}\bigr)^+\\
+&\cong(O_n)_+\wedge_{O_{n-m}} S^{n-m}
+=\hom_{\mathcal S^O}(m,n).
+\end{aligned}
+\]
+Aquí se usó que la compactificación de un producto es el smash de las compactificaciones y que para $O_n$, ya compacto, basta añadir un punto disjunto. Esto incluye el caso $m=n$, en el que la fibra vectorial es cero.
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+E(m,n)^+\wedge E(n,k)^+ \arrow[r]\arrow[d,"\cong"']
+ & E(m,k)^+\arrow[d,"\cong"]\\
+\hom_{\mathcal S^O}(m,n)\wedge\hom_{\mathcal S^O}(n,k)
+ \arrow[r,"c"'] & \hom_{\mathcal S^O}(m,k).
+\end{tikzcd}
+\]
+El cuadrado define $c$ por transporte de la aplicación extendida. Para tres encajes sucesivos $f,g,h$ y vectores $v,w,u$, ambos órdenes de composición dan
+$(hgf,u+h(w)+hg(v))$. La identidad de $n$ es $(I_n,0)$ y el punto base es absorbente, lo que cubre también los espacios de morfismos triviales.
+\end{sol}
+
+Como conjunto punteado, $E(m,n)^+$ es la cuña de las esferas $S^{(\operatorname{im}f)^\perp}$ indizadas por $f\in O(m,n)$. En las esferas de $f$ y $g$ la composición es
+\[
+S^{(\operatorname{im}f)^\perp}\wedge S^{(\operatorname{im}g)^\perp}
+\longrightarrow S^{(\operatorname{im}gf)^\perp},
+\qquad [v,w]\longmapsto w+g(v).
+\]
+La topología de Thom conserva la variación continua de las fibras. En general, la topología de la cuña indizada por el conjunto discreto de encajes perdería esa información.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Espectros ortogonales y diagramas libres}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Acciones y funciones estructurales}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% P06
+\begin{defi}
+Un \emph{espectro ortogonal} es un espectro secuencial $(X_n,\xi_n)$ con una acción izquierda continua de $O_n$ en $X_n$ que fija el punto base, tal que cada iteración $\xi_{m,r}$ de las funciones estructurales es $(O_m\times O_r)$-equivariante. Es decir,
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+X_m\wedge S^r \arrow[r,"\xi_{m,r}"] \arrow[d,"A\wedge B"']
+ & X_{m+r}\arrow[d,"A\oplus B"]\\
+X_m\wedge S^r \arrow[r,"\xi_{m,r}"'] & X_{m+r}
+\end{tikzcd}
+\qquad (A,B)\in O_m\times O_r.
+\]
+En la derecha actúa la matriz por bloques de $O_{m+r}$. Un morfismo es un morfismo de los espectros secuenciales subyacentes cuyas componentes $f_n$ son $O_n$-equivariantes. Denotamos esta categoría por $\Sp^O$.
+\end{defi}
+
+\begin{ejer}\label{ejer:c28-diagramas}
+Construir el isomorfismo de categorías $\Topstar^{\mathcal S^O}\cong\Sp^O$.
+\end{ejer}
+\begin{sol}
+Sea $X$ un diagrama basado. Los endomorfismos de $n$ forman $(O_n)_+$ y su evaluación da la acción izquierda de $O_n$ en $X_n$. La ley de acción se sigue de la composición de matrices. Para la inclusión inicial $\iota_{m,m+r}(u)=(u,0)$ identificamos el complemento con las últimas $r$ coordenadas. La evaluación
+\[
+X_m\wedge\hom_{\mathcal S^O}(m,m+r)\longrightarrow X_{m+r}
+\]
+restringida a la esfera de esta inclusión da $\xi_{m,r}$. En efecto, para $r=1$ define $\xi_m$ y la composición de inclusiones consecutivas concatena las coordenadas nuevas en su orden usual.
+
+Para comprobar la equivariancia basta observar que
+\[
+(A\oplus B)\iota_{m,m+r}=\iota_{m,m+r}A,\qquad
+(A\oplus B)(0,z)=(0,Bz).
+\]
+Componer el encaje con $A\oplus B$ después de introducir $z$ da el mismo morfismo que aplicar primero $A$ e introducir después $Bz$. Al evaluar resulta el cuadrado de la definición.
+
+Recíprocamente, dado un espectro ortogonal, escribamos $n=m+r$. Todo encaje $f$ se escribe $C\iota_{m,n}$ con $C\in O_n$. Para $v\perp\operatorname{im}f$ escribamos $C^{-1}v=(0,z)$. Definimos
+\[
+\ev[x,(f,v)]=C\cdot\xi_{m,r}[x,z].
+\]
+Si cambiamos $C$ por $C(I_m\oplus B)$, la coordenada $z$ cambia a $B^{-1}z$. La equivariancia cancela ambos cambios. Para ver la continuidad, usamos el modelo del haz asociado con las dos partes de la base permutadas. El mapa continuo
+\[
+X_m\wedge (O_n)_+\wedge S^r\longrightarrow X_n,
+\qquad [x,C,z]\longmapsto C\cdot\xi_{m,r}[x,z],
+\]
+es constante en las clases de la relación balanceada para el bloque final $O_r$ y envía el infinito al punto base. Por tanto desciende al smash con el espacio de Thom.
+
+Comprobemos la composición. Si $g=D\iota_{n,n+s}$ y $w=D(0,t)$, el encaje $gf$ se representa por $D(C\oplus I_s)$ y el vector $w+g(v)$ tiene coordenadas complementarias $(z,t)$ en esa base. Evaluar dos veces da
+\[
+\begin{aligned}
+D\cdot\xi_{n,s}[C\cdot\xi_{m,r}[x,z],t]
+&=D(C\oplus I_s)\cdot\xi_{n,s}[\xi_{m,r}[x,z],t]\\
+&=D(C\oplus I_s)\cdot\xi_{m,r+s}[x,[z,t]].
+\end{aligned}
+\]
+Esta última expresión es la evaluación en el compuesto. La identidad actúa por la identificación $X_m\wedge S^0\cong X_m$. La compatibilidad con los puntos base es inmediata.
+
+La naturalidad respecto de los endomorfismos y las inclusiones iniciales da la equivariancia y la compatibilidad con las funciones estructurales. A la inversa, estas dos condiciones implican la naturalidad respecto de toda evaluación por la fórmula con $C$. Ambas construcciones conservan las componentes de los morfismos y se recuperan mutuamente porque toda evaluación se factoriza mediante una inclusión inicial y una matriz ortogonal.
+\end{sol}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{El adjunto izquierdo de la evaluación}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% P07
+Sea $\mathcal J$ una categoría basada pequeña, $j$ un objeto y $A$ un espacio punteado. El \emph{diagrama basado libre} $F_jA\colon\mathcal J\to\Topstar$ se define mediante
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+i\arrow[d,"r"'] \arrow[r,mapsto] & A\wedge\hom_{\mathcal J}(j,i)\arrow[d,"1\wedge r_*"]\\
+k\arrow[r,mapsto] & A\wedge\hom_{\mathcal J}(j,k).
+\end{tikzcd}
+\qquad r_*(p)=r\circ p.
+\]
+La composición enriquecida da la continuidad en $r$ y en $p$. Si el espacio de morfismos es discreto, este smash es una cuña de copias de $A$, una por cada morfismo distinto del punto base.
+
+\begin{ejer}\label{ejer:c28-libre}
+Probar que $F_j$ es adjunto izquierdo de la evaluación $\ev_j$.
+\end{ejer}
+\begin{sol}
+La biyección natural
+\[
+\hom_{\Topstar^{\mathcal J}}(F_jA,D)
+\cong\hom_{\Topstar}(A,D(j))
+\]
+envía $\eta$ a $a\mapsto\eta_j[a,\id_j]$. Dado $u\colon A\to D(j)$, definimos $\eta_i[a,p]=D(p)(u(a))$. La evaluación enriquecida da mapas continuos y punteados. Para $r\colon i\to k$ tenemos
+\[
+D(r)\eta_i[a,p]=D(rp)(u(a))=\eta_k[a,rp].
+\]
+Al evaluar en $\id_j$ recuperamos $u$. En sentido inverso, la naturalidad de $\eta$ respecto de $p$ da $D(p)(\eta_j[a,\id_j])=\eta_i[a,p]$. Las fórmulas conmutan con precomponer en $A$ y poscomponer en $D$, lo cual prueba la naturalidad de la biyección.
+\end{sol}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{El diagrama libre sobre la categoría esfera}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% P07--P09
+Para $\mathcal J=\mathcal S$ identificamos el diagrama $D$ con su espectro secuencial. Las adjunciones de evaluación se corresponden en el cuadrado
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\hom_{\Topstar^{\mathcal S}}(F_jA,D)\arrow[r,"\cong"]\arrow[d,"\cong"']
+ & \hom_{\Topstar}(A,D(j))\arrow[d,equal]\\
+\hom_{\Sp^{\mathbb N}}(\sh^{-j}\Sigma^\infty A,D)\arrow[r,"\cong"']
+ & \hom_{\Topstar}(A,D_j).
+\end{tikzcd}
+\]
+En ambos casos se evalúa en el nivel $j$ sobre la copia de $A$ correspondiente a la identidad. Por unicidad del adjunto izquierdo, $F_jA\cong\sh^{-j}\Sigma^\infty A$.
+
+Verifiquémoslo directamente. Si $n<j$, el nivel $n$ es un punto. Para $n\geq j$ se obtiene $A\wedge S^{n-j}=\Sigma^{n-j}A$. Un elemento $r\in S^1$ determina la poscomposición $r_*$ al fijar la última entrada en
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\hom_{\mathcal S}(j,n)\wedge\hom_{\mathcal S}(n,n+1)
+ \arrow[r,"c"]\arrow[d,equal]&\hom_{\mathcal S}(j,n+1)\arrow[d,equal]\\
+S^{n-j}\wedge S^1\arrow[r,"\cong"']& S^{n+1-j}.
+\end{tikzcd}
+\]
+La composición en $\mathcal S$ concatena coordenadas, de modo que $r_*(z)=[z,r]$. Por tanto, la aplicación enriquecida
+\[
+\hom_{\mathcal S}(n,n+1)\longrightarrow
+ \Map_*(A\wedge S^{n-j},A\wedge S^{n+1-j}),
+\qquad r\longmapsto 1\wedge r_*,
+\]
+tiene por adjunta la flecha inferior del cuadrado
+\[
+\begin{tikzcd}[column sep=38mm,row sep=large]
+X_n\wedge S^1\arrow[r,"\xi_n"]\arrow[d,equal]
+ & X_{n+1}\arrow[d,equal]\\
+A\wedge S^{n-j}\wedge S^1\arrow[r,"{[a,z,r]\mapsto[a,[z,r]]}"']
+ & A\wedge S^{n+1-j}.
+\end{tikzcd}
+\]
+Aquí $X$ es el espectro correspondiente al diagrama libre. Al añadir $r$ al final recuperamos la función estructural del espectro desplazado. Cuando $n<j$, el nivel de partida es trivial y la función es constante.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{La acción en el espectro de suspensión}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% P09--P11
+Definimos el espectro de suspensión ortogonal por $\Sigma^\infty A=F_0^O A$. En cada nivel tenemos
+\[
+(\Sigma^\infty A)_n
+=A\wedge\hom_{\mathcal S^O}(0,n)
+=A\wedge (O_n)_+\wedge_{O_n}S^n
+\cong A\wedge S^n.
+\]
+El último homeomorfismo lleva $[a,C,v]$ a $[a,Cv]$ y su inversa toma $[a,v]$ en $[a,I_n,v]$. Para determinar la acción de $g\in O_n$ hay que transportar por este homeomorfismo la evaluación
+\[
+(\Sigma^\infty A)_n\wedge\hom_{\mathcal S^O}(n,n)
+\longrightarrow(\Sigma^\infty A)_n.
+\]
+Su adjunta envía $g$ a $1\wedge g_*$, donde $g_*$ es la poscomposición. El único encaje de $\mathbb R^0$ en $\mathbb R^n$ es el encaje cero. El complemento de la imagen de $g$ es cero, por lo que la restricción de la composición a estas fibras es
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\bigl((O_n)_+\wedge_{O_n} S^n\bigr)\wedge (O_n)_+
+ \arrow[r,"c"] & (O_n)_+\wedge_{O_n}S^n\\
+\underbrace{S^n}_{0}\wedge\underbrace{S^0}_{g}
+ \arrow[u,hook]\arrow[r,"{[v,0]\mapsto g(v)}"']
+ &\underbrace{S^n}_{0}\arrow[u,hook].
+\end{tikzcd}
+\]
+En efecto, $g\circ 0=0$ y la coordenada resultante es $0+g(v)$. El infinito queda fijo. Por consiguiente, conmuta
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+A\wedge (O_n)_+\wedge_{O_n}S^n
+ \arrow[r,"\cong"]\arrow[d,"1\wedge g_*"']
+ & A\wedge S^n\arrow[d,"1\wedge g",rojoCIMATdiagramas]\\
+A\wedge (O_n)_+\wedge_{O_n}S^n
+ \arrow[r,"\cong"'] & A\wedge S^n.
+\end{tikzcd}
+\]
+Ambos caminos llevan $[a,C,v]$ a $[a,gCv]$. En representantes, $g_*$ envía $[C,v]$ a $[gC,v]$. Si primero tomamos el representante $[I_n,Cv]$, el resultado se escribe $[I_n,gCv]$.
+
+\begin{nota}
+La etiqueta $1\wedge1\wedge g$ de la pizarra se entiende sobre estos últimos representantes. En general $[C,v]\mapsto[C,gv]$ no respeta la relación balanceada, pues $g$ no tiene por qué conmutar con el cambio de representante.
+\end{nota}
+
+El grupo ortogonal actúa solamente en la esfera. Para el espectro de suspensión simétrico basta restringir la acción a las matrices de permutación $\Sigma_n\hookrightarrow O_n$. Obtenemos así los funtores de olvido
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+\Sp^O\arrow[r,"\text{\scriptsize olvido}"]\arrow[rr,bend right=28]
+ &\Sp^\Sigma\arrow[r,"\text{\scriptsize olvido}"]&\Sp^{\mathbb N}\\
+\Sigma^\infty A\arrow[r,mapsto]&\Sigma^\infty A\arrow[r,mapsto]&\Sigma^\infty A.
+\end{tikzcd}
+\]
+La restricción sucesiva conserva las mismas funciones estructurales que el olvido directo. En particular, los tres espectros de suspensión tienen el mismo espectro secuencial subyacente.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Celdas y grupos de homotopía}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{El pegado de una celda estable}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% P12--P13
+Para $j>0$, el espectro libre ortogonal ya no se obtiene simplemente dotando de acciones a $\sh^{-j}\Sigma^\infty A$. En efecto,
+\[
+(F_j^O A)_k=
+\begin{cases}
+*,&k<j,\\
+A\wedge (O_k)_+\wedge_{O_{k-j}}S^{k-j},&k\geq j.
+\end{cases}
+\]
+Incluso como conjunto punteado, el segundo espacio contiene una copia de la suspensión por cada encaje. Para construir espectros celulares nos interesan especialmente $A=S^n_+$ y $A=D^{n+1}_+$, donde el subíndice indica un punto base disjunto.
+
+Dado un morfismo $F_j^O S^n_+\to X$, pegamos una \emph{celda estable} mediante el siguiente pushout. El cuadrado de la derecha muestra el mismo pegado en el nivel $j$.
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+F_j^O S^n_+\arrow[r]\arrow[d,hook] & X\arrow[d]\\
+F_j^O D^{n+1}_+\arrow[r] & Y\arrow[ul,phantom,"\ulcorner",very near start]
+\end{tikzcd}
+\qquad
+\begin{tikzcd}[column sep=large,row sep=large]
+(S^n\times O_j)_+\arrow[r,"f'"]\arrow[d,hook]& X_j\arrow[d]\\
+(D^{n+1}\times O_j)_+\arrow[r]& Y_j\arrow[ul,phantom,"\ulcorner",very near start].
+\end{tikzcd}
+\]
+En efecto, $\Topstar^{\mathcal J}$ es completa y cocompleta. Los límites se calculan objeto a objeto usando las proyecciones para definir las evaluaciones. Para los colímites usamos que el smash con cada espacio de morfismos preserva colímites por ser adjunto izquierdo. Las identidades y la composición se verifican en cada componente. En particular, los límites y colímites de espectros ortogonales o simétricos se calculan nivel a nivel con las acciones inducidas.
+
+Los niveles $k<j$ permanecen intactos. En el nivel $j$ tenemos
+\[
+(F_j^O D^{n+1}_+)_j
+\cong D^{n+1}_+\wedge (O_j)_+
+\cong(D^{n+1}\times O_j)_+.
+\]
+El dato del pegado se puede expresar de tres maneras. La adjunción de evaluación y el olvido del punto base disjunto dan las correspondencias
+\[
+\begin{tikzcd}[column sep=12mm,row sep=8mm]
+F_j^O S^n_+\arrow[rr] & {}\arrow[d,mapsto,start anchor=center,end anchor=center,shorten <=2.4mm,shorten >=2.4mm,"\text{\scriptsize adjunción}"] & X\\
+S^n_+\arrow[rr] & {}\arrow[d,mapsto,start anchor=center,end anchor=center,shorten <=2.4mm,shorten >=2.4mm] & X_j\\
+S^n\arrow[rr,"f"'] & {} & X_j .
+\end{tikzcd}
+\]
+La extensión equivariante del mapa sin punto base $f$ es
+\[
+\textcolor{rojoCIMAT}{f'\colon S^n\times O_j\longrightarrow X_j,
+\qquad f'(z,A)=A\cdot f(z).}
+\]
+Es la única posible, pues restringir a $A=I_j$ recupera $f$. Así se adjunta a $X_j$ una \textcolor{rojoCIMAT}{$O_j$-órbita de celdas de dimensión $n+1$}, es decir, una celda equivariante de isotropía trivial.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Qué se adjunta en el nivel siguiente}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% P14
+Al pasar al nivel $j+1$ aparece una coordenada de suspensión. Para cualquier $A$ tenemos
+\[
+\begin{aligned}
+(F_j^O A)_{j+1}
+&=A\wedge (O_{j+1})_+\wedge_{O_1}S^1\\
+&\cong (O_{j+1})_+\wedge_{O_1}\Sigma A.
+\end{aligned}
+\]
+El grupo $O_1=\{1,-1\}$ actúa trivialmente en $A$ y por reflexión en la coordenada de $\mathbb R\cup\{\infty\}=S^1$. Por tanto,
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+(O_{j+1})_+\wedge_{O_1}\Sigma S^n_+
+ \arrow[r]\arrow[d,hook]&X_{j+1}\arrow[d]\\
+(O_{j+1})_+\wedge_{O_1}\Sigma D^{n+1}_+
+ \arrow[r]&Y_{j+1}\arrow[ul,phantom,"\ulcorner",very near start].
+\end{tikzcd}
+\]
+Restringiendo el mapa superior a la matriz identidad obtenemos la correspondencia
+\[
+\begin{tikzcd}[column sep=17mm,row sep=10mm]
+(O_{j+1})_+\wedge_{O_1}\Sigma S^n_+\arrow[rr,"O_{j+1}\text{-equivariante}"]
+ & {}\arrow[d,mapsto,start anchor=center,end anchor=center,shorten <=2.4mm,shorten >=2.4mm] & X_{j+1}\\
+\hphantom{(O_{j+1})_+\wedge_{O_1}}\Sigma S^n_+\arrow[rr,"O_1\text{-equivariante}"'] & {} & X_{j+1}.
+\end{tikzcd}
+\]
+En sentido inverso, dado el mapa inferior $u$, la fórmula $[C,y]\mapsto C\cdot u(y)$ da la extensión. En efecto, $CB\cdot u(y)=C\cdot u(By)$ para $B\in O_1$, incluido en el primer bloque.
+
+\begin{nota}
+En la pizarra del nivel $j+1$ aparece $S^{n+1}$ en la fuente del mapa de pegado. Como la frontera de $D^{n+1}$ es $S^n$, lo que se suspende es $S^n_+$. El punto base disjunto importa en esta identificación.
+\end{nota}
+
+En el caso secuencial, $\Sigma D^{n+1}_+$ se obtiene de $D^{n+1}\times[-1,1]$ colapsando los dos extremos a un solo punto. Como el cilindro es un disco de dimensión $n+2$, el pegado a lo largo de $\Sigma S^n_+$ añade una celda de esa dimensión. En el caso ortogonal, la reflexión intercambia los extremos del intervalo y actúa también en el interior. Por eso la analogía con una celda de isotropía $O_1$ tiene un límite. En una celda equivariante ordinaria el subgrupo de isotropía actúa trivialmente en el disco.
+
+En el caso simétrico, $\Sigma_1$ es trivial y en el nivel $j+1$ solo se permutan las copias. A partir de $j+2$ intervienen también las permutaciones de las coordenadas de suspensión.
+
+El mapa inicial determina simultáneamente todos estos pegados. Para calcular suele ser más sencillo trabajar con el espectro secuencial. Para construir el espectro ortogonal basta especificar $f$ en el nivel $j$ y usar la adjunción del diagrama libre. Así se incorpora toda la órbita con sus suspensiones sin tener que elegir nuevos mapas en los niveles superiores.
+
+Podemos construir espectros celulares mediante pegados sucesivos desde el espectro trivial y tomar colímites en las etapas límite. En clase se mencionó también la versión CW, sin desarrollar las condiciones de la filtración. Los espectros celulares y sus retractos proporcionan los objetos cofibrantes de la estructura de modelos nivel a nivel \cite[§~6.1.3]{malkiewich}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Los grupos del espectro secuencial subyacente}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% P14--P15
+\begin{defi}
+Para un espectro simétrico u ortogonal $X$ tomamos los grupos de homotopía del espectro secuencial subyacente,
+\[
+\pi_k(X)=\varinjlim_n\pi_{n+k}(X_n),\qquad k\in\mathbb Z.
+\]
+Un morfismo $f\colon X\to Y$ es un \emph{$\pi_*$-isomorfismo} si para cada entero $k$ la aplicación inducida $f_*\colon\pi_k(X)\to\pi_k(Y)$ es un isomorfismo de grupos.
+\end{defi}
+
+Queremos que los funtores de olvido induzcan equivalencias de categorías homotópicas una vez derivados. Para espectros ortogonales los $\pi_*$-isomorfismos coinciden con las equivalencias estables. En cambio, al invertir solamente los $\pi_*$-isomorfismos de espectros simétricos se obtiene un funtor que no es una equivalencia de categorías,
+\[
+\begin{tikzcd}[column sep=huge]
+\Sp^\Sigma[(\pi_*\text{-isomorfismos})^{-1}]
+ \arrow[r,"\text{\scriptsize olvido}"] & \Ho(\Sp^{\mathbb N}).
+\end{tikzcd}
+\]
+En clase quedó pendiente explicar la obstrucción y se anunció la distinción con los llamados grupos de homotopía verdaderos. Para estudiar el problema conviene construir primero el adjunto izquierdo del olvido.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Extensiones de Kan y prolongación}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Restricción y extensión de escalares}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% P15--P17
+Sean $\mathcal I,\mathcal J$ categorías basadas pequeñas y $\alpha\colon\mathcal I\to\mathcal J$ un funtor basado. La restricción $\alpha^*D=D\circ\alpha$ tiene un adjunto izquierdo, la \emph{extensión de Kan izquierda} a lo largo de $\alpha$. Usaremos la notación $\alpha_!$ o $\operatorname{Lan}_\alpha$ para este funtor.
+\[
+\begin{tikzcd}[column sep=huge]
+\Topstar^{\mathcal I}\arrow[r,shift left=1.2ex,"\alpha_!"]
+ \arrow[r,phantom,"\dashv" description]
+ &\Topstar^{\mathcal J}\arrow[l,shift left=1.2ex,"\alpha^*"].
+\end{tikzcd}
+\]
+Para categorías ordinarias, el valor en $j$ se calcula mediante el colímite
+\[
+\varinjlim_{(i,f\colon\alpha(i)\to j)\in(\alpha\downarrow j)}X(i).
+\]
+Cada flecha $f$ aporta una copia de $X(i)$. Cuando las flechas varían en un espacio punteado queremos que esas copias varíen continuamente y que el morfismo base actúe por el punto base. Por ello, para un diagrama basado $X$ ponemos
+\[
+(\alpha_!X)(j)=
+\left(\bigvee_{i\in\mathcal I}\hom_{\mathcal J}(\alpha(i),j)\wedge X(i)\right)
+\big/\!\sim .
+\]
+Para $\beta\colon i_0\to i_1$, $f\colon\alpha(i_1)\to j$ y $x\in X(i_0)$ imponemos
+\[
+[f\circ\alpha(\beta),x]\sim[f,\beta_*x],
+\qquad \beta_*=X(\beta).
+\]
+El término izquierdo está en el sumando de $i_0$ y el derecho en el de $i_1$. Si escribimos $f\cdot\beta=f\circ\alpha(\beta)$ y $\beta\cdot x=X(\beta)(x)$, la relación toma la forma
+$[f\cdot\beta,x]\sim[f,\beta\cdot x]$. Es la misma regla que permite trasladar un escalar entre los factores de un producto tensorial. De ahí la notación $\mathcal J\otimes_{\mathcal I}X$ para esta construcción.
+
+Equivalentemente, tenemos el coigualador
+\[
+\begin{tikzcd}[row sep=10mm]
+{\displaystyle\bigvee_{i_0,i_1}
+ \hom_{\mathcal J}(\alpha(i_1),j)\wedge
+ \hom_{\mathcal I}(i_0,i_1)\wedge X(i_0)}
+ \arrow[d,shift right=1.2ex,"d_0"']\arrow[d,shift left=1.2ex,"d_1"]\\
+{\displaystyle\bigvee_i\hom_{\mathcal J}(\alpha(i),j)\wedge X(i)}
+ \arrow[d,two heads]\\[-2mm]
+(\alpha_!X)(j).
+\end{tikzcd}
+\]
+Las dos flechas vienen de las acciones respectivas,
+\[
+d_0[f,\beta,x]=[f\circ\alpha(\beta),x],
+\qquad d_1[f,\beta,x]=[f,\beta_*x].
+\]
+Se reconoce aquí la misma relación que interviene en el smash de módulos sobre un espectro anillo. Una de las flechas utiliza la acción derecha en el primer factor y la otra utiliza la acción izquierda en el segundo.
+
+Un morfismo $h\colon j\to j'$ actúa por $[f,x]\mapsto[hf,x]$. La asociatividad asegura que esta fórmula respeta la relación, y la continuidad se sigue de la composición enriquecida y de que el smash preserva coigualadores.
+
+\begin{nota}
+Completamos la justificación de la adjunción enunciada en clase. Dado $\eta\colon\alpha_!X\to D$, definimos
+\[
+u_i(x)=\eta_{\alpha(i)}[\id_{\alpha(i)},x].
+\]
+Por naturalidad de $\eta$ y por la relación del coigualador,
+\[
+D(\alpha(\beta))u_{i_0}(x)
+=\eta_{\alpha(i_1)}[\alpha(\beta),x]
+=\eta_{\alpha(i_1)}[\id_{\alpha(i_1)},\beta_*x]
+=u_{i_1}(\beta_*x).
+\]
+Así obtenemos $u\colon X\to\alpha^*D$. Recíprocamente, dada $u$, definimos
+\[
+\eta_j[f,x]=D(f)(u_i(x)).
+\]
+La naturalidad de $u$ identifica las imágenes de $d_0$ y $d_1$, de modo que se obtiene un mapa continuo del coigualador. La poscomposición da la naturalidad en $j$. Evaluar en la identidad recupera $u$ y la igualdad $[f,x]=(\alpha_!X)(f)[\id_{\alpha(i)},x]$ recupera $\eta$. Las dos asignaciones son naturales en $X$ y en $D$.
+\end{nota}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{La inclusión de la categoría esfera}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% P17
+Consideremos el funtor $u\colon\mathcal S\to\mathcal S^\Sigma$ que conserva los objetos y elige el sumando de la inclusión inicial en cada espacio de morfismos para $m\leq n$. La coordenada de $S^{n-m}$ se coloca en las posiciones $m+1,\ldots,n$. Para $m>n$ se toma el único mapa punteado.
+
+\begin{nota}
+En clase se escribió $z\mapsto[1,z]$. Esta fórmula utiliza la presentación en la que $\Sigma_{n-m}$ actúa en el bloque final. En la presentación de la clase~27, con el bloque libre al principio, $[1,z]$ corresponde a la inclusión final. Para conservar el orden de las coordenadas de suspensión escribimos
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+\hom_{\mathcal S}(m,n)\arrow[r,"u"]\arrow[d,equal]
+ &\hom_{\mathcal S^\Sigma}(m,n)\arrow[d,equal]\\
+S^{n-m}\arrow[r,"{z\mapsto[\rho_{m,n},z]}"']
+ &(\Sigma_n)_+\wedge_{\Sigma_{n-m}}S^{n-m}.
+\end{tikzcd}
+\]
+La permutación $\rho_{m,n}$ envía $n-m+i$ a $i$ para $1\leq i\leq m$ y envía $a$ a $m+a$ para $1\leq a\leq n-m$. Así, $\rho_{m,n}\operatorname{fin}_{m,n}=\iota_{m,n}$ y las coordenadas del complemento conservan su orden.
+\end{nota}
+
+\begin{ejer}
+Verificar que $u$ es un funtor basado y que la restricción $u^*$ es el olvido de la estructura simétrica.
+\end{ejer}
+\begin{sol}
+Las inclusiones iniciales se componen en la inclusión inicial. Dados $m\leq n\leq k$, el segundo encaje conserva las coordenadas $m+1,\ldots,n$ y añade las posiciones $n+1,\ldots,k$. Así, para $z\in S^{n-m}$ y $w\in S^{k-n}$,
+\[
+u(w)\circ u(z)=u([z,w]).
+\]
+La esfera $S^0$ de la identidad se conserva y la inclusión de cada sumando es continua y punteada. En el diagrama restringido, evaluar en $u(r)$ para $r\in S^1$ da exactamente $\xi_m[-,r]$ por la construcción de la clase~27. Los morfismos conservan sus componentes, de modo que conmuta
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+\Topstar^{\mathcal S^\Sigma}\arrow[r,"u^*"]\arrow[d,"\cong"']
+ &\Topstar^{\mathcal S}\arrow[d,"\cong"]\\
+\Sp^\Sigma\arrow[r,"\text{\scriptsize olvido}"']&\Sp^{\mathbb N}.
+\end{tikzcd}
+\]
+\end{sol}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{El espectro simétrico generado por un espectro secuencial}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% P18
+Llamamos \emph{prolongación} a la extensión de Kan izquierda $u_!$. Denotamos este funtor por $\mathcal P_{\mathbb N}^{\Sigma}\colon\Sp^{\mathbb N}\to\Sp^\Sigma$. En el nivel $n$ obtenemos
+\[
+(\mathcal P_{\mathbb N}^{\Sigma}X)_n
+=\left(\bigvee_{m\geq0}\hom_{\mathcal S^\Sigma}(u(m),n)\wedge X_m\right)
+\big/\!\sim .
+\]
+Para $\beta\colon m_0\to m_1$ en $\mathcal S$, $f\colon u(m_1)\to n$ en $\mathcal S^\Sigma$ y $x\in X_{m_0}$, la relación es
+\[
+[f\circ u(\beta),x]\sim[f,\beta_*x].
+\]
+En concreto, tomemos $m_0\leq m_1\leq n$, $z\in S^{m_1-m_0}$ y un representante $[\alpha,w]$ de $f$, con $\alpha\in\Sigma_n$ y $w\in S^{n-m_1}$. Entonces
+\[
+\bigl[[\alpha,w]\circ[\rho_{m_0,m_1},z],x\bigr]
+\sim
+\bigl[[\alpha,w],\xi_{m_0,m_1-m_0}[x,z]\bigr].
+\]
+Así podemos componer con el morfismo de la esfera o usar sus coordenadas para avanzar de $X_{m_0}$ a $X_{m_1}$ por las funciones estructurales. La acción de $\Sigma_n$ se obtiene por poscomposición en el primer factor.
+
+El sentido de \emph{generado} se expresa mediante la biyección
+\[
+\hom_{\Sp^\Sigma}(\mathcal P_{\mathbb N}^{\Sigma}X,Y)
+\cong\hom_{\Sp^{\mathbb N}}(X,u^*Y).
+\]
+El mapa universal lleva $x\in X_m$ a $[\id_m,x]$. Dado un morfismo secuencial $a\colon X\to u^*Y$, su única extensión simétrica debe enviar $[f,x]$ a $Y(f)(a_m(x))$. Precisamente la compatibilidad de $a$ con las funciones estructurales garantiza que la extensión respete la relación anterior.
