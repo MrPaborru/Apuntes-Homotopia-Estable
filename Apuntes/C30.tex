@@ -1,0 +1,688 @@
+% Clase 30, 26/11/2026. Estable1126.pdf, P01--P20 y Transcripciones/C30.txt.
+La diferencia entre los espectros ortogonales y los simétricos ya se aprecia en los espectros libres. En el caso ortogonal, la conectividad creciente de las variedades de Stiefel permite detectar las equivalencias estables con los grupos del espectro secuencial subyacente. En ambos casos las acciones de los grupos permiten construir el producto smash, cuya propiedad universal describiremos mediante bimorfismos.
+
+Para la comparación de las estructuras de modelos y los grupos de homotopía verdaderos, véase \cite[§~6.1.6, pp.~381--384]{malkiewich}. La construcción del producto smash, su adjunto derecho y la descripción por diagramas se desarrollan en \cite[§§~6.2.1--6.2.3]{malkiewich}, y su compatibilidad con la estructura de modelos en \cite[§~6.3.1]{malkiewich}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Equivalencias estables y grupos de homotopía}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{La corrección al argumento del telescopio}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% P01
+Sea $g\colon X\to Y$ un $\pi_*$-isomorfismo de espectros simétricos u ortogonales. En la demostración de la \myref{prop:c29-pi-estable} necesitamos que $Lg$ sea una equivalencia nivel a nivel. El cuadrado de naturalidad de la inclusión en el telescopio y el argumento propuesto al inicio de la clase~30 son los siguientes.
+\[
+\begin{tikzcd}[column sep=22mm,row sep=14mm]
+ X\arrow[r,"g"]\arrow[d,"\iota_X"']&Y\arrow[d,"\iota_Y"]\\
+ LX\arrow[r,"Lg"',"\simeq_\ell",rojoCIMATdiagramas]&LY
+\end{tikzcd}
+\qquad
+\begin{tikzcd}[column sep=21mm,row sep=12mm]
+ \pi_k(X)\arrow[r,"g_*","\cong"']\arrow[d,"(\iota_X)_*"',"\cong\,?"]&
+ \pi_k(Y)\arrow[d,"(\iota_Y)_*","\cong\,?"']\\
+ \pi_k(LX)\arrow[r,"(Lg)_*"]\arrow[d,dashed,"{\cong\,?}"']&
+ \pi_k(LY)\arrow[d,dashed,"{\cong\,?}"]\\
+ \pi_{k+n}((LX)_n)\arrow[r,"((Lg)_n)_*"']&\pi_{k+n}((LY)_n).
+\end{tikzcd}
+\]
+\begin{nota}
+El profesor corrigió la afirmación de que $\iota_X$ e $\iota_Y$ eran equivalencias nivel a nivel. La corrección oral aún supone los isomorfismos marcados con interrogantes. En el caso simétrico, $\iota_X$ puede fallar incluso en $\pi_0$, como vimos para $F_1^\Sigma S^1$ en la clase~29. Tampoco podemos calcular sin más los grupos de $LX$ en un nivel arbitrario.
+\end{nota}
+
+La \myref{prop:c29-nivel} identifica directamente los extremos de cada columna. Para $k+n\geq0$ tenemos el cuadrado conmutativo
+\[
+\begin{tikzcd}[column sep=huge,row sep=11mm]
+\pi_k(X)\arrow[r,"g_*","\cong"']\arrow[d,"\cong"']&
+\pi_k(Y)\arrow[d,"\cong"]\\
+\pi_{k+n}((LX)_n)\arrow[r,"((Lg)_n)_*"',rojoCIMATdiagramas]&\pi_{k+n}((LY)_n).
+\end{tikzcd}
+\]
+Fijado $n$, basta tomar $k=j-n$ para recorrer todos los grados $j\geq0$. La naturalidad del cálculo de cada nivel del telescopio da así la equivalencia buscada, con el argumento sobre las componentes de la clase~29.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Las estructuras de modelos estables}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% P02
+\begin{teo}
+Las categorías $\Sp^\Sigma$ y $\Sp^O$ admiten estructuras de modelos estables cofibrantemente generadas. Las equivalencias débiles son las equivalencias estables y las cofibraciones son los retractos de inclusiones de espectros celulares relativos. Las fibraciones son los morfismos que, al olvidar las acciones, son fibraciones estables de espectros secuenciales.
+\end{teo}
+
+En concreto, $p\colon X\to Y$ debe ser una fibración de Serre en cada nivel y para todos los enteros $i,j\geq0$ el cuadrado de las adjuntas de las funciones estructurales iteradas
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+ X_i\arrow[r,"{(\xi^X_{i,j})^\perp}"]\arrow[d,"p_i"']&\Omega^j X_{i+j}\arrow[d,"\Omega^jp_{i+j}"]\\
+ Y_i\arrow[r,"{(\xi^Y_{i,j})^\perp}"']&\Omega^j Y_{i+j}
+\end{tikzcd}
+\]
+debe ser un pullback homotópico. En particular, los objetos fibrantes son los $\Omega$-espectros. La prolongación y el olvido forman adjunciones de Quillen que inducen equivalencias
+\[
+\begin{tikzcd}[column sep=24mm]
+\Ho(\Sp^{\mathbb N})\arrow[r,shift left=1.2ex,"\mathrm L\mathcal P_{\mathbb N}^\Sigma"]&
+\Ho(\Sp^\Sigma)\arrow[l,shift left=1.2ex,"\mathrm R U_{\mathbb N}^\Sigma"]
+\arrow[r,shift left=1.2ex,"\mathrm L\mathcal P_\Sigma^O"]&
+\Ho(\Sp^O)\arrow[l,shift left=1.2ex,"\mathrm R U_\Sigma^O"].
+\end{tikzcd}
+\]
+\begin{nota}
+Estos resultados se enunciaron en clase. Las construcciones de la estructura estable secuencial se adaptan a los diagramas basados \cite[teoremas~6.1.6.1--2 y proposición~6.1.6.7]{malkiewich}. En particular, para olvidar las acciones de un espectro simétrico en la categoría estable se toma primero un reemplazo fibrante.
+\end{nota}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{La esfera de una fibra en el espacio de Thom}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% P02--P05
+\begin{lema}\label{lema:c30-libre}
+Sea $A$ un CW complejo punteado con punto base una $0$-celda. El morfismo canónico del espectro libre secuencial $F_i^{\mathbb N}A$ al espectro secuencial subyacente a $F_i^O A$ es un $\pi_*$-isomorfismo.
+\end{lema}
+\begin{proof}
+En los niveles $n<i$ ambos espacios son triviales. Para $n\geq i$ la comparación es el smash con $A$ de la inclusión de una esfera,
+\[
+\begin{tikzcd}[column sep=22mm,row sep=9mm]
+ (F_i^{\mathbb N}A)_n\arrow[r]\arrow[d,equal] & (F_i^O A)_n\arrow[d,equal]\\
+ A\wedge S^{n-i}\arrow[r,"1\wedge r"'] & A\wedge (O_n)_+\wedge_{O_{n-i}} S^{n-i}.
+\end{tikzcd}
+\]
+En la presentación de clase, $r(z)=[I_n,z]$. Para interpretar esta fórmula recordemos el haz de la clase~28,
+\[
+\begin{tikzcd}[column sep=huge]
+ E(i,n)\arrow[r,"q"]& O_n/O_{n-i}\cong V_i(\mathbb R^n).
+\end{tikzcd}
+\]
+Un punto de $E(i,n)$ es un par $(f,v)$ con $f\colon\mathbb R^i\to\mathbb R^n$ un encaje lineal isométrico y $v\perp\operatorname{im}f$. La proyección olvida el vector. Si el subgrupo $O_{n-i}$ ocupa el bloque inicial, la clase de $I_n$ corresponde al encaje final $\operatorname{fin}_{i,n}$. Al compactificar la fibra obtenemos la factorización
+\[
+\begin{tikzcd}[column sep=15mm]
+ S^{n-i}\arrow[r,"\cong"]\arrow[rr,bend right=23,"r"',rojoCIMATdiagramas]
+ &q^{-1}(\operatorname{fin}_{i,n})\cup\{\infty\}\arrow[r,hook]& E(i,n)\cup\{\infty\}.
+\end{tikzcd}
+\]
+El último espacio es $\hom_{\mathcal S^O}(i,n)$. Las esferas de las distintas fibras comparten el punto del infinito y varían continuamente sobre la base.
+
+\begin{nota}
+Para la inclusión inicial que define el olvido en la clase~28, la misma fórmula $[I_n,z]$ usa el subgrupo en el bloque final. Si mantenemos el bloque inicial, el morfismo canónico se escribe $[a,z]\mapsto[a,\rho_{i,n},z]$, donde $\rho_{i,n}$ lleva las últimas $i$ coordenadas a las primeras en su orden. La traslación por $\rho_{i,n}$ lleva la fibra del diagrama a la del encaje inicial y conserva la conectividad de la inclusión.
+\end{nota}
+
+Fijemos $i$ y tomemos $n>i$. La variedad de Stiefel es $(n-i-1)$-conexa. En efecto, al olvidar el último vector de un marco ortonormal obtenemos una fibración con fibra $S^{n-i}$ y base $V_{i-1}(\mathbb R^n)$. La sucesión exacta de homotopía da el resultado por inducción a partir de $V_0(\mathbb R^n)=\{*\}$.
+
+Podemos usar un modelo CW de la base con el encaje elegido como única $0$-celda y sin más celdas en dimensiones menores que $n-i$. Basta tomar una aproximación celular relativa a ese punto y el haz inducido sobre ella. La aplicación de espacios de Thom es una equivalencia homotópica, como se ve aplicando la invariancia homotópica a los haces de discos y esferas y pasando a sus cocientes.
+
+Sobre el disco característico de una $k$-celda se trivializa el haz de rango $n-i$. El par que se adjunta en el espacio de Thom es
+\[
+\bigl(D^k\times D^{n-i},\
+(\partial D^k\times D^{n-i})\cup(D^k\times\partial D^{n-i})\bigr).
+\]
+La $0$-celda da precisamente la esfera elegida. Las demás celdas tienen dimensión $k+n-i\geq2(n-i)$. Por tanto, esa esfera es también el $(2(n-i)-1)$-esqueleto y $r$ es $(2(n-i)-1)$-conexa.
+
+Al hacer smash con $A$, cada celda relativa adquiere además la dimensión de una celda de $A$, de modo que se conserva la cota inferior. Para $j$ fijo y $n$ suficientemente grande se tiene $n+j<2(n-i)-1$. La comparación induce entonces un isomorfismo en $\pi_{n+j}$. Al pasar al colímite sobre $n$ obtenemos el isomorfismo en $\pi_j$ para todo $j\in\mathbb Z$.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{El criterio ortogonal}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% P05--P06
+\begin{prop}\label{prop:c30-ortogonal}
+Un morfismo de espectros ortogonales es una equivalencia estable si y solo si es un $\pi_*$-isomorfismo.
+\end{prop}
+\begin{proof}
+La \myref{prop:c29-pi-estable} da una de las implicaciones. Para la otra, probemos primero que las cofibraciones acíclicas generadoras inducen isomorfismos en los grupos de homotopía. Para la inclusión de la tapa inferior de un cilindro tenemos
+\[
+\begin{tikzcd}[column sep=28mm,row sep=14mm]
+ F_i^O D^m_+\arrow[r,hook,"\simeq_*",rojoCIMATdiagramas]&F_i^O(D^m\times I)_+\\
+ F_i^{\mathbb N}D^m_+\arrow[r,hook,"\simeq_*"']\arrow[u,"\simeq_*"]
+ &F_i^{\mathbb N}(D^m\times I)_+\arrow[u,"\simeq_*"'].
+\end{tikzcd}
+\]
+Aquí $\simeq_*$ indica un $\pi_*$-isomorfismo y se sobreentiende el olvido en la fila superior. El cuadrado conmuta por naturalidad. La fila inferior es una equivalencia homotópica nivel a nivel al contraer el intervalo y las verticales son $\pi_*$-isomorfismos por el \myref{lema:c30-libre}.
+
+\begin{nota}
+En clase se presentó esta familia como el conjunto de generadores acíclicos. La condición de fibración de Serre en cada nivel se obtiene con esta familia. Para imponer además los pullbacks homotópicos hace falta la segunda familia de la clase~13 \cite[definición~5.6.0.3 y lema~5.6.0.6]{malkiewich}. Completamos el argumento para ella.
+\end{nota}
+
+La aplicación $\lambda_{i,j}$ adjunta a la inclusión de la esfera de una fibra da el cuadrado
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+ F_{i+j}^O S^j\arrow[r,"{\lambda^O_{i,j}}"]&F_i^O S^0\\
+ F_{i+j}^{\mathbb N}S^j\arrow[u]\arrow[r,"{\lambda^{\mathbb N}_{i,j}}"']&F_i^{\mathbb N}S^0\arrow[u].
+\end{tikzcd}
+\]
+Conmuta porque la prolongación lleva la adjunta de la identidad de $S^j$ a la adjunta de la inclusión de esa fibra. Desde el nivel $i+j$ la flecha inferior es un isomorfismo. Por el mismo lema, $\lambda^O_{i,j}$ es un $\pi_*$-isomorfismo. También lo es la inclusión $k^O_{i,j}$ del extremo libre en su cilindro de aplicación, pues el aplastamiento del cilindro es una equivalencia nivel a nivel.
+
+Los generadores restantes son los productos pushout
+\[
+ k^O_{i,j}\mathbin{\square}(S^{m-1}_+\hookrightarrow D^m_+).
+\]
+Su cofibra es $\operatorname{cofib}(k^O_{i,j})\wedge S^m$, con $S^{-1}=\varnothing$ en la fórmula del borde para $m=0$. Esta cofibra tiene grupos estables nulos por la sucesión exacta de la cofibra y el isomorfismo de suspensión. Como las inclusiones son cofibraciones en cada nivel, el producto pushout es un $\pi_*$-isomorfismo.
+
+Los cobasecambios de estos generadores conservan sus cofibras y siguen siendo cofibraciones de homotopía nivel a nivel. En las etapas límite, los grupos de homotopía conmutan con las uniones a lo largo de estas inclusiones celulares. Por composición y retractos concluimos que toda cofibración acíclica es un $\pi_*$-isomorfismo.
+
+Para cada $j\in\mathbb Z$, el lema de Ken Brown aplicado a $\pi_j\colon\Sp^O\to\Ab$ da entonces la afirmación para las equivalencias estables entre cofibrantes. Sea ahora $f\colon X\to Y$ una equivalencia estable arbitraria. Tomemos reemplazos cofibrantes funtoriales en la estructura nivel a nivel, que tiene las mismas cofibraciones.
+\[
+\begin{tikzcd}[column sep=26mm,row sep=13mm]
+ QX\arrow[r,"Qf","\simeq_s"']\arrow[d,"q_X"',"\simeq_\ell"]&
+ QY\arrow[d,"q_Y","\simeq_\ell"']\\
+ X\arrow[r,"f"'," \simeq_s"]&Y.
+\end{tikzcd}
+\]
+La naturalidad de $q$ y dos de tres muestran que $Qf$ es una equivalencia estable. La flecha superior induce isomorfismos por el caso cofibrante, y las verticales por ser equivalencias nivel a nivel. Por conmutatividad, $f$ induce también isomorfismos en todos los grupos de homotopía.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Los grupos de homotopía verdaderos}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% P06--P08
+Para espectros simétricos el funtor $\pi_j\colon\Sp^\Sigma\to\Ab$ preserva las equivalencias estables entre fibrantes. En efecto, entre $\Omega$-espectros las equivalencias estables son equivalencias nivel a nivel. Podemos, por tanto, derivar $\pi_j$ por la derecha.
+
+\begin{defi}
+El $j$-ésimo \emph{grupo de homotopía verdadero} de un espectro simétrico $X$ es
+\[
+ \mathrm R\pi_j(X)=\pi_j(RX),
+\]
+donde $X\to RX$ es un reemplazo fibrante estable en $\Sp^\Sigma$.
+\end{defi}
+Aquí $R$ se toma en la categoría de espectros simétricos. Aplicar el reemplazo secuencial al espectro subyacente devolvería los mismos grupos que teníamos antes. Para espectros ortogonales, en cambio, el reemplazo estable induce isomorfismos en los grupos ordinarios por la \myref{prop:c30-ortogonal}.
+
+\begin{coro}
+Un morfismo $f\colon X\to Y$ de espectros simétricos es una equivalencia estable si y solo si induce isomorfismos en todos los grupos de homotopía verdaderos.
+\end{coro}
+\begin{proof}
+En el cuadrado natural de reemplazos fibrantes
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+ X\arrow[r,"f"]\arrow[d,"\simeq_s"']&Y\arrow[d,"\simeq_s"]\\
+ RX\arrow[r,"Rf"']&RY
+\end{tikzcd}
+\qquad
+\begin{tikzcd}[column sep=huge]
+ \pi_j(RX)\arrow[r,"(Rf)_*"]&\pi_j(RY)
+\end{tikzcd}
+\]
+las verticales son equivalencias estables. Por dos de tres, $f$ lo es si y solo si $Rf$ lo es. Como $RX$ y $RY$ son $\Omega$-espectros, esto equivale a que $(Rf)_*$ sea un isomorfismo en cada grado.
+\end{proof}
+
+Para representar estos grupos usamos esferas en el nivel cero o el espacio $S^0$ en un nivel positivo, según el signo de $j$. En ambos casos obtenemos una descripción por clases estables,
+\[
+ \mathrm R\pi_j(X)\cong
+ \begin{cases}
+ [F_0^\Sigma S^j,X]_s=[\Sigma^\infty S^j,X]_s,&j\geq0,\\
+ [F_{|j|}^\Sigma S^0,X]_s,&j<0.
+ \end{cases}
+\]
+En efecto, la adjunción de evaluación con codominio $RX$ da $\pi_j((RX)_0)$ en el primer caso y $\pi_0((RX)_{|j|})$ en el segundo. Las adjuntas estructurales de $RX$ identifican ambos cálculos con el grupo estable del grado correspondiente.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{El producto smash de espectros ortogonales}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Las relaciones entre los sumandos}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% P08--P09
+Para construir el producto smash a mano de dos espectros secuenciales se elegía en cada nivel $n$ una pareja $(p,q)$ con $p+q=n$. Ahora vamos a tomar todas las parejas a la vez. El problema consiste en decidir cómo identificar los puntos que proceden de niveles anteriores. Desarrollaremos la construcción para espectros ortogonales. Para espectros simétricos se sustituyen los grupos ortogonales por los simétricos y se usan las mismas permutaciones de bloques.
+
+Sean $X,Y$ espectros ortogonales. Escribimos $\xi^X_{p,r}$ y $\xi^Y_{q,r}$ para las funciones estructurales iteradas. En cada descomposición $n=p+q$ tenemos una acción de $O_p\times O_q$ en $X_p\wedge Y_q$. Para extenderla a todo $O_n$ inducimos la acción mediante la inclusión por bloques. Así, para $C\in O_p$ y $D\in O_q$ imponemos
+\[
+ [B(C\oplus D),x,y]_{p,q}=[B,Cx,Dy]_{p,q}.
+\]
+Los subíndices recuerdan el sumando en que se toma la clase. El punto base de cualquiera de los factores representa el punto base del smash.
+
+\begin{defi}
+El \emph{producto smash} de $X$ y $Y$ tiene en el nivel $n$ el espacio
+\[
+ (X\wedge Y)_n=
+ \left(\bigvee_{p+q=n}(O_n)_+\wedge_{O_p\times O_q}(X_p\wedge Y_q)\right)\Big/\sim .
+\]
+Para $p+q+r=n$, la relación $\sim$ identifica los resultados de aplicar las funciones estructurales de $Y$ y de $X$ al mismo punto de $(O_n)_+\wedge X_p\wedge Y_q\wedge S^r$.
+\end{defi}
+
+Para aplicar $\xi^X_{p,r}$ hay que pasar $S^r$ al lado de $X_p$. Denotemos por $\tau_{r,q}$ la isometría que envía $(w,v)\in\mathbb R^r\oplus\mathbb R^q$ a $(v,w)$. La matriz que multiplicará a $B$ por la derecha es
+\[
+ A=I_p\oplus\tau_{r,q}=
+ \begin{pmatrix}I_p&0&0\\0&0&I_q\\0&I_r&0\end{pmatrix}.
+\]
+La trenza de espacios cambia el orden de los factores de $(p,q,r)$ a $(p,r,q)$. La matriz $A$ devuelve las coordenadas al orden original antes de aplicar $B$. En particular, si los bloques tienen tamaños distintos hay que distinguir $\tau_{r,q}$ de su inversa $\tau_{q,r}$.
+
+Los dos recorridos se describen en un solo diagrama. Denotemos por $R_A$ la multiplicación a la derecha por $A$ y por $B_{Y_q,S^r}$ la trenza de los dos últimos factores.
+\[
+\begin{tikzcd}[column sep=21mm,row sep=13mm]
+ (O_n)_+\wedge X_p\wedge Y_q\wedge S^r
+ \arrow[r,"{1\wedge1\wedge\xi^Y_{q,r}}"]
+ \arrow[d,"{R_A\wedge1\wedge B_{Y_q,S^r}}"']
+ &(O_n)_+\wedge X_p\wedge Y_{q+r}\arrow[dd]\\
+ (O_n)_+\wedge X_p\wedge S^r\wedge Y_q
+ \arrow[d,"{\smash{1\wedge\xi^X_{p,r}\wedge1}}"']&\\
+ (O_n)_+\wedge X_{p+r}\wedge Y_q\arrow[r]&(X\wedge Y)_n .
+\end{tikzcd}
+\]
+Las flechas que llegan al cociente pasan por los sumandos indicados. La conmutatividad equivale a imponer, para $z\in S^r$,
+\begin{equation}\label{eq:c30-relacion}
+ [B,x,\xi^Y_{q,r}[y,z]]_{p,q+r}
+ =
+ [BA,\xi^X_{p,r}[x,z],y]_{p+r,q}.
+\end{equation}
+En otras palabras, el nivel $n$ es el coecualizador
+\[
+\begin{tikzcd}[row sep=11mm]
+ \displaystyle\bigvee_{p+q+r=n}(O_n)_+\wedge X_p\wedge Y_q\wedge S^r
+ \arrow[d,shift left=1ex]\arrow[d,shift right=1ex]\\
+ \displaystyle\bigvee_{p+q=n}(O_n)_+\wedge_{O_p\times O_q}(X_p\wedge Y_q)
+ \arrow[d,two heads]\\
+ (X\wedge Y)_n .
+\end{tikzcd}
+\]
+La cuña inferior solo recorre la diagonal $p+q=n$, pero las relaciones utilizan todos los productos $X_p\wedge Y_q$ con $p+q\leq n$. Por ejemplo, en el nivel dos aparecen los tres sumandos de índices $(0,2),(1,1),(2,0)$ y las identificaciones que provienen de $(0,0),(0,1),(1,0)$.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{La acción y las funciones estructurales}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% P09--P10
+El grupo $O_n$ actúa por la izquierda en la primera coordenada,
+\[
+ C\cdot[B,x,y]_{p,q}=[CB,x,y]_{p,q}.
+\]
+La multiplicación por la izquierda conmuta con las multiplicaciones por la derecha que intervienen en ambas relaciones. La función estructural se obtiene en cada sumando mediante
+\[
+\begin{tikzcd}[row sep=13mm]
+ \bigl((O_n)_+\wedge_{O_p\times O_q}(X_p\wedge Y_q)\bigr)\wedge S^1
+ \arrow[d,"{(B,x,y,z)\,\mapsto\, (B\oplus1,x,\xi^Y_q[y,z])}"]\\
+ (O_{n+1})_+\wedge_{O_p\times O_{q+1}}(X_p\wedge Y_{q+1}).
+\end{tikzcd}
+\]
+Al pasar al cociente, la misma función se puede calcular por cualquiera de las dos fórmulas
+\[
+\begin{aligned}
+ \xi^{X\wedge Y}_n[[B,x,y]_{p,q},z]
+ &=[B\oplus1,x,\xi^Y_q[y,z]]_{p,q+1}\\
+ &=[(B\oplus1)(I_p\oplus\tau_{1,q}),\xi^X_p[x,z],y]_{p+1,q}.
+\end{aligned}
+\]
+La igualdad es \eqref{eq:c30-relacion} con $r=1$. Así se explica por qué la elección de $Y$ en la definición no privilegia el segundo factor.
+
+Para verificar el descenso, la relación por bloques se conserva por la equivariancia de $\xi^Y_q$. Si se añade un círculo después de trasladar $r$ coordenadas de $Y$ a $X$, el orden intermedio es $(p,r,q,1)$. Si se añade primero, hay que llevar las $r$ coordenadas al final, pasando por encima del círculo nuevo, antes de trasladarlas a $X$. Ambas permutaciones coinciden porque
+\[
+ (I_p\oplus\tau_{r,q}\oplus1)
+ =(I_{p+q}\oplus\tau_{1,r})(I_p\oplus\tau_{r,q+1}).
+\]
+En efecto, ambos lados llevan $(u,w,v,z)$ a $(u,v,w,z)$. La equivariancia de $\xi^Y_{q,r+1}$ permite hacer ese intercambio dentro de $Y$. La iteración de la fórmula sustituye $B\oplus1$ por $B\oplus I_s$ y $\xi^Y_q$ por $\xi^Y_{q,s}$, lo que da la equivariancia respecto de $O_n\times O_s$.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{El producto de la esfera consigo misma}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% P10--P14
+\begin{prop}\label{prop:c30-esfera}
+Hay un isomorfismo $\Sph\wedge\Sph\cong\Sph$ en la categoría de espectros ortogonales.
+\end{prop}
+\begin{proof}
+Identifiquemos $S^p\wedge S^q$ con $S^{p+q}$ concatenando coordenadas. Las funciones estructurales de $\Sph$ son precisamente estas identificaciones. Para $n=p+q$ definimos
+\[
+\begin{tikzcd}[column sep=25mm]
+ (\Sph\wedge\Sph)_n\arrow[r,shift left=1.5ex,"\varphi_n"]&
+ S^n\arrow[l,shift left=1.5ex,"\psi_n"]
+\end{tikzcd}
+\qquad
+\begin{aligned}
+ \varphi_n[B,x,y]_{p,q}&=B[x,y],\\
+ \psi_n(z)&=[I_n,z,1]_{n,0}.
+\end{aligned}
+\]
+Aquí $1$ es el punto de $S^0$ distinto del punto base. La acción de $B$ es la extensión a la compactificación por un punto de su acción lineal en $\mathbb R^n$.
+
+Comprobemos por separado las dos identificaciones del cociente. Para $(C,D)\in O_p\times O_q$ tenemos
+\[
+\begin{tikzcd}[column sep=large,row sep=7mm]
+ {[B(C\oplus D),x,y]_{p,q}}\arrow[r,mapsto]\arrow[d,equal]&
+ B(C\oplus D)[x,y]\arrow[d,equal]\\
+ {[B,Cx,Dy]_{p,q}}\arrow[r,mapsto]&B[Cx,Dy].
+\end{tikzcd}
+\]
+La igualdad de la derecha expresa la acción por bloques sobre la esfera. Para la segunda identificación tomemos $a\in S^p$, $b\in S^q$ y $c\in S^r$, con $p+q+r=n$. El diagrama que hay que verificar antes de pasar al cociente es
+\[
+\begin{tikzcd}[column sep=20mm,row sep=11mm]
+ (O_n)_+\wedge S^p\wedge S^q\wedge S^r
+ \arrow[r,"{1\wedge1\wedge\xi^\Sph_{q,r}}"]
+ \arrow[d,"{R_A\wedge1\wedge B_{S^q,S^r}}"']
+ &(O_n)_+\wedge S^p\wedge S^{q+r}\arrow[dd,"{\varphi_n}"]\\
+ (O_n)_+\wedge S^p\wedge S^r\wedge S^q
+ \arrow[d,"{1\wedge\xi^\Sph_{p,r}\wedge1}"']&\\
+ (O_n)_+\wedge S^{p+r}\wedge S^q\arrow[r,"\varphi_n"']&S^n .
+\end{tikzcd}
+\]
+En la fila superior obtenemos $[B,a,[b,c]]$. Por la otra ruta pasamos por $[BA,a,c,b]$ y llegamos a $[BA,[a,c],b]$. Las imágenes en la esfera son iguales, pues
+\[
+ BA[a,c,b]=B[a,b,c].
+\]
+Por tanto, $\varphi_n$ desciende a una aplicación continua. Es $O_n$-equivariante por la asociatividad de la multiplicación. Para las funciones estructurales comprobamos en cada sumando el cuadrado
+\[
+\begin{tikzcd}[column sep=20mm,row sep=13mm]
+ \bigl((O_n)_+\wedge_{O_p\times O_q}(S^p\wedge S^q)\bigr)\wedge S^1
+ \arrow[r,"\varphi_n\wedge1"]\arrow[d,"{\xi^{\Sph\wedge\Sph}_n}"']
+ & S^n\wedge S^1\arrow[d,"\xi^\Sph_n"]\\
+ (O_{n+1})_+\wedge_{O_p\times O_{q+1}}(S^p\wedge S^{q+1})
+ \arrow[r,"\varphi_{n+1}"']&S^{n+1}.
+\end{tikzcd}
+\]
+En estas flechas se sobreentienden las restricciones a los sumandos. Por arriba y a la derecha obtenemos $[B[x,y],z]$. Al bajar primero sustituimos $B$ por $B\oplus1$ y reunimos $y,z$. La imagen final es $(B\oplus1)[x,y,z]=[B[x,y],z]$.
+
+Queda por comprobar que las aplicaciones son inversas. Por la relación de la acción de $O_n\times O_0$,
+\[
+ \psi_n\varphi_n[B,x,y]_{p,q}
+ =[I_n,B[x,y],1]_{n,0}
+ =[B,[x,y],1]_{n,0}.
+\]
+Todavía estamos en el sumando $(n,0)$ y empezamos en $(p,q)$. Para volver a él usamos la relación \eqref{eq:c30-relacion} con la terna $(p,0,q)$.
+\[
+\begin{tikzcd}[column sep=19mm,row sep=10mm]
+ (O_n)_+\wedge S^p\wedge S^0\wedge S^q
+ \arrow[r,"{1\wedge1\wedge\xi^\Sph_{0,q}}"]\arrow[d,"{1\wedge1\wedge B_{S^0,S^q}}"']
+ &(O_n)_+\wedge S^p\wedge S^q\arrow[dd]\\
+ (O_n)_+\wedge S^p\wedge S^q\wedge S^0\arrow[d,"{1\wedge\xi^\Sph_{p,q}\wedge1}"']&\\
+ (O_n)_+\wedge S^n\wedge S^0\arrow[r]&(\Sph\wedge\Sph)_n .
+\end{tikzcd}
+\]
+Como $\mathbb R^0$ no aporta coordenadas, $I_p\oplus\tau_{q,0}=I_n$. Los dos recorridos llevan $[B,x,1,y]$ a las clases $[B,x,y]_{p,q}$ y $[B,[x,y],1]_{n,0}$, respectivamente. Esto prueba que $\psi_n\varphi_n$ es la identidad. En el sentido contrario, $\varphi_n\psi_n(z)=I_nz=z$. La inversa continua en cada nivel de un morfismo de espectros conmuta automáticamente con las acciones y las funciones estructurales.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Propiedades monoidales y estructura de modelos}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% P14--P15
+El mismo argumento con $X$ en el primer factor identifica $X\wedge\Sph$ con $X$. En el sumando $(p,q)$ la aplicación es $[B,x,z]\mapsto B\,\xi^X_{p,q}[x,z]$. La relación con la terna $(p,0,q)$ vuelve a trasladar cada clase al sumando $(n,0)$.
+
+Las siguientes propiedades se enunciaron en clase. El producto smash hace de $(\Sp^O,\wedge,\Sph)$ una categoría monoidal simétrica cerrada. Para espacios punteados $K,H$ hay isomorfismos naturales
+\[
+ \Sigma^\infty K\wedge\Sigma^\infty H\cong\Sigma^\infty(K\wedge H),
+ \qquad F_a^O K\wedge F_b^O H\cong F_{a+b}^O(K\wedge H).
+\]
+La primera fórmula es el caso $a=b=0$. La segunda permite seguir las celdas al multiplicar dos espectros celulares. Cada pareja de celdas estables de dimensiones $m,n$ aporta una celda estable de dimensión $m+n$, de modo que el producto vuelve a ser celular \cite[lema~6.2.3.5 y corolario~6.2.3.6]{malkiewich}.
+
+La categoría $\Sp^O$ es una \emph{categoría de modelos monoidal simétrica}. Podemos organizar los requisitos de esta definición en el siguiente esquema.
+\[
+\begin{tikzcd}[column sep=9mm,row sep=8mm]
+ \text{categoría de modelos}&&\text{monoidal simétrica cerrada}\\
+ &(\Sp^O,\wedge,\Sph)
+ \arrow[ul,rightsquigarrow]\arrow[ur,rightsquigarrow]
+ \arrow[dl,rightsquigarrow]\arrow[dr,rightsquigarrow]&\\
+ \text{tensor de Quillen}&&\text{axioma de la unidad}
+\end{tikzcd}
+\]
+Las dos condiciones de la fila inferior relacionan las estructuras de la fila superior.
+\begin{enumerate}
+\item El producto es un tensor de Quillen. Para cofibraciones $i\colon A\to B$ y $j\colon C\to D$, el producto pushout de la clase~13
+\[
+ i\mathbin{\square}j\colon
+ (B\wedge C)\cup_{A\wedge C}(A\wedge D)\longrightarrow B\wedge D
+\]
+es una cofibración, acíclica si $i$ o $j$ lo es.
+\item La unidad es cofibrante o, más generalmente, para todo $X$ la aplicación
+\[
+ Q\Sph\wedge QX\longrightarrow\Sph\wedge QX
+\]
+es una equivalencia débil. Aquí $\Sph=F_0^O S^0$ es cofibrante y podemos tomar $Q\Sph=\Sph$.
+\end{enumerate}
+Por tanto, podemos calcular $X\wedge^{\mathrm L}Y$ mediante $QX\wedge QY$. A nivel de categorías homotópicas se obtiene la equivalencia monoidal simétrica anunciada en clase,
+\[
+ (\Ho(\Sp^O),\wedge^{\mathrm L},\Sph)
+ \simeq
+ (\Ho(\Sp^{\mathbb N}),\wedge^{\mathrm L},\Sph).
+\]
+En el segundo miembro se usa el producto derivado de la construcción a mano. La comparación se hace después de derivar. La fórmula del producto de espectros libres, en cambio, ya es un isomorfismo antes de localizar.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Bimorfismos y Hom interno}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Las tres compatibilidades}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% P15--P17
+Para definir un morfismo desde un producto tensorial de módulos basta dar una aplicación bilineal. Buscamos el análogo de esa propiedad para el producto smash. El papel de la bilinealidad lo desempeñan la equivariancia y la compatibilidad con las funciones estructurales en ambas variables.
+
+\begin{defi}
+Un \emph{bimorfismo} $(X,Y)\to Z$ de espectros ortogonales es una familia de aplicaciones punteadas continuas
+\[
+ b_{p,q}\colon X_p\wedge Y_q\longrightarrow Z_{p+q}\qquad(p,q\geq0)
+\]
+equivariantes respecto de $O_p\times O_q$, con acción por bloques en el codominio, para las cuales conmuta el diagrama
+\[
+\begin{tikzcd}[row sep=16mm,column sep=14mm]
+ X_p\wedge Y_q\wedge S^1
+ \arrow[r,equal]\arrow[d,"{b_{p,q}\wedge1}"']
+ &X_p\wedge Y_q\wedge S^1
+ \arrow[r,"{1\wedge B_{Y_q,S^1}}"]\arrow[d,"1\wedge\xi^Y_q"]
+ & X_p\wedge S^1\wedge Y_q\arrow[d,"\xi^X_p\wedge1"]\\
+ Z_{p+q}\wedge S^1\arrow[d,"\xi^Z_{p+q}"']
+ &X_p\wedge Y_{q+1}\arrow[d,"{b_{p,q+1}}"]
+ &X_{p+1}\wedge Y_q\arrow[d,"{b_{p+1,q}}"]\\
+ Z_{p+q+1}\arrow[r,equal]&Z_{p+q+1}\arrow[r,"{L_{I_p\oplus\tau_{q,1}}}"',rojoCIMATdiagramas]&Z_{p+1+q}.
+ \arrow[phantom,from=1-1,to=3-2,start anchor=center,end anchor=center,"\color{grisCIMAT}\mathrm{(i)}"{description,fill=none}]
+ \arrow[phantom,from=1-2,to=3-3,start anchor=center,end anchor=center,"\color{grisCIMAT}\mathrm{(ii)}"{description,fill=none}]
+\end{tikzcd}
+\]
+\end{defi}
+\begin{enumerate}[label=\textup{(\roman*)},font=\color{grisCIMAT},leftmargin=2.6em,itemsep=2pt]
+\item Aplicar la función estructural de $Z$ después de $b_{p,q}$ da lo mismo que aplicar la de $Y$ y luego $b_{p,q+1}$.
+\item Para aplicar la función estructural de $X$ se intercambian $Y_q$ y $S^1$. El resultado está en el orden $(p,1,q)$, por lo que hay que mover el último eje de $Z_{p+q+1}$ a la posición $p+1$ para comparar los dos recorridos.
+\end{enumerate}
+
+\begin{nota}
+El diagrama de clase reunía los tres recorridos en $Z_{p+q+1}$ sin indicar la permutación. La acción en rojo explicita el cambio de bloques \cite[diagrama~(6.2.2.2)]{malkiewich}. Aunque $p+q+1=p+1+q$, las dos descomposiciones en bloques son distintas. Ya para las esferas, concatenar $[x,y,z]$ y concatenar $[x,z,y]$ da en general puntos distintos.
+\end{nota}
+
+Al iterar el diagrama, para $z\in S^r$ obtenemos
+\begin{equation}\label{eq:c30-bi}
+\begin{aligned}
+ \xi^Z_{p+q,r}[b_{p,q}[x,y],z]
+ &= b_{p,q+r}[x,\xi^Y_{q,r}[y,z]]\\
+ &= (I_p\oplus\tau_{r,q})\,b_{p+r,q}[\xi^X_{p,r}[x,z],y].
+\end{aligned}
+\end{equation}
+En efecto, al pasar cada nuevo círculo hacia $X$ se cruza el bloque de $q$ coordenadas una vez. Los $r$ círculos conservan entre sí su orden. Para volver al orden $(p,q,r)$ usamos la inversa de $I_p\oplus\tau_{q,r}$, que es $I_p\oplus\tau_{r,q}$.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{La propiedad universal}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% P16
+La analogía entre las dos propiedades universales se resume en la correspondencia
+\[
+\begin{tikzcd}[column sep=6mm]
+ M\times N\arrow[r,"\text{\scriptsize bilineal universal}"]&[25mm] M\otimes N
+ &{}\arrow[r,rightsquigarrow]&[4mm]{}
+ &(X,Y)\arrow[r,"\text{\scriptsize bimorfismo universal}"]&[29mm] X\wedge Y .
+\end{tikzcd}
+\]
+El análogo de la aplicación bilineal canónica es la familia dada por las composiciones
+\[
+\begin{tikzcd}[column sep=12mm]
+ X_p\wedge Y_q\arrow[r]\arrow[rr,bend left=20,"{b_{p,q}}",rojoCIMATdiagramas]
+ &(O_{p+q})_+\wedge_{O_p\times O_q}(X_p\wedge Y_q)
+ \arrow[r]&(X\wedge Y)_{p+q}
+\end{tikzcd}
+\]
+La primera flecha envía $[x,y]$ a $[I_{p+q},x,y]_{p,q}$ y la segunda pasa al cociente.
+
+\begin{ejer}
+Probar que la familia $b_{p,q}$ es un bimorfismo universal. Es decir, dado un bimorfismo $b'\colon(X,Y)\to Z$, existe un único morfismo de espectros $k\colon X\wedge Y\to Z$ tal que para todo $p,q$ conmuta
+\[
+\begin{tikzcd}[column sep=huge,row sep=10mm]
+ X_p\wedge Y_q\arrow[r,"{b_{p,q}}"]\arrow[dr,"{b'_{p,q}}"']
+ &(X\wedge Y)_{p+q}\arrow[d,dashed,"k_{p+q}"]\\
+ &Z_{p+q}.
+\end{tikzcd}
+\]
+\end{ejer}
+\begin{sol}
+La relación por bloques da $[I_{p+q},Cx,Dy]=[C\oplus D,x,y]$, que es la equivariancia requerida. La región (i) del diagrama de bimorfismos es la definición de la función estructural del producto. Para (ii), la relación \eqref{eq:c30-relacion} con $B=I_{p+q+1}$ y $r=1$ da
+\[
+ [I_{p+q+1},x,\xi^Y_q[y,z]]
+ =[I_p\oplus\tau_{1,q},\xi^X_p[x,z],y].
+\]
+Basta aplicar $I_p\oplus\tau_{q,1}$ a ambos lados para obtener la segunda compatibilidad.
+
+Para construir $k$, la conmutatividad del triángulo impone su valor en los representantes cuya matriz es la identidad. La equivariancia fuerza entonces
+\[
+ k_n[B,x,y]_{p,q}=B\,b'_{p,q}[x,y],\qquad p+q=n.
+\]
+La equivariancia de $b'_{p,q}$ garantiza que esta fórmula respeta la relación por bloques. Aplicando $B$ a \eqref{eq:c30-bi} para $b'$ vemos que también respeta \eqref{eq:c30-relacion}. Por la topología del cociente obtenemos una aplicación continua, que es $O_n$-equivariante por construcción. Finalmente,
+\[
+\begin{aligned}
+ k_{n+1}\xi^{X\wedge Y}_n[[B,x,y],z]
+ &=(B\oplus1)b'_{p,q+1}[x,\xi^Y_q[y,z]]\\
+ &=(B\oplus1)\xi^Z_n[b'_{p,q}[x,y],z]\\
+ &=\xi^Z_n[k_n[B,x,y],z].
+\end{aligned}
+\]
+La segunda igualdad usa (i) y la última la equivariancia en $Z$. Así, $k$ es un morfismo de espectros y su fórmula prueba la unicidad.
+\end{sol}
+
+Así, para construir $\varphi\colon\Sph\wedge\Sph\to\Sph$ basta dar el bimorfismo de concatenación $S^p\wedge S^q\to S^{p+q}$. La equivariancia determina la imagen de todos los representantes, incluida la matriz $B$ que aparece en la \myref{prop:c30-esfera}.
+
+Si olvidamos las funciones estructurales quedan sucesiones de espacios con acciones de los grupos y familias de aplicaciones equivariantes. En la categoría de estas sucesiones el producto se forma con la cuña de sumandos inducidos, antes de imponer \eqref{eq:c30-relacion}. La sucesión de esferas es un monoide conmutativo para ese producto, con multiplicación dada por la concatenación. Dar una acción unitaria y asociativa de este monoide sobre $X$ equivale a dar las funciones estructurales iteradas $X_p\wedge S^r\to X_{p+r}$ con sus equivariancias. Así se recupera la categoría de espectros como categoría de módulos sobre la esfera. La igualdad \eqref{eq:c30-bi} expresa la bilinealidad respecto de esta acción.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{El espectro de funciones}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% P17--P18
+La región (i) de la definición de bimorfismo contiene toda la información necesaria para fijar la primera variable. En efecto, fijado $x\in X_n$, las aplicaciones $y\mapsto b_{n,q}[x,y]$ conmutan con las funciones estructurales de $Y$ y $Z$. Esto sugiere la siguiente definición.
+
+\begin{defi}
+El nivel $n$ del \emph{espectro de funciones} $F(Y,Z)$ es el subespacio
+\[
+ F(Y,Z)_n\subseteq\prod_{q\geq0}\Map_*(Y_q,Z_{n+q})
+\]
+formado por las familias $f=(f_q)_{q\geq0}$ de aplicaciones $O_q$-equivariantes para las cuales conmuta, para todo $q$, el cuadrado
+\[
+\begin{tikzcd}[column sep=huge,row sep=12mm]
+ Y_q\wedge S^1\arrow[r,"\xi^Y_q"]\arrow[d,"f_q\wedge1"']
+ &Y_{q+1}\arrow[d,"f_{q+1}"]\\
+ Z_{n+q}\wedge S^1\arrow[r,"\xi^Z_{n+q}"']& Z_{n+q+1}.
+\end{tikzcd}
+\]
+En el codominio de $f_q$, la matriz $D\in O_q$ actúa por $I_n\oplus D$.
+\end{defi}
+
+Las primeras $n$ coordenadas quedan disponibles para la acción de $O_n$. Para $B\in O_n$ la componente $(Bf)_q$ es la composición
+\[
+\begin{tikzcd}[column sep=huge]
+ Y_q\arrow[r,"f_q"]&Z_{n+q}\arrow[r,"{L_{B\oplus I_q}}"]&Z_{n+q}.
+\end{tikzcd}
+\]
+Los dos bloques conmutan, y la equivariancia de $\xi^Z_{n+q}$ permite pasar de $B\oplus I_q$ a $B\oplus I_{q+1}$. Esta acción preserva por tanto las dos condiciones de la definición.
+
+Describamos la adjunta de la función estructural
+\[
+ F(Y,Z)_n\longrightarrow\Omega F(Y,Z)_{n+1},
+ \qquad (f_q)_q\longmapsto(g_q)_q .
+\]
+Aquí una familia de lazos de aplicaciones se interpreta por adjunción como una familia de aplicaciones a espacios de lazos. La componente $g_q$ es el recorrido
+\[
+\begin{tikzcd}[column sep=14mm,row sep=15mm]
+ Y_q\arrow[r,"f_q"]\arrow[drr,bend right=16,"g_q"',rojoCIMATdiagramas]
+ &Z_{n+q}\arrow[r,"{(\xi^Z_{n+q})^\perp}"]
+ &\Omega Z_{n+q+1}\arrow[d,"{\Omega L_{I_n\oplus\tau_{q,1}}}"]\\
+ &&\Omega Z_{n+1+q}.
+\end{tikzcd}
+\]
+En la primera fila la coordenada de suspensión está al final. Para que $O_q$ siga actuando sobre el último bloque, la pasamos delante de las $q$ coordenadas. En efecto,
+\[
+ (I_n\oplus\tau_{q,1})(I_n\oplus D\oplus1)
+ =(I_{n+1}\oplus D)(I_n\oplus\tau_{q,1}).
+\]
+
+Comprobemos también la compatibilidad con la función estructural de $Y$. Para $z,t\in S^1$ tenemos
+\[
+\begin{aligned}
+ g_{q+1}(\xi^Y_q[y,t])(z)
+ &=(I_n\oplus\tau_{q+1,1})\,
+     \xi^Z_{n+q,2}[f_q(y),[t,z]]\\
+ &=\xi^Z_{n+1+q}[g_q(y)(z),t].
+\end{aligned}
+\]
+La primera igualdad usa el cuadrado de $f$. En la segunda, mover $z$ delante del bloque de tamaño $q+1$ equivale a intercambiar $t,z$ y mover después $z$ delante del bloque de tamaño $q$. El intercambio se realiza por la equivariancia de $\xi^Z_{n+q,2}$.
+
+Más generalmente, la iteración sobre $w\in S^r$ da en la componente $q$ la aplicación
+\[
+ y\longmapsto (I_n\oplus\tau_{q,r})\,\xi^Z_{n+q,r}[f_q(y),w].
+\]
+La permutación coloca las $r$ coordenadas nuevas entre los bloques de tamaños $n$ y $q$. Así, la acción de $B\oplus I_q\oplus C$ se transporta a la de $B\oplus C\oplus I_q$ para $C\in O_r$, que es la equivariancia requerida en un espectro ortogonal.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{La adjunción}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% P18--P19
+\begin{prop}
+Hay una biyección natural
+\[
+ \hom_{\Sp^O}(X\wedge Y,Z)\cong\hom_{\Sp^O}(X,F(Y,Z)).
+\]
+\end{prop}
+\begin{proof}
+Dado $f\colon X\to F(Y,Z)$, proyectamos en la coordenada $q$ y tomamos la adjunta de la composición
+\[
+\begin{tikzcd}[column sep=huge,row sep=12mm]
+ X_n\arrow[r,"f_n"]\arrow[dr,"{\operatorname{pr}_q f_n}"']
+ &F(Y,Z)_n\arrow[d,"{\operatorname{pr}_q}"]\\
+ &\Map_*(Y_q,Z_{n+q}).
+\end{tikzcd}
+\]
+Obtenemos $b_{n,q}\colon X_n\wedge Y_q\to Z_{n+q}$, dado por $b_{n,q}[x,y]=f_n(x)_q(y)$. La equivariancia de $f_n$ corresponde al primer bloque y la de $f_n(x)_q$ al segundo. Juntas equivalen a la equivariancia respecto de $O_n\times O_q$.
+
+La condición $f_n(x)\in F(Y,Z)_n$ da la región (i) del diagrama de bimorfismos. Por otra parte, que $f$ conmute con las funciones estructurales significa, al evaluar en $y$, que
+\[
+ b_{n+1,q}[\xi^X_n[x,z],y]
+ =(I_n\oplus\tau_{q,1})\,
+ \xi^Z_{n+q}[b_{n,q}[x,y],z].
+\]
+En presencia de (i), ésta es exactamente la región (ii). Por tanto, la familia define un bimorfismo y por la propiedad universal obtenemos un único morfismo $X\wedge Y\to Z$.
+
+Recíprocamente, un morfismo desde el producto determina el bimorfismo por restricción a las matrices identidad. Al tomar las adjuntas en $Y_q$ obtenemos aplicaciones continuas al producto de espacios de funciones. Por (i) toman valores en $F(Y,Z)_n$ y por (ii) forman un morfismo de espectros. Las construcciones son inversas y naturales porque lo son la adjunción de espacios punteados y la correspondencia universal.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{El producto smash externo}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{La categoría de índices de los biespectros}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% P19--P20
+Para construir el producto tensorial de dos complejos de cadenas se forma primero el bicomplejo de términos $C_n\otimes D_m$ y después se totaliza. La suma directa en grado $k$ recorre la diagonal $n+m=k$. Para espectros simétricos también podemos separar la construcción en dos pasos. Empecemos por conservar ambos índices.
+
+Veamos $X$ y $Y$ como diagramas basados sobre $\mathcal S^\Sigma$. La categoría basada $\mathcal S^\Sigma\wedge\mathcal S^\Sigma$ tiene por objetos los pares de enteros no negativos y por espacios de morfismos
+\[
+ \hom_{\mathcal S^\Sigma\wedge\mathcal S^\Sigma}((a,b),(c,d))
+ =\hom_{\mathcal S^\Sigma}(a,c)\wedge\hom_{\mathcal S^\Sigma}(b,d).
+\]
+Un diagrama basado sobre esta categoría con valores en $\Topstar$ es un \emph{biespectro}.
+
+\begin{ejer}
+Describir la composición y las identidades de $\mathcal S^\Sigma\wedge\mathcal S^\Sigma$.
+\end{ejer}
+\begin{sol}
+Sean $[u,v]\colon(a,b)\to(c,d)$ y $[u',v']\colon(c,d)\to(e,f)$. Intercambiamos los factores centrales con la trenza y componemos en cada coordenada,
+\[
+ [u',v']\circ[u,v]=[u'\circ u,v'\circ v].
+\]
+Si alguno de los factores es el punto base, también lo es el resultado. La fórmula desciende al smash y es continua por la continuidad de la trenza y de las dos composiciones. La identidad en $(a,b)$ es $[\id_a,\id_b]$. Las dos leyes de unidad y la asociatividad se verifican en cada una de las coordenadas.
+\end{sol}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{El diagrama en dos variables}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+El \emph{producto smash externo} es el diagrama basado
+\[
+ X\boxtimes Y\colon\mathcal S^\Sigma\wedge\mathcal S^\Sigma\longrightarrow\Topstar,
+ \qquad(n,m)\longmapsto X_n\wedge Y_m .
+\]
+Para $n\leq a$ y $m\leq b$ escribimos explícitamente su acción en los espacios de morfismos. Las aplicaciones de estructura de los diagramas $X,Y$ se denotan por $\mu^X_{n,a}$ y $\mu^Y_{m,b}$.
+\[
+\begin{tikzcd}[column sep=10mm,row sep=17mm]
+ X_n\wedge Y_m\wedge
+ \bigl((\Sigma_a)_+\wedge_{\Sigma_{a-n}}S^{a-n}\bigr)
+ \wedge\bigl((\Sigma_b)_+\wedge_{\Sigma_{b-m}}S^{b-m}\bigr)
+ \arrow[r]\arrow[d,"{1\wedge B_{Y_m,\hom_{\mathcal S^\Sigma}(n,a)}\wedge1}"']
+ &X_a\wedge Y_b\\
+ \bigl(X_n\wedge(\Sigma_a)_+\wedge_{\Sigma_{a-n}}S^{a-n}\bigr)
+ \wedge\bigl(Y_m\wedge(\Sigma_b)_+\wedge_{\Sigma_{b-m}}S^{b-m}\bigr)
+ \arrow[ur,"{\mu^X_{n,a}\wedge\mu^Y_{m,b}}"{swap,sloped,yshift=-1mm}]&{}
+\end{tikzcd}
+\]
+La flecha superior está definida por el recorrido inferior. Primero se reúne cada factor con el espacio de morfismos que le corresponde y después se evalúan ambos diagramas. Si $n>a$ o $m>b$, el dominio es un punto. La compatibilidad con la composición se sigue del ejercicio anterior, pues actuar dos veces en cada variable equivale a actuar por la composición correspondiente.
+
+El resultado aún tiene dos índices independientes. Para pasar a un espectro se anunció la extensión de Kan izquierda a lo largo de la suma de índices, que da la \emph{convolución de Day}. La definición del funtor suma en los espacios de morfismos y la comparación con el cociente explícito quedaron para la clase siguiente.
