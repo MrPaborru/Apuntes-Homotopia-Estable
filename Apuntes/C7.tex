@@ -392,7 +392,7 @@ Este paso por la adjunción no es necesario para obtener los mapas estructurales
 
 \subsection{Definición y espectros suspensión}
 
-A partir de ahora usaremos $\Sigma X=X\wedge S^1$.
+A partir de ahora usaremos $\Sigma X=X\wedge S^1$. En $\SW$ usábamos $S^1\wedge X$. La simetría del smash identifica ambas suspensiones. El cambio de convención afecta a los signos que aparecen al permutar los factores de suspensión en el smash de morfismos.
 
 \begin{defi}\label{defi:espectro-secuencial}
 Un \emph{espectro secuencial} es una sucesión $X=\{X_n\}_{n\in\mathbb N}$ de espacios punteados, con $\mathbb N=\{0,1,\ldots\}$, junto con mapas punteados $\xi_n\colon\Sigma X_n\to X_{n+1}$, llamados \emph{mapas estructurales}.
@@ -460,6 +460,7 @@ Cohomología singular con coeficientes en $A$ & $HA$\\
 $K$-teoría compleja & $KU$\\
 $K$-teoría real & $KO$\\
 Cobordismo complejo & $MU$\\
+Cobordismo real & $MO$\\
 \hline
 \end{tabular}
 \end{center}
@@ -512,3 +513,7 @@ En la segunda línea de la definición de $\xi'_n$ se toma la inclusión del pun
 En $\sh^{-2}\mathbb S$ los dos primeros mapas estructurales son $\Sigma*\xrightarrow{1}*$ y $\Sigma*\to S^0$; después aparecen las identificaciones $\Sigma S^j\cong S^{j+1}$.
 
 Usaremos la notación $\Sigma^{\infty+d}A\coloneqq\sh^d\Sigma^\infty A$. La notación $\Sigma^dE$ para $\sh^dE$ se reserva para más adelante; por ahora conservamos $\sh^dE$.
+
+La ventaja de indexar por $\mathbb Z$ es que podemos desplazar los niveles en ambos sentidos sin tener que completar la sucesión por puntos. También resulta natural usar estos índices para las cubiertas conexas de espectros, pues el grado de conexidad puede ser negativo.
+
+Como veremos en la clase~8, los grupos de homotopía de un espectro se definen mediante colímites y solo dependen de la cola de la sucesión. En efecto, para cada entero $m$, los índices $n\ge m$ forman un subconjunto cofinal de $\mathbb Z$. Al restringirnos a los niveles $n\ge0$ conservamos así todos los grupos de homotopía, incluso los de grado negativo.

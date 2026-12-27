@@ -1,8 +1,8 @@
 % C13 -- 7 de octubre de 2026.
 % Fragmento del documento principal, sin preámbulo ni \chapter.
-% Fuentes: Screenshots C13/P01--P23.png y Transcripciones/C13 (whisper).txt.
-% La transcripción presenta repeticiones extensas y no recupera el contenido
-% posterior al descanso; P12--P23 se reconstruyen a partir de las pizarras.
+% Fuentes: Screenshots C13/P01--P23.png y Transcripciones/C13-fusionada.txt.
+% P06--P10 cubren los tramos deteriorados de Whisper (00:30:25--00:37:16
+% y 00:38:37--00:50:46). P12--P23 se cotejaron con C13-2.txt.
 % Se conserva la convención de C7: (sh^d X)_n = X_{n+d}.
 
 Ya hemos comparado los morfismos eventualmente definidos con los de la categoría homotópica estable y demostrado el teorema de Whitehead para $\Omega$-espectros celulares. Ahora veremos que, si el dominio es celular y el codominio es un $\Omega$-espectro, las clases de homotopía globales ya calculan los morfismos estables. Aplicaremos esta descripción a la representación de la cohomología. Después enunciaremos la estructura de modelos estable de los espectros secuenciales, describiremos sus generadores y el producto pushout, y terminaremos con la propiedad universal de los funtores derivados.
@@ -140,7 +140,7 @@ Sea $X^{(1)}$ el subespectro obtenido al adjuntar a $X'$ la familia de celdas or
 \{1\}_+\wedge X' \arrow[u,hook] \arrow[ur,"f"'] &
 \end{tikzcd}
 \]
-Su restricción a $\{0\}_+\wedge X^{(1)}$ es un morfismo definido en $X^{(1)}$, y sobre $X'$ es homotópico a $f$. Obsérvese que se adjuntan las celdas originales: después de pasar al adjunto, el dominio del disco vuelve a ser $D^{k+m}_+$, aunque para alcanzar $X'$ hayamos usado $n$ suspensiones.
+Su restricción a $\{0\}_+\wedge X^{(1)}$ es un morfismo definido en $X^{(1)}$, y sobre $X'$ es homotópico a $f$. Como se corrigió oralmente en clase, la homotopía se define sobre $X'$ y se adjuntan las celdas originales. En efecto, después de pasar al adjunto, el dominio del disco vuelve a ser $D^{k+m}_+$, aunque para alcanzar $X'$ hayamos usado $n$ suspensiones.
 
 Repetimos el procedimiento con la siguiente dimensión de celdas estables del mismo nivel que aún falte; agotado ese nivel, pasamos a la mínima dimensión que falte en el siguiente. Los bordes se encuentran en la parte ya construida, y las homotopías anteriores se incluyen entre los datos de pegado del paso siguiente, como en la inducción de la clase~12. Cada familia se trata a la vez y en las etapas límite se toma el colímite. Obtenemos finalmente
 \[
@@ -263,7 +263,7 @@ El signo corresponde a nuestra convención $(\sh^dX)_j=X_{j+d}$: el grado de coh
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 % P10--P11; transcripción 00:52--01:01.
-Pasamos al punto de vista formal de las categorías de modelos, que permitirá estudiar construcciones derivadas.
+Las categorías de modelos permiten estudiar construcciones derivadas. Como en la literatura suelen denotarse igual que las originales, conviene distinguir si se trabaja con espectros o en la categoría homotópica.
 
 \begin{defi}\label{defi:c13-fibracion-estable}
 Un morfismo $f\colon X\to Y$ es una \emph{fibración estable} si cada $f_n\colon X_n\to Y_n$ es una fibración de Serre y, para todo $n\ge0$, el cuadrado
@@ -291,14 +291,14 @@ La categoría $\Sp^{\mathbb N}$ admite una estructura de categoría de modelos e
 \end{teo}
 Este teorema se enunció sin demostración. Los retractos de la segunda condición se toman en la categoría de morfismos: se parte de una inclusión construida adjuntando celdas estables y se toma un retracto de ese mapa.
 
-Denotaremos esta categoría de modelos por $\Sp^{\mathbb N}_s$. Existe también la estructura \emph{nivel a nivel}, $\Sp^{\mathbb N}_l$, donde las equivalencias débiles y las fibraciones se detectan en cada nivel. La estructura estable se obtiene de ella por una localización de Bousfield por la izquierda. Ambas tienen la misma categoría subyacente y las mismas cofibraciones. La exposición sigue la terminología del libro de espectros~(\cite{malkiewich}).
+Denotaremos esta categoría de modelos por $\Sp^{\mathbb N}_s$. Existe también la estructura \emph{nivel a nivel}, $\Sp^{\mathbb N}_l$, donde las equivalencias débiles y las fibraciones se detectan en cada nivel. En el curso, $s$ y $l$ corresponden a \emph{stable} y \emph{level}. La estructura estable se obtiene de la segunda por una localización de Bousfield por la izquierda. Ambas tienen la misma categoría subyacente y las mismas cofibraciones. Seguimos la terminología de \cite{malkiewich}.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Reemplazos cofibrantes y fibrantes}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 % P12--P13.
-El objeto cero, que es inicial y terminal, es $\Sigma^\infty *$. Un objeto $X$ es cofibrante si $\Sigma^\infty *\to X$ es una cofibración. Por el teorema, los objetos cofibrantes son los retractos de CW espectros. Nuestro reemplazo $q_X\colon QX\to X$ tiene dominio celular y es una equivalencia nivel a nivel, luego proporciona en particular un modelo cofibrante establemente equivalente a $X$.
+El objeto cero, que es inicial y terminal, es $\Sigma^\infty *$. Un objeto $X$ es cofibrante si $\Sigma^\infty *\to X$ es una cofibración. Como un espectro celular relativo construido a partir del objeto cero es un espectro celular, los objetos cofibrantes son precisamente los retractos de espectros celulares. El reemplazo explícito $q_X\colon QX\to X$ de la clase~11 proporciona algo más. Obtenemos directamente un CW espectro $QX$ y una equivalencia nivel a nivel, lo que permite trabajar con sus celdas sin tener que pasar a retractos.
 
 Para un objeto fibrante se exige que $X\to\Sigma^\infty *$ sea una fibración estable. La condición de fibración de Serre hacia el punto es automática; la otra condición es que sea homotópicamente cartesiano el cuadrado
 \[
@@ -317,6 +317,8 @@ Así se justifican los nombres empleados para los reemplazos construidos anterio
 \[
 QX\xrightarrow{\ q_X\ }X\xrightarrow{\ h_X\ }RX.
 \]
+
+La factorización funtorial del mapa de $X$ al objeto cero proporciona de inmediato un reemplazo fibrante funtorial. En clase se dejó sin comprobar la funtorialidad del reemplazo explícito por telescopios. La verificación se añadió en los apuntes de la clase~10.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Cofibraciones generadoras y mapas entre espectros libres}
@@ -472,6 +474,8 @@ F_i((D^n\times\{0\})_+)\longrightarrow F_i((D^n\times I)_+)
 \]
 El primer conjunto procede de las inclusiones de un extremo del cilindro en cada nivel libre. En el segundo se usa el producto pushout de la inclusión del borde de un disco con el mapa $k_{i,j}$ construido antes. Esta descripción de $\mathcal I$ y $\mathcal J$ forma parte del teorema enunciado; no comprobamos aquí los axiomas de la estructura de modelos.
 
+¿En qué sentido generan estas familias la estructura de modelos? Un morfismo es una fibración acíclica si y solo si tiene la propiedad de levantamiento por la derecha respecto de todos los mapas de $\mathcal I$. La misma condición respecto de $\mathcal J$ caracteriza las fibraciones. A su vez, las cofibraciones se reconocen por la propiedad de levantamiento por la izquierda respecto de las fibraciones acíclicas, y las cofibraciones acíclicas por el levantamiento por la izquierda respecto de todas las fibraciones.
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Funtores derivados y su propiedad universal}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -489,7 +493,7 @@ Sea $\mathcal M$ una categoría con una clase de equivalencias débiles $W$, y s
 \end{tikzcd}
 \qquad\qquad \overline F\circ\gamma=F.
 \]
-Cuando $F$ no conserva las equivalencias débiles, buscamos una aproximación universal que sí esté definida en la categoría homotópica. En lo que sigue, $\mathcal M$ será una categoría de modelos y escribiremos $\gamma\colon\mathcal M\to\Ho(\mathcal M)$.
+Cuando $F$ no envía todas las equivalencias débiles a isomorfismos, buscamos una aproximación universal definida en la categoría homotópica. En lo que sigue, $\mathcal M$ será una categoría de modelos y escribiremos $\gamma\colon\mathcal M\to\Ho(\mathcal M)$. La categoría de llegada $\mathcal C$ es arbitraria.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{El derivado izquierdo}
@@ -507,7 +511,7 @@ que es final entre tales pares: para todo $K\colon\Ho(\mathcal M)\to\mathcal C$ 
 \]
 \end{defi}
 
-Los datos del par se representan por el diagrama de funtores y su transformación natural:
+La transformación $\mu$ no tiene por qué ser invertible. Si lo fuera, la naturalidad de $\mu$ y el hecho de que $\mathrm LF\circ\gamma$ invierte las equivalencias débiles implicarían que $F$ también las invierte. El diagrama recoge los datos del par.
 \[
 \begin{tikzcd}[cramped,column sep=large,row sep=large]
 \mathcal M \arrow[r,"F",""{name=c13F,below}] \arrow[d,"\gamma"'] & \mathcal C\\
@@ -559,4 +563,16 @@ F(m) \arrow[r,"\mu_m"] \arrow[dr,"\xi_m"']
 \]
 La orientación de la transformación natural distingue las dos propiedades universales: en el caso izquierdo se aproxima $F$ mediante un mapa hacia $F$, y en el derecho mediante un mapa desde $F$.
 
-Como referencia algebraica, consideremos $\operatorname{Tor}$ y $\operatorname{Ext}$ como derivados del producto tensorial y de $\Hom$, respectivamente, resumidos en la notación $\operatorname{Tor}=\otimes^{\mathrm L}$ y $\operatorname{Ext}=\mathrm R\Hom$. Estas definiciones universales aún no incluyen la construcción de los derivados mediante reemplazos.
+Para recordar el sentido de las flechas, fijemos un $R$-módulo $M$ sobre un anillo conmutativo $R$. Para derivar $M\otimes_R-$ por la izquierda tomamos una resolución proyectiva $P_\bullet\to A$. Para derivar $\Hom_R(M,-)$ por la derecha tomamos una resolución inyectiva $A\to I^\bullet$. Al aplicar los funtores obtenemos las comparaciones
+\[
+M\otimes_R P_\bullet\longrightarrow M\otimes_R A,
+\qquad
+\Hom_R(M,A)\longrightarrow\Hom_R(M,I^\bullet),
+\]
+donde los módulos se consideran como complejos concentrados en grado cero. Los complejos obtenidos a partir de las resoluciones representan los derivados totales. Sus grupos de homología y cohomología son, para $n\ge0$,
+\[
+\operatorname{Tor}^R_n(M,A)=H_n(M\otimes_R P_\bullet),
+\qquad
+\operatorname{Ext}_R^n(M,A)=H^n(\Hom_R(M,I^\bullet)).
+\]
+En la clase~14 construiremos funtores derivados mediante reemplazos.

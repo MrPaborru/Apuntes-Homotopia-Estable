@@ -8,7 +8,7 @@ La versión compilada más reciente está disponible en [`build/main.pdf`](build
 
 ## Contenido y estado actual
 
-El documento reúne las **clases 1–27**. La última incorporada es la **clase 27, del 12 de noviembre de 2026**, y el PDF completo tiene **399 páginas**. La clase 27 ocupa las páginas 388–397 del visor, incluida su portadilla. La bibliografía se encuentra en las páginas 398–399.
+El documento reúne las **clases 1–27**. La última incorporada es la **clase 27, del 12 de noviembre de 2026**, y el PDF completo tiene **401 páginas**. La clase 27 ocupa las páginas 390–399 del visor, incluida su portadilla. La bibliografía se encuentra en las páginas 400–401.
 
 La [clase 27](Apuntes/C27.tex) desarrolla estos temas.
 

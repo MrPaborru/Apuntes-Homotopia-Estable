@@ -1,7 +1,8 @@
 % C14 -- 8 de octubre de 2026. Fragmento del documento principal.
-% Fuentes: Screenshots C14/P01--P18.png y Transcripciones/C14 (whisper).txt.
-% Whisper deja de aportar contenido matemático en 01:23:37, durante P13.
-% P13--P18: reconstrucción por las pizarras y Malkiewich, §§3.4.1--3.4.4.
+% Fuentes: Screenshots C14/P01--P18.png y Transcripciones/C14-fusionada.txt.
+% Desde 01:22:58, tiempos aproximados de C14-2.txt (desfase +01:22:57).
+% P13--P18: reconstrucción inicial con las pizarras y Malkiewich, §§3.4.1--3.4.4,
+% cotejada después con la segunda parte de la transcripción.
 % P11--P14: se corrige expresamente el ejemplo del telescopio; los grados 2
 % deben estar en los mapas estructurales para obtener denominadores uniformes.
 
@@ -93,7 +94,7 @@ Por dos de tres, $Qf$ es una equivalencia entre objetos cofibrantes. Por tanto, 
 \]
 Aplicar $F$ a $q\colon Q\Rightarrow1_{\mathcal M}$ produce $\mu\colon\mathrm LF\gamma\Rightarrow F$. Si $X$ es cofibrante, $q_X$ es una equivalencia entre objetos cofibrantes, luego $\mu_X$ es un isomorfismo.
 
-Para ver la universalidad, dados $K\colon\Ho(\mathcal M)\to\mathcal C$ y $\xi\colon K\gamma\Rightarrow F$, definimos
+Verifiquemos la propiedad universal, que quedó sin detallar en clase. Sea $K\colon\Ho(\mathcal M)\to\mathcal C$ un funtor. Para cada transformación natural $\xi\colon K\gamma\Rightarrow F$ definimos
 \[
 \sigma_{\gamma X}
 =\xi_{QX}\circ K(\gamma q_X)^{-1}\colon
@@ -289,7 +290,9 @@ Este telescopio no produce el contraejemplo afirmado. En cada nivel ya se tiene 
 \[
 \pi_1\left(\prod_iX\right)\cong\prod_i\mathbb Z[1/2].
 \]
-El error consiste en sustituir el producto de los colímites por el colímite de los productos, imponiendo una etapa común a todos los factores. Los mapas desde una esfera hacia un producto pueden alcanzar etapas distintas y sin cota uniforme en sus coordenadas. Corregimos el ejemplo situando los grados $2$ en los mapas estructurales del espectro; así la localización ocurre al estabilizar, y no dentro de cada nivel. El criterio general sobre productos que se ilustra aquí está en \cite[Ejercicio~2.7.26]{malkiewich}.
+El error consiste en sustituir el producto de los colímites por el colímite de los productos, imponiendo una etapa común a todos los factores. Los mapas desde una esfera hacia un producto pueden alcanzar etapas distintas y sin cota uniforme en sus coordenadas.
+
+El profesor retiró el ejemplo y dejó pendiente su corrección. Al final de la clase sugirió revisar los mapas estructurales del producto. En efecto, son sus adjuntos los que se calculan coordenada a coordenada, pero esta precisión no proporciona una cota uniforme. Anticipamos aquí la corrección que presentó en la clase~15. Al tomar mapas estructurales de grado~$2$, la localización ocurre al estabilizar. El criterio general sobre productos que se ilustra aquí está en \cite[Ejercicio~2.7.26]{malkiewich}.
 \end{nota}
 
 Definimos $E_n=S^{n+1}$ para $n\ge0$ y tomamos como mapa estructural
@@ -331,7 +334,7 @@ Por naturalidad respecto de las proyecciones, el mapa inducido por $\prod_ih_E$ 
 \subsection{Espectros que empiezan cada vez más tarde}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-% P14--P16; transcripción ausente para esta parte.
+% P14--P16; desde 01:35:36.
 \begin{ejem}
 Para $j\ge0$ consideremos
 \[
@@ -359,14 +362,39 @@ son identidades. Por tanto, el grupo estable resulta ser
 \[
 \pi_0\left(\prod_{j\ge0}\Sph\right)\cong\prod_{j\ge0}\mathbb Z.
 \]
-El morfismo $\prod_ji_j$ induce la inclusión de la suma directa en el producto. No es sobreyectiva, por ejemplo porque $(1,1,1,\ldots)$ no tiene soporte finito. De nuevo, un producto de equivalencias estables puede no ser una equivalencia estable.
+En el nivel $n$, el morfismo $\prod_ji_j$ conserva las primeras $n+1$ coordenadas y completa las demás con ceros. Al estabilizar obtenemos el cuadrado conmutativo
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+\pi_0\left(\prod_{j\ge0}X^{(j)}\right)
+  \arrow[r,"(\prod_ji_j)_*"] \arrow[d,"\cong"']
+& \pi_0\left(\prod_{j\ge0}\Sph\right) \arrow[d,"\cong"]\\
+\displaystyle\bigoplus_{j\ge0}\mathbb Z
+  \arrow[r,hook,rojoCIMATdiagramas]
+& \displaystyle\prod_{j\ge0}\mathbb Z .
+\end{tikzcd}
+\]
+La inclusión envía $(a_j)_j$ a la misma sucesión en el producto. Como $(1,1,1,\ldots)$ no tiene soporte finito, la inclusión no es sobreyectiva y $\prod_ji_j$ no es una equivalencia estable.
 \end{ejem}
+
+Compárese con el \myref{ejer:c14-coproductos}. En una cuña, tanto un mapa desde una esfera como una homotopía entre dos de estos mapas tienen imagen en una subcuña finita. Para estabilizar en esos sumandos basta tomar el máximo de los niveles requeridos. En el producto, cada coordenada de $(1,1,1,\ldots)$ se alcanza por separado a partir del nivel correspondiente, pero ningún nivel permite alcanzarlas todas a la vez.
+
+Sea $\gamma_J$ la localización de la categoría de familias respecto de las equivalencias estables coordenada a coordenada. ¿Existe un funtor que haga conmutar el triángulo siguiente?
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+\displaystyle\prod_{j\in J}\Sp^{\mathbb N}
+  \arrow[r,"\gamma\circ\prod_{j\in J}"] \arrow[d,"\gamma_J"']
+& \Ho(\Sp^{\mathbb N})\\
+\Ho\left(\prod_{j\in J}\Sp^{\mathbb N}\right)
+  \arrow[ur,dashed,"{?}"'] &
+\end{tikzcd}
+\]
+Para $J=\mathbb N$ la respuesta es negativa. La familia $(i_j)_j$ se vuelve invertible al aplicar $\gamma_J$, mientras que $\gamma(\prod_ji_j)$ ni siquiera induce un isomorfismo en $\pi_0$.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{El producto derivado y su propiedad universal}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-% P17--P18; reconstrucción con Malkiewich, ejemplo 3.4.2.8.
+% P17--P18; C14-fusionada.txt, líneas 911--965. Malkiewich, ejemplo 3.4.2.8.
 El problema desaparece si los factores son $\Omega$-espectros. En efecto, su producto también lo es, porque $\Omega$ preserva productos y un producto de equivalencias débiles de espacios es una equivalencia débil. Si todos los $Z^{(j)}$ son $\Omega$-espectros, para cada $k\in\mathbb Z$ escogemos $m$ con $m+k\ge1$ y obtenemos
 \[
 \begin{aligned}
@@ -378,22 +406,46 @@ El problema desaparece si los factores son $\Omega$-espectros. En efecto, su pro
 \]
 El mismo nivel $m$ sirve para todos los factores, ya que sus sistemas de estabilización constan de isomorfismos. En particular, para una familia de equivalencias estables $f^{(j)}\colon X^{(j)}\to Y^{(j)}$ entre $\Omega$-espectros, conmuta
 \[
-\begin{tikzcd}[cramped,column sep=large,row sep=large]
-\pi_k\left(\prod_jX^{(j)}\right) \arrow[r,"(\prod_jf^{(j)})_*"] \arrow[d,"\cong"']
-& \pi_k\left(\prod_jY^{(j)}\right) \arrow[d,"\cong"]\\
-\displaystyle\prod_j\pi_k(X^{(j)}) \arrow[r,"\prod_jf^{(j)}_*","\cong"']
+\begin{tikzcd}[column sep=huge,row sep=10mm]
+\pi_k\left(\prod_jX^{(j)}\right) \arrow[r,"(\prod_jf^{(j)})_*",rojoCIMATdiagramas]
+& \pi_k\left(\prod_jY^{(j)}\right)\\
+\pi_{m+k}\left(\prod_j X_m^{(j)}\right)
+  \arrow[u,"\cong"] \arrow[r,"(\prod_j f_m^{(j)})_*"] \arrow[d,"\cong"']
+& \pi_{m+k}\left(\prod_j Y_m^{(j)}\right)
+  \arrow[u,"\cong"'] \arrow[d,"\cong"]\\
+\displaystyle\prod_j\pi_{m+k}(X_m^{(j)})
+  \arrow[r,"\prod_j(f_m^{(j)})_*"] \arrow[d,"\cong"']
+& \displaystyle\prod_j\pi_{m+k}(Y_m^{(j)}) \arrow[d,"\cong"]\\
+\displaystyle\prod_j\pi_k(X^{(j)}) \arrow[r,"\prod_j(f^{(j)})_*","\cong"']
 & \displaystyle\prod_j\pi_k(Y^{(j)}).
+\arrow[phantom,from=1-1,to=2-2,start anchor=center,end anchor=center,"\color{grisCIMAT}\mathrm{(i)}"{description,fill=none,yshift=1mm}]
+\arrow[phantom,from=2-1,to=3-2,start anchor=center,end anchor=center,"\color{grisCIMAT}\mathrm{(ii)}"{description,fill=none,yshift=1mm}]
+\arrow[phantom,from=3-1,to=4-2,start anchor=center,end anchor=center,"\color{grisCIMAT}\mathrm{(iii)}"{description,fill=none,yshift=1mm}]
 \end{tikzcd}
 \]
-La flecha superior es un isomorfismo, luego el producto preserva las equivalencias estables entre estas familias.
+\begin{enumerate}[label=\textup{(\roman*)},font=\color{grisCIMAT},leftmargin=2.6em,itemsep=0pt]
+\item La estabilización en el nivel $m$ es natural respecto del morfismo $\prod_j f^{(j)}$.
+\item Proyectar sobre el factor $j$ después de aplicar $\prod_j f_m^{(j)}$ equivale a proyectar primero y aplicar después $f_m^{(j)}$.
+\item En cada factor usamos la naturalidad de la estabilización respecto de $f^{(j)}$ y tomamos el producto de los cuadrados resultantes.
+\end{enumerate}
+La flecha inferior es un isomorfismo por hipótesis. Como todas las flechas verticales son isomorfismos, al recorrer los tres cuadrados de abajo hacia arriba se concluye que también lo es la flecha superior. Por tanto, el producto preserva las equivalencias estables entre $\Omega$-espectros.
 
-Aplicando el criterio derecho al reemplazo por $\Omega$-espectros en cada coordenada, obtenemos el \emph{producto derivado} de \cite[Ejemplo~3.4.2.8]{malkiewich}:
+Al reemplazar cada factor por un $\Omega$-espectro, el criterio derecho da el \emph{producto derivado} de \cite[Ejemplo~3.4.2.8]{malkiewich},
 \[
 \mathrm R\!\prod_{j\in J}\colon
-\prod_{j\in J}\Ho(\Sp^{\mathbb N})\longrightarrow\Ho(\Sp^{\mathbb N}),\qquad
+\Ho\left(\prod_{j\in J}\Sp^{\mathbb N}\right)\longrightarrow\Ho(\Sp^{\mathbb N}),\qquad
 (X^{(j)})_j\longmapsto\prod_{j\in J}RX^{(j)}.
 \]
-La transformación de comparación está inducida por $\prod_jh_{X^{(j)}}$. También suele omitirse $\mathrm R$ cuando se trabaja en la categoría homotópica.
+La comparación natural $\gamma\circ\prod_j\Rightarrow(\mathrm R\!\prod_j)\circ\gamma_J$ está inducida por $\prod_jh_{X^{(j)}}$. En la categoría homotópica suele omitirse $\mathrm R$.
+
+\begin{nota}
+Al final de la clase quedó pendiente identificar el dominio del producto derivado. Las proyecciones inducen el funtor canónico
+\[
+\Ho\left(\prod_{j\in J}\Sp^{\mathbb N}\right)
+\longrightarrow\prod_{j\in J}\Ho(\Sp^{\mathbb N}).
+\]
+Un zigzag en la categoría producto tiene la misma longitud y orientación de las flechas en cada coordenada. Si $J$ es infinito, los zigzags elegidos por separado pueden tener longitudes sin cota común. ¿Cómo reunirlos en un solo zigzag? La \myref{prop:c15-localizacion-productos} de la clase~15 resuelve esta cuestión para categorías de modelos y prueba que el funtor canónico es un isomorfismo.
+\end{nota}
 
 \begin{ejer}\label{ejer:c14-producto-categorico}
 Demostrar que $\prod_{j\in J}RX^{(j)}$, con las proyecciones y los isomorfismos $RX^{(j)}\cong X^{(j)}$ en la categoría homotópica, es el producto categórico de la familia $(X^{(j)})_{j\in J}$ en $\Ho(\Sp^{\mathbb N})$.
@@ -410,7 +462,7 @@ Sea $Z$ un espectro y pongamos $P=\prod_jRX^{(j)}$, que es un $\Omega$-espectro.
 \]
 La biyección intermedia se obtiene de la propiedad universal del producto de espectros: un mapa hacia $P$ es una familia de mapas hacia los factores. Una homotopía global hacia $P$ es, del mismo modo, una familia de homotopías globales hacia ellos, de modo que la biyección pasa a clases de homotopía.
 
-Estos isomorfismos son naturales en $Z$ y la aplicación de izquierda a derecha está inducida por las proyecciones $P\to RX^{(j)}$, seguidas por la inversa de $h_{X^{(j)}}$ en la localización. Por tanto, dada cualquier familia de morfismos $Z\to X^{(j)}$ en la categoría homotópica, existe un único morfismo $Z\to P$ con esas componentes. Esta es exactamente la propiedad universal del producto.
+La biyección es natural en $Z$ y está inducida por las proyecciones $P\to RX^{(j)}$ seguidas de las inversas de $h_{X^{(j)}}$ en la localización. Así, cada familia de morfismos $Z\to X^{(j)}$ en la categoría homotópica determina un único morfismo $Z\to P$ con esas componentes.
 \end{sol}
 
-Así, el producto nivel a nivel es siempre el producto en $\Sp^{\mathbb N}$, pero para obtener el producto en $\Ho(\Sp^{\mathbb N})$ reemplazamos primero los factores por $\Omega$-espectros.
+En $\Sp^{\mathbb N}$ el producto se calcula nivel a nivel. En $\Ho(\Sp^{\mathbb N})$ reemplazamos primero los factores por $\Omega$-espectros. La existencia de productos y coproductos en esta categoría no garantiza por sí sola la de otros límites y colímites, como los igualadores y coigualadores.
