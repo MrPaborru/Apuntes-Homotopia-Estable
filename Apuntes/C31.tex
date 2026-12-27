@@ -1,0 +1,733 @@
+% Clase 31, 30/11/2026. Estable1130.pdf, P01--P20 y Transcripciones/C31.txt.
+En la clase~30 dejamos el producto smash externo con dos índices independientes. Al sumarlos mediante una extensión de Kan izquierda recuperaremos el producto smash de espectros. Con este producto podemos hablar de anillos y módulos, formar productos relativos y estudiar orientaciones. El ejemplo que guía la última construcción es la elección continua de un generador de la homología local de una variedad.
+
+Para la convolución de Day, los espectros anillo y el cambio de escalares, véase \cite[§§~6.2.3, 6.2.5 y 6.5.2]{malkiewich}. El ejemplo~9.3.2.11 de la misma referencia describe el operad de Barratt--Eccles. Para la rectificación véase \cite[observación~0.14]{mandell_may_schwede_shipley2001} y para las orientaciones de espectros de Thom, \cite[§§~1.2, 2 y 3]{ando2014units}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{La convolución de Day}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{La unión disjunta de encajes}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% P01--P03
+Sean $X,Y\colon\mathcal S^\Sigma\to\Topstar$ dos espectros simétricos vistos como diagramas basados. La categoría $\mathcal S^\Sigma\wedge\mathcal S^\Sigma$ tiene por objetos los pares de enteros no negativos y sus espacios de morfismos son
+\[
+ \hom_{\mathcal S^\Sigma\wedge\mathcal S^\Sigma}((a,b),(n,m))
+ =\hom_{\mathcal S^\Sigma}(a,n)\wedge\hom_{\mathcal S^\Sigma}(b,m).
+\]
+La composición se hace en cada coordenada, como en el \myref{ejer:66}. Tenemos los dos funtores basados
+\[
+\begin{tikzcd}[column sep=21mm]
+ \mathcal S^\Sigma
+ &\mathcal S^\Sigma\wedge\mathcal S^\Sigma
+ \arrow[l,"\sqcup"']\arrow[r,"X\boxtimes Y"]
+ &\Topstar .
+\end{tikzcd}
+\]
+El producto externo envía $(n,m)$ a $X_n\wedge Y_m$. El funtor de la izquierda envía $(a,b)$ a $a+b$, pues identificamos la unión disjunta de $\underline a$ y $\underline b$ con $\underline{a+b}$ colocando primero las $a$ letras de la izquierda.
+
+Dados los encajes $\alpha\colon\underline a\hookrightarrow\underline n$ y $\beta\colon\underline b\hookrightarrow\underline m$, definimos
+\[
+ (\alpha\sqcup\beta)(i)=
+ \begin{cases}
+ \alpha(i),&1\leq i\leq a,\\
+ n+\beta(i-a),&a<i\leq a+b.
+ \end{cases}
+\]
+El desplazamiento del segundo bloque es $n$ porque las primeras $n$ posiciones del codominio se reservan para $\alpha$. Restando $n$ en el segundo bloque obtenemos una biyección
+\[
+ \underline{n+m}\setminus(\alpha\sqcup\beta)(\underline{a+b})
+ \cong(\underline n\setminus\alpha(\underline a))
+ \sqcup(\underline m\setminus\beta(\underline b)).
+\]
+Para un conjunto finito $T$, la esfera $S^T$ es la compactificación por un punto de $\mathbb R^T$. Usaremos estas esferas para describir la acción del funtor sobre los morfismos.
+
+Con la presentación de la clase~27 obtenemos el diagrama
+\[
+\begin{tikzcd}[row sep=13mm,column sep=15mm]
+ \hom_{\mathcal S^\Sigma}(a,n)\wedge\hom_{\mathcal S^\Sigma}(b,m)
+ \arrow[r,"\sqcup"]\arrow[d,equal]
+ &\hom_{\mathcal S^\Sigma}(a+b,n+m)\arrow[d,equal]\\
+ \displaystyle\bigvee_{\alpha,\beta}
+ S^{\underline n\setminus\alpha(\underline a)}
+ \wedge S^{\underline m\setminus\beta(\underline b)}
+ \arrow[r]\arrow[hook,from=3-1,to=2-1]
+ &\displaystyle\bigvee_{\gamma} S^{\underline{n+m}\setminus\gamma(\underline{a+b})}
+ \arrow[hook,from=3-2,to=2-2]\\
+ S^{\underline n\setminus\alpha(\underline a)}
+ \wedge S^{\underline m\setminus\beta(\underline b)}
+ \arrow[r,"\cong"']
+ & S^{\underline{n+m}\setminus(\alpha\sqcup\beta)(\underline{a+b})}.
+ \arrow[phantom,from=1-1,to=2-2,start anchor=center,end anchor=center,"\color{grisCIMAT}\mathrm{(i)}"{description,fill=none}]
+ \arrow[phantom,from=2-1,to=3-2,start anchor=center,end anchor=center,"\color{grisCIMAT}\mathrm{(ii)}"{description,fill=none}]
+\end{tikzcd}
+\]
+\begin{enumerate}[label=\textup{(\roman*)},font=\color{grisCIMAT},leftmargin=2.6em,itemsep=1pt]
+\item La fila central expresa la superior en las coordenadas de las cuñas. La igualdad de la izquierda usa que el smash distribuye sobre las cuñas.
+\item La última fila concatena las coordenadas $[z,w]$ y las coloca en el sumando de $\gamma=\alpha\sqcup\beta$. Esta condición determina la fila central por la propiedad universal de la cuña. Si falta alguno de los encajes, el dominio es un punto.
+\end{enumerate}
+
+La unión disjunta conserva identidades. Para comprobar la composición, observemos que
+\[
+ (\alpha'\sqcup\beta')(\alpha\sqcup\beta)
+ =(\alpha'\alpha)\sqcup(\beta'\beta).
+\]
+El transporte de las coordenadas del complemento por $\alpha'\sqcup\beta'$ se hace por $\alpha'$ en el primer bloque y por $\beta'$ en el segundo. Por tanto, transportar y añadir las nuevas coordenadas da el mismo resultado antes o después de reunir los bloques.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{La extensión de Kan izquierda}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% P03--P04
+\begin{defi}
+La \emph{convolución de Day} de los diagramas $X$ y $Y$ es la extensión de Kan izquierda del producto externo a lo largo de la unión disjunta,
+\[
+ X\wedge Y=\operatorname{Lan}_{\sqcup}(X\boxtimes Y).
+\]
+\end{defi}
+Por la adjunción de la clase~28, dar un morfismo $X\wedge Y\to Z$ equivale a dar una transformación natural basada $X\boxtimes Y\to Z\circ\sqcup$. Sus componentes son precisamente aplicaciones
+\[
+ X_p\wedge Y_q\longrightarrow Z_{p+q}.
+\]
+La naturalidad respecto de las permutaciones da la equivariancia por bloques. Respecto de los morfismos que añaden una coordenada, en la segunda variable se agrega al final y en la primera se inserta antes del bloque de tamaño $q$. Así reaparecen las dos compatibilidades de los bimorfismos.
+
+Para precisar la analogía con la convolución de funciones, escribamos la extensión de Kan en el nivel $k$ como un \emph{coend}
+\[
+ (X\wedge Y)_k\cong
+ \int^{(p,q)}\hom_{\mathcal S^\Sigma}(p+q,k)\wedge X_p\wedge Y_q.
+\]
+Este símbolo representa el cociente de la cuña sobre todos los pares por las relaciones de naturalidad. Una coordenada de suspensión en el complemento de un encaje puede incorporarse a $X$ o a $Y$. Así se llega a los sumandos con $p+q=k$ y se identifican las dos maneras de llegar a ellos.
+
+\begin{nota}
+El isomorfismo con la construcción explícita de la clase~30 se enunció sin demostración. La comparación por el coecualizador se desarrolla en \cite[definición~6.2.3.3 y proposición~6.2.3.4]{malkiewich}. La ventaja de esta descripción es que se puede usar directamente la propiedad universal de la extensión.
+\end{nota}
+
+Para espectros ortogonales sustituimos la unión disjunta por la suma directa,
+\[
+\begin{tikzcd}[column sep=huge]
+ \mathcal S^O\wedge\mathcal S^O\arrow[r,"\oplus"]&\mathcal S^O .
+\end{tikzcd}
+\qquad (a,b)\longmapsto a+b.
+\]
+En los espacios de Thom, $[(f,v),(g,w)]$ se envía a $(f\oplus g,v\oplus w)$, pues el complemento ortogonal de la suma directa es la suma de los complementos. El punto base se envía al punto base. La extensión de Kan a lo largo de $\oplus$ da el producto smash ortogonal.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Espectros anillo y módulos}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Multiplicación, unidad y acción}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% P04--P06
+Trabajaremos en $(\Sp^O,\wedge,\Sph)$. Las mismas definiciones sirven en espectros simétricos.
+\begin{defi}
+Un \emph{espectro anillo} es un objeto monoide $R$, con multiplicación $m\colon R\wedge R\to R$ y unidad $u\colon\Sph\to R$. Es \emph{conmutativo} si $m\circ B_{R,R}=m$, donde $B$ es la trenza.
+\end{defi}
+
+La asociatividad se escribe habitualmente como el cuadrado de la izquierda. Al restituir los paréntesis aparece el asociador $\alpha$ en el diagrama de la derecha.
+\[
+\begin{tikzcd}[column sep=12mm,row sep=13mm]
+ R\wedge R\wedge R\arrow[r,"m\wedge1"]\arrow[d,"1\wedge m"']&
+ R\wedge R\arrow[d,"m"]\\
+ R\wedge R\arrow[r,"m"']&R
+\end{tikzcd}
+\qquad
+\begin{tikzcd}[column sep=13mm,row sep=8mm]
+ (R\wedge R)\wedge R\arrow[r,"m\wedge1"]\arrow[d,"\alpha"',"\cong"]&
+ R\wedge R\arrow[dd,"m"]\\
+ R\wedge(R\wedge R)\arrow[d,"1\wedge m"']&\\
+ R\wedge R\arrow[r,"m"']&R .
+\end{tikzcd}
+\]
+Las leyes de unidad son $m(u\wedge1)=\lambda_R$ y $m(1\wedge u)=\rho_R$. En adelante omitiremos los isomorfismos de coherencia cuando los paréntesis se recuperen sin ambigüedad.
+
+\begin{defi}
+Un \emph{$R$-módulo izquierdo} es un espectro $M$ con una acción $a\colon R\wedge M\to M$ que satisface los dos diagramas
+\[
+\begin{tikzcd}[column sep=13mm,row sep=12mm]
+ R\wedge R\wedge M\arrow[r,"m\wedge1"]\arrow[d,"1\wedge a"']
+ &R\wedge M\arrow[d,"a"]\\
+ R\wedge M\arrow[r,"a"']&M
+\end{tikzcd}
+\qquad
+\begin{tikzcd}[column sep=14mm,row sep=12mm]
+ \Sph\wedge M\arrow[r,"u\wedge1"]&R\wedge M\arrow[d,"a"]\\
+ M\arrow[u,"\lambda_M^{-1}"]\arrow[r,"\id_M"']&M .
+\end{tikzcd}
+\]
+\end{defi}
+En el primer cuadrado, actuar dos veces equivale a multiplicar primero los escalares. El segundo expresa que la unidad actúa por la identidad. Por la propiedad universal del smash, la multiplicación y la acción se pueden leer como familias de aplicaciones
+\[
+ R_p\wedge R_q\longrightarrow R_{p+q},
+ \qquad R_p\wedge M_q\longrightarrow M_{p+q}.
+\]
+Los índices se suman como en un producto graduado. En ambos casos se imponen las condiciones de bimorfismo de la clase~30.
+
+Un morfismo de espectros anillo $f\colon R\to R'$ respeta la multiplicación y la unidad,
+\[
+\begin{tikzcd}[column sep=17mm,row sep=11mm]
+ R\wedge R\arrow[r,"f\wedge f"]\arrow[d,"m"']&R'\wedge R'\arrow[d,"m'"]\\
+ R\arrow[r,"f"']&R'
+\end{tikzcd}
+\qquad
+\begin{tikzcd}[column sep=large,row sep=11mm]
+ \Sph\arrow[r,"u"]\arrow[dr,"u'"']&R\arrow[d,"f"]\\
+ &R'.
+\end{tikzcd}
+\]
+Un morfismo de $R$-módulos $h\colon M\to N$ es un morfismo de espectros compatible con las acciones, es decir, que hace conmutar
+\[
+\begin{tikzcd}[column sep=huge,row sep=10mm]
+ R\wedge M\arrow[r,"1\wedge h"]\arrow[d,"a"']&R\wedge N\arrow[d,"a'"]\\
+ M\arrow[r,"h"']&N .
+\end{tikzcd}
+\]
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Equivalencias y cambio de escalares}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% P07--P08
+Una equivalencia de espectros anillo o de $R$-módulos es un morfismo en la categoría respectiva que es una equivalencia estable al olvidar la multiplicación o la acción. Conservamos las acciones de los grupos ortogonales o simétricos. En particular, en el caso simétrico se aplica el criterio de los grupos de homotopía verdaderos.
+
+\begin{teo}
+Los espectros anillo asociativos y los módulos sobre un espectro anillo fijo admiten estructuras de modelos en las que las equivalencias débiles y las fibraciones se detectan en los espectros subyacentes.
+\end{teo}
+Las cofibraciones se caracterizan por el levantamiento a la izquierda frente a las fibraciones acíclicas. Para anillos conmutativos se usa la estructura estable positiva \cite[teorema~6.2.5.11]{malkiewich}. El desarrollo del álgebra con estas equivalencias se conoce también como \emph{brave new algebra}. Al derivar una construcción hay que efectuar los reemplazos en la categoría adecuada. Por ejemplo, al reemplazar el espectro subyacente por uno cofibrante aún hay que dotarlo de una multiplicación compatible con la de partida.
+
+El módulo libre y el olvido forman la adjunción
+\[
+\begin{tikzcd}[column sep=33mm]
+ \Sp^O\arrow[r,shift left=1ex,"R\wedge(-)"]\arrow[r,phantom,"\dashv"{description,inner sep=0pt}]
+ & R\text{-}\mathbf{Mod}\arrow[l,shift left=1ex,"\text{\scriptsize olvido}"] .
+\end{tikzcd}
+\]
+La acción sobre $R\wedge X$ es $m\wedge1$. Dado $h\colon X\to M$, su extensión al módulo libre es $a\circ(1\wedge h)$. La restricción a lo largo de $u\wedge1$ recupera el mapa original.
+
+Un morfismo de anillos $f\colon R\to R'$ da otra adjunción. A la derecha se muestra cómo actúa $R$ sobre un $R'$-módulo $M$ al restringir escalares.
+\[
+\begin{tikzcd}[column sep=26mm]
+ R\text{-}\mathbf{Mod}\arrow[r,shift left=1ex,"R'\otimes_R(-)"]\arrow[r,phantom,"\dashv"{description,inner sep=0pt}]
+ & R'\text{-}\mathbf{Mod}\arrow[l,shift left=1ex,"{\operatorname{Res}_f}"]
+\end{tikzcd}
+\qquad
+\begin{tikzcd}[column sep=large,row sep=10mm]
+ R\wedge M\arrow[r]\arrow[d,"f\wedge1"']&M\\
+ R'\wedge M\arrow[ur,"a'"']&
+\end{tikzcd}
+\]
+Para extender escalares en $N$ formamos el coecualizador
+\[
+\begin{tikzcd}[column sep=17mm]
+ R'\wedge R\wedge N\arrow[r,shift left,"d_0"]\arrow[r,shift right,"d_1"']
+ &R'\wedge N\arrow[r,two heads,"q"]&R'\otimes_R N .
+\end{tikzcd}
+\]
+También se escribe $R'\wedge_R N$, o $R'\wedge_f N$ para indicar el morfismo empleado. Las flechas identifican las dos maneras de hacer actuar el escalar,
+\[
+\begin{tikzcd}[column sep=20mm,row sep=12mm]
+ R'\wedge R\wedge N\arrow[d,"1\wedge f\wedge1"']\arrow[r,"d_0"]
+ &R'\wedge N\\
+ R'\wedge R'\wedge N\arrow[ur,"m'\wedge1"']&
+\end{tikzcd}
+\qquad
+\begin{tikzcd}[column sep=large]
+ R'\wedge R\wedge N\arrow[r,"1\wedge a_N","d_1"']&R'\wedge N .
+\end{tikzcd}
+\]
+
+\begin{ejer}
+Probar que $R'\otimes_R N$ es un $R'$-módulo sin exigir conmutatividad de $R$ ni de $R'$.
+\end{ejer}
+\begin{sol}
+En los dos términos del par paralelo, $R'$ actúa multiplicando en el primer factor. La flecha $d_0$ respeta esta acción por asociatividad de $m'$, y $d_1$ porque opera en los otros dos factores. Como $R'\wedge(-)$ es adjunto izquierdo, preserva el coecualizador. Así, el cuadrado determina la acción
+\[
+\begin{tikzcd}[column sep=20mm,row sep=11mm]
+ R'\wedge R'\wedge N\arrow[r,"1\wedge q"]\arrow[d,"m'\wedge1"']
+ &R'\wedge(R'\otimes_R N)\arrow[d,dashed]\\
+ R'\wedge N\arrow[r,"q"']&R'\otimes_R N .
+\end{tikzcd}
+\]
+Para comprobar la asociatividad precomponemos las dos aplicaciones con $1\wedge1\wedge q$ y para la unidad con $q$. Son epimorfismos por ser coecualizadores y las igualdades se reducen a las de la multiplicación de $R'$.
+\end{sol}
+
+Un morfismo $R'\wedge N\to M$ de $R'$-módulos corresponde por libertad a un morfismo de espectros $N\to M$. Igualar $d_0$ y $d_1$ equivale exactamente a que este último sea $R$-lineal para la acción restringida. Esto prueba la adjunción de extensión y restricción de escalares.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{El Hom interno y el producto relativo}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% P08--P09
+Para dos $R$-módulos izquierdos $(M,a)$ y $(N,a')$ queremos imponer la linealidad a las aplicaciones de $M$ en $N$. En la categoría de espectros formamos el ecualizador
+\[
+\begin{tikzcd}[column sep=18mm]
+ \ihom_R(M,N)\arrow[r,hook]&F(M,N)
+ \arrow[r,shift left,"a^*"]\arrow[r,shift right,"\delta"']
+ &F(R\wedge M,N).
+\end{tikzcd}
+\]
+La primera flecha del par precompone con la acción sobre $M$. La segunda es la adjunta de la composición
+\[
+\begin{tikzcd}[column sep=large]
+ R\wedge M\wedge F(M,N)\arrow[r,"1\wedge\ev"]&
+ R\wedge N\arrow[r,"a'"]&N .
+\end{tikzcd}
+\]
+Así se comparan aplicar el escalar antes de evaluar y aplicarlo al resultado de la evaluación. Para un anillo asociativo obtenemos de esta manera un espectro. La existencia de una acción de $R$ sobre él requiere un argumento adicional.
+
+Si $M$ es un módulo derecho con acción $a^d$ y $N$ es izquierdo, el producto relativo se define mediante el coecualizador
+\[
+\begin{tikzcd}[column sep=19mm]
+ M\wedge R\wedge N\arrow[r,shift left,"a^d\wedge1"]
+ \arrow[r,shift right,"1\wedge a'"']
+ &M\wedge N\arrow[r,two heads,"q"]&M\otimes_R N .
+\end{tikzcd}
+\]
+\begin{nota}
+En clase se escribió el producto de dos módulos izquierdos pasando $R$ al otro lado de $M$ mediante la trenza. Para un anillo asociativo arbitrario la acción de la izquierda da así una acción derecha del anillo opuesto. En la extensión de escalares el primer factor $R'$ ya tenía una acción derecha de $R$ por medio de $f$. En lo que sigue suponemos que $R$ es conmutativo.
+\end{nota}
+
+En este caso $a^d=a\circ B_{M,R}$ y las dos flechas del coecualizador son los recorridos
+\[
+\begin{tikzcd}[column sep=22mm,row sep=12mm]
+ M\wedge R\wedge N\arrow[r,"1\wedge a'"]\arrow[d,"{B_{M,R}\wedge1}"']
+ &M\wedge N\arrow[dr,"q"]&\\
+ R\wedge M\wedge N\arrow[r,"a\wedge1"']&M\wedge N\arrow[r,"q"']&M\otimes_R N .
+\end{tikzcd}
+\]
+
+La igualdad de las composiciones con $q$ es precisamente la relación de equilibrio.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{La acción sobre el producto relativo}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% P09--P11
+Buscamos una acción $R\wedge(M\otimes_R N)\to M\otimes_R N$. El funtor $R\wedge(-)$ preserva coecualizadores por ser adjunto izquierdo. Por tanto, basta construir el siguiente morfismo entre los diagramas que los definen,
+\[
+\begin{tikzcd}[column sep=16mm,row sep=17mm]
+ R\wedge M\wedge R\wedge N
+ \arrow[r,shift left,"1\wedge a^d\wedge1"]\arrow[r,shift right,"1\wedge1\wedge a'"']
+ \arrow[d,"a\wedge1\wedge1"']
+ &R\wedge M\wedge N\arrow[r,"1\wedge q"]\arrow[d,"a\wedge1"]
+ &R\wedge(M\otimes_R N)\arrow[d,dashed,"\bar a",rojoCIMATdiagramas]\\
+ M\wedge R\wedge N\arrow[r,shift left,"a^d\wedge1"]\arrow[r,shift right,"1\wedge a'"']
+ &M\wedge N\arrow[r,"q"']&M\otimes_R N .
+\end{tikzcd}
+\]
+La flecha discontinua queda determinada por el cuadrado derecho en cuanto se verifique la compatibilidad con cada una de las flechas paralelas.
+
+Para la acción sobre $N$ obtenemos
+\[
+\begin{tikzcd}[column sep=26mm,row sep=12mm]
+ R\wedge M\wedge R\wedge N\arrow[r,"1\wedge1\wedge a'"]\arrow[d,"a\wedge1\wedge1"']
+ &R\wedge M\wedge N\arrow[d,"a\wedge1"]\\
+ M\wedge R\wedge N\arrow[r,"1\wedge a'"']&M\wedge N .
+\end{tikzcd}
+\]
+Ambas composiciones son $a\wedge a'$ por funtorialidad del smash, pues se actúa sobre parejas disjuntas de factores. El codominio inferior derecho es $M\wedge N$, escrito por error como $M\wedge R$ en la pizarra.
+
+Para la acción sobre $M$ descomponemos $a^d$ y conservamos los dos cuadrados. La vertical intermedia debe intercambiar los dos escalares antes de usar la acción.
+\[
+\begin{tikzcd}[column sep=14mm,row sep=23mm]
+ R\wedge M\wedge R\wedge N
+ \arrow[r,"{1\wedge B_{M,R}\wedge1}"]\arrow[d,"a\wedge1\wedge1"']
+ &R\wedge R\wedge M\wedge N
+ \arrow[r,"1\wedge a\wedge1"]
+ \arrow[d,"{(1\wedge a\wedge1)\circ(B_{R,R}\wedge1\wedge1)}" description,rojoCIMATdiagramas]
+ &R\wedge M\wedge N\arrow[d,"a\wedge1"]\\
+ M\wedge R\wedge N\arrow[r,"{B_{M,R}\wedge1}"']
+ &R\wedge M\wedge N\arrow[r,"a\wedge1"']&M\wedge N .
+ \arrow[phantom,from=1-1,to=2-2,start anchor=center,end anchor=center,"\color{grisCIMAT}\mathrm{(i)}"{description,fill=none,yshift=5mm}]
+ \arrow[phantom,from=1-2,to=2-3,start anchor=center,end anchor=center,"\color{grisCIMAT}\mathrm{(ii)}"{description,fill=none,yshift=5mm}]
+\end{tikzcd}
+\]
+\begin{enumerate}[label=\textup{(\roman*)},font=\color{grisCIMAT},leftmargin=2.6em,itemsep=2pt]
+\item Por naturalidad de la trenza, intercambiar $R$ con el resultado de la acción equivale a pasarlo primero por los dos factores sobre los que se actúa. El hexágono descompone este último intercambio en las dos trenzas indicadas.
+\item Suprimamos el factor $N$, en el que siempre se aplica la identidad. Hay que ver que $a(1\wedge a)$ se conserva al intercambiar los dos factores $R$. Lo verificamos en el diagrama siguiente.
+\end{enumerate}
+
+\[
+\begin{tikzcd}[column sep=21mm,row sep=13mm]
+ &R\wedge R\wedge M
+ \arrow[dl,"m\wedge1"']\arrow[d,"{B_{R,R}\wedge1}",rojoCIMATdiagramas]
+ \arrow[dr,"1\wedge a"]&\\
+ R\wedge M\arrow[ddr,"a"',bend right=12]
+ &R\wedge R\wedge M\arrow[l,"m\wedge1"']\arrow[d,"1\wedge a"]
+ &R\wedge M\arrow[ddl,"a",bend left=12]\\
+ &R\wedge M\arrow[d,"a"]&\\
+ &M .&
+ \arrow[phantom,from=1-2,to=2-1,"\color{grisCIMAT}\mathrm{(i)}"{description,fill=none,xshift=8mm,yshift=-3mm}]
+ \arrow[phantom,from=2-1,to=4-2,"\color{grisCIMAT}\mathrm{(ii)}"{description,fill=none,xshift=6mm,yshift=2mm}]
+ \arrow[phantom,from=2-3,to=4-2,"\color{grisCIMAT}\mathrm{(iii)}"{description,fill=none,xshift=-6mm,yshift=2mm}]
+\end{tikzcd}
+\]
+\begin{enumerate}[label=\textup{(\roman*)},font=\color{grisCIMAT},leftmargin=2.6em,itemsep=1pt]
+\item El triángulo superior izquierdo conmuta por $mB_{R,R}=m$.
+\item La región inferior izquierda expresa la asociatividad de la acción, $a(m\wedge1)=a(1\wedge a)$.
+\item El recorrido de la derecha coincide con el exterior izquierdo por la misma asociatividad. Las regiones (i) y (ii) identifican este último con el recorrido central.
+\end{enumerate}
+La cuenta con letras que sugiere la flecha central se puede recordar así,
+\[
+ {\color{rojoCIMAT}(r,x,s,y)\ \longmapsto\ (r,s,x,y)\
+ \longmapsto\ (s,rx,y)\ \longmapsto\ (s(rx),y).}
+\]
+Los diagramas justifican la igualdad formal $s(rx)=r(sx)$ sin recurrir a elementos de un espectro.
+
+Obtenemos así $\bar a(1\wedge q)=q(a\wedge1)$. Para la unidad basta precomponer con $q$ y para la asociatividad con $1\wedge1\wedge q$. En ambos casos la igualdad se reduce a la ley correspondiente para $a$, pues el smash conserva los coecualizadores.
+
+\begin{teo}
+Si $R$ es conmutativo, $(R\text{-}\mathbf{Mod},\otimes_R,R)$ es una categoría monoidal simétrica cerrada, con Hom interno $\ihom_R$. Además, con la estructura estable de módulos es una categoría de modelos monoidal simétrica.
+\end{teo}
+La acción sobre $\ihom_R(M,N)$ se obtiene de la acción en $N$, que por conmutatividad preserva la linealidad. La adjunción identifica los morfismos $L\otimes_R M\to N$ con los morfismos $L\to\ihom_R(M,N)$ de $R$-módulos. La compatibilidad completa con la estructura de modelos se enunció en clase.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Multiplicaciones y coherencia}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{El operad de Barratt--Eccles}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% P11--P12
+Una multiplicación en la categoría homotópica permite comparar clases de morfismos. Para modelar una teoría de cohomología multiplicativa mediante un espectro anillo queremos además una multiplicación en el propio espectro. Una estructura multiplicativa dada en cohomología no proporciona automáticamente todos esos datos.
+
+Con tres factores podemos pedir una homotopía entre las dos maneras de multiplicar. Con cuatro factores aparecen cinco parentizaciones y las homotopías elegidas forman un pentágono que hay que rellenar. Al aumentar el número de factores se necesitan compatibilidades entre esos rellenos y las permutaciones. Un operad organiza simultáneamente las operaciones de todas las aridades y su composición.
+
+Para $n\geq1$, consideremos la categoría con objetos los elementos de $\Sigma_n$ y exactamente un morfismo $(a,b)$ de $a$ a $b$. La composición viene dada por $(b,c)\circ(a,b)=(a,c)$. Por ejemplo,
+\[
+\begin{tikzcd}[column sep=huge]
+ a\arrow[r,shift left,"{(a,b)}"]
+ \arrow[from=1-1,to=1-1,start anchor=195,end anchor=165,out=225,in=135,distance=10mm,"{(a,a)}"]
+ &b\arrow[l,shift left,"{(b,a)}"]
+ \arrow[from=1-2,to=1-2,start anchor=15,end anchor=-15,out=45,in=-45,distance=10mm,"{(b,b)}"]
+\end{tikzcd}\,.
+\]
+El nervio $E_\bullet\Sigma_n$ tiene por $k$-símplices las sucesiones $(\sigma_0,\ldots,\sigma_k)$. Las caras omiten una entrada y las degeneraciones la repiten. El operad de Barratt--Eccles tiene espacios
+\[
+ \mathcal E(n)=|E_\bullet\Sigma_n|=E\Sigma_n .
+\]
+Cada objeto de la categoría es terminal, de modo que $\mathcal E(n)$ es contráctil. La multiplicación simultánea por la derecha en todas las entradas da una acción libre de $\Sigma_n$. Estas dos propiedades hacen de $\mathcal E$ un operad $E_\infty$.
+
+Para $n=n_1+\cdots+n_r$ hay que definir la composición
+\[
+ \mathcal E(r)\times\mathcal E(n_1)\times\cdots\times\mathcal E(n_r)
+ \longrightarrow\mathcal E(n).
+\]
+En grado $k$ aplicamos en cada una de las $k+1$ posiciones la misma operación
+\[
+ \Sigma_r\times\Sigma_{n_1}\times\cdots\times\Sigma_{n_r}
+ \longrightarrow\Sigma_n,\qquad(g,f_1,\ldots,f_r)\longmapsto g(f_1,\ldots,f_r).
+\]
+Primero $f_i$ permuta las letras del bloque $i$ y luego $g$ mueve el bloque completo a la posición $g(i)$. Escribamos $s_i=n_1+\cdots+n_i$ y $C_i=(s_{i-1}+1,\ldots,s_i)$, con $s_0=0$. En el bloque $f_i\cdot C_i$ la letra $s_{i-1}+j$ ocupa la posición $f_i(j)$ dentro del bloque.
+\[
+\renewcommand{\arraystretch}{1.55}
+\begin{tikzcd}[column sep=16mm,ampersand replacement=\&]
+ {\begin{pmatrix}1,\ldots,n_1\\ n_1+1,\ldots,s_2\\ \vdots\\ s_{r-1}+1,\ldots,n\end{pmatrix}}
+ \arrow[r,mapsto,"{(f_1,\ldots,f_r)}"]
+ \&{\begin{pmatrix}f_1\cdot C_1\\ f_2\cdot C_2\\ \vdots\\ f_r\cdot C_r\end{pmatrix}}\arrow[r,mapsto,"g"]
+ \&{\begin{pmatrix}
+ f_{g^{-1}(1)}\cdot C_{g^{-1}(1)}\\
+ f_{g^{-1}(2)}\cdot C_{g^{-1}(2)}\\
+ \vdots\\
+ f_{g^{-1}(r)}\cdot C_{g^{-1}(r)}
+ \end{pmatrix}} .
+\end{tikzcd}
+\]
+Por ejemplo, con tres bloques de tamaños $2,3,1$, intercambiando las letras del primero, invirtiendo el segundo y llevando los bloques al orden $3,1,2$, se obtiene
+\[
+\begin{tikzcd}[column sep=16mm]
+ {(\,1\,2\mid3\,4\,5\mid6\,)}
+ \arrow[r,mapsto,"{(f_1,f_2,f_3)}"]
+ &{(\,2\,1\mid5\,4\,3\mid6\,)}
+ \arrow[r,mapsto,"g"]&{(\,6\mid2\,1\mid5\,4\,3\,)} .
+\end{tikzcd}
+\]
+En general, la letra $n_1+\cdots+n_{i-1}+j$ ocupa finalmente la posición
+\[
+ \sum_{g(h)<g(i)} n_h+f_i(j).
+\]
+El tamaño de los bloques anteriores se suma en el orden nuevo. Esta regla es compatible con las caras y degeneraciones porque se aplica entrada a entrada. Al subdividir los bloques, componer primero en los subbloques o en los bloques da la misma ordenación final.
+
+La unidad es el único punto de $\mathcal E(1)$ y la acción derecha es la descrita sobre el nervio,
+\[
+\begin{tikzcd}[column sep=large]
+ *\arrow[r]&\mathcal E(1)=|E_\bullet\Sigma_1|\cong *
+\end{tikzcd}
+\qquad
+\begin{tikzcd}[column sep=large]
+ E\Sigma_n\times\Sigma_n\arrow[r]&E\Sigma_n .
+\end{tikzcd}
+\]
+La operación identidad de aridad uno y la unidad de un anillo desempeñan papeles distintos. Componer con el punto de $\mathcal E(1)$ deja intacta cualquier operación. Para incorporar una unidad multiplicativa se incluye también la aridad cero con $\mathcal E(0)=*$. El producto de cero factores es la esfera. Por tanto, la operación de aridad cero en un espectro $E$ da un mapa $\Sph\to E$. Al insertar esta operación en cualquiera de las dos entradas de una operación binaria se obtiene el único punto de $\mathcal E(1)$. Así se recuperan las dos leyes de unidad.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Álgebras y rectificación}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% P13--P14
+En una categoría simétrica monoidal de espectros con tensores sobre espacios punteados, una acción de $\mathcal E$ sobre $E$ consta de operaciones
+\[
+ \mathcal E(n)_+\wedge_{\Sigma_n} E^{\wedge n}\longrightarrow E
+\]
+compatibles con la unidad y las composiciones. Aplicar operaciones de aridades $n_1,\ldots,n_r$ y luego una operación de aridad $r$ debe dar lo mismo que aplicar la operación compuesta a los $n_1+\cdots+n_r$ factores. Para $e\in\mathcal E(2)$ obtenemos una multiplicación $m_e$,
+\[
+\begin{tikzcd}[column sep=22mm,row sep=12mm]
+ \mathcal E(2)_+\wedge_{\Sigma_2}E^{\wedge2}\arrow[r]&E\\
+ E^{\wedge2}=E\wedge E\arrow[u,"{[e,-]}"]\arrow[ur,"m_e"']&
+\end{tikzcd}
+\]
+Un camino de $e$ a su trasladado por la transposición da una homotopía entre $m_e$ y $m_e B_{E,E}$. En aridad tres, las dos composiciones binarias determinan puntos de $\mathcal E(3)$ y un camino entre ellos da la homotopía de asociatividad.
+
+En los espectros ortogonales, las comparaciones entre parentizaciones son ya isomorfismos naturales. El pentágono del asociador tiene la forma
+\[
+\begin{tikzcd}[column sep=6mm,row sep=16mm]
+ & (E\wedge E)\wedge(E\wedge E)\arrow[dr,"\alpha"]&\\
+ ((E\wedge E)\wedge E)\wedge E\arrow[ur,"\alpha"]\arrow[d,"\alpha\wedge1"']
+ &&E\wedge(E\wedge(E\wedge E))\\
+ (E\wedge(E\wedge E))\wedge E\arrow[rr,"\alpha"']
+ &&E\wedge((E\wedge E)\wedge E)\arrow[u,"1\wedge\alpha"'] .
+\end{tikzcd}
+\]
+La coherencia monoidal identifica los dos recorridos. La existencia de una multiplicación en $E$ y sus axiomas son datos adicionales.
+
+\begin{nota}
+En clase se motivaron las álgebras $E_\infty$ con los espectros secuenciales. La fórmula con el cociente por $\Sigma_n$ requiere potencias con acciones compatibles. El producto de espectros secuenciales construido explícitamente en clase no da por sí solo esa estructura. Para interpretar la fórmula literalmente se trabaja en un modelo monoidal adecuado.
+
+En la comparación final hay que precisar que los espectros anillo del segundo miembro son \emph{conmutativos}. En el modelo ortogonal se tiene una equivalencia
+\[
+ \Ho(E_\infty\text{-}\mathbf{Alg}(\Sp^O))
+ \simeq \Ho(\mathbf{CAlg}(\Sp^O)).
+\]
+También vale en el modelo simétrico \cite[observación~0.14]{mandell_may_schwede_shipley2001}. Es un resultado de rectificación, que requiere más que el pentágono. Permite trabajar con un modelo estrictamente conmutativo aun cuando la construcción original se describa más fácilmente mediante operaciones coherentes.
+\end{nota}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Orientaciones y espectros de Thom}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{El haz de orientación de una variedad}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% P14--P16
+Sea primero $R$ un anillo ordinario y sea $\operatorname{GL}_1(R)=R^\times$ su grupo de unidades. Sobre un CW complejo $X$ tenemos las correspondencias
+\[
+ [X,B\operatorname{GL}_1(R)]\cong
+ \operatorname{Prin}_{\operatorname{GL}_1(R)}(X)
+ \cong\operatorname{Bun}_{\operatorname{GL}_1(R)}^R(X).
+\]
+A la izquierda usamos clases de homotopía libre. A la derecha aparecen clases de isomorfismo de haces principales y de haces asociados con fibra $R$. Para un anillo discreto usamos el grupo discreto de unidades. Tomando $R$ como módulo derecho sobre sí mismo, sus automorfismos son las multiplicaciones por la izquierda por unidades. El haz principal se recupera tomando los marcos de las fibras, es decir, los isomorfismos del módulo modelo con cada fibra.
+
+Sea $M$ una variedad cerrada, conexa, de dimensión $n$. Los grupos de homología local forman un haz de $\mathbb Z$-módulos libres de rango uno,
+\[
+ \coprod_{x\in M} H_n(M,M\setminus\{x\};\mathbb Z)\longrightarrow M .
+\]
+Por escisión cada fibra es isomorfa a $\mathbb Z$. Una carta orientada proporciona simultáneamente un generador en cada punto de la carta. Estas elecciones locales trivializan el haz y los cambios de trivialización toman valores en $\mathbb Z^\times=\{1,-1\}$.
+
+La doble cubierta de orientación $\widehat M=\operatorname{Or}(M)$ tiene por fibra los dos generadores del grupo local. Su monodromía envía un lazo a $1$ si conserva la orientación local y a $-1$ si la invierte. Por ejemplo, la cubierta de orientación de $\mathbb{RP}^2$ es $S^2$. Identificando $\mathbb Z/2$ con $\{1,-1\}$, el haz de homología local es el haz asociado
+\[
+ \widehat M\times_{\mathbb Z/2}\mathbb Z\longrightarrow M,
+ \qquad [o,k]\longmapsto x\quad(o\in\widehat M_x).
+\]
+En la fibra sobre $x$ la identificación envía $[o,k]$ a $ko$. Cambiar a la vez los signos de $o$ y de $k$ no cambia el elemento representado.
+
+Una trivialización equivale a elegir en cada fibra un generador que varíe continuamente. Si $s$ es esa sección, el isomorfismo de haces está dado por
+\[
+\begin{tikzcd}[column sep=large,row sep=10mm]
+ M\times\mathbb Z\arrow[rr,"{\cong}"]\arrow[dr,"\operatorname{pr}_1"']
+ &&\widehat M\times_{\mathbb Z/2}\mathbb Z\arrow[dl]\\
+ &M&
+\end{tikzcd}
+\qquad (x,k)\longmapsto k\,s(x).
+\]
+La imagen de la sección constante $1$ recupera $s$. En particular, el haz de homología local es trivial si y solo si $M$ es orientable.
+
+\begin{nota}
+En clase se habló primero de secciones no nulas y después se precisó la condición de generador. Si $s(x)=7o$, el morfismo anterior tiene imagen $7\mathbb Z$ en la fibra y no es un isomorfismo. Una sección que nunca se anula sí determina una orientación al normalizarla. En una trivialización local se sustituye $k\ne0$ por su signo. Esta operación conmuta con el cambio de signo entre cartas.
+\end{nota}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Las unidades como condición sobre las secciones}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% P16
+Una sección del haz asociado corresponde a una función equivariante $\varphi\colon\widehat M\to\mathbb Z$. En efecto, escribimos $s(x)=[o,\varphi(o)]$ y la independencia de la elección de $o$ equivale a $\varphi(-o)=-\varphi(o)$. Las orientaciones se obtienen mediante el pullback
+\[
+\begin{tikzcd}[column sep=22mm,row sep=13mm]
+ \Gamma(\widehat M\times_{\mathbb Z/2}\mathbb Z)\arrow[r,"\cong"]
+ &\Map_{\mathbb Z/2}(\widehat M,\mathbb Z)\\
+ \{\text{orientaciones de }M\}\arrow[u,hook]\arrow[r,"\cong"']
+ &\Map_{\mathbb Z/2}(\widehat M,\{1,-1\})\arrow[u,hook].
+\end{tikzcd}
+\]
+Así, la orientación se reconoce en el codominio del mapa equivariante. Sus valores deben pertenecer a las unidades de $\mathbb Z$.
+
+Para pasar a espectros consideremos $H\mathbb Z$ con la acción por el signo. El análogo del haz asociado se construye ahora mediante el smash relativo
+\[
+ \Sigma^\infty_+\widehat M
+ \wedge^{\mathrm L}_{\Sigma^\infty_+(\mathbb Z/2)} H\mathbb Z .
+\]
+Aquí $\Sigma^\infty_+T=\Sigma^\infty(T_+)$. Para calcular el espacio derivado de mapas de $H\mathbb Z$-módulos desde este espectro a $H\mathbb Z$ aplicamos las adjunciones de cambio de escalares y de suspensión infinita. Obtenemos el espacio de aplicaciones equivariantes
+\[
+ \Map^{\mathrm h}_{\mathbb Z/2}(\widehat M,\Omega^\infty H\mathbb Z)
+ \simeq\Map_{\mathbb Z/2}(\widehat M,\mathbb Z).
+\]
+Para la última equivalencia usamos el modelo discreto $K(\mathbb Z,0)$ y la cubierta libre, que tiene tipo de CW complejo libre. El subespacio de orientaciones se obtiene restringiendo a los mapas con valores en $\{1,-1\}$. Así se impone la condición de invertibilidad fibra a fibra.
+
+\begin{nota}
+En la expresión de clase se corrigió oralmente $M$ por $\widehat M$. La acción de $\mathbb Z/2$ que se necesita para el producto relativo es la de las transformaciones de la cubierta de orientación.
+\end{nota}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{El espacio de automorfismos de un módulo}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% P16--P18
+Pasemos a un espectro anillo asociativo $R$. Para mantener el orden de las acciones en el espectro de Thom usaremos en esta parte módulos derechos. Trabajamos en el modelo de $\Sph$-módulos de Elmendorf, Kriz, Mandell y May. Distinguimos el espectro de funciones $\ihom_R(M,N)$ del espacio derivado de aplicaciones $\Map_R^{\mathrm h}(M,N)$.
+
+Si $R$ es bifibrante como álgebra y $M$ es bifibrante como $R$-módulo, podemos calcular el espacio de endomorfismos directamente,
+\[
+ \operatorname{End}^{\mathrm{Top}}_R(M)=\Map_R(M,M).
+\]
+La composición es un producto continuo. En $\pi_0$ la suma proviene de la categoría estable de módulos y la composición es bilineal. Por tanto, $\pi_0\operatorname{End}^{\mathrm{Top}}_R(M)$ es un anillo. Definimos el espacio de automorfismos por el pullback
+\[
+\begin{tikzcd}[column sep=19mm,row sep=13mm]
+ \aut^{\mathrm{Top}}_R(M)\arrow[r,hook]\arrow[d]
+ &\operatorname{End}^{\mathrm{Top}}_R(M)\arrow[d]\\
+ {(\pi_0\operatorname{End}^{\mathrm{Top}}_R(M))^\times}\arrow[r,hook]
+ &\pi_0\operatorname{End}^{\mathrm{Top}}_R(M).
+\end{tikzcd}
+\]
+Un punto pertenece a este subespacio si y solo si su clase es invertible en la categoría homotópica de módulos. Así obtenemos la unión de las componentes de las autoequivalencias.
+
+Para aplicar esta construcción al propio anillo hay dos reemplazos distintos. Primero tomamos un modelo bifibrante $R'$ de $R$ como álgebra. Después elegimos un reemplazo bifibrante $R^\circ$ de $R'$ como $R'$-módulo. Así calculamos
+\[
+ \operatorname{End}^{\mathrm{Top}}_R(R)\simeq
+ \Map_{R'}(R^\circ,R^\circ),
+ \qquad
+ \operatorname{GL}_1(R)=\aut^{\mathrm{Top}}_R(R).
+\]
+La bifibrancia como álgebra no implica de manera formal la bifibrancia en la categoría de módulos.
+
+\begin{nota}
+En clase se atribuyó el modelo de $\Sph$-módulos a Lewis, May y Steinberger. El utilizado para esta comparación es el de Elmendorf, Kriz, Mandell y May. Para un álgebra cofibrante o un álgebra conmutativa en ese modelo, la comparación con el espacio infinito de lazos se da mediante un zigzag natural de equivalencias \cite[definiciones~2.1--2.2 y proposición~2.3]{ando2014units}.
+\end{nota}
+
+En el modelo de unidades dentro de $\Omega^\infty R$ tenemos
+\[
+\begin{tikzcd}[column sep=huge,row sep=11mm]
+ \operatorname{GL}_1(R)\arrow[r,hook]\arrow[d]&\Omega^\infty R\arrow[d]\\
+ (\pi_0R)^\times\arrow[r,hook]&\pi_0R .
+\end{tikzcd}
+\]
+En particular $\pi_0\operatorname{GL}_1(R)=(\pi_0R)^\times$ es un grupo. Éste es el sentido en que el monoide de unidades es \emph{group-like}. No se exige que cada punto tenga una inversa estricta.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{El espectro de Thom de una familia de módulos}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% P18--P19
+Un mapa $f\colon B\to B\operatorname{GL}_1(R)$ describe una familia de $R$-módulos libres de rango uno, con fibra equivalente a $R$. Formemos el cuadrado homotópicamente cartesiano
+\[
+\begin{tikzcd}[column sep=huge,row sep=12mm]
+ P\arrow[r]\arrow[d]&E\operatorname{GL}_1(R)\arrow[d]\\
+ B\arrow[r,"f"']&B\operatorname{GL}_1(R).
+\end{tikzcd}
+\]
+En un modelo rígido de las unidades, la flecha derecha se construye como una cuasifibración con espacio total contráctil. Para calcular el pullback homotópico podemos reemplazarla por una fibración. El espacio $P$ lleva una acción derecha de $\operatorname{GL}_1(R)$.
+
+\begin{defi}
+El \emph{espectro de Thom} de $f$ es el $R$-módulo
+\[
+ Mf=\Sigma^\infty_+P\wedge^{\mathrm L}_{\Sigma^\infty_+\operatorname{GL}_1(R)}R .
+\]
+\end{defi}
+El morfismo $\Sigma^\infty_+\operatorname{GL}_1(R)\to R$ adjunto a la inclusión de las unidades da la acción izquierda que interviene en el producto. La multiplicación a la derecha en $R$ da la acción restante. Para $R=H\mathbb Z$ y la cubierta de orientación recuperamos el producto relativo de la subsección anterior.
+
+Por la adjunción derivada tenemos una equivalencia de espacios
+\[
+ \Map_R^{\mathrm h}(Mf,R)
+ \simeq\Map^{\mathrm h}_{\operatorname{GL}_1(R)}(P,\Omega^\infty R).
+\]
+Una \emph{$R$-orientación} exige que en cada fibra el mapa correspondiente sea una equivalencia. Al elegir un marco, esto equivale a que el endomorfismo de $R$ esté en una componente invertible. En consecuencia, el espacio de orientaciones queda descrito por el pullback homotópico
+\[
+\begin{tikzcd}[column sep=22mm,row sep=13mm]
+ \Map_R^{\mathrm h}(Mf,R)\arrow[r,"\simeq"]
+ &\Map^{\mathrm h}_{\operatorname{GL}_1(R)}(P,\Omega^\infty R)\\
+ \{\text{$R$-orientaciones de }Mf\}\arrow[u]\arrow[r,"\simeq"']
+ &\Map^{\mathrm h}_{\operatorname{GL}_1(R)}(P,\operatorname{GL}_1(R))\arrow[u,hook].
+\end{tikzcd}
+\]
+La orientación da una trivialización de la familia. En efecto, un mapa equivariante de $P$ a las unidades identifica cada fibra, salvo homotopía, con el espacio de marcos del módulo trivial. Esto equivale a levantar $f$ a través del espacio universal. Las componentes del espacio de levantamientos dan las clases de orientaciones \cite[definición~3.16 y teoremas~3.19--3.20]{ando2014units}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Orientaciones de haces vectoriales reales}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% P19--P20
+Sea $V\to X$ un haz vectorial real de rango $n$ sobre un CW complejo. Elegimos una métrica y compactificamos por un punto cada fibra. Obtenemos un haz de esferas $S^V\to X$ con la sección del infinito. La inclusión en la compactificación es un morfismo sobre $X$,
+\[
+\begin{tikzcd}[column sep=large,row sep=9mm]
+ V\arrow[r,hook]\arrow[d]&S^V\arrow[dl]\\
+ X.&
+\end{tikzcd}
+\]
+Cada matriz ortogonal actúa sobre $S^n$ por una autoequivalencia punteada. Denotemos por $\aut_*^{\mathrm h}(S^n)$ el monoide de estas autoequivalencias homotópicas, incluyendo todas las aplicaciones punteadas de grado $\pm1$ cuando $n>0$. La suspensión lleva una autoequivalencia a otra en la dimensión siguiente. El paso a la fibración esférica estable está dado por
+\[
+\begin{tikzcd}[column sep=9mm]
+ X\arrow[r]&BO_n\arrow[r]&B\aut_*^{\mathrm h}(S^n)\arrow[r]
+ &B\bigl(\varinjlim\nolimits_j\aut_*^{\mathrm h}(S^j)\bigr)\arrow[r,"\simeq"]
+ &B\operatorname{GL}_1(\Sph).
+\end{tikzcd}
+\]
+El último término clasifica las fibraciones esféricas estables. En esta descripción suspender todas las fibras corresponde a añadir una recta trivial. Para una variedad suave cerrada podemos aplicar la construcción al haz tangente o al haz normal estable de un encaje en un espacio euclídeo.
+
+\begin{ejer}
+Comprobar que la unidad $u\colon\Sph\to R$ de un espectro anillo es un morfismo de espectros anillo.
+\end{ejer}
+\begin{sol}
+La unidad de $\Sph$ es la identidad y su multiplicación es $\lambda_{\Sph}=\rho_{\Sph}$. La compatibilidad con las unidades es inmediata. Para la multiplicación tenemos
+\[
+\begin{tikzcd}[column sep=18mm,row sep=13mm]
+ \Sph\wedge\Sph\arrow[r,"1\wedge u"]\arrow[d,"\lambda_{\Sph}"']
+ &\Sph\wedge R\arrow[r,"u\wedge1"]\arrow[d,"\lambda_R"]
+ &R\wedge R\arrow[d,"m"]\\
+ \Sph\arrow[r,"u"']& R\arrow[r,equal]&R .
+ \arrow[phantom,from=1-1,to=2-2,start anchor=center,end anchor=center,"\color{grisCIMAT}\mathrm{(i)}"{description,fill=none}]
+ \arrow[phantom,from=1-2,to=2-3,start anchor=center,end anchor=center,"\color{grisCIMAT}\mathrm{(ii)}"{description,fill=none}]
+\end{tikzcd}
+\]
+\begin{enumerate}[label=\textup{(\roman*)},font=\color{grisCIMAT},leftmargin=2.6em,itemsep=0pt]
+\item El primer cuadrado es la naturalidad de $\lambda$ respecto de $u$.
+\item El segundo expresa la ley de unidad izquierda de $R$.
+\end{enumerate}
+La composición superior es $u\wedge u$, luego $m(u\wedge u)=u\lambda_{\Sph}$.
+\end{sol}
+
+La unidad induce, por tanto, un mapa entre los espacios clasificantes de unidades. Si $g$ clasifica la fibración esférica estable de $V$, consideramos la composición
+\[
+\begin{tikzcd}[column sep=huge]
+ X\arrow[r,"g"]&B\operatorname{GL}_1(\Sph)
+ \arrow[r,"{B\operatorname{GL}_1(u)}"]&B\operatorname{GL}_1(R).
+\end{tikzcd}
+\]
+Denotemos esta composición por $f$. Una $R$-orientación de $V$ corresponde a un levantamiento salvo homotopía en el triángulo
+\[
+\begin{tikzcd}[column sep=huge,row sep=13mm]
+ &E\operatorname{GL}_1(R)\arrow[d]\\
+ X\arrow[r,"f"']\arrow[ur,dashed,rojoCIMATdiagramas]&B\operatorname{GL}_1(R).
+\end{tikzcd}
+\]
+Como el espacio total es contráctil, existe una orientación si y solo si $f$ es nulhomotópico. Elegir una orientación incluye la elección de una nulhomotopía. En efecto, podemos modelar el espacio universal por los caminos en $B\operatorname{GL}_1(R)$ que terminan en el punto base. La proyección evalúa cada camino en su origen. Un levantamiento asigna a cada $x\in X$ un camino de $f(x)$ al punto base que varía continuamente con $x$.
+
+Sea $B(\Sph,R)$ la fibra homotópica de $B\operatorname{GL}_1(u)$ sobre el punto base. En el modelo de caminos, un punto de esta fibra consta de un punto $z\in B\operatorname{GL}_1(\Sph)$ y un camino de $B\operatorname{GL}_1(u)(z)$ al punto base.
+
+Tomando $z=g(x)$ se relacionan los dos levantamientos.
+\[
+\begin{tikzcd}[column sep=19mm,row sep=18mm]
+ &B(\Sph,R)\arrow[r]\arrow[d]&E\operatorname{GL}_1(R)\arrow[d]\\
+ X\arrow[r,"g"']\arrow[ur,dashed,rojoCIMATdiagramas]
+ \arrow[urr,dashed,out=69,in=155,looseness=1.16,rojoCIMATdiagramas]
+ &B\operatorname{GL}_1(\Sph)\arrow[r,"{B\operatorname{GL}_1(u)}"']&B\operatorname{GL}_1(R).
+ \arrow[phantom,from=1-2,to=2-3,start anchor=center,end anchor=center,"\color{grisCIMAT}\mathrm{(i)}"{description,fill=none}]
+ \arrow[phantom,from=1-2,to=2-1,"\color{grisCIMAT}\mathrm{(ii)}"{description,fill=none,yshift=-5mm}]
+\end{tikzcd}
+\]
+\begin{enumerate}[label=\textup{(\roman*)},font=\color{grisCIMAT},leftmargin=2.6em,itemsep=2pt]
+\item El cuadrado es un pullback homotópico. Podemos usar $E\operatorname{GL}_1(R)$ en lugar de un punto porque es contráctil.
+\item El triángulo izquierdo pide que la proyección del levantamiento recupere $g$. Por la propiedad universal del pullback homotópico, dar ese levantamiento sobre $g$ equivale a dar la flecha discontinua larga sobre $f$.
+\end{enumerate}
+Por ello $B(\Sph,R)$ parametriza las fibraciones esféricas estables con $R$-orientación. Para un mapa arbitrario a $B\operatorname{GL}_1(R)$ sigue teniendo sentido hablar de orientaciones del espectro de Thom, aunque no se haya partido de un haz vectorial.
+
+\begin{nota}
+En la discusión final se planteó la relación con el isomorfismo de Thom. La trivialización de la familia induce $Mf\simeq\Sigma^\infty_+X\wedge R$. Esta fórmula usa la fibración esférica estabilizada en rango virtual cero. Para el espacio de Thom de un haz de rango $n$ se restituye la suspensión por $n$. En clase quedó abierta la comparación precisa con una formulación mediante equivalencias de módulos. Una equivalencia abstracta entre los módulos totales no especifica por sí sola el comportamiento de un mapa en cada fibra.
+\end{nota}

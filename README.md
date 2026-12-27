@@ -8,7 +8,16 @@ La versión compilada más reciente está disponible en [`build/main.pdf`](build
 
 ## Contenido y estado actual
 
-El documento reúne las **clases 1–30**. La última incorporada es la **clase 30, del 26 de noviembre de 2026**, y el PDF completo tiene **447 páginas**. La clase 30 ocupa las páginas 429–445 del visor, incluida su portadilla. La bibliografía se encuentra en las páginas 446–447.
+El documento reúne las **clases 1–31**. La última clase del curso fue la **clase 31, del 30 de noviembre de 2026**. El PDF tiene **465 páginas**. La clase 31 ocupa las páginas 447–463 del visor, incluida su portadilla. La bibliografía se encuentra en las páginas 464–465.
+
+La [clase 31](Apuntes/C31.tex) desarrolla estos temas.
+
+- Convolución de Day y producto smash de espectros simétricos y ortogonales mediante una extensión de Kan izquierda.
+- Espectros anillo, módulos, cambio de escalares, Hom interno y producto relativo.
+- Operad de Barratt–Eccles, coherencia de las multiplicaciones y rectificación de álgebras E∞.
+- Haz de orientación, unidades de un espectro anillo, espectros de Thom y orientaciones de haces vectoriales reales.
+
+El ejercicio 67 construye la acción tras extender escalares sin exigir conmutatividad. El ejercicio 68 comprueba que la unidad de un espectro anillo es un morfismo de espectros anillo. Ambos incluyen su solución.
 
 La [clase 30](Apuntes/C30.tex) desarrolla estos temas.
 
@@ -18,7 +27,7 @@ La [clase 30](Apuntes/C30.tex) desarrolla estos temas.
 - Bimorfismos, propiedad universal, espectro de funciones y adjunción.
 - Producto smash externo de diagramas basados y primer paso de la convolución de Day.
 
-Los ejercicios 65 y 66 incluyen sus soluciones. El paso de dos índices a uno mediante una extensión de Kan izquierda quedó para la clase siguiente.
+Los ejercicios 65 y 66 incluyen sus soluciones. La clase 31 completa el paso de dos índices a uno mediante una extensión de Kan izquierda.
 
 La [clase 29](Apuntes/C29.tex) desarrolla estos temas.
 
@@ -48,7 +57,7 @@ La demostración corrige el cálculo de equivariancia que quedó pendiente en cl
 
 Las clases 26 y 27 se revisaron el 13 de noviembre de 2026. La revisión corrigió la notación de un rótulo en la clase 26, restituyó dos motivaciones de clase y recompuso los diagramas de la clase 27 con nodos de una sola línea, de modo que las flechas guarden proporción con los objetos que conectan. El PDF de este repositorio incorpora esa revisión.
 
-La clase 21 mantiene una versión elaborada únicamente a partir de las pizarras, pendiente de ampliación cuando se disponga de su transcripción. Las pizarras y transcripciones originales se conservan por separado del repositorio de apuntes. Para la clase 28 se cotejaron las dos versiones disponibles de la primera hora y se completó la transcripción con el resto de la grabación procesada. Para las clases 29 y 30 se reunieron las tres partes de cada transcripción y se indicó el intervalo de cada una en el audio procesado. El reloj de la clase 30 excluye el descanso entre las dos grabaciones.
+La clase 21 mantiene una versión elaborada únicamente a partir de las pizarras, pendiente de ampliación cuando se disponga de su transcripción. Las pizarras y transcripciones originales se conservan por separado del repositorio de apuntes. Para la clase 28 se cotejaron las dos versiones disponibles de la primera hora y se completó la transcripción con el resto de la grabación procesada. Para las clases 29, 30 y 31 se reunieron las tres partes de cada transcripción y se indicó el intervalo de cada una en el audio procesado. El reloj de la clase 30 excluye el descanso entre las dos grabaciones.
 
 ## Criterios editoriales
 
