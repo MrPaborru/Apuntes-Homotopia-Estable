@@ -1,0 +1,163 @@
+\Needspace{13\baselineskip}
+\section{Fantasmas y detección por espectros finitos}\label{sec:fantasmas}
+
+\Needspace{8\baselineskip}
+\subsection{Pruebas mediante espectros finitos}\label{sub:pruebas-finitas}
+
+Si restringimos las teorías a CW-complejos finitos, también obtenemos un funtor desde la categoría estable, pero ahora se pierden todavía más morfismos.
+
+\Needspace{5\baselineskip}
+\begin{defi}\label{defi:fantasma}
+Un morfismo estable $f\colon E\to F$ es \emph{fantasmal} si la composición
+\[
+\begin{tikzcd}[column sep=large]
+\sh^m\Sigma^\infty Z\arrow[r,"g"]
+\arrow[rr,bend right=25,"0"',color=rojoCIMATdiagramas]
+&E\arrow[r,"f"]&F
+\end{tikzcd}
+\]
+es cero para todo CW-complejo finito $Z$, todo $m\in\mathbb Z$ y todo $g$.
+\end{defi}
+
+Equivalentemente, se prueba con todos los espectros finitos, por la descripción de la imagen esencial de $\SW$. Todo superfantasma es fantasmal. La aplicación sobre teorías restringidas a espacios finitos es cero exactamente cuando el morfismo es fantasmal, por el mismo cambio de desplazamiento usado antes.
+
+\anclaLibro{fantasma-fibra}Consideremos la aplicación canónica entre el coproducto numerable y el producto numerable
+\[
+\iota\colon\bigvee_{j\ge0}H\mathbb Z\longrightarrow\prod_{j\ge0}H\mathbb Z.
+\]
+Para abreviar los diagramas de su fibra, escribiremos $A=\bigvee_{j\ge0}H\mathbb Z$ y $B=\prod_{j\ge0}H\mathbb Z$. Sean $u_j\colon H\mathbb Z\to A$ las inclusiones y $p_i\colon B\to H\mathbb Z$ las proyecciones. La aplicación $\iota$ queda caracterizada por
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+H\mathbb Z\arrow[r,"u_j"']
+\arrow[rr,bend left=40,"\iota u_j", "\textcolor{grisCIMAT}{\scriptstyle(i)}"']
+\arrow[rrd,bend right=25,"\delta_{ij}1"',"\textcolor{grisCIMAT}{\scriptstyle(ii)}"{pos=.73}]
+&A\arrow[r,"\iota"']&B\arrow[d,"p_i"]\\
+&&H\mathbb Z.
+\end{tikzcd}
+\]
+\begin{regiones}\item La flecha superior es la composición de la inclusión del sumando $j$ con $\iota$.\item Al proyectar sobre el factor $i$ obtenemos la identidad si $i=j$ y cero en otro caso.\end{regiones} El producto puede calcularse por niveles después de reemplazar los factores por $\Omega$-espectros. Para todo espectro finito $T$, su pequeñez y la propiedad universal del producto dan el cuadrado
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+{[T,A]_s}\arrow[r,"\iota_*"]\arrow[d,"\cong"']
+&{[T,B]_s}\arrow[d,"\cong"]\\
+\displaystyle\bigoplus_{j\ge0}[T,H\mathbb Z]_s\arrow[r,hook]
+&\displaystyle\prod_{j\ge0}[T,H\mathbb Z]_s.
+\end{tikzcd}
+\]
+La aplicación inferior es la inclusión usual. La pequeñez de $T$ se obtiene de la de la esfera, por suspensiones y sucesivas cofibras de sus finitas celdas. También puede usarse la compacidad de un representante finito en $\SW$. En particular, $\iota_*$ es inyectiva.
+
+Tomemos una fibra homotópica y su triángulo distinguido
+\[
+F\xrightarrow{\ r\ }A\xrightarrow{\ \iota\ }B
+\xrightarrow{\ k\ }\sh^1F.
+\]
+Al aplicar $[T,-]_s$, la exactitud y la inyectividad de $\iota_*$ implican $r_*=0$. Así, para todo $T$ finito,
+\[
+\begin{tikzcd}[column sep=large]
+T\arrow[r,"g"]\arrow[rr,bend right=25,"0"',color=rojoCIMATdiagramas]
+&F\arrow[r,"r"]&A.
+\end{tikzcd}
+\]
+Por tanto, $r$ es fantasmal. La flecha $r$ es la aplicación de la fibra.\footnote{En la clase 20 se llamó retracción a $r$. La posible retracción de $\iota$ tendría dominio $B$ y codominio $A$.} Veremos que $r$ es distinto de cero.
+
+\Needspace{8\baselineskip}
+\subsection{La nulidad del mapa de la fibra obligaría a una escisión}\label{sub:escision-fantasma}
+
+Supongamos $r=0$. La rotación del triángulo proporciona
+\[
+F\xrightarrow{\ 0\ }A\xrightarrow{\ \iota\ }B
+\xrightarrow{\ k\ }\sh^1F\xrightarrow{\ 0\ }\sh^1A.
+\]
+Para cualquier espectro $X$, el segmento correspondiente de la sucesión exacta se reduce a
+\[
+0\longrightarrow[X,A]_s\xrightarrow{\iota_*}[X,B]_s
+\xrightarrow{k_*}[X,\sh^1F]_s\longrightarrow0.
+\]
+Tomando $X=\sh^1F$, la sobreyectividad de $k_*$ da un morfismo $\ell\colon\sh^1F\to B$ con $k\ell=1$. Comparemos con el triángulo escindido:
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+F\arrow[r,"0"]\arrow[d,equal]\arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(i)}"]
+&A\arrow[r,"i_1"]\arrow[d,equal]\arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(ii)}"]
+&A\vee\sh^1F\arrow[r,"{[0,1]}"]\arrow[d,"{[\iota,\ell]}"]\arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(iii)}"]
+&\sh^1F\arrow[d,equal]\\
+F\arrow[r,"0"']&A\arrow[r,"\iota"']
+&B\arrow[r,"k"']&\sh^1F.
+\end{tikzcd}
+\]
+\begin{regiones}
+\item Las identidades conservan la flecha nula.
+\item La restricción de $[\iota,\ell]$ al primer sumando es $\iota$.
+\item Tenemos $k[\iota,\ell]=[k\iota,k\ell]=[0,1]$, la proyección al segundo sumando, que también escribimos $0\vee1$ identificando $0\vee\sh^1F$ con $\sh^1F$.
+\end{regiones}
+Aplicando $\pi_q$ a las dos filas, sus términos extremos nulos dan sucesiones cortas exactas. El lema de los cinco muestra que $[\iota,\ell]$ induce isomorfismos en todos los grupos estables. Por la \cref{prop:generador} es un isomorfismo en la categoría estable. En la categoría homotópica podemos definir
+\[
+t=[1,0][\iota,\ell]^{-1}\colon B\longrightarrow A,
+\qquad t\iota=1_A.
+\]
+Esta factorización conserva el diagrama de escisión:
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+A\arrow[r,"\iota"]\arrow[rr,bend left=25,"1_A"]\arrow[d,equal]\arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(i)}"]
+&B\arrow[r,"t"]\arrow[d,"{[\iota,\ell]^{-1}}","\simeq"']\arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(ii)}"]&A\arrow[d,equal]\\
+A\arrow[r,"i_1"']&A\vee\sh^1F\arrow[r,"{[1,0]}"']&A.
+\end{tikzcd}
+\]
+
+\begin{regiones}
+\item El cuadrado izquierdo expresa $[\iota,\ell]^{-1}\iota=i_1$.
+\item El derecho es la definición de $t$, pues $[1,0]=1\vee0$ tras identificar $A\vee0$ con $A$. Al componer resulta $t\iota=[1,0]i_1=1_A$.
+\end{regiones}
+En consecuencia, la nulidad de $r$ obligaría a que la inclusión de la cuña en el producto tuviese una retracción estable.
+
+\Needspace{8\baselineskip}
+\subsection{La obstrucción en grupos abelianos}\label{sub:obstruccion-abeliana}
+
+Tenemos $\pi_0(H\mathbb Z)=\mathbb Z$. La pequeñez de la esfera y la propiedad universal del producto transforman la supuesta retracción en
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\pi_0(A)\arrow[r,"\pi_0(\iota)"]\arrow[rr,bend left=25,"1"]\arrow[d,"\cong"']\arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(i)}"]
+&\pi_0(B)\arrow[r,"\pi_0(t)"]\arrow[d,"\cong"]\arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(ii)}"]
+&\pi_0(A)\arrow[d,"\cong"]\\
+\displaystyle\bigoplus_{j\ge0}\mathbb Z\arrow[r,hook,"i"']
+&\displaystyle\prod_{j\ge0}\mathbb Z\arrow[r,"\rho"']
+&\displaystyle\bigoplus_{j\ge0}\mathbb Z.
+\end{tikzcd}
+\]
+
+\begin{regiones}
+\item En cada sumando, las componentes de $\pi_0(\iota)$ son $\delta_{ij}$, lo que da la inclusión $i$.
+\item Al transportar $\pi_0(t)$ por los isomorfismos verticales obtenemos $\rho$. La composición superior es la identidad por funtorialidad.
+\end{regiones}
+Así, $\rho i=1$. Entonces la sucesión corta de grupos abelianos
+\[
+0\longrightarrow\bigoplus_{j\ge0}\mathbb Z
+\xrightarrow{\ i\ }\prod_{j\ge0}\mathbb Z
+\xrightarrow{\ q\ }C\longrightarrow0,
+\qquad C=\operatorname{coker}(i),
+\]
+se escindiría, pues la restricción de $q$ a $\ker\rho$ es un isomorfismo, cuya inversa da una sección de $q$ que denotamos por \mbox{$s\colon C\to\prod_{j\ge0}\mathbb Z$}.
+
+Consideremos
+\[
+z=q(1,2,2^2,2^3,\ldots)\in C.
+\]
+Es distinto de cero porque esa sucesión no tiene soporte finito. Para cada $n\ge1$, cambiar sus primeras $n$ coordenadas no modifica la clase en $C$, y por ello
+\[
+\begin{aligned}
+z&=q(\underbrace{0,\ldots,0}_{n},2^n,2^{n+1},\ldots)\\
+&=2^n q(\underbrace{0,\ldots,0}_{n},1,2,2^2,\ldots)
+=2^n\omega_n.
+\end{aligned}
+\]
+Si existiera la sección $s$, el elemento $s(z)$ sería no nulo y divisible por $2^n$ para todo $n$. Pero cada una de sus coordenadas enteras sería entonces divisible por todas las potencias de dos, lo que obliga a que todas sean cero. Esta contradicción prueba que la sucesión no se escinde y que $\iota$ no tiene retracción. Concluimos
+\[
+0\ne r\colon F\longrightarrow\bigvee_{j\ge0}H\mathbb Z
+\qquad\text{fantasmal}.
+\]
+El ejemplo confirma que incluso sobre complejos finitos hay morfismos estables no nulos que inducen la transformación cero de teorías.
+
+¿Podría $r$ ser incluso superfantasmal? La sucesión exacta de homotopía del triángulo muestra que $\sh^1F$ tiene un solo grupo no nulo, $\pi_0(\sh^1F)=C$, y que $\pi_0(k)=q$. Tomemos un modelo de $\sh^1F$ que sea un $\Omega$-espectro con niveles CW. Su primer nivel positivo $Y$ tiene tipo $K(C,1)$. La identidad de $Y$ corresponde por adjunción a
+\[
+ b\colon\sh^{-1}\Sigma^\infty Y\longrightarrow\sh^1F.
+\]
+Si $r$ fuese superfantasmal, $(\sh^1r)b$ sería cero, como se ve desuspendiendo una vez. Por exactitud, $b$ se levantaría a $B$ a lo largo de $k$. Pero al evaluar ese levantamiento en el nivel uno y aplicar $\pi_1$ obtendríamos una sección de $q$, pues para un $\Omega$-espectro el grupo fundamental del nivel uno es su $\pi_0$ estable. Contradicción. El espacio infinito $Y$ detecta, tras el desplazamiento correspondiente, lo que no detectaba ningún espectro finito.

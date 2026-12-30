@@ -1,0 +1,167 @@
+\Needspace{13\baselineskip}
+\section{Representabilidad de la homología por dualidad}\label{sec:whitehead-homologia}
+
+Para cualquier espectro $E$, la asignación
+\[
+\widetilde E_k(X)=\pi_k(\Sigma^\infty X\wedge^{\mathrm L}E)
+\]
+es una teoría de homología reducida sobre CW-complejos. En efecto, el punto da el espectro cero. Las sucesiones de cofibra dan triángulos al aplicar $\Sigma^\infty$, y el smash derivado con $E$ los conserva por la \cref{prop:smash-exacto}. Aplicar los grupos de homotopía da la exactitud. Para pares celulares usamos el cociente, que da también la escisión. La suspensión se traduce en un desplazamiento, y la aditividad se sigue de la preservación de coproductos por el smash y de la pequeñez de la esfera.
+
+¿Toda teoría de homología reducida se obtiene de este modo? Veamos primero cómo encontrar un candidato a representante.
+
+Sea $\widetilde h_*$ una teoría de homología reducida. Primero se extiende a espectros finitos mediante la suspensión. Si $V\simeq\sh^a\Sigma^\infty K$, se interpreta
+\[
+h_q(V)=\widetilde h_{q-a}(K).
+\]
+La compatibilidad de la homología con suspensión permite comparar las distintas presentaciones de $V$. Sobre CW-complejos finitos se propone entonces
+\[
+\widetilde h^{\,n}(X):=
+h_{-n}\!\left(\mathrm RF(\Sigma^\infty X,\Sph)\right)
+=h_{-n}\bigl((\Sigma^\infty X)^*\bigr).
+\]
+El dual convierte cofibras en fibras y cambia el sentido de las flechas. Además, para sumas finitas, productos y coproductos coinciden en la categoría estable. Estas son las propiedades que permiten comprobar los axiomas de cohomología en el caso finito y aplicar la variante de Adams.
+
+Si $E$ representa esa cohomología, la doble dualidad y la \cref{prop:dualidad-homologia} dan, para $V$ finito, la cadena que motiva la construcción:
+\[
+h_k(V)\cong h_k(V^{**})
+\cong E^{-k}(V^*)\cong E_k(V).
+\]
+Finalmente se toma el colímite sobre los subcomplejos finitos de un CW-complejo arbitrario.
+\begin{nota}
+Para justificar este esquema debemos extender la homología a los espectros finitos y verificar los axiomas de la teoría dual. La restricción a objetos finitos es esencial porque, en general, dualizar un coproducto infinito produce un producto, y la homología no transforma esos productos en los productos de grupos que exigiría el axioma de la cuña para cohomología.
+\end{nota}
+
+\Needspace{8\baselineskip}
+\subsection{Una teoría de cohomología sobre complejos finitos}\label{sub:dual-teoria}
+
+Sea $\widetilde h_*$ una teoría de homología reducida sobre CW-complejos. La suspensión permite extenderla a espectros finitos. Si $V\simeq\sh^{-r}\Sigma^\infty X$, con $X$ finito, ponemos
+\[
+h_k(V)=\widetilde h_{k+r}(X).
+\]
+Las fórmulas de morfismos de la categoría de Spanier--Whitehead y los isomorfismos de suspensión hacen esta definición independiente de la presentación. En efecto, un morfismo se representa tras suficientes suspensiones por una aplicación de espacios. Dos representantes dan el mismo homomorfismo al suspender hasta una homotopía común. También las cofibras finitas se representan después de suspender, por lo que $h_*$ conserva sus sucesiones exactas.
+
+En concreto, para $W=\sh^{-s}\Sigma^\infty Y$ elegimos $t$ suficientemente grande y un representante $\Sigma^{t-r}X\to\Sigma^{t-s}Y$ de la flecha de $V$ a $W$ según el \S\ref{sub:composicion-inclusion}. Aplicamos $\widetilde h_{k+t}$ y conjugamos por las suspensiones de la teoría. Resulta una aplicación de $\widetilde h_{k+r}(X)$ en $\widetilde h_{k+s}(Y)$. Para componer dos flechas basta elegir un $t$ común. En particular, las identidades entre presentaciones distintas inducen isomorfismos compatibles entre sí.
+
+Escribamos $DV=\mathrm RF(V,\Sph)$ para el dual de un espectro finito. Por dualidad finita, $DV$ vuelve a ser finito, $D^2V\simeq V$ y
+\[
+D(\sh^rV)\simeq\sh^{-r}DV.
+\]
+Definimos sobre espacios finitos
+\[
+\widetilde h^{\,n}(X)=h_{-n}(D\Sigma^\infty X),
+\]
+y, sobre espectros finitos, $h^n(V)=h_{-n}(DV)$.
+
+\Needspace{5\baselineskip}
+\begin{prop}\label{prop:dual-cohomologia}
+Los funtores $\widetilde h^{\,*}$ forman una teoría de cohomología reducida sobre CW-complejos finitos, con aditividad finita.
+\end{prop}
+\begin{proof}
+El dual invierte los morfismos y respeta sus clases de homotopía. Además, $D0\simeq0$, de modo que la teoría es reducida. La compatibilidad con la suspensión se escribe
+\[
+\widetilde h^{\,n+1}(\Sigma X)
+=h_{-n-1}(\sh^{-1}D\Sigma^\infty X)
+\cong h_{-n}(D\Sigma^\infty X)
+=\widetilde h^{\,n}(X).
+\]
+Una sucesión de cofibra $A\to X\to X/A$ se transforma mediante $D\Sigma^\infty$ en un triángulo con las flechas invertidas. La sucesión exacta de $h_*$, reindexada por $k=-n$, da
+\[
+\cdots\longrightarrow\widetilde h^{\,n}(X/A)
+\longrightarrow\widetilde h^{\,n}(X)
+\longrightarrow\widetilde h^{\,n}(A)
+\longrightarrow\widetilde h^{\,n+1}(X/A)\longrightarrow\cdots.
+\]
+Esto comprueba la exactitud y la compatibilidad de las conexiones con la suspensión. Para un par celular ponemos $\widetilde h^{\,n}(X,A)=\widetilde h^{\,n}(X/A)$. La identificación de cocientes en un pushout a lo largo de una inclusión celular da la escisión.
+
+Para una familia finita $(X_\alpha)_{\alpha\in J}$, usamos que el dual transforma cuñas en productos y que productos y coproductos finitos de espectros coinciden:
+\[
+\begin{aligned}
+\widetilde h^{\,n}\Bigl(\bigvee_{\alpha\in J}X_\alpha\Bigr)
+&=h_{-n}\Bigl(\mathrm RF\bigl(\bigvee_{\alpha\in J}\Sigma^\infty X_\alpha,\Sph\bigr)\Bigr)\\
+&\cong h_{-n}\Bigl(\prod_{\alpha\in J}D\Sigma^\infty X_\alpha\Bigr)\\
+&\cong h_{-n}\Bigl(\bigvee_{\alpha\in J}D\Sigma^\infty X_\alpha\Bigr)\\
+&\cong\bigoplus_{\alpha\in J}\widetilde h^{\,n}(X_\alpha)
+\cong\prod_{\alpha\in J}\widetilde h^{\,n}(X_\alpha).
+\end{aligned}
+\]
+El isomorfismo resultante es el inducido por las inclusiones $X_\alpha\to\bigvee X_\alpha$, pues al dualizarlas se obtienen precisamente las proyecciones sobre los factores. Así se verifica el axioma con sus aplicaciones canónicas.
+\end{proof}
+
+La restricción a familias finitas es esencial en este argumento. Una teoría de homología conserva coproductos, pero no tiene por qué transformar productos infinitos de espectros en productos de grupos. Aplicamos, por ello, el \cref{teo:adams-finito}, que produce un espectro $E$ y un isomorfismo natural
+\[
+\widetilde h^{\,n}(X)\cong[\Sigma^\infty X,\sh^nE]_s
+\qquad(X\text{ finito}).
+\]
+Mediante suspensión, esta representación vale también para todo espectro finito $V$:
+\[
+h^n(V)\cong[V,\sh^nE]_s.
+\]
+
+En efecto, si $V=\sh^{-r}\Sigma^\infty X$, ambos miembros se identifican con $\widetilde h^{\,n+r}(X)$ mediante la suspensión y el isomorfismo de representación. La elección de un índice común para las flechas demuestra la naturalidad también en $V$.
+
+\Needspace{8\baselineskip}
+\subsection{Existencia y unicidad del representante}\label{sub:representante-homologia}
+
+\Needspace{5\baselineskip}
+\begin{teo}[Representabilidad de Whitehead]\label{teo:whitehead}
+Toda teoría de homología reducida sobre CW-complejos es naturalmente isomorfa a la teoría
+\[
+\widetilde E_n(X)=\pi_n(\Sigma^\infty X\wedge^{\mathrm L}E)
+\]
+de un espectro $E$, único hasta equivalencia estable.
+\end{teo}
+\begin{proof}
+Tomemos el representante de la teoría dual construida arriba. Para $V=\Sigma^\infty X$ finito, la bidualidad y la adjunción de un objeto dualizable dan
+\[
+\begin{aligned}
+\widetilde h_n(X)&=h_n(V)\cong h_n(D^2V)=h^{-n}(DV)\\
+&\cong[\sh^nDV,E]_s
+\cong[D(\sh^{-n}V),E]_s\\
+&\cong[\Sph\wedge^{\mathrm L}D(\sh^{-n}V),E]_s\\
+&\cong[\Sph,\sh^{-n}V\wedge^{\mathrm L}E]_s\\
+&\cong[\sh^n\Sph,V\wedge^{\mathrm L}E]_s
+=\widetilde E_n(X).
+\end{aligned}
+\]
+Todos los isomorfismos son naturales y respetan la suspensión. En particular, con las conexiones inducidas por triángulos, forman un isomorfismo de teorías sobre complejos finitos.
+
+Sea ahora $X$ cualquier CW-complejo y sea $\{X_\alpha\}$ el sistema de sus subcomplejos finitos punteados. Ambas teorías satisfacen la continuidad respecto de este sistema. Obtenemos el diagrama natural
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\displaystyle\varinjlim\nolimits_\alpha\widetilde h_n(X_\alpha)
+\arrow[r,"\cong"]\arrow[d,"\cong"']
+&\displaystyle\varinjlim\nolimits_\alpha\widetilde E_n(X_\alpha)
+\arrow[d,"\cong"]\\
+\widetilde h_n(X)\arrow[r,"\cong"']&\widetilde E_n(X).
+\end{tikzcd}
+\]
+Justifiquemos la continuidad que permite definir la flecha inferior. A una teoría reducida $h$ asociémosle los grupos
+\[
+ T_n(X)=\varinjlim\nolimits_\alpha\widetilde h_n(X_\alpha).
+\]
+La imagen de un subcomplejo finito por una aplicación o una homotopía está contenida en un subcomplejo finito del codominio, por compacidad. Así obtenemos funtores homotópicos y la comparación natural $T_n(X)\to\widetilde h_n(X)$. En un par celular $(X,A)$ usamos los pares $(X_\alpha,X_\alpha\cap A)$. Sus cocientes agotan cofinalmente los subcomplejos finitos de $X/A$. La exactitud de los colímites filtrados conserva las sucesiones exactas, y la descripción por cocientes conserva la escisión. También se conservan las suspensiones. Una parte finita de una cuña solo utiliza un número finito de sumandos fuera de la base, de modo que $T_*$ transforma cuñas en sumas directas.
+
+La comparación es un isomorfismo sobre las esferas y, por aditividad, sobre sus cuñas. La sucesión exacta del par de esqueletos consecutivos y el lema de los cinco dan el resultado por inducción en cada esqueleto. Para pasar a su unión, modelamos esta por el telescopio de las inclusiones. La sucesión de Mayer--Vietoris de los cilindros alternos tiene, para cualquiera de las dos teorías, el mapa $1-s$ entre sumas directas de los grupos de las etapas, donde $s$ avanza una etapa. En efecto, cada cilindro se retrae en su extremo final y las intersecciones se retraen en los extremos comunes. Al identificar las dos copias de cada etapa por una de las inclusiones queda la diferencia entre la identidad y la transición. Este mapa es inyectivo por comparación sucesiva de coordenadas y su conúcleo es el colímite. Así, la comparación sigue siendo un isomorfismo en $X$. Para la teoría representada podemos también usar modelos celulares y la compacidad de las esferas.
+
+Si $E$ y $F$ representan teorías de homología isomorfas, la misma extensión por suspensión da un isomorfismo $E_*(V)\cong F_*(V)$ para todo espectro finito. La dualidad de la \cref{prop:dualidad-homologia} lo transforma en
+\[
+E^n(W)\cong E_{-n}(DW)
+\cong F_{-n}(DW)\cong F^n(W),
+\qquad W\text{ finito}.
+\]
+Aplicamos la unicidad de la variante finita de Adams y concluimos $E\simeq F$ en la categoría estable.
+\end{proof}
+
+Junto con la representabilidad de Brown, esto identifica las tres colecciones de clases de isomorfismo:
+\[
+\begin{tikzcd}[/tikz/corresp/.style={decorate,decoration={zigzag,amplitude=.65pt,segment length=4pt,pre length=4pt,post length=4pt}},column sep=small,row sep=large]
+\left\{\begin{gathered}\text{teorías de cohomología}\\\text{reducida}\end{gathered}\right\}/\cong
+\arrow[corresp,rr,"\simeq"]
+&&\left\{\begin{gathered}\text{teorías de homología}\\\text{reducida}\end{gathered}\right\}/\cong\\
+&\{\text{espectros}\}/\simeq_s
+\arrow[corresp,ul,"\simeq"]\arrow[corresp,ur,"\simeq"']&
+\end{tikzcd}
+\]
+
+Los dos recorridos desde un espectro dan las teorías que representa. Para pasar de la cohomología a la homología escogemos un representante y tomamos su homología. La unicidad probada garantiza que la clase obtenida es independiente de esa elección.
+Esta afirmación sobre objetos no asegura todavía una equivalencia entre las categorías correspondientes.

@@ -1,0 +1,93 @@
+\Needspace{13\baselineskip}
+\section{Brown y la variante finita de Adams}\label{sec:brown}
+
+\Needspace{8\baselineskip}
+\subsection{Brown y los espacios representantes}\label{sub:brown-espacios}
+
+\anclaLibro{brown-espacios}Recordemos la representabilidad de Brown \parencite[teorema~2.5.2.11]{malkiewich} para una teoría de cohomología reducida $\widetilde h^{\,*}$ sobre CW-complejos con el axioma de la cuña arbitraria. Existen modelos CW $E_n$ y clases universales $u_n\in\widetilde h^{\,n}(E_n)$ que inducen el siguiente isomorfismo natural:
+\[
+[X,E_n]_*\xrightarrow{\ \cong\ }\widetilde h^{\,n}(X),
+\qquad[f]\longmapsto f^*(u_n).
+\]
+Los isomorfismos de suspensión de la teoría inducen biyecciones naturales de $[X,E_n]_*$ con $[\Sigma X,E_{n+1}]_*\cong[X,\Omega E_{n+1}]_*$. Por Yoneda, evaluando en la identidad de $E_n$, obtenemos equivalencias débiles
+\[
+e_n=(\xi^E_n)^\perp\colon E_n\longrightarrow\Omega E_{n+1}.
+\]
+Como ambos espacios tienen tipo de homotopía CW, son equivalencias homotópicas. Sus adjuntos $\xi^E_n\colon\Sigma E_n\to E_{n+1}$ forman un $\Omega$-espectro.
+
+La construcción de Brown puede empezar en los espacios conexos. Para extender la representación a un $X$ que no sea conexo se usa precisamente el paso a la suspensión:
+\[
+[X,\Omega E_{n+1}]_*\cong[\Sigma X,E_{n+1}]_*
+\cong\widetilde h^{\,n+1}(\Sigma X)
+\cong\widetilde h^{\,n}(X).
+\]
+Aquí $\Sigma X$ es conexo. El modelo completo de $E_n$ se elige del tipo de homotopía de $\Omega E_{n+1}$, con todas sus componentes, y así $[X,E_n]_*$ da la misma representación.
+
+\begin{nota}
+La distinción entre los dos representantes es necesaria.\footnote{En la clase 19 se habló de representantes conexos también al pasar a dominios arbitrarios. La conexidad se refiere a la primera etapa de Brown.} Por ejemplo, si $A\ne0$, el espacio $K(A,0)$ tiene una componente por cada elemento de $A$. Un representante conexo daría un solo elemento al evaluar en $S^0$, mientras que $\widetilde H^0(S^0;A)=A$.
+\end{nota}
+
+\Needspace{8\baselineskip}
+\subsection{Unicidad del espectro representante}\label{sub:unicidad-representante}
+
+\Needspace{5\baselineskip}
+\begin{teo}\label{teo:unicidad-cohomologia}
+Una teoría de cohomología reducida sobre CW-complejos está representada por un espectro $E$, único salvo equivalencia estable, mediante isomorfismos naturales compatibles con la suspensión
+\[
+\widetilde h^{\,n}(X)\cong[\sh^{-n}\Sigma^\infty X,E]_s.
+\]
+\end{teo}
+\begin{proof}
+La existencia del $\Omega$-espectro se acaba de recordar, y su identificación con la expresión estable es el cálculo de cohomología anterior. Para la unicidad, supongamos primero que $E$ y otro representante $F$ son $\Omega$-espectros con niveles CW. Los isomorfismos naturales
+\[
+[X,E_n]_*\cong\widetilde h^{\,n}(X)\cong[X,F_n]_*
+\]
+y el lema de Yoneda proporcionan equivalencias homotópicas $f_n\colon E_n\to F_n$ que realizan esas biyecciones por poscomposición en cada grado.
+
+La compatibilidad con la suspensión significa que conmuta el diagrama
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+{[X,E_n]_*}\arrow[r,"(f_n)_*"]\arrow[d,"(e_n)_*"']
+&{[X,F_n]_*}\arrow[d,"(d_n)_*"]\\
+{[X,\Omega E_{n+1}]_*}\arrow[r,"(\Omega f_{n+1})_*"']
+&{[X,\Omega F_{n+1}]_*},
+\end{tikzcd}
+\qquad d_n=(\xi^F_n)^\perp.
+\]
+Ambas flechas verticales realizan el mismo isomorfismo de suspensión de $\widetilde h^{\,*}$. Evaluando en $X=E_n$ sobre la clase de la identidad se obtiene
+\[
+[d_nf_n]=[\Omega f_{n+1}\,e_n].
+\]
+Por adjunción, esto da homotopías punteadas
+$\xi^F_n\Sigma f_n\simeq f_{n+1}\xi^E_n$. Por tanto, los $f_n$ forman un morfismo débil de espectros, no necesariamente uno estricto. El \cref{teo:zigzag-morfismo-debil} produce el zigzag
+\[
+\begin{tikzcd}[column sep=huge]
+E&C\arrow[l,"r"',"\simeq"]\arrow[r,"f'","\simeq"']&F.
+\end{tikzcd}
+\]
+La primera flecha es una equivalencia nivel a nivel por construcción. La segunda también lo es por el \cref{coro:debil-equivalencia}, pues cada $f_n$ es una equivalencia homotópica. Así, $E\cong F$ en $\Ho(\Sp^{\mathbb N})$.
+
+Si los niveles de $F$ no son CW, tomamos $QF\to F$, una equivalencia nivel a nivel con dominio celular. Como $F$ es un $\Omega$-espectro, también lo es $QF$. Para cada CW-complejo $X$, la equivalencia débil $(QF)_n\to F_n$ induce biyecciones naturales
+\[
+\widetilde h^{\,n}(X)\cong[X,F_n]_*
+\cong[X,(QF)_n]_*.
+\]
+El argumento anterior se aplica a $E$ y $QF$, de modo que
+\[
+E\cong QF\cong F\quad\text{en }\Ho(\Sp^{\mathbb N}).
+\]
+Un representante arbitrario se reduce al caso fibrante reemplazándolo por su $\Omega$-espectro asociado. La unicidad afirmada es del tipo de homotopía estable del espectro, no de una elección literal de espacios, mapas estructurales o isomorfismo entre modelos.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\subsection{La variante finita de Adams}\label{sub:adams-finito}
+
+¿Qué ocurre si solo conocemos la teoría sobre complejos finitos? En la demostración anterior evaluamos una transformación en $E_n$ y luego en la clase $[1_{E_n}]$. Nada garantiza que $E_n$ sea finito. Incluso si se ha encontrado un representante, la prueba de unicidad pierde su paso decisivo. Además, una cuña infinita puede salir del dominio de la teoría. Necesitamos un teorema independiente.
+
+\Needspace{5\baselineskip}
+\begin{teo}[Variante de Adams]\label{teo:adams-finito}
+Una teoría de cohomología reducida definida sobre CW-complejos finitos, con los axiomas correspondientes y aditividad finita, está representada por un espectro, único salvo equivalencia estable.
+\end{teo}
+\begin{nota}
+Admitimos esta variante de \textcite[teorema~1.6 y \S\S2--4]{adams1971}. El axioma de la cuña se exige solo para familias finitas. Véase también \textcite[teorema~2.5.2.13]{malkiewich}.
+\end{nota}

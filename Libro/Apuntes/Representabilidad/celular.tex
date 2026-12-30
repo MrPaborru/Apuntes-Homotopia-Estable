@@ -1,0 +1,171 @@
+\Needspace{13\baselineskip}
+\section{Homología celular y coeficientes universales}\label{sec:celular-ordinaria}
+
+Para calcular morfismos con codominio un desplazamiento de $H\mathbb Z$ conviene empezar por la homología. ¿Cómo leerla en las celdas de un espectro si una misma celda aparece en muchos niveles?
+
+\Needspace{8\baselineskip}
+\subsection{El complejo de cadenas celulares}\label{sub:cadenas-estables}
+
+Sea $X$ un CW-espectro. Recordemos del \S\ref{sub:celdas-estables} que una celda de dimensión $k+n$ en $X_n$, distinta del punto base, representa una celda estable de dimensión $k$. Al suspenderla y aplicar el morfismo estructural obtenemos otro representante de la misma celda. Para una aplicación característica $\Phi\colon(D^{k+n})_+\to X_n$, el diagrama es
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+(D^{k+n+1})_+\arrow[d,"q"']
+\arrow[drr,bend left=15,"\Phi' "]&&\\
+\Sigma(D^{k+n})_+\arrow[r,"\Sigma\Phi"]
+&\Sigma X_n\arrow[r,"\xi_n"]&X_{n+1}.
+\end{tikzcd}
+\]
+La aplicación $q$ es el cociente de suspensión del disco parametrizador explicado en el \S\ref{sub:suspender-celda}. La dimensión estable permanece igual a $k$.
+
+Denotemos por $J_{k+n}^{X_n}$ el conjunto de celdas de dimensión $k+n$ de $X_n$ distintas del punto base, y por $J_k$ el conjunto de $k$-celdas estables de $X$. \anclaLibro{cadena-estable}Definimos
+\[
+C_k^{\mathrm{CW}}(X)
+=\varinjlim\nolimits_n C_{k+n}^{\mathrm{CW}}(X_n,*)
+\cong\varinjlim\nolimits_n\mathbb Z[J_{k+n}^{X_n}]
+\cong\mathbb Z[J_k],
+\qquad k\in\mathbb Z.
+\]
+Las transiciones proceden de la suspensión celular y de $\xi_n$. Orientemos el cilindro de una celda de dimensión $d$ colocando el intervalo a la derecha. En la fórmula $\partial(e\times I)=(\partial e)\times I+(-1)^d e\times\partial I$ el segundo término desaparece en la suspensión reducida. Así, las diferenciales de los niveles inducen
+\[
+\partial_k\colon C_k^{\mathrm{CW}}(X)\longrightarrow C_{k-1}^{\mathrm{CW}}(X),
+\qquad\partial_{k-1}\partial_k=0.
+\]
+El resultado es un complejo de grupos libres que admite dimensiones negativas.
+
+\Needspace{5\baselineskip}
+\begin{prop}\label{prop:homologia-celular}
+El complejo celular calcula la homología integral ordinaria del espectro:
+\[
+H_k(C_*^{\mathrm{CW}}(X))\cong H_k(X;\mathbb Z).
+\]
+\end{prop}
+\begin{proof}
+Los colímites filtrados de grupos abelianos son exactos y conmutan con la homología de complejos. El cálculo celular de cada nivel y la \cref{prop:homologia-niveles} dan
+\[
+\begin{aligned}
+H_k(C_*^{\mathrm{CW}}(X))
+&\cong\varinjlim\nolimits_n H_{k+n}(C_*^{\mathrm{CW}}(X_n,*))\\
+&\cong\varinjlim\nolimits_n\widetilde H_{k+n}(X_n;\mathbb Z)
+\cong H_k(X;\mathbb Z).
+\end{aligned}
+\]
+Los signos elegidos para las suspensiones son los mismos que definen las transiciones del último colímite, por lo que el isomorfismo respeta esas aplicaciones.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\subsection{La filtración celular y la cohomología}\label{sub:filtracion-estable}
+
+Supongamos primero que las dimensiones estables están acotadas inferiormente. Consideremos una filtración que empieza en el espectro cero,
+\[
+\Sigma^\infty *=X^{(-1)}\subseteq X^{(0)}\subseteq X^{(1)}
+\subseteq X^{(2)}\subseteq\cdots,
+\qquad X=\varinjlim\nolimits_jX^{(j)},
+\]
+donde la etapa $X^{(j)}$ adjunta las celdas de dimensión estable $k_j$, con $k_0<k_1<\cdots$ (si se acaban las celdas, mantenemos la filtración constante). Las dimensiones de las celdas de una etapa son iguales, aunque sus representantes puedan aparecer en niveles diferentes. La adjunción de las celdas de dimensión $k_{j+1}$ da la sucesión de cofibra estable
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+X^{(j)}\arrow[r]&X^{(j+1)}\arrow[r]
+&\displaystyle\bigvee_r F_{n_r}S^{n_r+k_{j+1}}\\
+\displaystyle\bigvee_r F_{n_r}S^{n_r+k_{j+1}-1}\arrow[u,"\varphi"]&&
+\end{tikzcd}
+\]
+En particular,
+\[
+\begin{aligned}
+H^m(X^{(j+1)},X^{(j)};\mathbb Z)
+&\cong H^m\Bigl(\bigvee_rF_{n_r}S^{n_r+k_{j+1}};\mathbb Z\Bigr)\\
+&\cong
+\begin{cases}
+\displaystyle\prod_{J_{k_{j+1}}}\mathbb Z,&m=k_{j+1},\\
+0,&m\ne k_{j+1}.
+\end{cases}
+\end{aligned}
+\]
+El producto, en lugar de la suma directa, procede del axioma de la cuña para la cohomología. El único grupo no nulo se identifica con
+\[
+\Hom_{\mathbb Z}(C_{k_{j+1}}^{\mathrm{CW}}(X),\mathbb Z).
+\]
+
+\begin{nota}
+En el cociente de una celda aparece la esfera punteada $S^d=D^d/\partial D^d$, con $S^0$ para una celda de dimensión cero.\footnote{En la clase 21 también se escribió un signo $+$ en las esferas del cociente. Añadir allí un punto base disjunto introduciría otro sumando.} El signo $+$ corresponde al disco y a su borde antes de tomar el cociente. La flecha $\varphi$ se interpreta establemente. Para verla como pegado punteado podemos avanzar un nivel, pues en el disco suspendido los extremos se envían a la base, y podemos elegir uno de ellos como punto base de la esfera de pegado. Esto cubre también las celdas que aparecen como celdas de dimensión cero en algún nivel.
+\end{nota}
+
+Para indexar por dimensión, insertamos etapas sin celdas cuando faltan dimensiones y escribimos $X^{[p]}$ para el subespectro formado por las celdas estables de dimensión a lo sumo $p$. Las sucesiones exactas de los pares sucesivos dan la sucesión espectral cohomológica con
+\[
+E_1^{p,q}=H^{p+q}(X^{[p]},X^{[p-1]};\mathbb Z)
+\cong
+\begin{cases}
+\Hom_{\mathbb Z}(C_p^{\mathrm{CW}}(X),\mathbb Z),&q=0,\\
+0,&q\ne0.
+\end{cases}
+\]
+Tras esta reindexación, la página inicial toma la forma
+\[
+\begin{tikzcd}[column sep=1.1em,row sep=1.2em]
+q=2&0&0&0&0\\
+q=1&0&0&0&0\\
+q=0&\Hom(C_{-1}^{\mathrm{CW}},\mathbb Z)\arrow[r,"\delta"]
+&\Hom(C_0^{\mathrm{CW}},\mathbb Z)\arrow[r,"\delta"]
+&\Hom(C_1^{\mathrm{CW}},\mathbb Z)\arrow[r,"\delta"]
+&\Hom(C_2^{\mathrm{CW}},\mathbb Z)\\
+&p=-1&p=0&p=1&p=2.
+\end{tikzcd}
+\]
+Aquí se ha omitido $X$ en los términos celulares para aligerar el dibujo. La diferencial $d_1$ es la dual de la diferencial celular:
+\[
+\delta^p\colon\Hom(C_p^{\mathrm{CW}}(X),\mathbb Z)
+\longrightarrow\Hom(C_{p+1}^{\mathrm{CW}}(X),\mathbb Z),
+\qquad\delta^p(a)=a\circ\partial_{p+1}.
+\]
+En efecto, los morfismos de conexión de los pares se obtienen de las aplicaciones de pegado. Al proyectar sobre una celda y restringir a otra se obtiene el mismo grado que define el coeficiente de incidencia de $\partial$. La contravarianza transforma esa matriz en su dual.
+
+Por tanto, $E_2^{p,0}$ es la cohomología del complejo $\Hom(C_*^{\mathrm{CW}}(X),\mathbb Z)$. Para $r\ge2$, una diferencial de bidegrado $(r,1-r)$ sale de la fila cero hacia una fila nula, o entra desde una fila nula. No hay más diferenciales ni extensiones entre distintas piezas del mismo grado total. Así obtenemos
+\[
+H^k(X;\mathbb Z)\cong
+H^k\bigl(\Hom_{\mathbb Z}(C_*^{\mathrm{CW}}(X),\mathbb Z)\bigr).
+\]
+Para una dimensión total fija, la cohomología de los esqueletos se estabiliza al superar esa dimensión en uno. Las sucesiones exactas de los pares lo muestran porque sus grupos relativos solo viven en la dimensión de las nuevas celdas. Falta comprobar que al pasar a la unión no aparecen clases adicionales. El telescopio de los esqueletos, que se incluyen por cofibraciones, representa a $X$. Su triángulo se obtiene tomando la cofibra de $1-s$ en la cuña de las etapas, donde $s$ desplaza cada sumando al siguiente por la inclusión. En efecto, al pegar los cilindros del telescopio se identifican las dos copias de cada extremo por la identidad y la transición. La diferencia de estas dos aplicaciones da $1-s$ en el triángulo de pegado.
+
+Al aplicar cohomología, el morfismo entre los productos de grado $a$ es
+\[
+ (x_p)_p\longmapsto (x_p-i_p^*x_{p+1})_p,
+ \qquad i_p\colon X^{[p]}\hookrightarrow X^{[p+1]}.
+\]
+Es sobreyectivo. Para obtener una familia dada elegimos $x_p$ en una etapa a partir de la cual las restricciones sean isomorfismos, resolvemos hacia delante con sus inversas y luego hacia atrás por sustitución. Su núcleo consta de familias compatibles. La sobreyectividad en grado $k-1$ y la exactitud identifican $H^k(X;\mathbb Z)$ con este núcleo en grado $k$, que se identifica con la cohomología de cualquier esqueleto de dimensión al menos $k+1$.
+
+\begin{nota}
+Podemos prescindir de la cota inferior si fijamos primero el grado $k$.\footnote{La filtración de la clase 21 empieza en una dimensión mínima. Añadimos el argumento de truncación para justificar la fórmula en la generalidad enunciada.} Pongamos $A=X^{[k-2]}$. En el nivel $n$, sus celdas distintas de la base tienen dimensión a lo sumo $k+n-2$. Para $a=k-1,k$ se sigue que $H^a(A;\mathbb Z)=0$.
+
+En efecto, tomemos un modelo fibrante de $\sh^aH\mathbb Z$ y representemos la clase por un mapa desde el CW-espectro $A$. En niveles suficientemente altos el codominio tiene tipo $K(\mathbb Z,n+a)$. Podemos empezar en esos niveles suprimiendo los anteriores del dominio, pues la inclusión de esa cola es una equivalencia estable. Construimos una nulhomotopía compatible por inducción. En el nivel $n$ ya está dada en la suspensión del nivel precedente y en los dos extremos del cilindro. Para extenderla sobre una celda de dimensión $d$ debemos extender sobre $D^d\times I$ desde su borde. La obstrucción es nula porque $d\le n+k-2<n+a$. Así obtenemos una homotopía de espectros en la cola.
+
+La sucesión del par da entonces $H^k(X/A;\mathbb Z)\cong H^k(X;\mathbb Z)$. El cociente está acotado inferiormente y conserva las cadenas y diferenciales entre los grados $k-1$, $k$ y $k+1$. Estos tres grados bastan para calcular la cohomología celular en grado $k$.
+\end{nota}
+
+\Needspace{8\baselineskip}
+\subsection{Coeficientes universales}\label{sub:coeficientes-universales}
+
+Como el complejo celular es libre, la identificación anterior proporciona la sucesión de coeficientes universales
+\[
+\begin{aligned}
+0\longrightarrow\operatorname{Ext}^1_{\mathbb Z}(H_{k-1}(X;\mathbb Z),\mathbb Z)
+&\longrightarrow H^k(X;\mathbb Z)\\
+&\longrightarrow\Hom_{\mathbb Z}(H_k(X;\mathbb Z),\mathbb Z)
+\longrightarrow0.
+\end{aligned}
+\]
+La aplicación hacia $\Hom$ restringe un cociclo a los ciclos. Para ver el término de la izquierda, pongamos $Z_k=\ker\partial_k$ y $B_k=\operatorname{im}\partial_{k+1}$. Los grupos $Z_k$ y $B_k$ son libres por ser subgrupos de grupos abelianos libres. La sucesión
+\[
+0\longrightarrow Z_k\longrightarrow C_k^{\mathrm{CW}}(X)
+\xrightarrow{\partial_k}B_{k-1}\longrightarrow0
+\]
+se escinde, así que toda aplicación $H_k(X)\to\mathbb Z$ se extiende a un cociclo. El núcleo de la restricción, módulo cobordes, es
+\[
+\frac{\Hom(B_{k-1},\mathbb Z)}
+{\operatorname{im}(\Hom(Z_{k-1},\mathbb Z)\to\Hom(B_{k-1},\mathbb Z))}
+\cong\operatorname{Ext}^1_{\mathbb Z}(H_{k-1}(X),\mathbb Z).
+\]
+Esto prueba la exactitud. La sucesión se escinde al elegir las escisiones celulares, pero esas elecciones no son naturales. Para identificar el denominador usamos que toda aplicación de $Z_{k-1}$ a $\mathbb Z$ se extiende a $C_{k-1}^{\mathrm{CW}}(X)$. Por eso restringir a $B_{k-1}$ da exactamente los cobordes en la descripción del núcleo. El cociente calcula $\operatorname{Ext}^1$ mediante la resolución libre $0\to B_{k-1}\to Z_{k-1}\to H_{k-1}(X)\to0$.
+
+Necesitaremos la naturalidad respecto de morfismos estables arbitrarios, sin condiciones sobre las dimensiones. Recordemos también la justificación intrínseca de \textcite[II, teorema~4.9, pp.~82--83]{rudyak1998}. Una clase $X\to\sh^k HG$ induce por homología una aplicación de $H_k(X)$ en $H_k(\sh^kHG)=G$. Para un grupo inyectivo $I$ esta evaluación es un isomorfismo. En efecto, $\Hom(H_*(-),I)$ es una teoría de cohomología por exactitud y aditividad, y la evaluación es un isomorfismo sobre las esferas. Aquí usamos el criterio de comparación de teorías sobre espectros de \textcite[II, 3.19(iii)]{rudyak1998}.
+
+Apliquemos ahora la sucesión de coeficientes de $\mathbb Z\hookrightarrow\mathbb Q\twoheadrightarrow\mathbb Q/\mathbb Z$. Los dos últimos grupos son inyectivos. El núcleo en grado $k$ de la aplicación inducida entre sus cohomologías es $\Hom(H_k(X),\mathbb Z)$ y el conúcleo en grado $k-1$ es $\operatorname{Ext}^1_{\mathbb Z}(H_{k-1}(X),\mathbb Z)$. La exactitud da la sucesión natural deseada sin elegir escisiones. Este cálculo ordinario es distinto de las sucesiones espectrales de coeficientes universales para teorías generalizadas, que requieren hipótesis adicionales.

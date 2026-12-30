@@ -1,0 +1,65 @@
+\Needspace{13\baselineskip}
+\section{Operaciones estables y álgebra de Steenrod}\label{sec:operaciones-estables}
+
+\Needspace{8\baselineskip}
+\subsection{Operaciones y composición}\label{sub:operaciones-composicion}
+
+Sea $E$ un espectro. Por la \cref{prop:yoneda-espectros}, cada elemento
+\[
+f\in E^k(E)=[E,\sh^kE]_s
+\]
+corresponde a una transformación natural de teorías sobre espectros
+\[
+E^n(X)\longrightarrow(\sh^kE)^n(X)=E^{n+k}(X),
+\]
+compatible con los isomorfismos de suspensión. \anclaLibro{operacion-estable}Estas transformaciones son las \emph{operaciones cohomológicas estables de grado $k$}. La correspondencia se escribe
+\[
+E^k(E)\cong\hom(E^*,(\sh^kE)^*).
+\]
+Para $a\colon X\to\sh^nE$, la operación es composición con $\sh^nf$.
+
+El grupo graduado de todas las operaciones es
+\[
+E^*(E)=\bigoplus_{k\in\mathbb Z}E^k(E).
+\]
+Si $f\in E^k(E)$ y $g\in E^m(E)$, la composición graduada da el producto $g\cdot f$ del diagrama
+\[
+\begin{tikzcd}[column sep=large]
+E\arrow[r,"f"]\arrow[rr,bend right=25,"g\cdot f"']
+&\sh^kE\arrow[r,"\sh^kg"]&\sh^{k+m}E.
+\end{tikzcd}
+\]
+La bilinealidad de la composición hace distributivo este producto. La identidad de $E$ es su unidad. Para una tercera operación $h$ de grado $\ell$, las dos asociaciones producen
+\[
+\sh^{k+m}h\circ\sh^kg\circ f,
+\]
+por lo que $E^*(E)$ es un anillo graduado asociativo, no necesariamente conmutativo.
+
+\begin{nota}
+El orden de los factores determina de qué lado actuarán las operaciones. Para una acción izquierda escribimos $g\cdot f$ cuando aplicamos primero $f$ y después $g$.\footnote{En la clase 21 se rotuló este compuesto $f\cdot g$ y se escribió después una acción izquierda. Con ese rótulo se obtiene una acción derecha o una acción izquierda del anillo opuesto.}
+\end{nota}
+
+\Needspace{8\baselineskip}
+\subsection{El módulo de cohomología y el ejemplo de Steenrod}\label{sub:modulo-steenrod}
+
+La cohomología de cualquier espectro $X$ es un módulo graduado izquierdo sobre $E^*(E)$. Para $a\in E^k(X)$ y $f\in E^{m-k}(E)$, su acción es
+\[
+\begin{tikzcd}[column sep=large]
+X\arrow[r,"a"]\arrow[rr,bend right=25,"f\cdot a"']
+&\sh^kE\arrow[r,"\sh^kf"]&\sh^mE.
+\end{tikzcd}
+\]
+Las propiedades del módulo se siguen de la misma asociatividad y bilinealidad. Un morfismo $u\colon X\to Y$ induce un homomorfismo $u^*\colon E^*(Y)\to E^*(X)$ de módulos, pues
+\[
+u^*(f\cdot a)=(\sh^{|a|}f\circ a)\circ u
+=f\cdot(a\circ u)=f\cdot u^*(a).
+\]
+En particular, si $X\simeq Y$ establemente, sus cohomologías son isomorfas como módulos de operaciones, no solo como grupos graduados.
+
+\anclaLibro{algebra-steenrod}Para un primo $p$, se tiene
+\[
+(H\mathbb Z/p)^*(H\mathbb Z/p)=\mathcal A_p,
+\]
+el álgebra de Steenrod módulo $p$. Contiene a $\mathbb F_p$ en grado cero, ya que a $c\in\mathbb F_p$ le corresponde el endomorfismo $c\,1_{H\mathbb Z/p}$, que actúa en cohomología ordinaria mediante multiplicación por $c$. Esta inclusión es inyectiva al evaluar en la clase unidad de $H^0(\Sph;\mathbb Z/p)$. La estructura del álgebra admite una presentación por generadores y relaciones que no desarrollaremos aquí.
+
+También podemos estudiar $E_*(E)$, que en ejemplos adecuados se interpreta como el objeto dual de operaciones y puede ser más fácil de calcular. Para un espectro $E$ arbitrario no disponemos automáticamente de la estructura multiplicativa y de las hipótesis de dualidad necesarias para interpretar $E_*(E)$ como coálgebra dual de $E^*(E)$.

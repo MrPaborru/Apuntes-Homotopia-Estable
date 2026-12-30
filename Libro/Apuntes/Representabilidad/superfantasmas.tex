@@ -1,0 +1,183 @@
+\Needspace{13\baselineskip}
+\section{Transformaciones naturales y superfantasmas}\label{sec:superfantasmas}
+
+\Needspace{8\baselineskip}
+\subsection{El funtor de teorías sobre espacios}\label{sub:funtor-espacios}
+
+\anclaLibro{teorias-espacios}Sea $\mathcal D$ la categoría de teorías de cohomología reducida sobre CW-complejos, con transformaciones naturales graduadas compatibles con la suspensión. Un morfismo $f\colon E\to F$ induce
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+E\arrow[d,"f"']\arrow[r,mapsto]&
+\bigl(X\longmapsto[\Sigma^\infty X,\sh^nE]_s\bigr)
+\arrow[d,"(\sh^nf)_*"]\\
+F\arrow[r,mapsto]&
+\bigl(X\longmapsto[\Sigma^\infty X,\sh^nF]_s\bigr).
+\end{tikzcd}
+\]
+Las equivalencias estables inducen isomorfismos de teorías, de modo que obtenemos un funtor
+\[
+\Ho(\Sp^{\mathbb N})\longrightarrow\mathcal D,
+\qquad E\longmapsto\widetilde E^{\,*}.
+\]
+Es biyectivo sobre clases de isomorfismo de objetos, por los resultados de representabilidad y unicidad. Veremos que no es fiel.
+
+\Needspace{5\baselineskip}
+\begin{defi}\label{defi:superfantasma}
+Un morfismo estable $f\colon E\to F$ es \emph{superfantasmal} si, para todo CW-complejo punteado $Z$, todo $m\in\mathbb Z$ y todo morfismo $g$, la composición del diagrama es cero:
+\[
+\begin{tikzcd}[column sep=large]
+\sh^m\Sigma^\infty Z\arrow[r,"g"]
+\arrow[rr,bend right=25,"0"',color=rojoCIMATdiagramas]
+&E\arrow[r,"f"]&F.
+\end{tikzcd}
+\]
+\end{defi}
+
+La palabra «todo» incluye espacios infinitos y todos los desplazamientos. Si se permitiera cualquier espectro como objeto de prueba, bastaría tomar $g=1_E$ para forzar $f=0$.
+
+Los superfantasmas forman un subgrupo en cada grupo $[E,F]_s$ y un ideal respecto de la composición. Además,
+\[
+f\text{ es superfantasmal}
+\quad\Longleftrightarrow\quad
+\widetilde f^{\,*}\colon\widetilde E^{\,*}\longrightarrow\widetilde F^{\,*}
+\text{ es cero}.
+\]
+En efecto, la transformación en grado $n$ es, tras pasar el desplazamiento al dominio,
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+{[\Sigma^\infty X,\sh^nE]_s}\arrow[r,"(\sh^nf)_*"]\arrow[d,"\cong"']
+&{[\Sigma^\infty X,\sh^nF]_s}\arrow[d,"\cong"]\\
+{[\sh^{-n}\Sigma^\infty X,E]_s}\arrow[r,"f_*"']
+&{[\sh^{-n}\Sigma^\infty X,F]_s}.
+\end{tikzcd}
+\]
+La aplicación inferior envía $g$ a $fg$, y $-n$ recorre todos los enteros.
+
+\Needspace{8\baselineskip}
+\subsection{Un superfantasma no nulo desde la teoría K}\label{sub:ejemplo-ku}
+
+Consideremos el espectro de teoría K compleja periódica $KU$. Admitimos el cálculo de \textcite[corolario~2.50]{meier2017}
+\[
+H_k(KU;\mathbb Z)\cong
+\begin{cases}\mathbb Q,&k\text{ par},\\0,&k\text{ impar},\end{cases}
+\qquad k\in\mathbb Z.
+\]
+Por el \S\ref{sub:coeficientes-universales}, los coeficientes universales para la cohomología \emph{ordinaria} de espectros dan una sucesión natural
+\[
+\begin{aligned}0\longrightarrow\operatorname{Ext}^1_{\mathbb Z}(H_{q-1}(V;\mathbb Z),\mathbb Z)
+&\longrightarrow H^q(V;\mathbb Z)
+\\ &\longrightarrow\Hom_{\mathbb Z}(H_q(V;\mathbb Z),\mathbb Z)
+\longrightarrow0.\end{aligned}
+\]
+Para dos teorías generalizadas arbitrarias, los resultados análogos requieren otras hipótesis y suelen ser sucesiones espectrales. Para $V=KU$ y $q=1$ resulta
+\[
+[KU,\sh^1H\mathbb Z]_s=H^1(KU;\mathbb Z)
+\cong\operatorname{Ext}^1_{\mathbb Z}(\mathbb Q,\mathbb Z)\ne0.
+\]
+
+\begin{nota}
+Veamos por qué este grupo de extensiones no se anula. Puesto que $\mathbb Q$ es inyectivo, la sucesión $0\to\mathbb Z\to\mathbb Q\to\mathbb Q/\mathbb Z\to0$ da
+\[
+\operatorname{Ext}^1_{\mathbb Z}(\mathbb Q,\mathbb Z)
+\cong\frac{\Hom(\mathbb Q,\mathbb Q/\mathbb Z)}{\operatorname{im}\Hom(\mathbb Q,\mathbb Q)}.
+\]
+El denominador es numerable, pues cada endomorfismo de $\mathbb Q$ es multiplicación por un racional. Para ver que el numerador no es numerable, observemos que una aplicación queda determinada por los valores $a_j$ de $1/j!$, sujetos a $(j+1)a_{j+1}=a_j$. Recíprocamente, cada sistema compatible determina un homomorfismo sobre la unión de los subgrupos $(1/j!)\mathbb Z$, que es $\mathbb Q$. Cada elemento de $\mathbb Q/\mathbb Z$ tiene exactamente $j+1$ raíces de ese orden. Fijando $a_1=0$ y eligiéndolas sucesivamente se obtienen incontables sistemas distintos. Por tanto, el cociente es distinto de cero.
+\end{nota}
+
+Elijamos $0\ne\alpha\colon KU\to\sh^1H\mathbb Z$. Probemos que es superfantasmal. Dado $g\colon\sh^m\Sigma^\infty Y\to KU$, su composición con $\alpha$ pertenece a
+\[
+H^1(\sh^m\Sigma^\infty Y;\mathbb Z)
+\cong\widetilde H^{\,1-m}(Y;\mathbb Z).
+\]
+Si $m>1$, el último grupo es cero. Para $m=1$ no podemos anular toda la cohomología de grado cero. Usamos que $\alpha$ procede del término $\operatorname{Ext}^1$ y la naturalidad del diagrama
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\operatorname{Ext}^1_{\mathbb Z}(H_0(KU;\mathbb Z),\mathbb Z)
+\arrow[r,hook]\arrow[d,"g^*"']
+&H^1(KU;\mathbb Z)\arrow[d,"g^*"]\\
+\operatorname{Ext}^1_{\mathbb Z}(\widetilde H_{-m}(Y;\mathbb Z),\mathbb Z)
+\arrow[r,hook]&H^1(\sh^m\Sigma^\infty Y;\mathbb Z).
+\end{tikzcd}
+\]
+El término inferior izquierdo es cero para todo $m>0$, pues la homología ordinaria de espacios se anula en grados negativos. Así, basta considerar $m\le0$.
+
+Tomemos un modelo celular y fibrante de $KU$ y un $\Omega$-espectro como modelo del codominio. El reemplazo celular nivel a nivel de un $\Omega$-espectro conserva el tipo de homotopía de sus espacios CW, aunque pueda cambiar el modelo concreto. Como
+\[
+\sh^m\Sigma^\infty Y=F_{-m}Y,
+\qquad [F_{-m}Y,KU]_s\cong[Y,KU_{-m}]_*,
+\]
+el morfismo $g$ queda determinado por una aplicación de espacios. Asimismo, $\alpha$ admite un representante global, y la composición se calcula en el nivel $-m$:
+\[
+\begin{tikzcd}[column sep=large]
+Y\arrow[r,"g_{-m}"]\arrow[rr,bend right=25,"(\alpha g)_{-m}"']
+&KU_{-m}\arrow[r,"\alpha_{-m}"]&(\sh^1H\mathbb Z)_{-m}.
+\end{tikzcd}
+\]
+Para $j=2r\ge0$, la periodicidad de Bott identifica $KU_{2r}\simeq\mathbb Z\times BU$ y el codominio con $K(\mathbb Z,2r+1)$. Por tanto,
+\[
+[KU_{2r},(\sh^1H\mathbb Z)_{2r}]_*
+\cong\widetilde H^{\,2r+1}(\mathbb Z\times BU;\mathbb Z)=0.
+\]
+La última igualdad se debe a que $BU$ tiene una estructura celular con celdas de dimensión par. Sus copias disjuntas tampoco tienen cohomología impar. En particular, $\alpha_0\simeq0$, pues su codominio representa la primera cohomología ordinaria.
+
+En niveles cero y uno las adjuntas de los mapas estructurales dan el cuadrado
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+KU_0\arrow[r,"\alpha_0"]\arrow[d,"\simeq"']
+&K(\mathbb Z,1)\arrow[d,"\simeq"]\\
+\Omega KU_1\arrow[r,"\Omega\alpha_1"']&\Omega K(\mathbb Z,2).
+\end{tikzcd}
+\]
+Este cuadrado prueba $\Omega\alpha_1\simeq0$. Para concluir la nulidad de una componente impar usamos, en cambio, el nivel par \emph{siguiente}:
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+KU_{2r+1}\arrow[r,"\alpha_{2r+1}"]\arrow[d,"\simeq"']
+&K(\mathbb Z,2r+2)\arrow[d,"\simeq"]\\
+\Omega KU_{2r+2}\arrow[r,"\Omega\alpha_{2r+2}\simeq0"']
+&\Omega K(\mathbb Z,2r+3).
+\end{tikzcd}
+\]
+Ahora sí se sigue $\alpha_{2r+1}\simeq0$, porque las flechas verticales son equivalencias. Todas las componentes de $\alpha$ son nulhomotópicas. En consecuencia, la composición con cualquier $F_{-m}Y$ también lo es. Hemos probado
+\[
+0\ne\alpha\colon KU\longrightarrow\sh^1H\mathbb Z
+\qquad\text{superfantasmal}.
+\]
+
+\begin{nota}
+No podemos cancelar $\Omega$ en una igualdad de clases de aplicaciones de espacios.\footnote{En la clase 20 se concluyó la nulidad de las componentes impares a partir del primer cuadrado. El segundo usa la componente par siguiente.} Tampoco se deduce $\alpha=0$ de la nulidad de cada componente. Para ello tendríamos que elegir las nulhomotopías de manera compatible con la estructura de los espectros. La clase de extensión con la que empezamos muestra precisamente que tal elección es imposible.
+\end{nota}
+
+En particular, el funtor de teorías induce una aplicación no inyectiva
+\[
+[KU,\sh^1H\mathbb Z]_s\longrightarrow
+\hom_{\mathcal D}(\widetilde K^{\,*},\widetilde H^{\,*+1}),
+\qquad\alpha\longmapsto0.
+\]
+No puede ser una equivalencia de categorías.
+
+\Needspace{8\baselineskip}
+\subsection{El cociente por los superfantasmas}\label{sub:cociente-superfantasmas}
+
+\anclaLibro{cociente-superfantasmas}Definamos $\mathcal R$ con los mismos objetos que $\Ho(\Sp^{\mathbb N})$ y con grupos de morfismos
+\[
+\hom_{\mathcal R}(E,F)
+=\frac{[E,F]_s}{\{\text{morfismos superfantasmales de }E\text{ a }F\}}.
+\]
+La propiedad de ideal hace que la composición esté bien definida. El funtor inducido $\mathcal R\to\mathcal D$ es fiel y esencialmente sobreyectivo. Para obtener una equivalencia falta comprobar que es pleno. Identificar el núcleo, por sí solo, no basta.
+
+La plenitud se obtiene retomando el argumento de espacios representantes. Si $E$ y $F$ son modelos CW y $\Omega$, una transformación $\theta^*\colon\widetilde E^{\,*}\to\widetilde F^{\,*}$ proporciona en cada grado $n\ge0$, mediante Yoneda sobre espacios, una aplicación
+\[
+f_n\colon E_n\longrightarrow F_n,
+\qquad\theta^n_X\colon[X,E_n]_*\longrightarrow[X,F_n]_*.
+\]
+La compatibilidad con suspensión significa que conmuta, hasta homotopía, el cuadrado
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+E_n\arrow[r,"f_n"]\arrow[d,"\simeq"']&F_n\arrow[d,"\simeq"]\\
+\Omega E_{n+1}\arrow[r,"\Omega f_{n+1}"']&\Omega F_{n+1}.
+\end{tikzcd}
+\]
+La rectificación de mapas débiles del \cref{teo:zigzag-morfismo-debil} convierte estas aplicaciones compatibles hasta homotopía en un morfismo estable $f\colon E\to F$. Su transformación inducida coincide con $\theta$ en grados no negativos por construcción, y en los restantes por suspensión. Esto demuestra la plenitud. Las distintas elecciones de rectificación pueden diferir por un superfantasma. En el cociente determinan el mismo morfismo. Por tanto,
+\[
+\mathcal R\simeq\mathcal D.
+\]

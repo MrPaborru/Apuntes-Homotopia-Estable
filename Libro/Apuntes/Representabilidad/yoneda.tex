@@ -1,0 +1,83 @@
+\Needspace{13\baselineskip}
+\section{Teorías sobre espectros y Yoneda}\label{sec:yoneda-estable}
+
+\Needspace{8\baselineskip}
+\subsection{Axiomas y teorías representadas}\label{sub:axiomas-cohomologia}
+
+\Needspace{5\baselineskip}
+\begin{defi}\label{defi:cohomologia-espectros}
+Una \emph{teoría de cohomología sobre espectros} consiste en funtores aditivos
+\[
+h^n\colon\Ho(\Sp^{\mathbb N})^{\mathrm{op}}\longrightarrow\Ab,
+\qquad n\in\mathbb Z,
+\]
+con isomorfismos naturales de suspensión $h^n(X)\cong h^{n+1}(\sh^1X)$, que cumplen lo siguiente:
+\begin{enumerate}
+\item Cada triángulo distinguido $X\to Y\to Z\to\sh^1X$ induce una sucesión exacta larga
+\[
+\cdots\longrightarrow h^n(Z)\longrightarrow h^n(Y)
+\longrightarrow h^n(X)\longrightarrow h^{n+1}(Z)\longrightarrow\cdots,
+\]
+con la conexión inducida por el triángulo y la suspensión.
+\item Para cualquier familia de espectros, las inclusiones inducen un isomorfismo
+\[
+h^n\Bigl(\bigvee_\alpha X_\alpha\Bigr)
+\xrightarrow{\ \simeq\ }\prod_\alpha h^n(X_\alpha).
+\]
+\end{enumerate}
+Los morfismos entre estas teorías son transformaciones naturales graduadas compatibles con los isomorfismos de suspensión.
+\end{defi}
+
+Todo espectro $E$ determina una teoría
+\[
+E^n(X)=[X,\sh^nE]_s.
+\]
+La suspensión es un isomorfismo porque $\sh$ es una autoequivalencia. La exactitud es la de $[-,\sh^nE]_s$ sobre triángulos distinguidos, y el axioma de la cuña es la propiedad universal del coproducto. La teoría sobre espacios es su restricción a espectros de suspensión:
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\Ho(\mathrm{CW}_*)^{\mathrm{op}}
+\arrow[r,"(\Sigma^\infty)^{\mathrm{op}}"]
+\arrow[rr,bend right=25,"\widetilde E^{\,*}"']
+&\Ho(\Sp^{\mathbb N})^{\mathrm{op}}\arrow[r,"E^*"]&\Ab^{\mathbb Z}.
+\end{tikzcd}
+\]
+
+\Needspace{8\baselineskip}
+\subsection{Representabilidad y Yoneda}\label{sub:brown-yoneda}
+
+\Needspace{5\baselineskip}
+\begin{teo}[Representabilidad sobre espectros]\label{teo:brown-espectros}
+Toda teoría de cohomología sobre espectros es naturalmente isomorfa a $E^*$ para algún espectro $E$. El representante es único hasta isomorfismo en la categoría homotópica estable.
+\end{teo}
+
+Admitimos el teorema de representabilidad sobre espectros. Para esta formulación estable, véase \textcite{margolis1983}. A diferencia de la representabilidad sobre espacios, aquí el dominio de los funtores ya es toda la categoría estable. Así podemos evaluar la transformación en el propio representante y aplicar directamente el lema de Yoneda.
+
+\Needspace{5\baselineskip}
+\begin{prop}\label{prop:yoneda-espectros}
+El funtor que asocia a un espectro su teoría de cohomología sobre espectros es una equivalencia de categorías. En particular,
+\[
+[E,F]_s\xrightarrow{\ \simeq\ }\hom(E^*,F^*),
+\qquad f\longmapsto\bigl((\sh^nf)_*\bigr)_{n\in\mathbb Z}.
+\]
+\end{prop}
+\begin{proof}
+La representabilidad del teorema anterior da la sobreyectividad esencial. Para comprobar la afirmación sobre morfismos, sea $\theta\colon E^*\to F^*$ una transformación de teorías. Su componente de grado cero es una transformación
+\[
+[-,E]_s\longrightarrow[-,F]_s
+\]
+sobre toda la categoría homotópica estable. Por Yoneda, el morfismo correspondiente es
+\[
+f=\theta^0_E(1_E)\colon E\longrightarrow F,
+\qquad\theta^0_X(g)=fg.
+\]
+Para cualquier grado $n$, las identificaciones
+\[
+E^n(X)\cong E^0(\sh^{-n}X),
+\qquad F^n(X)\cong F^0(\sh^{-n}X)
+\]
+y la compatibilidad de $\theta$ con la suspensión fuerzan que $\theta^n_X$ sea composición con $\sh^nf$. Así, cada transformación procede de un único morfismo estable. El funtor es pleno y fiel, y por tanto una equivalencia.
+\end{proof}
+
+La conclusión es una equivalencia y, en particular, una biyección entre \emph{clases de isomorfismo} de objetos. No requiere una igualdad literal entre teorías y espectros. La posibilidad de evaluar en $E$ detecta ahora el morfismo $f$ sobre $1_E$, precisamente la prueba que no estaba disponible cuando solo se admitían espacios como argumentos.
+
+También existe una versión de representabilidad para teorías de homología sobre espectros, que dejamos enunciada. En ella el funtor es covariante y transforma cuñas en sumas directas. Para estudiar las operaciones de cohomología nos interesa ahora el caso en que el codominio de un morfismo es un desplazamiento de su dominio.
