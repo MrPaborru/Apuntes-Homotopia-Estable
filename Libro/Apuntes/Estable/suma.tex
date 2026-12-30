@@ -1,0 +1,191 @@
+\Needspace{13\baselineskip}
+\section{La suma de morfismos}\label{sec:suma-estable}
+\Needspace{8\baselineskip}
+\subsection{La suma inducida por el pinch}
+
+Ya sabemos cómo formar el biproducto de dos espectros. Para sumar $f,g\colon X\to Y$ nos faltaría enviar $X$ a $X\vee X$ con ambas proyecciones iguales a la identidad. En una suspensión podemos dibujar ese mapa. Por el \cref{teo:suspension-desplazamiento} elegimos $X\cong\Sigma X'$ para transportar a $[X,Y]_s$ la operación que construiremos en $[\Sigma X',Y]_s$.
+
+Consideremos el mapa \emph{pinch} $p\colon S^1\to S^1\vee S^1$, que colapsa el par formado por el punto base y el punto opuesto. Geométricamente separa las dos mitades del círculo:
+\[
+\begin{tikzpicture}[baseline=(current bounding box.center),scale=.65]
+\draw (0,0) circle (.7);
+\draw[rojoCIMATdiagramas] (-.95,0)--(.95,0);
+\fill[rojoCIMATdiagramas] (-.7,0) circle (2pt);
+\fill[rojoCIMATdiagramas] (.7,0) circle (2pt);
+\draw[->] (1.3,0)--(2.6,0) node[midway,above] {$p$};
+\draw (3.3,.5) circle (.5);
+\draw (3.3,-.5) circle (.5);
+\fill[rojoCIMATdiagramas] (3.3,0) circle (2pt);
+\node at (0,-1.2) {$S^1$};
+\node at (3.3,-1.45) {$S^1\vee S^1$};
+\end{tikzpicture}
+\]
+Al hacer smash con $X'$ se obtiene
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+S^1\wedge X'\arrow[r,"p\wedge\id"]\arrow[d,equal]
+&(S^1\vee S^1)\wedge X'\arrow[d,"\cong"]\\
+\Sigma X'\arrow[r,"q"']&(S^1\wedge X')\vee(S^1\wedge X').
+\end{tikzcd}
+\]
+\anclaLibro{suma-pinch}Para dos morfismos estables $f,g\colon\Sigma X'\to Y$, definimos
+\[
+f+g=[f,g]\,q,
+\qquad [f,g]\colon\Sigma X'\vee\Sigma X'\to Y.
+\]
+El mapa $[f,g]$ viene de la propiedad universal del coproducto. Usaremos $f\vee g$ para el mapa con codominio $Y\vee Y$, y $\nabla_Y=[\id_Y,\id_Y]$ para el plegado. Con esta notación, $[f,g]=\nabla_Y(f\vee g)$.
+
+Esta construcción se realiza en la categoría homotópica, de modo que admite morfismos representados por zigzags. Si se desean representantes efectivos, se reemplaza $X'$ por un espectro cofibrante y $Y$ por uno fibrante; las homotopías del pinch inducen entonces las identidades requeridas sobre clases estables.
+
+Como para la concatenación de lazos, la operación es asociativa: los dos pinzamientos iterados dividen el intervalo en tres subintervalos y se relacionan por una reparametrización que fija los extremos. La clase del mapa constante es el neutro, representado por
+\[
+\begin{tikzcd}[column sep=large]
+\Sigma X'\arrow[r]\arrow[rr,bend right=22,"0"']&\Sigma^\infty *\arrow[r]&Y.
+\end{tikzcd}
+\]
+Las reparametrizaciones que contraen la mitad constante verifican ambos axiomas de neutro. Si $\rho([t,x])=[1-t,x]$, la concatenación de un recorrido y su inverso se contrae, por lo que el inverso de $f$ es $f\rho$. Tenemos una estructura de grupo; falta probar que es abeliana y que no depende de la desuspensión elegida.
+
+El pinch seguido de la inclusión en el producto es homotópico a la diagonal:
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+S^1\arrow[r,"p"]\arrow[dr,"\Delta"']&S^1\vee S^1\arrow[d]\\
+&S^1\times S^1.
+\end{tikzcd}
+\]
+Cada proyección de la composición tiene grado uno, igual que la correspondiente proyección de $\Delta$. Hacemos smash con $X'$ y usamos el mapa $b([z,w,x])=([z,x],[w,x])$ en el diagrama
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+S^1\wedge X'\arrow[r,"q"]\arrow[dr,"\Delta\wedge\id"']\arrow[ddr,bend right=15,"\Delta_{\Sigma X'}"']
+&(S^1\wedge X')\vee(S^1\wedge X')\arrow[d]\\
+&(S^1\times S^1)\wedge X'\arrow[d,"b"]\\
+&(S^1\wedge X')\times(S^1\wedge X').
+\end{tikzcd}
+\]
+La región superior conmuta salvo homotopía por la comparación del pinch con la diagonal del círculo. La inferior conmuta estrictamente, pues $b([z,z,x])=([z,x],[z,x])$. En consecuencia, en la categoría homotópica estable tenemos
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+\Sigma X'\arrow[r,"q"]\arrow[dr,"\Delta_{\Sigma X'}"']
+&\Sigma X'\vee\Sigma X'\arrow[d,"a_{\Sigma X'}","\simeq"']\\
+&\Sigma X'\times\Sigma X'.
+\end{tikzcd}
+\]
+La flecha vertical es invertible por la \cref{prop:coproducto-producto}. Transportando mediante $X\cong\Sigma X'$, resulta $q=a_X^{-1}\Delta_X$. Esta expresión permitirá controlar la suma sin recurrir a representantes particulares.
+
+\Needspace{8\baselineskip}
+\subsection{La composición es bilineal}
+
+Con la identificación anterior, el diagrama de la suma toma la forma
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+X\arrow[r,"q"]\arrow[d,"\Delta_X"']\arrow[rr,bend left=32,"f+g"]
+&X\vee X\arrow[r,"{[f,g]}"]\arrow[dl,"a_X"',"\simeq"]\arrow[dr,"f\vee g"]&Y\\
+X\times X\arrow[dr,"f\times g"']&&Y\vee Y\arrow[u,"\nabla_Y"']\arrow[dl,"a_Y","\simeq"']\\
+&Y\times Y&
+\end{tikzcd}
+\]
+El triángulo izquierdo expresa $a_X q=\Delta_X$. El derecho conmuta por la definición de $[f,g]$ mediante el plegado. En la región inferior, la naturalidad de la comparación da $a_Y(f\vee g)=(f\times g)a_X$. La composición superior es la definición de $f+g$. De aquí obtenemos dos expresiones útiles.
+\begin{equation}\label{eq:suma-canonica}
+\begin{aligned}
+f+g&=\nabla_Y(f\vee g)a_X^{-1}\Delta_X\\
+&=\nabla_Ya_Y^{-1}(f\times g)\Delta_X.
+\end{aligned}
+\end{equation}
+
+Para $h\colon Y\to Z$, la naturalidad del plegado se incorpora al diagrama
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+&X\vee X\arrow[r,"f\vee g"]\arrow[d,"a_X"']
+&Y\vee Y\arrow[r,"\nabla_Y"]\arrow[d,"a_Y"']\arrow[dr,"h\vee h"']
+&Y\arrow[r,"h"]&Z\\
+X\arrow[ur,"q"]\arrow[r,"\Delta_X"']&X\times X\arrow[r,"f\times g"']
+&Y\times Y&Z\vee Z\arrow[ur,"\nabla_Z"']&
+\end{tikzcd}
+\]
+El primer triángulo identifica $q$, el cuadrado central compara de nuevo la cuña y el producto, y en el extremo derecho basta restringir a cada sumando de $Y\vee Y$ para obtener $h$. Por tanto,
+\[
+\begin{aligned}
+h(f+g)&=h\nabla_Y(f\vee g)a_X^{-1}\Delta_X\\
+&=\nabla_Z(h\vee h)(f\vee g)a_X^{-1}\Delta_X\\
+&=\nabla_Z(hf\vee hg)a_X^{-1}\Delta_X=hf+hg.
+\end{aligned}
+\]
+Para precomponer con $h\colon Z\to X$ usamos la diagonal:
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+&&Y\vee Y\arrow[r,"\nabla_Y"]\arrow[d,"a_Y"]&Y\\
+X\arrow[r,"\Delta_X"]&X\times X\arrow[r,"f\times g"]&Y\times Y&\\
+Z\arrow[u,"h"]\arrow[r,"\Delta_Z"']&Z\times Z\arrow[u,"h\times h"']&&
+\end{tikzcd}
+\]
+El cuadrado inferior conmuta por naturalidad. Usando la segunda expresión de la suma resulta
+\[
+\begin{aligned}
+(f+g)h&=\nabla_Ya_Y^{-1}(f\times g)\Delta_Xh\\
+&=\nabla_Ya_Y^{-1}(f\times g)(h\times h)\Delta_Z\\
+&=\nabla_Ya_Y^{-1}(fh\times gh)\Delta_Z=fh+gh.
+\end{aligned}
+\]
+Así, la composición distribuye respecto de la suma por ambos lados, para las elecciones de desuspensión realizadas en los distintos objetos.
+
+\Needspace{8\baselineskip}
+\subsection{Conmutatividad e independencia de las elecciones}\label{sub:intercambio}
+
+Supongamos que en todos los conjuntos $[X,Y]_s$ se ha definido otra operación de grupo $\boxplus$, también distributiva respecto de la composición. Su neutro es el morfismo cero: componer los únicos mapas hacia y desde el objeto cero define un homomorfismo desde un grupo trivial.
+
+Para $f,f',g,g'\colon X\to Y$, consideremos los mapas
+\[
+\begin{aligned}
+M&=\nabla_Y\bigl((f\boxplus f')\vee(g\boxplus g')\bigr),\\
+N&=\nabla_Y(f\vee g)\boxplus\nabla_Y(f'\vee g'),
+\end{aligned}
+\qquad M,N\colon X\vee X\to Y.
+\]
+La comprobación sobre el primer sumando se expresa mediante los dos triángulos siguientes:
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+X\vee X\arrow[r,"M"]&Y\\
+X\arrow[u,"\iota_1"]\arrow[ur,"f\boxplus f'"']&
+\end{tikzcd}
+\qquad
+\begin{tikzcd}[column sep=huge,row sep=large]
+X\vee X\arrow[r,"N"]&Y\\
+X\arrow[u,"\iota_1"]\arrow[ur,"f\boxplus f'"']&
+\end{tikzcd}
+\]
+En el segundo triángulo se usa la distributividad de $\boxplus$ respecto de la precomposición con $\iota_1$. Al componer con $\iota_2$, ambos mapas dan $g\boxplus g'$. La propiedad universal del coproducto implica $M=N$ y permite escribir la igualdad
+\[
+\nabla_Y\bigl((f\boxplus f')\vee(g\boxplus g')\bigr)
+=\nabla_Y(f\vee g)\boxplus\nabla_Y(f'\vee g').
+\]
+Precomponiendo con $a_X^{-1}\Delta_X$ y usando de nuevo la distributividad obtenemos la \emph{ley de intercambio}
+\[
+\begin{aligned}
+(f\boxplus f')+(g\boxplus g')
+&=\bigl(\nabla_Y(f\vee g)\boxplus\nabla_Y(f'\vee g')\bigr)a_X^{-1}\Delta_X\\
+&=(f+g)\boxplus(f'+g').
+\end{aligned}
+\]
+El argumento de Eckmann--Hilton se puede ver directamente poniendo ceros. Primero,
+\[
+f+g=(f\boxplus0)+(0\boxplus g)
+=(f+0)\boxplus(0+g)=f\boxplus g.
+\]
+Luego, intercambiando los lugares de los términos no nulos,
+\[
+f+g=(0\boxplus f)+(g\boxplus0)
+=(0+g)\boxplus(f+0)=g\boxplus f=g+f.
+\]
+Podemos tomar $\boxplus=+$ para concluir que la operación construida es abeliana. Si $\boxplus$ es la suma obtenida a partir de otra elección $X\cong\Sigma X''$, la primera igualdad prueba que ambas sumas coinciden. Así, la estructura es independiente de la desuspensión y del isomorfismo elegido para transportarla.
+
+\Needspace{5\baselineskip}
+\begin{teo}\label{teo:categoria-aditiva}
+La categoría $\Ho(\Sp^{\mathbb N})$ es aditiva: los conjuntos $[X,Y]_s$ son grupos abelianos, la composición es bilineal, existe un objeto cero y los productos y coproductos finitos coinciden mediante el mapa canónico. La estructura de grupo compatible con la composición es única.
+\end{teo}
+
+\begin{proof}
+La estructura de grupo, la bilinealidad y la unicidad se acaban de demostrar. El espectro puntual $\Sigma^\infty *$ es objeto cero. Los coproductos y productos finitos en la categoría homotópica se representan mediante los modelos derivados correspondientes, y la \cref{prop:coproducto-producto} identifica el coproducto binario con el producto binario. Por iteración se obtienen los biproductos finitos, incluida la familia vacía representada por el objeto cero.
+\end{proof}
+
+También podemos definir la suma usando las clases de mapas entre $\Sigma X$ y $\Sigma Y$, o trabajar con morfismos eventualmente definidos entre CW-espectros. Siempre que la construcción dé una operación compatible con la composición, el argumento anterior garantiza que coincide con la suma obtenida aquí. En particular, la identificación con la suma por biproductos del \S\ref{sub:biproductos} nos permitirá comparar esta operación con la de Spanier--Whitehead una vez construida la inclusión.
+
+Nos interesa ahora un segundo modo de combinar morfismos. Si en lugar de componer con $h$ hacemos smash con él, ¿cómo se transforma la suma?

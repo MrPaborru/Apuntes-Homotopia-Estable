@@ -1,0 +1,261 @@
+\Needspace{13\baselineskip}
+\section{Fibras, cofibras y exactitud}\label{sec:exactitud-estable}
+\Needspace{8\baselineskip}
+\subsection{La cofibra homotópica de un morfismo de espectros}
+
+Por el \S\ref{sub:colimite-niveles} podemos calcular la cofibra homotópica de $f\colon X\to Y$ mediante el pushout homotópico de $Y\leftarrow X\to *$ en cada nivel. Recuperamos el cono de aplicación de la \cref{defi:cofibra-espectros}
+\[
+(C_f)_n=C_{f_n}=Y_n\cup_{f_n}CX_n.
+\]
+El cono es reducido y los mapas estructurales proceden de los de $X$ y $Y$, usando que la suspensión preserva los pushouts. La construcción produce la sucesión
+\[
+\begin{tikzcd}[column sep=large]
+X\arrow[r,"f"]&Y\arrow[r,"i"]&C_f.
+\end{tikzcd}
+\]
+Para interpretar esta fórmula como cofibra homotópica se emplean los modelos adecuados de espacios punteados; se puede reemplazar primero el morfismo por uno entre espectros cofibrantes, cuyos niveles están bien punteados. Así evitamos atribuir a un pushout reducido arbitrario una invariancia homotópica que podría fallar.
+
+\Needspace{5\baselineskip}
+\begin{defi}\label{defi:sucesion-cofibrada}
+Una \emph{sucesión cofibrada} de espectros es una sucesión de la forma $X\to Y\to C_f$, una obtenida al iterar la construcción de cofibra hacia la derecha, o una sucesión isomorfa a una de ellas en la categoría homotópica estable.
+\end{defi}
+
+La iteración da la sucesión de Puppe, con las identificaciones homotópicas correspondientes:
+\[
+X\xrightarrow{f}Y\longrightarrow C_f
+\longrightarrow\Sigma X\longrightarrow\Sigma Y\longrightarrow\cdots.
+\]
+Estas sucesiones darán los triángulos distinguidos. Demostraremos la exactitud utilizada en el \cref{ejer:coproductos}. Empecemos por la pregunta dual, para la cual disponemos de la sucesión exacta de una fibración de espacios.
+
+\Needspace{8\baselineskip}
+\subsection{Sucesiones fibradas y exactitud en homotopía estable}
+
+\Needspace{5\baselineskip}
+\begin{ejer}[Sucesiones fibradas]\label{ejer:sucesiones-fibradas}
+Formular la definición de sucesión fibrada de espectros y demostrar que toda sucesión fibrada induce una sucesión exacta larga de grupos de homotopía estables.
+\end{ejer}
+
+\begin{sol}
+Retomemos la \cref{defi:fibra-espectros} con el parámetro invertido. Para describir la nulhomotopía de la composición nos conviene que el camino termine en la base. Si
+\[
+PY_n=\{\lambda\colon I\to Y_n:\lambda(1)=*\},
+\qquad e_0(\lambda)=\lambda(0),
+\]
+ponemos
+\[
+(F_f)_n=X_n\times_{Y_n}PY_n
+=\{(x,\lambda):\lambda(0)=f_n(x),\ \lambda(1)=*\}.
+\]
+El punto base es el par formado por la base de $X_n$ y el camino constante en la de $Y_n$. Con el círculo estructural a la derecha, el mapa $(F_f)_n\wedge S^1\to(F_f)_{n+1}$ envía $[(x,\lambda),s]$ a
+\[
+\left(\xi_n^X([x,s]),\ t\longmapsto\xi_n^Y([\lambda(t),s])\right).
+\]
+La condición de que $f$ sea un morfismo de espectros garantiza que esta trayectoria empieza en la imagen del primer componente y termina en el punto base. La fórmula respeta los puntos identificados en el smash y define un mapa continuo.
+
+\anclaLibro{sucesion-fibrada}Llamamos \emph{sucesión fibrada} a $F_f\to X\xrightarrow{f}Y$, a sus iteraciones por fibras hacia la izquierda, o a una sucesión isomorfa a una de ellas en $\Ho(\Sp^{\mathbb N})$. La iteración tiene la forma
+\[
+\cdots\longrightarrow\Omega X\longrightarrow\Omega Y
+\longrightarrow F_f\longrightarrow X\xrightarrow{f}Y.
+\]
+En la \cref{sec:limites} reemplazábamos primero los términos del diagrama por $\Omega$-espectros. Para esta forma de diagrama podemos justificar directamente el cálculo sobre los niveles originales.
+
+En cada nivel, factorizamos $f_n$ mediante el espacio de caminos de aplicación
+\[
+E_{f_n}=\{(x,\alpha):\alpha(0)=f_n(x)\},
+\qquad p_n(x,\alpha)=\alpha(1).
+\]
+El mapa $p_n\colon E_{f_n}\to Y_n$ es una fibración con fibra $(F_f)_n$. La inclusión de caminos constantes $X_n\to E_{f_n}$ es una equivalencia de homotopía: la retracción olvida el camino y la homotopía $\alpha(t)\mapsto\alpha(ut)$, con $0\le u\le1$, lo contrae a su valor inicial. La sucesión exacta de esta fibración da, para $r\ge2$,
+\[
+\cdots\longrightarrow\pi_{r+1}(Y_n)
+\xrightarrow{\partial_n}\pi_r((F_f)_n)
+\longrightarrow\pi_r(X_n)
+\xrightarrow{(f_n)_*}\pi_r(Y_n)\longrightarrow\cdots.
+\]
+Estas sucesiones son compatibles con la estabilización. Una manera de verlo sin suponer que la suspensión preserva fibras es usar los adjuntos estructurales
+\[
+X_n\longrightarrow\Omega X_{n+1},\qquad
+Y_n\longrightarrow\Omega Y_{n+1}.
+\]
+Inducen un mapa de fibras homotópicas hacia la fibra de $\Omega f_{n+1}$, que se identifica naturalmente con $\Omega(F_f)_{n+1}$ al intercambiar los parámetros de lazo y de camino. Su adjunto es precisamente el mapa estructural descrito arriba. Para la conexión representamos un elemento de $\pi_{r+1}(Y_n)$ por una familia de lazos parametrizada por $S^r$, reservando la primera coordenada para el lazo. La estabilización añade el círculo a la derecha y deja intacta esa primera coordenada. La naturalidad de la sucesión de la fibración da, con esta convención, la compatibilidad de las conexiones.
+
+Fijemos ahora $k\in\mathbb Z$ y tomemos $n$ suficientemente grande para que todos los grupos de un tramo finito estén en grados al menos dos. Tomando el colímite filtrado sobre $n$ obtenemos
+\[
+\pi_k(Z)=\varinjlim\nolimits_n\pi_{k+n}(Z_n).
+\]
+Los colímites filtrados de grupos abelianos preservan la exactitud. Resulta, por tanto, la sucesión
+\[
+\cdots\longrightarrow\pi_{k+1}(Y)
+\xrightarrow{\partial}\pi_k(F_f)
+\longrightarrow\pi_k(X)
+\xrightarrow{f_*}\pi_k(Y)
+\xrightarrow{\partial}\pi_{k-1}(F_f)\longrightarrow\cdots.
+\]
+La exactitud puede comprobarse también con representantes: si una clase se anula en el grupo estable siguiente, la imagen de su representante se anula en alguna etapa posterior; la exactitud en esa etapa proporciona una preimagen. Esto vale para cada entero $k$, incluidos los negativos, porque al aumentar $n$ entramos en grados de homotopía de espacios arbitrariamente altos.
+
+Finalmente, un isomorfismo de sucesiones en la categoría homotópica estable induce isomorfismos en todos los grupos $\pi_k$ y transporta esta sucesión exacta. Así queda demostrado el enunciado para todas las sucesiones fibradas de la definición, incluidas sus iteraciones.
+
+Además, al comparar $f$ con $Rf$, la naturalidad da un mapa de sucesiones exactas. Como $X\to RX$ e $Y\to RY$ son equivalencias estables, el lema de los cinco da una equivalencia estable $F_f\to F_{Rf}$. El mismo argumento sirve para todo cuadrado con equivalencias estables verticales. Así se justifica en este caso la comparación con el límite homotópico calculado tras los reemplazos.
+\end{sol}
+
+\Needspace{8\baselineskip}
+\subsection{La sucesión exacta de una cofibra}
+
+Fijemos de nuevo $f\colon X\to Y$ y la sucesión
+\[
+(C_f)_n=C_{f_n}=Y_n\cup_{f_n}CX_n,
+\qquad
+X\xrightarrow{f}Y\xrightarrow{i}C_f.
+\]
+En el cono reducido la base está en $t=0$ y el vértice en $t=1$. El cono pegado a $Y_n$ proporciona la nulhomotopía de $i_nf_n$.
+\[
+\begin{tikzpicture}[scale=.8,baseline=(current bounding box.center)]
+\draw (-2,0) ellipse (2.2 and .48);
+\draw (-2.2,.05)--(-1.25,1.8)--(-.3,.05);
+\draw (-1.25,.05) ellipse (.95 and .2);
+\fill (.13,-.1) circle (1.5pt);
+\node at (-3.65,.65) {$Y_n$};
+\node at (-.1,1.45) {$CX_n$};
+\node at (1.35,.25) {$C_{f_n}$};
+\end{tikzpicture}
+\]
+
+\Needspace{5\baselineskip}
+\begin{prop}\label{prop:exactitud-cofibra}
+Toda sucesión cofibrada de espectros induce una sucesión exacta larga natural
+\[
+\cdots\longrightarrow\pi_k(X)\xrightarrow{f_*}\pi_k(Y)
+\xrightarrow{i_*}\pi_k(C_f)\xrightarrow{\partial}\pi_{k-1}(X)
+\longrightarrow\cdots.
+\]
+\end{prop}
+
+\begin{proof}
+Basta probar la exactitud en el término central de
+\[
+\pi_k(X)\xrightarrow{f_*}\pi_k(Y)\xrightarrow{i_*}\pi_k(C_f).
+\]
+La composición es cero porque las nulhomotopías de $i_nf_n$ se obtienen recorriendo los conos y respetan la estructura. Recíprocamente, sea $\alpha\in\pi_k(Y)$ tal que $i_*(\alpha)=0$. Como un elemento nulo en un colímite filtrado se anula en alguna etapa, podemos elegir un representante $\alpha_n$ con $m=k+n\ge2$ y una extensión $\overline\alpha_n$ en el diagrama
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+S^m\arrow[r,"\alpha_n"]\arrow[d,hook]&Y_n\arrow[r,"i_n"]&C_{f_n}\\
+CS^m\arrow[urr,"\overline\alpha_n"']&&
+\end{tikzcd}
+\]
+Introduzcamos las abreviaturas $D_m=CS^m\cup_{S^m}CS^m$ y $E_n=CY_n\cup_{Y_n}C_{f_n}$. La extensión permite pegar los mapas sobre ambos conos y definir
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+S^{m+1}\arrow[r,"\cong"]\arrow[rrdd,"\beta_{n+1}"']
+&D_m\arrow[r,"C\alpha_n\cup\overline\alpha_n"]&E_n\arrow[d,"c_X","\simeq"']\\
+&&\Sigma X_n\arrow[d,"\xi_n^X"]\\
+&&X_{n+1}.
+\end{tikzcd}
+\]
+Aquí $c_X$ colapsa el primer cono, $CY_n$, y después identifica el cociente con $\Sigma X_n$. El mapa $\beta_{n+1}$ representa una clase en $\pi_{k+n+1}(X_{n+1})$, cuya imagen estable es $\beta\in\pi_k(X)$. Veremos que $f_*(\beta)=\pm\alpha$; el signo no afecta la pertenencia a la imagen.\footnote{En la clase 17 se escribió $\pi_{k+1}(X)$. Al aumentar simultáneamente la dimensión de la esfera y el nivel del espectro se conserva el grado $k$.}
+
+Definamos $\varphi\colon C_{f_n}\to CY_n$ por $\varphi(y)=[y,0]$ sobre $Y_n$ y $\varphi([x,t])=[f_n(x),t]$ sobre el cono. Las fórmulas coinciden en la base y dan el diagrama
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+S^{m+1}\arrow[d,"\cong"']&&&\\
+D_m\arrow[r,"C\alpha_n\cup\overline\alpha_n"]
+&E_n\arrow[r,"c_X","\simeq"']\arrow[d,"\id\cup\varphi"']\arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(i)}"]
+&\Sigma X_n\arrow[r,"\xi_n^X"]\arrow[d,"\Sigma f_n"]\arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(ii)}"]
+&X_{n+1}\arrow[d,"f_{n+1}"]\\
+&CY_n\cup_{Y_n}CY_n\arrow[r,"c_N","\simeq"']
+&\Sigma Y_n\arrow[r,"\xi_n^Y"']&Y_{n+1}.
+\end{tikzcd}
+\]
+\begin{regiones}
+\item Ambos caminos colapsan $CY_n$ y sobre el otro cono aplican $[x,t]\mapsto[f_n(x),t]$ en el cociente.
+\item La igualdad $f_{n+1}\xi_n^X=\xi_n^Y(f_n\wedge1)$ es la compatibilidad estructural de $f$.
+\end{regiones}
+Aquí $\Sigma X_n$ y $\Sigma Y_n$ se leen con el círculo a la derecha al aplicar los mapas estructurales. Para pasar del doble cono a la suspensión elegimos la misma orientación en ambos cocientes. Invertir una coordenada de suspensión cambia el signo del representante.
+
+Podemos sustituir el colapso del primer cono por el del segundo. Para verlo, identifiquemos el doble cono reducido con una suspensión:
+\[
+CY_n\cup_{Y_n}CY_n
+\cong (CS^0\wedge Y_n)\cup_{S^0\wedge Y_n}(CS^0\wedge Y_n)
+\cong S^1\wedge Y_n.
+\]
+Colapsar uno de los dos semicírculos de $S^1$, orientando el círculo cociente de manera compatible, da un mapa de grado uno. Los dos colapsos son homotópicos; al hacer smash con $Y_n$ obtenemos los triángulos homotópicamente conmutativos
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+S^1\arrow[r,"c_N"]\arrow[d,equal]&S^1\\
+S^1\arrow[ur,"c_S"']&
+\end{tikzcd}
+\qquad
+\begin{tikzcd}[column sep=huge,row sep=large]
+S^1\wedge Y_n\arrow[r,"c_N\wedge\id"]\arrow[d,equal]&S^1\wedge Y_n\\
+S^1\wedge Y_n\arrow[ur,"c_S\wedge\id"']&
+\end{tikzcd}
+\]
+Salvo homotopía y la elección de orientación, la ruta inferior queda así:
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+D_m\arrow[r,"C\alpha_n\cup\overline\alpha_n"]&E_n\arrow[d,"\id\cup\varphi"]&&\\
+&CY_n\cup_{Y_n}CY_n\arrow[r,"c_S"']&\Sigma Y_n\arrow[r,"\xi_n^Y"']&Y_{n+1}.
+\end{tikzcd}
+\]
+Ahora se colapsa el cono que contiene $\varphi\overline\alpha_n$ y solo queda la suspensión de $\alpha_n$. La composición representa $\pm[\xi_n^Y\Sigma\alpha_n]=\pm[\alpha_{n+1}]$. Al pasar al colímite resulta $f_*(\beta)=\pm\alpha$, y por tanto $\ker i_*\subseteq\im f_*$.
+
+Finalmente, iteramos las cofibras en la sucesión de Puppe. Los isomorfismos $\pi_k(\Sigma X)\cong\pi_{k-1}(X)$ y la exactitud recién probada en cada terna producen la sucesión larga. La naturalidad de los conos, los cocientes y los mapas estructurales asegura la de los homomorfismos de conexión.
+\end{proof}
+
+La afirmación análoga para sucesiones fibradas ya se resolvió en el \cref{ejer:sucesiones-fibradas}: se toman las sucesiones exactas nivel a nivel, se pasa al colímite filtrado y se identifican los términos de lazos. Aplicaremos esa solución a la fibra de $f$ en la siguiente comparación.
+
+\Needspace{8\baselineskip}
+\subsection{La suspensión de la fibra y la cofibra}\label{sub:comparacion-fibra-cofibra}
+
+\Needspace{5\baselineskip}
+\begin{prop}\label{prop:fibra-cofibra}
+Todo morfismo $f\colon X\to Y$ admite una comparación natural $\varepsilon\colon\Sigma F_f\to C_f$ que es una equivalencia estable. En consecuencia, las sucesiones cofibradas y las sucesiones fibradas coinciden en la categoría homotópica estable.
+\end{prop}
+
+\begin{proof}
+Invirtamos a la vez los dos parámetros. Si $\lambda$ va de $f_n(x)$ a $*$, pongamos $\gamma(t)=\lambda(1-t)$, como en la \cref{defi:fibra-espectros}. En el cono usaremos $u=1-t$, con base en $u=1$ y vértice en $u=0$. Son los mismos modelos con otras coordenadas. En ellas
+\[
+(F_f)_n=\{(x,\gamma):\gamma(0)=*,\ \gamma(1)=f_n(x)\},
+\]
+y definimos $\varepsilon_n\colon\Sigma(F_f)_n\to Y_n\cup_{f_n}CX_n$ mediante
+\[
+\varepsilon_n([t,x,\gamma])=
+\begin{cases}
+\gamma(2t),&0\le t\le\frac12,\\
+[x,2-2t],&\frac12\le t\le1.
+\end{cases}
+\]
+En el punto de empalme ambas expresiones representan $f_n(x)$; los extremos y el punto base se envían al punto base. El lema de pegado da continuidad, y la fórmula desciende a la suspensión reducida. El camino recorre primero $\gamma$ en $Y_n$ y luego sube al vértice del cono $CX_n$.
+
+Comprobemos la compatibilidad con la estructura de espectro. El mapa estructural de la fibra envía $[(x,\gamma),s]$ al par formado por $\xi_n^X([x,s])$ y el camino $v\mapsto\xi_n^Y([\gamma(v),s])$. En la primera mitad de la fórmula de $\varepsilon$ aparece, por cualquiera de las dos composiciones, $\xi_n^Y([\gamma(2t),s])$. En la segunda aparece el punto del cono $[\xi_n^X([x,s]),2-2t]$. En todo momento $t$ parametriza la suspensión a la izquierda y $s$ es la coordenada estructural a la derecha. Así, los $\varepsilon_n$ definen un morfismo de espectros, natural en los cuadrados de morfismos $f$.
+
+La sucesión fibrada y su suspensión se comparan con la sucesión cofibrada:
+\[
+\Omega X\xrightarrow{\Omega f}\Omega Y\longrightarrow F_f
+\longrightarrow X\xrightarrow{f}Y,
+\]
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\Sigma\Omega X\arrow[r,"\Sigma\Omega f"]\arrow[d,"e_X"',"\simeq"]\arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(i)}"]
+&\Sigma\Omega Y\arrow[r]\arrow[d,"e_Y"',"\simeq"]\arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(ii)}"]
+&\Sigma F_f\arrow[r]\arrow[d,"\varepsilon"]\arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(iii)}"]
+&\Sigma X\arrow[r,"\Sigma f"]\arrow[d,"\rho_X"]\arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(iv)}"]
+&\Sigma Y\arrow[d,"\rho_Y"]\\
+X\arrow[r,"f"']&Y\arrow[r,"i"']&C_f\arrow[r]&\Sigma X\arrow[r,"\Sigma f"']&\Sigma Y.
+\end{tikzcd}
+\]
+Aquí $e_Z\colon\Sigma\Omega Z\to Z$ es la counidad y $\rho_Z([t,z])=[1-t,z]$ es la reflexión de la suspensión, que induce el signo $-1$. Usamos la coordenada $u$ para identificar $C_f/Y$ con $\Sigma X$.
+\begin{regiones}
+\item Evaluar un lazo y aplicar $f$ equivale a evaluar el lazo compuesto con $f$.
+\item Un lazo de $Y$ entra en la fibra con primera coordenada igual al punto base. La fórmula de $\varepsilon$ lo recorre en la primera mitad y queda constante en la segunda. Al quitar la mitad constante se obtiene la evaluación seguida de la inclusión $i$.
+\item Al colapsar $Y$, la primera mitad desaparece y la segunda recorre la suspensión de $x$ de $1$ a $0$. Tras quitar la mitad constante obtenemos la proyección suspendida seguida de $\rho_X$.
+\item La reflexión es natural respecto de $f$.
+\end{regiones}
+Con estas identificaciones los cuadrados conmutan salvo homotopía. La reflexión del tercero registra precisamente el sentido en que se recorre el cono.
+
+Las counidades son equivalencias estables. En efecto, el isomorfismo de la \cref{prop:pi-suspension} lleva un representante a su suspensión por la izquierda. Evaluar a continuación da el adjunto del representante original. Por tanto, con las convenciones de signo correspondientes, el homomorfismo inducido por la counidad se identifica con
+\[
+\pi_k(\Sigma\Omega Z)\cong\pi_{k-1}(\Omega Z)\cong\pi_k(Z),
+\]
+donde la segunda identificación es la adjunción de lazos. Las reflexiones son isomorfismos. Ambas filas del diagrama inducen sucesiones exactas en homotopía estable; el lema de los cinco demuestra que $\varepsilon$ también es una equivalencia estable.
+
+La comparación es compatible, salvo las reflexiones señaladas, con los mapas de las sucesiones. Puesto que suspensión y lazos son inversos en la categoría homotópica estable, podemos identificar la fibra con la desuspensión de la cofibra y pasar entre las sucesiones de Puppe fibrada y cofibrada. Esto da la coincidencia afirmada, entendida en dicha categoría.
+\end{proof}

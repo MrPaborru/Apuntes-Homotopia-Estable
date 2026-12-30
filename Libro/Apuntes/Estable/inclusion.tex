@@ -1,0 +1,268 @@
+\Needspace{13\baselineskip}
+\section{La inclusión de Spanier--Whitehead}\label{sec:inclusion-sw}
+\Needspace{8\baselineskip}
+\subsection{Objetos, adjunciones y cálculo de morfismos}
+El \cref{teo:localizacion-global} permite comparar los dos modos de estabilizar los espacios. En la \cref{defi:extendida} suspendíamos simultáneamente dominio y codominio. Ahora vamos a encontrar ese mismo sistema al calcular mapas hacia un reemplazo por lazos.
+
+\anclaLibro{inclusion-sw}Para $X$ un CW-complejo finito punteado, definimos en objetos
+\[
+\iota\colon\SW\longrightarrow\Ho(\Sp^{\mathbb N}),
+\qquad (X,n)\longmapsto\sh^n\Sigma^\infty X=:F_{-n}X.
+\]
+La asignación de objetos y de morfismos se expresa en el diagrama:
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+(X,n)\arrow[r,mapsto]\arrow[d,"{[f]}"']&F_{-n}X\arrow[d,"{\iota([f])}"]\\
+(Y,m)\arrow[r,mapsto]&F_{-m}Y.
+\end{tikzcd}
+\]
+El signo del índice importa. El espectro libre $F_rX$ del \cref{lema:adjuncion-libre} coloca $X$ en el nivel $r$, de modo que aquí aparece $F_{-n}$.
+\begin{nota}\anclaLibro{indices-libres}
+Para $n>0$ la expresión $F_{-n}X$ solo denota el desplazamiento indicado. La adjunción estricta de $F_r$ con la evaluación en $r$ requiere $r\ge0$. Para usarla reemplazamos $(X,n)$ por la pareja isomorfa $(\Sigma^tX,n-t)$ y hacemos no positivos los enteros de todas las parejas que intervienen. Después transportamos el resultado mediante los isomorfismos de suspensión. Las fórmulas con índices de nivel se leen en una cola cofinal. Nunca evaluamos un espectro secuencial en un nivel negativo.
+\end{nota}
+
+Sea $R$ el reemplazo por un $\Omega$-espectro construido mediante telescopios. Denotamos por $\eta\colon\id\to R$ la equivalencia natural de la \cref{prop:reemplazo-omega}. Para leer $\Sigma^a X$ en un espectro libre escribimos $X\wedge S^a$, llevando los círculos a la derecha en el orden en que se añadieron, tanto en el dominio como en el codominio. Para $n,m\le0$ obtenemos
+\[
+\begin{aligned}
+[F_{-n}X,F_{-m}Y]_s
+&\cong[F_{-n}X,RF_{-m}Y]_s\\
+&\cong[F_{-n}X,RF_{-m}Y]_h\\
+&\cong[X,(RF_{-m}Y)_{-n}]_*\\
+&\cong\varinjlim\nolimits_a[X,\Omega^a(F_{-m}Y)_{-n+a}]_*\\
+&\cong\varinjlim\nolimits_a[\Sigma^aX,(F_{-m}Y)_{-n+a}]_*\\
+&\cong\varinjlim\nolimits_a[\Sigma^aX,\Sigma^{m-n+a}Y]_*\\
+&\cong\varinjlim\nolimits_k[\Sigma^{n+k}X,\Sigma^{m+k}Y]_*\\
+&=\Hom_{\SW}((X,n),(Y,m)).
+\end{aligned}
+\]
+Primero se invierte $\eta_{F_{-m}Y}$. Como $F_{-n}X$ es celular y el nuevo codominio es fibrante, la \cref{prop:comparacion-morfismos} permite trabajar con homotopías globales. La adjunción libre las lleva a homotopías de aplicaciones desde $X$. En las últimas líneas usamos adjunción de lazos, la descripción de los niveles libres y el cambio de índice $a=n+k$ en la cola donde los exponentes son no negativos. Queda por justificar el paso al colímite. El telescopio que interviene es
+\[
+(RF_{-m}Y)_{-n}=\operatorname{hocolim}_{a\ge0}
+\Omega^a(F_{-m}Y)_{-n+a}.
+\]
+El sistema del telescopio se dibuja explícitamente como
+\[
+\begin{tikzcd}[column sep=1.8em]
+(F_{-m}Y)_{-n}\arrow[r]&\Omega(F_{-m}Y)_{-n+1}\arrow[r]
+&\Omega^2(F_{-m}Y)_{-n+2}\arrow[r]&\cdots .
+\end{tikzcd}
+\]
+Como $X$ es un CW-complejo finito, una aplicación desde $X$ y una homotopía desde $X\wedge I_+$ tienen imagen en un subtelescopio finito. Este se retrae por deformación sobre su última etapa. Así se justifican tanto la sobreyectividad como la inyectividad al pasar al colímite de clases. Es el cálculo de \textcite[corolario~3.2.2.2 y proposición~4.2.2.1]{malkiewich}.
+
+Para describir la biyección inversa, tomemos
+$f\colon\Sigma^{n+k}X\to\Sigma^{m+k}Y$. Su adjunto seguido de la inclusión de etapa es
+\[
+f^\perp\colon X\longrightarrow\Omega^{n+k}\Sigma^{m+k}Y
+\longrightarrow(RF_{-m}Y)_{-n}.
+\]
+La adjunción libre da un único mapa estricto
+$(f^\perp)^{\perp'}\colon F_{-n}X\to RF_{-m}Y$ con componente $f^\perp$ en el nivel $-n$. Por tanto, el morfismo asociado está representado por
+\[
+\begin{tikzcd}[column sep=huge]
+F_{-n}X\arrow[r,"(f^\perp)^{\perp'}"]&RF_{-m}Y&F_{-m}Y\arrow[l,"\eta_{F_{-m}Y}"',"\simeq"] .
+\end{tikzcd}
+\]
+En particular, $\iota([f])=\eta_{F_{-m}Y}^{-1}(f^\perp)^{\perp'}$ en $\Ho(\Sp^{\mathbb N})$.
+
+\Needspace{8\baselineskip}
+\subsection{Suspensión de representantes y composición}\label{sub:composicion-inclusion}
+\input{Figuras/telescopios-inclusion}
+En el triángulo siguiente escribimos los adjuntos antes de incluir sus etapas en el telescopio. Si sustituimos $f$ por $\Sigma^\ell f$, la transición iterada $u^\ell$ da el triángulo homotópicamente conmutativo
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+X\arrow[r,"f^\perp"]\arrow[dr,"(\Sigma^\ell f)^\perp"']
+&\Omega^{n+k}\Sigma^{m+k}Y\arrow[d,"u^\ell"]\\
+&\Omega^{n+k+\ell}\Sigma^{m+k+\ell}Y.
+\end{tikzcd}
+\]
+Las dos etapas se incluyen en el mismo telescopio. Los cilindros de las aplicaciones estructurales realizan la homotopía entre ambas inclusiones compuestas. La flecha discontinua del esquema indica el paso de una etapa a la otra.
+\[
+\csname establesuspension\endcsname
+\]
+Esto explica geométricamente la independencia del representante suspendido; la independencia de homotopías ya forma parte de las biyecciones anteriores.
+
+Sean ahora $f\colon\Sigma^{n+k}X\to\Sigma^{m+k}Y$ y
+$g\colon\Sigma^{m+\ell}Y\to\Sigma^{b+\ell}Z$, con $n,m,b\le0$. Para componer sus clases en $\SW$, suspendemos ambos mapas hasta una etapa común $L=k+\ell$. Allí el codominio del primer mapa coincide con el dominio del segundo y podemos formar el compuesto
+\[
+\Sigma^kg\circ\Sigma^\ell f\colon
+\Sigma^{n+k+\ell}X\longrightarrow\Sigma^{b+k+\ell}Z.
+\]
+La composición de sus imágenes está representada por el zigzag:
+\[
+\begin{tikzcd}[column sep=1.8em]
+F_{-n}X\arrow[r,"h"]&RF_{-m}Y&F_{-m}Y\arrow[l,"\eta"',"\simeq"]\arrow[r,"k'"]&RF_{-b}Z&F_{-b}Z\arrow[l,"\eta"',"\simeq"]
+\end{tikzcd}
+\]
+Aquí $h=((\Sigma^\ell f)^\perp)^{\perp'}$ y
+$k'=((\Sigma^kg)^\perp)^{\perp'}$. Para no confundir $k'$ con el índice de suspensión, primero hagamos el cálculo formal con $A=F_{-n}X$, $B=F_{-m}Y$ y $C=F_{-b}Z$:
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+A\arrow[r,"h"]&RB&B\arrow[l,"\eta_B"',"\simeq"]\arrow[r,"k'"]\arrow[d,"\eta_B"']&RC\arrow[d,"\eta_{RC}","\simeq"']&C\arrow[l,"\eta_C"',"\simeq"]\\
+&&RB\arrow[r,"Rk'"']&RRC&
+\end{tikzcd}
+\]
+La naturalidad de $\eta$ hace conmutar el cuadrado, y cancelamos las dos apariciones inversas de $\eta_B$. El zigzag resultante es
+\[
+\begin{tikzcd}[column sep=large]
+A\arrow[r,"Rk'\circ h"]&RRC&RC\arrow[l,"\eta_{RC}"',"\simeq"]&C\arrow[l,"\eta_C"',"\simeq"] .
+\end{tikzcd}
+\]
+\anclaLibro{doble-telescopio}Para identificar este zigzag con la imagen de la composición, describamos geométricamente el mapa $Rk'$. Fijemos un nivel $j$. El espacio $(RB)_j$ es un telescopio, mientras que $(RRC)_j$ es un telescopio de espacios de lazos de telescopios. La primera etapa es $(RC)_j$, la siguiente es $\Omega(RC)_{j+1}$ y así sucesivamente. En el dibujo, las etapas interiores se extienden horizontalmente. Los cilindros exteriores, señalados en rojo, conectan una con la siguiente.
+
+En la primera etapa del telescopio de origen aplicamos $k'_j$. Como $k'=((\Sigma^kg)^\perp)^{\perp'}$, su construcción lleva esa etapa a una etapa del telescopio amarillo y después la incluye en él. Al aplicar $R$ a $k'$, la siguiente etapa se envía mediante $\Omega k'_{j+1}$ al segundo telescopio. En general, sobre la etapa $a$ se aplica el funtor de lazos $a$ veces y luego se incluye la etapa correspondiente
+\[
+\Omega^a B_{j+a}\xrightarrow{\Omega^a k'_{j+a}}
+\Omega^a(RC)_{j+a}\longrightarrow(RRC)_j.
+\]
+Así, al avanzar por las etapas del origen, la imagen avanza dentro de los telescopios interiores y también pasa de un telescopio al siguiente. Este es el recorrido \emph{diagonal}:
+\[
+\csname establedoble\endcsname
+\]
+La comparación consiste en efectuar esas mismas aplicaciones, con las suspensiones necesarias, dentro del primer telescopio, el amarillo. Escribimos $\varphi\colon RB\to RC$ para el morfismo resultante en la categoría homotópica. Al incluir su imagen en el telescopio doble obtenemos $\eta_{RC}\varphi$, pues $\eta_{RC}$ incluye la primera etapa exterior.
+
+Sobre la primera etapa del origen ambos recorridos coinciden. Para la segunda, se avanza desde el telescopio amarillo hasta el segundo recorriendo el cilindro exterior que los une. Para la tercera se avanza hasta el tercero, y así sucesivamente. En los cilindros del origen se interpolan los recorridos cuyos extremos se pegan por las transiciones de $Rk'$. El sentido importa, pues los pegados pueden identificar puntos.\footnote{En la clase 18 se propuso primero retroceder desde la diagonal. Se corrigió el sentido para avanzar hacia ella. Se reservó $h$ para la flecha desde $A$ y se llamó $\varphi$ a la comparación.} La relación que expresa este dibujo es
+\[
+\eta_{RC}\circ\varphi=Rk'\qquad\text{en }\Ho(\Sp^{\mathbb N}).
+\]
+
+Podemos precisar la factorización sin exigir una retracción del telescopio doble sobre el primero. Tomamos $\varphi=k'\eta_B^{-1}$ en la localización. Por naturalidad, $Rk'\,\eta_B=\eta_{RC}k'$, que da la igualdad anterior tras invertir $\eta_B$. Si queremos leerla como una homotopía, representamos $\varphi$ desde un reemplazo celular de $RB$ hacia $RC$. Los dos mapas así obtenidos hacia el $\Omega$-espectro $RRC$ son homotópicos por la \cref{prop:comparacion-morfismos}. Queda por identificar el compuesto en el nivel $L$.
+
+La igualdad permite sustituir $Rk'\circ h$ por $\eta_{RC}\circ\varphi\circ h$ en el zigzag.
+\[
+\begin{tikzcd}[column sep=2em]
+A\arrow[r,"h"]&RB\arrow[r,"\varphi"]&RC\arrow[r,"\eta_{RC}","\simeq"']&RRC&RC\arrow[l,"\eta_{RC}"',"\simeq"]&C\arrow[l,"\eta_C"',"\simeq"] .
+\end{tikzcd}
+\]
+Las dos flechas con etiqueta $\eta_{RC}=\eta_{RF_{-b}Z}$ se recorren en sentidos opuestos y se cancelan en $\Ho(\Sp^{\mathbb N})$. El zigzag se reduce a
+\[
+\begin{tikzcd}[column sep=huge]
+F_{-n}X\arrow[r,"\varphi\circ h"]&RF_{-b}Z&F_{-b}Z\arrow[l,"\eta_{F_{-b}Z}"',"\simeq"] .
+\end{tikzcd}
+\]
+Volvamos al nivel $-n$, que determina un morfismo desde $F_{-n}X$. Primero, $h$ aplica el adjunto de $\Sigma^\ell f$ e incluye el resultado en la etapa $n+L$ del telescopio de $Y$. Después, $\varphi$ debe aplicar allí el mapa correspondiente a $\Sigma^kg$, manteniendo el resultado en el primer telescopio de $Z$. Para comprobarlo, restrinjamos los mapas a las colas libres que empiezan en el nivel común.
+
+Para $A$, $B$ y $C$ denotemos por $j_A,j_B,j_C$ las inclusiones desde $F_L A_L,F_L B_L,F_L C_L$, respectivamente. Son equivalencias estables por el \cref{lema:cofinal-equivalencia}. Escribamos $f_L=\Sigma^\ell f$ y $g_L=\Sigma^kg$. Afirmamos que
+\[
+ h j_A\simeq\eta_B j_B F_L(f_L),\qquad
+ k' j_B\simeq\eta_C j_C F_L(g_L).
+\]
+Por adjunción libre basta verlo en el nivel $L$. Pongamos $d=n+L$. Al propagar el adjunto de $f_L$ desde $-n$ hasta $L$, cada mapa estructural de $RB$ evalúa la primera coordenada de lazo y añade una nueva a la derecha. Después de $d$ pasos, $[x,s]\in X\wedge S^d$ se envía en la etapa $d$ al lazo múltiple
+\[
+ u\longmapsto \xi^B_{L,d}\bigl(f_L([x,s]),u\bigr),
+ \qquad u\in S^d.
+\]
+Es precisamente la transición de $f_L([x,s])$ desde la etapa cero hasta la etapa $d$. Los $d$ cilindros intermedios dan la primera homotopía. Para la segunda se repite el cálculo con $m+L$ en lugar de $n+L$. Por tanto, en la localización,
+\[
+ \varphi h j_A=k'\eta_B^{-1}h j_A
+ = k' j_B F_L(f_L)
+ =\eta_C j_C F_L(g_L f_L).
+\]
+El mismo cálculo con $g_L f_L$ identifica el último miembro con la restricción del adjunto libre del compuesto. Cancelamos $j_A$ y usamos de nuevo que $A$ es celular y $RC$ fibrante. Si elegimos un representante global de $\varphi h$, resulta
+\[
+\varphi\circ h\simeq
+\bigl((\Sigma^kg\circ\Sigma^\ell f)^\perp\bigr)^{\perp'}.
+\]
+El zigzag reducido es, pues, el que define la imagen de la composición. Concluimos que
+\[
+\iota([g])\iota([f])=\iota([\Sigma^kg\circ\Sigma^\ell f]).
+\]
+
+\Needspace{5\baselineskip}
+\begin{ejer}\label{ejer:identidad-inclusion}
+Comprobar que $\iota$ envía la identidad a la identidad.
+\end{ejer}
+
+\begin{sol}
+Tras el cambio de representante explicado al introducir los índices, podemos suponer $n\le0$. Representamos la identidad mediante $1_X$ en la etapa $k=-n$. Su primer adjunto es la identidad de $X$, seguida de la inclusión inicial $X\to(RF_{-n}X)_{-n}$. El adjunto libre de esa inclusión es precisamente $\eta_{F_{-n}X}$. Por consiguiente,
+\[
+\iota([1_X])=\eta_{F_{-n}X}^{-1}\eta_{F_{-n}X}=1_{F_{-n}X}.
+\]
+Para cualquier otra etapa, la compatibilidad con suspensión ya probada da el mismo resultado. Transportar a una pareja isomorfa no altera la identidad.
+\end{sol}
+
+Hemos probado que $\iota$ es un funtor y que es plenamente fiel, pues sus aplicaciones en los conjuntos de morfismos son las biyecciones calculadas antes. El cálculo con $j_A$ explica asimismo la independencia del cambio inicial de parejas. Al suspender los espacios y disminuir sus índices se restringe a una cola libre. Dos elecciones se comparan restringiendo ambas a un nivel posterior.
+
+\Needspace{8\baselineskip}
+\subsection{Compatibilidad con los triángulos}\label{sub:triangulos-inclusion}
+Para un triángulo distinguido de $\SW$, suspendamos un representante hasta tener $n\le-1$. El triángulo dado es entonces isomorfo al triángulo de cono
+\[
+(X,n)\xrightarrow{[f]}(Y,n)\longrightarrow(C_f,n)\longrightarrow(X,n+1),
+\qquad f\colon X\to Y.
+\]
+Tomemos $f$ celular mediante aproximación celular. Pongamos $A=F_{-n}X$, $B=F_{-n}Y$, $D=F_{-n}C_f$ y $\gamma=\eta_B F_{-n}f$. El espectro libre preserva el pegado del cono, de modo que $D$ se identifica con $C_{F_{-n}f}$. En la etapa inicial la fórmula de la inclusión da $\iota([f])=F_{-n}f$. La naturalidad de la unidad del reemplazo permite comparar los dos modelos mediante el diagrama
+\[
+\begin{tikzcd}[column sep=1.5em,row sep=large]
+A\arrow[r,"{\iota([f])}"]\arrow[d,equal]&B\arrow[r]\arrow[d,"\eta_B","\simeq"']&D\arrow[r]\arrow[d,"\eta_D","\simeq"']&F_{-(n+1)}X\arrow[d,"\eta","\simeq"']\\
+A\arrow[r,"\gamma"']&RB\arrow[r]&RD\arrow[r]&RF_{-(n+1)}X.
+\end{tikzcd}
+\]
+Basta probar que la fila inferior es un triángulo distinguido. En el nivel inicial $-n$ obtenemos $\gamma_{-n}$ incluyendo la imagen de $f$ en la primera etapa del telescopio
+\[
+X\xrightarrow{f}Y\longrightarrow
+\operatorname{hocolim}(Y\longrightarrow\Omega\Sigma Y\longrightarrow\Omega^2\Sigma^2Y\longrightarrow\cdots).
+\]
+Sea $C=C_\gamma$. Su cono se adjunta a la primera etapa, mientras que en $RD$ aparecen las estructuras de cono dentro de las etapas y sus cilindros. Los siguientes esquemas expresan esta diferencia:
+\[
+\csname estableconos\endcsname
+\]
+
+Una aplicación de pegado puede identificar puntos, y $\Omega$ no preserva literalmente conos. Los conos interiores ilustran la imagen de la nulhomotopía en las etapas sucesivas. Lo que necesitamos es un morfismo canónico $\psi\colon C\to RD$.\footnote{La descripción de la clase 18 como una inclusión se refiere al dibujo. En general el mapa se obtiene por la propiedad universal del cono.}
+
+El mapa $R(F_{-n}i)\colon RB\to RD$, donde $i\colon Y\to C_f$, compuesto con $\gamma$ coincide por naturalidad con $\eta_DF_{-n}(if)$. La nulhomotopía canónica de $if$ induce una nulhomotopía de ese compuesto. La propiedad universal del cono da $\psi$ y el diagrama
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+A\arrow[r,"\gamma"]\arrow[d,equal]&RB\arrow[r]\arrow[d,equal]&C\arrow[d,"\psi"]\\
+A\arrow[r,"\gamma"']&RB\arrow[r,"R(F_{-n}i)"']&RD.
+\end{tikzcd}
+\]
+Para comprobar que $\psi$ es equivalencia estable sin suponer de antemano que la segunda fila es cofibrada, consideremos también
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+A\arrow[r,"F_{-n}f"]\arrow[d,equal]&B\arrow[r]\arrow[d,"\eta_B","\simeq"']&D\arrow[d,"u"]\\
+A\arrow[r,"\gamma"']&RB\arrow[r]&C\arrow[r,"\psi"']&RD.
+\end{tikzcd}
+\]
+Las dos filas hasta $D$ y $C$ son sucesiones de cofibra. El mapa $u$ de conos es la identidad en el parámetro del cono de $A$ y coincide con $\eta_B$ sobre $B$. La naturalidad de la sucesión exacta y el lema de los cinco dan que $u$ es una equivalencia estable. La elección de nulhomotopía garantiza $\psi u=\eta_D$ sobre ambas piezas. Por dos de tres, también $\psi$ es una equivalencia estable.
+
+Esta comparación preserva las conexiones. Al colapsar $B$ arriba y $RB$ abajo, el mapa $u$ induce la identidad de $\Sigma A$. Como $\psi u=\eta_D$, la flecha siguiente en el triángulo reemplazado se identifica con el mismo colapso. Aquí usamos $\Sigma A\cong F_{-(n+1)}X$ en la localización, por el \cref{teo:suspension-desplazamiento}. Además, el reemplazo por telescopios se compara con el desplazamiento en una cola cofinal, de modo que
+\[
+RF_{-(n+1)}X=R(\sh^{n+1}\Sigma^\infty X)
+\simeq\sh^{n+1}R\Sigma^\infty X.
+\]
+Esto identifica el cuarto término con $\Sigma A$ en $\Ho(\Sp^{\mathbb N})$. Por tanto, $\iota$ es compatible con suspensión y con los triángulos distinguidos.
+
+\Needspace{8\baselineskip}
+\subsection{Compatibilidad monoidal}\label{sub:monoidal-inclusion}
+En $\SW$ el producto en objetos está dado por
+$(X,n)\wedge(Y,m)=(X\wedge Y,n+m)$. Al aplicar la inclusión a cada factor o al producto obtenemos la comparación
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+(X,n)\wedge(Y,m)\arrow[rr,equal]\arrow[d,mapsto]&&(X\wedge Y,n+m)\arrow[d,mapsto]\\
+\sh^n\Sigma^\infty X\wedge^{\mathrm L}\sh^m\Sigma^\infty Y\arrow[rr,"\cong"]&&\sh^{n+m}\Sigma^\infty(X\wedge Y).
+\end{tikzcd}
+\]
+Veamos la comparación cuando $n,m\ge0$. Usamos suspensiones por la derecha. Como el primer espectro es de suspensión, podemos mantener fija en cero la primera coordenada y comparar los dos espectros mediante la siguiente permutación en el nivel $r$
+\[
+X\wedge S^n\wedge Y\wedge S^{m+r}
+\xrightarrow{1\wedge B_{S^n,Y}\wedge1}
+X\wedge Y\wedge S^{n+m+r}.
+\]
+Permutar $S^n$ con $Y$ conmuta con la estructura en las coordenadas finales y es natural en $X$ e $Y$. Para $n\ge0$ obtenemos así, interpretando el último paso en una cola si $m<0$,
+\[
+\begin{aligned}
+\sh^n\Sigma^\infty X\wedge^{\mathrm L}\sh^m\Sigma^\infty Y
+&\cong\Sigma^n\Sigma^\infty X\wedge^{\mathrm L}\sh^m\Sigma^\infty Y\\
+&\cong\Sigma^\infty\Sigma^nX\wedge^{\mathrm L}\sh^m\Sigma^\infty Y\\
+&\cong\Sigma^nX\wedge\sh^m\Sigma^\infty Y\\
+&\cong\sh^{n+m}\Sigma^\infty(X\wedge Y).
+\end{aligned}
+\]
+Para $n<0$ suspendemos ambos extremos $-n$ veces, llevamos esas suspensiones al primer factor por $\sigma^{-1}$ y aplicamos el caso de índice cero. Desuspendemos el resultado. En particular, no aparece un espacio $S^n$ de dimensión negativa. Los isomorfismos pueden estar representados por zigzags.
+
+La coherencia asociativa y unitaria proviene de las reasociaciones y permutaciones de coordenadas. Para la simetría hay que conservar las permutaciones de los bloques esféricos. Intercambiar $S^n$ y $S^m$ tiene grado $(-1)^{nm}$ para exponentes no negativos, y la regla se extiende por inversión a los desplazamientos enteros. En particular, la comparación escrita con $B_{S^n,Y}$ no lleva un signo adicional. Al comparar los trenzados sí intervienen los signos de Koszul de la \cref{sec:smash}. Usamos la compatibilidad monoidal de la identificación con los espectros finitos \parencite[definición~4.2.2.2 y proposición~4.2.2.3]{malkiewich}. Finalmente,
+\[
+\iota(S^0,0)=\Sigma^\infty S^0=\Sph.
+\]
+Así, la inclusión es compatible con la estructura monoidal simétrica y con su unidad.
+
+También preserva la suma. En efecto, podemos llevar una familia finita de parejas a un mismo índice y formar allí su cuña. El espectro libre conserva esta cuña, pues en cada nivel se obtiene por suspensión o se reduce al punto. Como la inclusión preserva además el objeto cero, conserva las proyecciones del biproducto, caracterizadas por sus restricciones a los sumandos. Conserva, por tanto, la diagonal y el plegado que intervienen en \eqref{eq:suma-canonica}.

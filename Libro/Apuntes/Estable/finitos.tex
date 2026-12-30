@@ -1,0 +1,197 @@
+\Needspace{13\baselineskip}
+\section{Espectros finitos y generación por la esfera}\label{sec:finitos}
+La inclusión es plenamente fiel. ¿Cómo reconocer, sin que se nos dé una pareja $(K,n)$, los espectros que provienen de ella?
+
+\Needspace{8\baselineskip}
+\subsection{La imagen esencial de la inclusión}
+\Needspace{5\baselineskip}
+\begin{defi}\label{defi:espectro-finito}
+Un CW-espectro es \emph{finito} si tiene una cantidad finita de celdas estables. Más generalmente, se llama finito a un objeto de $\Ho(\Sp^{\mathbb N})$ que admite un modelo de esta forma.
+\end{defi}
+
+Equivalentemente, se construye desde cero adjuntando finitas celdas estables:
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\sh^{r_1}\Sph\arrow[r]&0\arrow[r]&X_1\\
+\sh^{r_2}\Sph\arrow[r]&X_1\arrow[r]&X_2\\
+\vdots&\vdots&\vdots\\
+\sh^{r_t}\Sph\arrow[r]&X_{t-1}\arrow[r]&X_t=X.
+\end{tikzcd}
+\]
+El primer término representa la esfera de adjunción; por ello la nueva celda tiene dimensión estable $r_j+1$. No se exige que las celdas aparezcan inicialmente en un mismo nivel.
+
+\Needspace{5\baselineskip}
+\begin{prop}\label{prop:imagen-finita}
+La imagen esencial de $\iota$ es la subcategoría completa de espectros finitos. En particular, $\iota$ identifica $\SW$ con una subcategoría triangulada y monoidal simétrica de $\Ho(\Sp^{\mathbb N})$.
+\end{prop}
+
+\begin{proof}
+Si $K$ es un CW-complejo finito, $\Sigma^\infty K$ tiene una celda estable por cada celda no basal de $K$. Un desplazamiento solo modifica las dimensiones estables. Esto prueba una inclusión.
+
+Recíprocamente, un CW-espectro con finitas celdas estables tiene una presentación por finitas adjunciones. Cada aplicación de adjunción, al tener dominio una esfera compacta, está representada en una etapa finita. Elegimos un nivel común posterior a todas esas etapas y suspendemos las aplicaciones y las celdas hasta ese nivel. Se obtiene allí un CW-complejo finito $K$. A partir de ese nivel, la presentación modificada se genera por suspensiones de $K$; reemplazar la presentación inicial por esta cola no cambia el tipo de homotopía estable.
+
+Veamos el procedimiento para tres celdas que nacen en los niveles $-3$, $2$ y $5$. Usamos una presentación indexada por $\mathbb Z$ antes de truncar, como en la \cref{sec:localizacion-espectros}. Para mover la primera al nivel $2$ suspendemos cinco veces su aplicación de adjunción y componemos con el mapa estructural iterado que lleva $\Sigma^5X_{-3}$ a $X_2$.
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\Sigma^5C_1\arrow[r]\arrow[dr]&\Sigma^5X_{-3}\arrow[d]\\
+&X_2.
+\end{tikzcd}
+\]
+El símbolo $C_i$ designa aquí el dato de la celda y de su adjunción, no una cofibra nueva. Las dos modificaciones sucesivas dan el siguiente esquema escalonado:
+\[
+\begin{tikzcd}[column sep=2em,row sep=large]
+\text{nivel}&-3&\cdots&2&\cdots&5\\
+\text{presentación inicial}&C_1&&C_2&&C_3\\
+\text{primera cola}\arrow[u,"\text{cofinal}"']&*&&\substack{C_2\\\Sigma^5C_1}&&C_3\\
+\text{segunda cola}\arrow[u,"\text{cofinal}"']&*&&*&&\substack{C_3\\\Sigma^3C_2\\\Sigma^8C_1}
+\end{tikzcd}
+\]
+Las celdas suspendidas se pegan con sus aplicaciones de adjunción suspendidas, no como una unión disjunta. Las filas representan subespectros cofinales de la presentación anterior; de ahí las equivalencias estables. Concentradas todas las adjunciones en el nivel $5$, el modelo es $F_5K=\sh^{-5}\Sigma^\infty K$. El signo negativo es necesario con nuestra convención $F_r=\sh^{-r}\Sigma^\infty$: el complejo $K$ aparece en el nivel $5$, no en el nivel $-5$.\footnote{En la clase 18 apareció $\sh^5\Sigma^\infty K$. La corrección del signo conserva las tres celdas y sus aplicaciones de adjunción.}
+
+El mismo procedimiento con un nivel común $N$ da $F_NK=\sh^{-N}\Sigma^\infty K$, que pertenece a la imagen esencial de $\iota$. La plenitud y fidelidad se probaron antes; las compatibilidades triangulada y monoidal concluyen la afirmación.
+\end{proof}
+
+\begin{nota}
+La finitud se refiere a las \emph{celdas estables}. No basta que cada nivel sea finito. Por ejemplo, $\bigvee_{j\ge0}F_j S^{2j}$ tiene en el nivel $n$ solo los sumandos $j\le n$. Sin embargo, en cada grado $j\ge0$ se escinde una esfera estable de dimensión $j$. En efecto, la inclusión del sumando $j$ tiene como retracción el colapso de los demás. Si el espectro fuera isomorfo a $F_N K$ con $K$ finito, por plena fidelidad todas esas esferas serían retractos de $(K,-N)$ en $\SW$. Su homología reducida con coeficientes enteros obligaría a que $\widetilde H_{j+N}(K;\mathbb Z)$ fuese no nula para todo $j\ge0$, lo cual contradice la finitud de $K$.
+\end{nota}
+
+La \cref{prop:imagen-finita} identifica, pues, $\SW$ con la subcategoría plena de espectros finitos \emph{hasta equivalencia de categorías}. Cada espectro finito es isomorfo a un objeto de la imagen, aunque el modelo dado no sea literalmente un desplazamiento de un espectro de suspensión.\footnote{En la clase 19 se precisó el alcance de la afirmación de la clase 18. También se habló de un esqueleto. Para obtenerlo hay que elegir un representante por clase de isomorfismo, pues parejas distintas de $\SW$ pueden ser isomorfas.}
+
+\anclaLibro{dualidad-finita}Volvamos al \cref{teo:todo-dualizable}. Si $V=\iota(A)$ y $A^\vee$ es un dual de $A$, la compatibilidad de la inclusión con el producto transforma la evaluación y la coevaluación en los morfismos
+\[
+ \iota(A^\vee)\wedge^{\mathrm L}V\longrightarrow\Sph,\qquad
+ \Sph\longrightarrow V\wedge^{\mathrm L}\iota(A^\vee).
+\]
+La compatibilidad monoidal transporta también las identidades triangulares. Por tanto, todo espectro finito es dualizable. En particular, la adjunción de la \cref{prop:adjuncion} vuelve a estar disponible, ahora con cualquier espectro como codominio. Para pasar de los objetos finitos a toda la categoría necesitamos entender cómo se comportan los mapas desde la esfera.
+
+\Needspace{8\baselineskip}
+\subsection{La pequeñez de la esfera}
+\Needspace{5\baselineskip}
+\begin{prop}\label{prop:esfera-pequena}
+El espectro esfera es pequeño: para toda familia $(X_\alpha)_{\alpha\in J}$ y todo $r\in\mathbb Z$, las inclusiones en el coproducto inducen un isomorfismo
+\[
+\bigoplus_{\alpha\in J}[\sh^r\Sph,X_\alpha]_s
+\xrightarrow{\ \Phi\ }
+\left[\sh^r\Sph,\bigvee_{\alpha\in J}X_\alpha\right]_s.
+\]
+\end{prop}
+
+\begin{proof}
+Podemos tomar modelos celulares de los $X_\alpha$. Sus cuñas calculan el coproducto derivado y permiten aplicar la compacidad en CW-complejos. Como $\sh^r\Sph$ es celular, calculamos los morfismos estables mediante representantes eventualmente definidos, por el \cref{teo:comparacion-eventual}.
+
+Representemos una clase $[g]_e$ hacia la cuña sobre una cola cofinal:
+\[
+T=F_{k-r}S^k=(*,\ldots,*,S^k,S^{k+1},\ldots),
+\qquad k\ge\max\{0,r\},
+\]
+donde $S^k$ aparece en el nivel $k-r$.\footnote{En la clase 19 se escribió $r-k$. La igualdad $(\sh^r\Sph)_j=S^{j+r}$ da $j=k-r$ cuando $j+r=k$.} Basta desplazar hacia delante la única celda estable de $\sh^r\Sph$. La aplicación
+\[
+g_{k-r}\colon S^k\longrightarrow
+\bigvee_{\alpha\in J}(X_\alpha)_{k-r}
+\]
+tiene imagen en un subcomplejo finito y, por tanto, en la cuña correspondiente a un conjunto finito $J_0\subseteq J$. La compatibilidad estructural da
+\[
+\begin{tikzcd}[column sep=large,row sep=1.5em]
+\Sigma S^k\arrow[r,"\Sigma g_{k-r}"]\arrow[d,"\simeq"']
+&\displaystyle\bigvee_{\alpha\in J_0}\Sigma(X_\alpha)_{k-r}\arrow[d,"\bigvee\xi^{X_\alpha}_{k-r}"]\\
+S^{k+1}\arrow[r,"g_{k-r+1}"']
+&\displaystyle\bigvee_{\alpha\in J_0}(X_\alpha)_{k-r+1}.
+\end{tikzcd}
+\]
+En este cuadrado $\Sigma$ añade el círculo por la derecha. Así, las componentes siguientes quedan en los mismos sumandos, y $g$ factoriza por $\bigvee_{J_0}X_\alpha$.
+
+Para una familia finita, la \cref{prop:coproducto-producto} identifica el coproducto con el producto. Usando la propiedad del producto y la igualdad entre suma y producto finitos de grupos, obtenemos
+\[
+\begin{tikzcd}[column sep=large,row sep=1.25em]
+\displaystyle\bigoplus_{\alpha\in J}[\sh^r\Sph,X_\alpha]_s
+\arrow[r,"\Phi"]\arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(i)}"]
+&\displaystyle\left[\sh^r\Sph,\bigvee_{\alpha\in J}X_\alpha\right]_s\\
+\displaystyle\bigoplus_{\alpha\in J_0}[\sh^r\Sph,X_\alpha]_s
+\arrow[u,hook]\arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(ii)}"]\arrow[r,"\Phi_{J_0}","\cong"']\arrow[d,"\cong"']
+&\displaystyle\left[\sh^r\Sph,\bigvee_{\alpha\in J_0}X_\alpha\right]_s\arrow[u]\arrow[d,"\cong"]\\
+\displaystyle\prod_{\alpha\in J_0}[\sh^r\Sph,X_\alpha]_s
+&\displaystyle\left[\sh^r\Sph,\prod_{\alpha\in J_0}X_\alpha\right]_s\arrow[l,"\cong"'].
+\end{tikzcd}
+\]
+\begin{regiones}
+\item En cada sumando de índice $\alpha\in J_0$, ambas rutas componen con la inclusión de $X_\alpha$ en la cuña total. Esto prueba la igualdad sobre la suma directa.
+\item En la familia finita, cada inclusión seguida de la proyección correspondiente da la identidad. Las composiciones cruzadas son cero. Así, las dos rutas hacia el producto de grupos coinciden sobre cada sumando del dominio.
+\end{regiones}
+Por ello $\Phi_{J_0}$ es un isomorfismo y la factorización de $g$ prueba la sobreyectividad de $\Phi$.
+
+Para la inyectividad, tomemos dos familias de soporte finito con la misma imagen. La igualdad se representa, tras una restricción cofinal común, por una homotopía $H\colon I_+\wedge T\to\bigvee_JX_\alpha$. La compacidad de $I_+\wedge S^k$ y la compatibilidad estructural dan un conjunto finito $J_1$ que contiene ambos soportes y por el cual factoriza toda la homotopía:
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+I_+\wedge T\arrow[r,"H"]\arrow[dr,dashed,"H'"']
+&\displaystyle\bigvee_{\alpha\in J}X_\alpha\\
+&\displaystyle\bigvee_{\alpha\in J_1}X_\alpha\arrow[u,hook].
+\end{tikzcd}
+\]
+Las dos familias son entonces iguales por la inyectividad de $\Phi_{J_1}$. El argumento incluye los desplazamientos negativos: solo cambia el nivel en que aparece la primera esfera.
+\end{proof}
+
+\Needspace{5\baselineskip}
+\begin{ejer}\label{ejer:global-eventual}
+Comparar $[\Sph,X]_h$ con $[\Sph,X]_e$. Dar un ejemplo en que la aplicación natural entre ambos no sea biyectiva, utilizando la clase de Hopf.
+\end{ejer}
+
+\begin{sol}
+Como $\Sph=F_0S^0$, un mapa global queda determinado por $S^0\to X_0$ y sus suspensiones seguidas de los mapas estructurales de $X$. Lo mismo ocurre con las homotopías. Por tanto,
+\[
+[\Sph,X]_h\cong[S^0,X_0]_*\cong\pi_0(X_0).
+\]
+En cambio, al permitir una cola cofinal podemos empezar en cualquier nivel $j$ con $S^j\to X_j$, y comparar dos representantes después de suspenderlos. De aquí
+\[
+[\Sph,X]_e\cong\varinjlim\nolimits_j[S^j,X_j]_*
+=\pi_0(X).
+\]
+La comparación es la aplicación de la etapa cero al colímite, que no tiene por qué ser biyectiva. La etapa inicial solo da un conjunto punteado. El colímite lleva la estructura de grupo abeliano estable.
+
+Tomemos $X=\sh^{-1}\Sph=(*,S^0,S^1,S^2,\ldots)$. Entonces $[\Sph,X]_h$ tiene un solo elemento, porque $X_0=*$. Sin embargo,
+\[
+[\Sph,X]_e\cong\pi_0(\sh^{-1}\Sph)
+\cong\pi_1(\Sph)\cong\mathbb Z/2.
+\]
+Su elemento no nulo se representa sobre la cola $\Sph^{\ge3}$ por
+$h\colon S^3\to X_3=S^2$ en el nivel $3$ y por $\Sigma^{j-3}h$ en el nivel $j\ge3$. Es exactamente la construcción con la \hyperref[sub:hopf-eventual]{fibración de Hopf}, desplazada un nivel. La clase no se anula al suspender, pues genera $\pi_1^S$; por eso no proviene de un mapa global.
+
+Si $X$ es un $\Omega$-espectro, sí hay biyección: la \cref{prop:comparacion-morfismos}, aplicada al dominio celular $\Sph$, identifica las clases globales, eventuales y estables. La hipótesis de fibrancia es la diferencia esencial entre ambas situaciones.
+\end{sol}
+
+\Needspace{8\baselineskip}
+\subsection{La generación débil graduada}\label{sub:generacion}
+Las colas de la esfera desplazada dan, naturalmente en $X$,
+\begin{equation}\label{eq:esfera-pi}
+[\sh^r\Sph,X]_s\cong[\sh^r\Sph,X]_e
+\cong\varinjlim\nolimits_j[S^{r+j},X_j]_*
+=\pi_r(X).
+\end{equation}
+Se toman índices suficientemente grandes para que las esferas estén definidas y los grupos sean abelianos. La segunda identificación resulta de la adjunción libre en cada cola, tanto para mapas como para homotopías. Para la primera, si $X$ no es celular, tomamos $QX\to X$. Esta equivalencia nivel a nivel induce biyecciones sobre las clases desde cada esfera y por tanto sobre el colímite. Para $QX$ aplicamos el \cref{teo:comparacion-eventual} y en la categoría localizada invertimos $QX\to X$. La naturalidad para mapas estrictos se extiende a los zigzags porque las equivalencias estables inducen isomorfismos en los grupos del último miembro.
+
+\Needspace{5\baselineskip}
+\begin{prop}\label{prop:generador}
+El espectro esfera es un generador débil graduado: un morfismo $u\colon X\to Y$ en $\Ho(\Sp^{\mathbb N})$ es un isomorfismo si y solo si
+\[
+u_*\colon[\sh^r\Sph,X]_s\longrightarrow[\sh^r\Sph,Y]_s
+\]
+es biyectivo para todo $r\in\mathbb Z$.
+\end{prop}
+
+\begin{proof}
+Un isomorfismo induce biyecciones en todos los conjuntos de morfismos. Recíprocamente, para representar $u$ elegimos un reemplazo cofibrante del dominio y uno fibrante del codominio. Obtenemos así el siguiente zigzag de mapas estrictos de espectros.
+\[
+\begin{tikzcd}[column sep=huge]
+X&QX\arrow[l,"q_X"',"\simeq"]\arrow[r,"h"]
+&RY&Y\arrow[l,"\eta_Y"',"\simeq"] .
+\end{tikzcd}
+\]
+El morfismo inducido en los grupos de homotopía se expresa mediante el zigzag:
+\[
+\pi_r(u)=\pi_r(\eta_Y)^{-1}\pi_r(h)\pi_r(q_X)^{-1}.
+\]
+Por \eqref{eq:esfera-pi}, la hipótesis afirma que $\pi_r(u)$ es un isomorfismo. Como también lo son $\pi_r(q_X)$ y $\pi_r(\eta_Y)$, la fórmula implica que $\pi_r(h)$ es un isomorfismo para todo $r$. Ahora $h$ es un morfismo estricto de espectros, de modo que esta es precisamente la definición de equivalencia estable. Las tres flechas del zigzag se invierten en la localización y $u$ es un isomorfismo.
+\end{proof}
+
+Conviene conservar esta distinción. Un morfismo en la categoría homotópica puede venir dado por un zigzag. Solo después de elegir un representante estricto hemos aplicado la definición de equivalencia estable.
+
+Las esferas desplazadas detectan, pues, los isomorfismos en toda la categoría. A su vez, un mapa desde cualquiera de ellas a un coproducto solo necesita un número finito de sumandos. Al combinar estas dos propiedades con la exactitud del smash y la dualidad de los espectros finitos podremos estudiar las teorías de homología y cohomología que representa un espectro.

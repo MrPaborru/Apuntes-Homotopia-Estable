@@ -1,0 +1,186 @@
+\Needspace{13\baselineskip}
+\section{Triángulos y smash derivado}\label{sec:triangulos-smash}
+\Needspace{8\baselineskip}
+\subsection{Triángulos y producto derivado}
+En la categoría de Spanier--Whitehead el cono daba los triángulos y el smash era compatible con ellos por el \cref{ejer:smash-exacto}. Para espectros ya hemos probado la exactitud en grupos estables y la aditividad. Utilizaremos la siguiente estructura adicional.
+\Needspace{5\baselineskip}
+\begin{teo}[Estructura de la categoría homotópica estable]\label{teo:estructura}
+La categoría $\Ho(\Sp^{\mathbb N})$ es triangulada. Sus triángulos distinguidos son los isomorfos a los triángulos de cofibra
+\[
+X\xrightarrow{f}Y\longrightarrow C_f\longrightarrow\Sigma X.
+\]
+Asimismo, el smash derivado le da una estructura monoidal simétrica cerrada con unidad $\Sph$.
+\end{teo}
+
+\begin{nota}
+Admitimos los axiomas de triangulación y la construcción de la estructura monoidal cerrada \parencite[observación~3.4.1.12, ejemplo~4.1.1.10 y \S4.3]{malkiewich}. Para el producto de Adams, véase también \textcite[parte~III, \S4]{adams1974}. Un morfismo de la categoría localizada puede venir dado por un zigzag. El \cref{teo:localizacion-global} permite representarlo por un mapa estricto tras cambiar los modelos de los extremos. La descripción de los triángulos se entiende salvo isomorfismo. No proporciona una elección funtorial de cono en la categoría de flechas de $\Ho(\Sp^{\mathbb N})$.
+\end{nota}
+
+\Needspace{5\baselineskip}
+\begin{prop}\label{prop:smash-exacto}
+Para cada espectro $Z$, el funtor $Z\wedge^{\mathrm L}-$ preserva los triángulos distinguidos.
+\end{prop}
+
+\begin{proof}
+Consideremos primero un espacio punteado $K$. Como $K\wedge-$ es adjunto izquierdo, preserva pushouts. Usando $I_+$ para el intervalo con punto base disjunto y colapsando el extremo que forma el vértice del cono, obtenemos la identificación natural
+\[
+C_{1_K\wedge f}\cong
+\bigl(K\wedge CX\bigr)\cup_{1\wedge f}(K\wedge Y)
+\cong K\wedge(CX\cup_fY)=K\wedge C_f.
+\]
+Para espectros elijamos la misma sucesión de índices de la \cref{defi:smash-artesanal} en todos los productos de Adams. Si $p_r+q_r=r$, entonces
+\[
+\begin{aligned}
+(C_{1_Z\wedge f})_r
+&=(Z_{p_r}\wedge CX_{q_r})\cup_{1\wedge f_{q_r}}
+  (Z_{p_r}\wedge Y_{q_r})\\
+&\cong Z_{p_r}\wedge(CX_{q_r}\cup_{f_{q_r}}Y_{q_r})
+=(Z\wedge C_f)_r.
+\end{aligned}
+\]
+Cuando crece $q_r$, la compatibilidad es la naturalidad del cono respecto de los mapas estructurales de $X$ e $Y$. Cuando crece $p_r$, llevamos el círculo estructural hasta $Z_{p_r}$ pasando por el factor de índice $q_r$, con el mismo signo $(-1)^{q_r}$ en ambos lados. Esta permutación deja intacto el parámetro del cono. Así, en modelos cofibrantes, las dos filas representan sucesiones cofibradas.
+\[
+\begin{tikzcd}[column sep=large]
+X\arrow[r,"f"]&Y\arrow[r]&C_f\\
+Z\wedge X\arrow[r,"1\wedge f"]&Z\wedge Y\arrow[r]&Z\wedge C_f.
+\end{tikzcd}
+\]
+Para pasar al producto derivado, representemos el triángulo por un mapa entre espectros celulares y usemos el reemplazo cofibrante funtorial $Q$. Comparamos las sucesiones de cofibra correspondientes a $f$ y a $Qf$.
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+X\arrow[r,"f"]&Y\arrow[r]&C_f\\
+QX\arrow[r,"Qf"]\arrow[u,"\simeq"]&QY\arrow[r]\arrow[u,"\simeq"]&C_{Qf}\arrow[u,"\simeq"] .
+\end{tikzcd}
+\]
+El primer cuadrado conmuta por naturalidad de $q$ y el segundo por la construcción del mapa de conos. Este respeta también los colapsos. La tercera flecha es, pues, una equivalencia estable por la \cref{prop:exactitud-cofibra} y el lema de los cinco. Aplicamos el cálculo anterior a
+\[
+QZ\wedge QX\longrightarrow QZ\wedge QY\longrightarrow QZ\wedge C_{Qf}.
+\]
+El cono de $Qf$ es cofibrante. En efecto, $QX\to CQX$ es una cofibración por el producto pushout con la inclusión de la base en el intervalo punteado. Al cambiar de base obtenemos la cofibración $QY\to C_{Qf}$. Así podemos usar $C_{Qf}$ como modelo cofibrante de $C_f$ y la sucesión representa en $\Ho(\Sp^{\mathbb N})$ la fila
+\[
+Z\wedge^{\mathrm L} X\longrightarrow Z\wedge^{\mathrm L} Y\longrightarrow Z\wedge^{\mathrm L} C_f.
+\]
+Al colapsar $QZ\wedge QY$ queda $QZ\wedge\Sigma QX$. Pasar el parámetro de suspensión a la izquierda da $\Sigma(QZ\wedge QX)$ y, bajo esta identificación, el mapa es el colapso que define la conexión del nuevo cono. Esto prueba la compatibilidad con el cuarto término del triángulo. La funtorialidad transporta el resultado a cualquier triángulo isomorfo.
+\end{proof}
+
+\anclaLibro{smash-colimites}Distinguimos este cálculo con un cono de la afirmación general sobre diagramas. Para un diagrama pequeño de espectros $D\colon K\to\Sp^{\mathbb N}$ y un espectro fijo $Z$ utilizamos como resultado externo el isomorfismo natural
+\[
+ \operatorname{hocolim}_{k\in K}\bigl(Z\wedge^{\mathrm L}D(k)\bigr)
+ \ \cong\ Z\wedge^{\mathrm L}\operatorname{hocolim}_{k\in K}D(k).
+\]
+En el primer miembro se deriva el producto sobre el diagrama, conservando sus compatibilidades. Esto se hace en un modelo monoidal compatible, con $Z$ cofibrante y reemplazo proyectivo del diagrama. Allí hacer smash con el modelo cofibrante es de Quillen izquierdo. La comparación vale en cada variable \parencite[\S4.3, p.~277]{malkiewich}. El caso discreto se puede deducir directamente de la adjunción cerrada, como veremos enseguida.
+
+\Needspace{8\baselineskip}
+\subsection{Suspensión, unidad y coproductos}
+\anclaLibro{suspension-smash}Hay un isomorfismo natural en $\Ho(\Sp^{\mathbb N})$
+\[
+\sigma_{X,Y}\colon (\Sigma X)\wedge^{\mathrm L} Y\xrightarrow{\cong}
+\Sigma(X\wedge^{\mathrm L} Y).
+\]
+En un modelo de Adams está inducido por la reasociación de
+$(S^1\wedge X_{p_r})\wedge Y_{q_r}$ con
+$S^1\wedge(X_{p_r}\wedge Y_{q_r})$. También se obtiene asociando el smash con el espectro de suspensión de $S^1$:
+\[
+(\Sigma^\infty S^1\wedge^{\mathrm L} X)\wedge^{\mathrm L} Y
+\cong\Sigma^\infty S^1\wedge^{\mathrm L}(X\wedge^{\mathrm L} Y).
+\]
+Para un espacio punteado $K$, se tiene
+\[
+\Sigma^\infty K\wedge^{\mathrm L} X\simeq K\wedge X
+\]
+con los reemplazos apropiados. Adams justifica este cálculo ampliando los modelos de smash: se particiona $\mathbb N=B\amalg C$, permitiendo que la coordenada correspondiente al espectro de suspensión permanezca fija y que la otra tienda a infinito. Los distintos modelos se comparan mediante un telescopio común, que denotamos $\operatorname{hocolim}\mathcal D$:
+\[
+\begin{tikzcd}[column sep=large]
+X\wedge_{B,C}Y\arrow[r,"\simeq"]&\operatorname{hocolim}\mathcal D
+&X\wedge_{B',C'}Y\arrow[l,"\simeq"'] .
+\end{tikzcd}
+\]
+Cuando $X=\Sigma^\infty K$, el segundo modelo puede tener $B'$ finito y $C'$ infinito. En particular, si $B'=\varnothing$, mantiene fija en cero la primera coordenada y sus niveles son $K\wedge Y_r$. Si se fija en $p>0$ después de algunos pasos, los niveles posteriores son $(K\wedge S^p)\wedge Y_{r-p}$. El telescopio de comparación justifica la equivalencia de los modelos \parencite[parte~III, \S4, teorema~4.2]{adams1974}. La posibilidad de detener una coordenada usa que las transiciones de ese factor son isomorfismos. Solo necesitamos aquí la comparación, sin construir el telescopio completo.
+
+La compatibilidad de $\sigma$ con la unidad se expresa por el triángulo
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+(\Sigma X)\wedge^{\mathrm L}\Sph\arrow[d,"\sigma_{X,\Sph}"']\arrow[dr,"\rho_{\Sigma X}"]&\\
+\Sigma(X\wedge^{\mathrm L}\Sph)\arrow[r,"\Sigma\rho_X"']&\Sigma X.
+\end{tikzcd}
+\]
+En el modelo que deja fija la coordenada del espectro esfera, $\rho_Y$ es el homeomorfismo $Y_r\wedge S^0\cong Y_r$. El triángulo anterior se reduce, nivel a nivel, a
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+(S^1\wedge X_r)\wedge S^0\arrow[d,"\alpha"']\arrow[dr,"\cong"]&\\
+S^1\wedge(X_r\wedge S^0)\arrow[r,"\cong"']&S^1\wedge X_r.
+\end{tikzcd}
+\]
+Ambos caminos envían la clase de $(s,x,1)$ a la de $(s,x)$; por tanto conmutan. Para cualquier otro modelo, esta igualdad se transporta a $\Ho(\Sp^{\mathbb N})$ por las equivalencias de comparación.
+
+\Needspace{5\baselineskip}
+\begin{ejer}\label{ejer:smash-coproductos}
+Probar que el smash derivado preserva coproductos arbitrarios:
+\[
+X\wedge^{\mathrm L}\Bigl(\bigvee_{j\in J}Y_j\Bigr)
+\cong\bigvee_{j\in J}(X\wedge^{\mathrm L} Y_j).
+\]
+\end{ejer}
+
+\begin{sol}
+La estructura cerrada del \cref{teo:estructura} da un adjunto derecho $\ihom(X,-)$ en $\Ho(\Sp^{\mathbb N})$. Para cualquier $T$, la adjunción y la propiedad universal del coproducto dan biyecciones naturales
+\[
+\begin{aligned}
+[X\wedge^{\mathrm L}(\bigvee_jY_j),T]_s
+&\cong[\bigvee_jY_j,\ihom(X,T)]_s\\
+&\cong\prod_j[Y_j,\ihom(X,T)]_s\\
+&\cong\prod_j[X\wedge^{\mathrm L} Y_j,T]_s.
+\end{aligned}
+\]
+Esto es precisamente la propiedad universal del coproducto de los objetos $X\wedge^{\mathrm L} Y_j$. La comparación inducida por las inclusiones de cada $Y_j$ es, por tanto, un isomorfismo. Por simetría ocurre lo mismo en la otra variable. Si se usan modelos, deben tomarse coproductos de reemplazos cofibrantes: la afirmación pertenece a $\Ho(\Sp^{\mathbb N})$, no a cualquier elección de productos sin derivar.
+\end{sol}
+
+\Needspace{8\baselineskip}
+\subsection{Bilinealidad del producto de morfismos}\label{sub:bilinealidad-smash}
+\Needspace{5\baselineskip}
+\begin{prop}\label{prop:smash-bilineal}
+El smash induce la aplicación bilineal
+\[
+[X,Y]_s\times[Z,W]_s\longrightarrow[X\wedge^{\mathrm L} Z,Y\wedge^{\mathrm L} W]_s,
+\qquad ([f],[g])\longmapsto[f\wedge^{\mathrm L} g].
+\]
+\end{prop}
+
+\begin{proof}
+Omitimos el superíndice $L$ dentro de esta demostración. Sean $f,f'\colon X\to Y$ y $g\colon Z\to W$ morfismos de $\Ho(\Sp^{\mathbb N})$. Por \eqref{eq:suma-canonica},
+\[
+f+f'=\nabla_Y(f\vee f')a_X^{-1}\Delta_X,
+\qquad a_X\colon X\vee X\xrightarrow{\cong}X\times X.
+\]
+Comencemos con el siguiente diagrama:
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+&X\vee X\arrow[r,"f\vee f'"]\arrow[d,"a_X"]&Y\vee Y\arrow[r,"\nabla_Y"]&Y\\
+X\arrow[r,"\Delta_X"']&X\times X&&
+\end{tikzcd}
+\]
+Escribamos $U=X\wedge Z$, $V=Y\wedge W$ y $d$ para las distribuciones sobre coproductos del \cref{ejer:smash-coproductos}. La parte central y las comparaciones del diagrama ampliado son
+\[
+\begin{tikzcd}[column sep=4em,row sep=2.4em]
+&U\vee U\arrow[rr,"(f\wedge g)\vee(f'\wedge g)"]&&V\vee V\arrow[dr,"\nabla_V"]&\\
+&(X\vee X)\wedge Z\arrow[u,"d","\cong"']\arrow[rr,"(f\vee f')\wedge g"]\arrow[d,"a_X\wedge1"']
+&&(Y\vee Y)\wedge W\arrow[u,"d","\cong"']\arrow[r,"\nabla_Y\wedge1"']&V\\
+U\arrow[r,"\Delta_X\wedge1"]\arrow[rr,bend right=25,"\Delta_U"']&(X\times X)\wedge Z\arrow[r,"c"]&U\times U&&
+\arrow[from=1-2,to=3-3,rojoCIMATdiagramas,"a_U"{pos=.8},"\cong"'{pos=.8},crossing over]
+\end{tikzcd}
+\]
+Aquí $c$ tiene componentes $p_1\wedge1$ y $p_2\wedge1$. La flecha destacada permite comparar el producto con la cuña sin suponer que el smash preserve productos. Para las inclusiones $i_s\colon X\to X\vee X$ y las proyecciones $p_r\colon X\times X\to X$ se cumple $p_r a_X i_s=1$ si $r=s$ y $p_r a_X i_s=0$ si $r\ne s$. Por ello
+\[
+c(a_X\wedge1)=a_Ud,
+\qquad c(\Delta_X\wedge1)=\Delta_U.
+\]
+La primera identidad se verifica precomponiendo con cada inclusión del coproducto, y la segunda componiendo con cada proyección. Además, $a_X\wedge1$, $a_U$ y $d$ son isomorfismos; la primera identidad prueba que también lo es $c$. La naturalidad de $d$ da el cuadrado superior, y la igualdad del triángulo derecho se verifica en cada sumando, donde ambos caminos son la identidad de $V$. En consecuencia,
+\[
+\begin{aligned}
+(f+f')\wedge g
+&=\nabla_V\bigl((f\wedge g)\vee(f'\wedge g)\bigr)a_U^{-1}\Delta_U\\
+&=(f\wedge g)+(f'\wedge g).
+\end{aligned}
+\]
+La misma comprobación en la otra variable prueba la otra distributividad. Los morfismos cero se preservan porque se factorizan por el objeto cero, cuyo smash es cero. Esto completa la bilinealidad, incluidos los inversos aditivos.
+\end{proof}

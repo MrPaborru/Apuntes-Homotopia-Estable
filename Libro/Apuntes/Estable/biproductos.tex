@@ -1,0 +1,206 @@
+\Needspace{13\baselineskip}
+\section{Biproductos y retractos}\label{sec:biproductos}
+\Needspace{8\baselineskip}
+\subsection{La equivalencia entre el coproducto y el producto finitos}
+
+En el \cref{ejer:coproductos} calculamos los grupos estables de una cuña admitiendo la exactitud para el cono. Ahora podemos deducir ese cálculo y reconocer el propio mapa de la cuña al producto. La cuestión es finita. El \cref{ejem:soporte-finito} muestra qué falla para una familia infinita.
+
+Para espectros $X$ y $Y$ con niveles bien punteados, el coproducto tiene niveles $(X\vee Y)_n=X_n\vee Y_n$. Su estructura procede de que la suspensión por la derecha preserva coproductos.
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+\Sigma(X_n\vee Y_n)\arrow[r]\arrow[d,"\cong"']&X_{n+1}\vee Y_{n+1}\\
+\Sigma X_n\vee\Sigma Y_n\arrow[ur,"\xi_n^X\vee\xi_n^Y"']&
+\end{tikzcd}
+\]
+El producto tiene niveles $(X\times Y)_n=X_n\times Y_n$. Es más cómodo describir su estructura mediante los adjuntos de los mapas estructurales:
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+X_n\times Y_n\arrow[r,"(\xi_n^X)^\dashv\times(\xi_n^Y)^\dashv"]\arrow[dr]
+&\Omega X_{n+1}\times\Omega Y_{n+1}\arrow[d,"\theta","\cong"']\\
+&\Omega(X_{n+1}\times Y_{n+1}).
+\end{tikzcd}
+\]
+El isomorfismo $\theta$ asocia a dos lazos el lazo dado por sus dos coordenadas. Las inclusiones $a_n\colon X_n\vee Y_n\to X_n\times Y_n$ son compatibles con estas estructuras:
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+\Sigma(X_n\vee Y_n)\arrow[r,"\Sigma a_n"]\arrow[d,"\xi_n^{X\vee Y}"']
+&\Sigma(X_n\times Y_n)\arrow[d,"\xi_n^{X\times Y}"]\\
+X_{n+1}\vee Y_{n+1}\arrow[r,"a_{n+1}"']&X_{n+1}\times Y_{n+1}.
+\end{tikzcd}
+\]
+Sobre el primer sumando, ambas rutas envían $[x,s]$ a $(\xi_n^X([x,s]),*)$; sobre el segundo, envían $[y,s]$ a $(*,\xi_n^Y([y,s]))$. Tenemos así un morfismo de espectros $a\colon X\vee Y\to X\times Y$.
+
+\Needspace{5\baselineskip}
+\begin{prop}\label{prop:coproducto-producto}
+Si los niveles de $X$ e $Y$ están bien punteados, la inclusión $a\colon X\vee Y\to X\times Y$ es una equivalencia estable. Además, las inclusiones y las proyecciones inducen isomorfismos
+\[
+\pi_k(X)\oplus\pi_k(Y)\cong\pi_k(X\vee Y),
+\qquad
+\pi_k(X\times Y)\cong\pi_k(X)\times\pi_k(Y).
+\]
+\end{prop}
+
+\begin{proof}
+Consideremos los homomorfismos inducidos por las inclusiones y las proyecciones:
+\[
+\varphi(u,v)=(\iota_1)_*u+(\iota_2)_*v,
+\qquad F=((p_1)_*,(p_2)_*).
+\]
+Junto con $\psi=a_*$, forman el siguiente diagrama:
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+\pi_k(X)\oplus\pi_k(Y)\arrow[r,"\varphi"]\arrow[rdd,"\cong"']
+&\pi_k(X\vee Y)\arrow[d,"\psi=a_*"]\\
+&\pi_k(X\times Y)\arrow[d,"F"]\\
+&\pi_k(X)\times\pi_k(Y).
+\end{tikzcd}
+\]
+La composición es el isomorfismo canónico: cada inclusión seguida de su proyección da la identidad, y las composiciones cruzadas son cero. Basta demostrar que $\varphi$ y $F$ son isomorfismos.
+
+Para el primero tomamos la sucesión cofibrada
+\[
+X\xrightarrow{\iota_1}X\vee Y\longrightarrow C_{\iota_1}.
+\]
+En cada nivel se tiene
+\[
+(C_{\iota_1})_n=(X_n\vee Y_n)\cup_{\iota_1}CX_n
+\cong CX_n\vee Y_n\xrightarrow{\ \simeq\ }Y_n.
+\]
+El último mapa colapsa el cono y define una equivalencia nivel a nivel $C_{\iota_1}\to Y$. Mediante esta equivalencia obtenemos la sucesión cofibrada
+\[
+\begin{tikzcd}[column sep=huge]
+X\arrow[r,"\iota_1"]&X\vee Y\arrow[r,"c",shift left=.6ex]
+&Y\arrow[l,"\iota_2",shift left=.6ex],
+\end{tikzcd}
+\qquad c\iota_2=\id_Y,
+\]
+donde $c$ colapsa $X$. La sección hace que todos los homomorfismos de conexión sean cero, de modo que la sucesión larga se descompone en sucesiones exactas cortas escindidas:
+\[
+\begin{tikzcd}[column sep=small]
+0\arrow[r]&\pi_k(X)\arrow[r,"(\iota_1)_*"]&\pi_k(X\vee Y)
+\arrow[r,"c_*",shift left=.6ex]&\pi_k(Y)\arrow[l,"(\iota_2)_*",shift left=.6ex]\arrow[r]&0.
+\end{tikzcd}
+\]
+El isomorfismo asociado a esta escisión es precisamente $\varphi$.
+
+Para las proyecciones usamos la comparación
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\pi_k(X\times Y)\arrow[r,equal]\arrow[dd,"F"']
+&\varinjlim\nolimits_n\pi_{k+n}(X_n\times Y_n)\arrow[d,"\cong"]\\
+&\varinjlim\nolimits_n\bigl(\pi_{k+n}(X_n)\times\pi_{k+n}(Y_n)\bigr)\arrow[d,"\cong"]\\
+\pi_k(X)\times\pi_k(Y)\arrow[r,equal]
+&\bigl(\varinjlim\nolimits_n\pi_{k+n}(X_n)\bigr)\times
+\bigl(\varinjlim\nolimits_n\pi_{k+n}(Y_n)\bigr).
+\end{tikzcd}
+\]
+La última identificación usa que los colímites filtrados conmutan con productos finitos. Concretamente, dos representantes pueden llevarse a una misma etapa tomando un índice mayor que ambos; si sus imágenes son cero, también se anulan simultáneamente en una etapa posterior. Esto prueba sobreyectividad e inyectividad. Así, $F$ es un isomorfismo y lo mismo vale para $\psi$.
+\end{proof}
+
+\anclaLibro{biproducto-espectros}Para interpretar el cálculo en la categoría homotópica, tomemos $X$ e $Y$ celulares. El \cref{ejer:coproductos} permite usar la cuña de los modelos celulares. Para un $\Omega$-espectro $T$, dar un mapa de $X\vee Y$ a $T$ o una homotopía entre dos de ellos equivale a dar los datos correspondientes sobre cada sumando. Por el \cref{teo:localizacion-global}, esto prueba la propiedad universal del coproducto.
+
+El producto ordinario se compara con $RX\times RY$ mediante una equivalencia estable, pues el cálculo de $F$ vale sin hipótesis de fibrancia. El \cref{ejer:producto-derivado} identifica el último producto con el producto categórico en la localización. Así, las inclusiones y proyecciones exhiben un \emph{biproducto}. Para una familia finita basta iterar el argumento.
+
+\begin{obs}\anclaLibro{producto-espacios}
+El resultado se refiere al producto de espectros. Para espacios punteados bien basados, tenemos la descomposición
+\[
+\Sigma(U\times V)\simeq\Sigma U\vee\Sigma V\vee\Sigma(U\wedge V).
+\]
+Después de pasar a espectros de suspensión y desuspender queda el sumando $\Sigma^\infty(U\wedge V)$. Los otros dos sumandos se identifican con $\Sigma^\infty U\times\Sigma^\infty V$ por la proposición. Por eso no se debe identificar en general $\Sigma^\infty(U\times V)$ con ese producto: la suspensión infinita no elimina el tercer sumando.
+\end{obs}
+
+\Needspace{8\baselineskip}
+\subsection{Los retractos son sumandos en homotopía estable}
+
+¿Basta disponer de una retracción para obtener un sumando? Antes de usar la fibra, conviene ver por qué el problema para espacios es distinto.
+
+\Needspace{5\baselineskip}
+\begin{ejer}\label{ejer:toro}
+La inclusión $i\colon S^1\to S^1\times S^1$, dada por $i(z)=(z,1)$, admite la retracción $r(z,w)=z$. Demostrar que, a pesar de ello, no existe un espacio punteado $Z$ tal que $S^1\times S^1\simeq S^1\vee Z$.
+\end{ejer}
+
+\begin{sol}
+La composición de los mapas del diagrama es la identidad:
+\[
+\begin{tikzcd}[column sep=huge]
+S^1\arrow[r,"i"]&S^1\times S^1\arrow[r,"r"]&S^1.
+\end{tikzcd}
+\]
+Usamos cohomología racional para descartar la descomposición. El anillo del toro es
+\[
+H^*(S^1\times S^1;\mathbb Q)\cong\Lambda_{\mathbb Q}(a,b),
+\qquad |a|=|b|=1,\quad ab\ne0.
+\]
+Una equivalencia con $S^1\vee Z$ daría un isomorfismo de anillos reducidos
+\[
+\widetilde H^*(S^1\times S^1;\mathbb Q)
+\cong\widetilde H^*(S^1;\mathbb Q)\times\widetilde H^*(Z;\mathbb Q),
+\]
+donde se puede calcular la cuña adjuntando el círculo por su punto base, una cofibración. En este anillo los productos entre sumandos distintos son cero. Como el lado izquierdo tiene dimensión dos en grado uno, el espacio $H^1(Z;\mathbb Q)$ tendría dimensión uno. Si $u$ genera el primer sumando y $v$ el segundo, entonces $u^2=0$, $uv=vu=0$ y $v^2=0$; esta última igualdad usa la conmutatividad graduada sobre $\mathbb Q$. Por bilinealidad, el producto de cualesquiera dos clases de grado uno sería cero, incluso si se elige una base que mezcle ambos sumandos. Esto contradice $ab\ne0$ y resuelve también la posible ambigüedad en la elección de generadores.
+\end{sol}
+
+\Needspace{5\baselineskip}
+\begin{prop}\label{prop:retracto-sumando}
+Sean $A$ y $X$ espectros con morfismos
+\[
+A\xrightarrow{i}X\xrightarrow{r}A
+\]
+tales que $ri$ es una equivalencia estable. Tomemos modelos bien punteados para la cuña. Si $j\colon F_r\to X$ es el mapa de la fibra homotópica, entonces el morfismo $j\vee i\colon F_r\vee A\to X$ es una equivalencia estable. En particular, $X\cong F_r\vee A$ en $\Ho(\Sp^{\mathbb N})$.
+\end{prop}
+
+\begin{proof}
+La sucesión fibrada $F_r\xrightarrow{j}X\xrightarrow{r}A$ viene con una nulhomotopía $H\colon I_+\wedge F_r\to A$ de $rj$. En la convención de caminos del \cref{ejer:sucesiones-fibradas}, la fórmula es $H_n(t,(x,\lambda))=\lambda(t)$. Empieza en $r_n(x)$, termina en $*$ y conmuta con los mapas estructurales porque estos se aplican punto a punto a los caminos. Por tanto, induce un morfismo $\widehat H\colon CF_r\to A$ que restringe a $rj$ en la base del cono. Aquí volvemos a tomar la base del cono en $t=0$.
+
+Comparamos la sucesión fibrada con la sucesión cofibrada usada antes:
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+F_r\arrow[r,"\iota_1"]\arrow[d,equal]\arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(i)}"]
+&F_r\vee A\arrow[r,"\mathrm{inc}\vee\id"]\arrow[d,"j\vee i"]\arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(ii)}"]
+&CF_r\vee A\arrow[d,"\widehat H\vee(ri)"]\\
+F_r\arrow[r,"j"']&X\arrow[r,"r"']&A.
+\end{tikzcd}
+\]
+\begin{regiones}
+\item La restricción de $j\vee i$ al primer sumando es $j$.
+\item En el primer sumando se cumple $\widehat H\,\mathrm{inc}=rj$ y en el segundo las dos composiciones valen $ri$.
+\end{regiones}
+Conviene distinguir las conexiones de las dos sucesiones.
+\[
+\begin{tikzcd}[column sep=large]
+B\arrow[r]&C\arrow[r]&D\arrow[r,"\partial_c"]&\Sigma B
+\end{tikzcd}
+\qquad
+\begin{tikzcd}[column sep=large]
+\Omega D\arrow[r,"\partial_f"]&B\arrow[r]&C\arrow[r]&D.
+\end{tikzcd}
+\]
+La conmutatividad de dos cuadrados, sin comprobar la compatibilidad con las nulhomotopías, no basta por sí sola para comparar las conexiones. En este caso evitamos esa dificultad mostrando que ambas sucesiones largas se escinden.
+
+Arriba, el colapso del cono identifica el tercer término con $A$, y la inclusión del segundo sumando da la sección:
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+\pi_k(F_r\vee A)\arrow[r]\arrow[dr,"c_*",shift right=.6ex]
+&\pi_k(CF_r\vee A)\arrow[d,"\cong"]\\
+&\pi_k(A)\arrow[ul,"(\iota_2)_*",bend left=28].
+\end{tikzcd}
+\]
+Abajo, sea $K_k=(r_*i_*)^{-1}$. Entonces $r_*i_*K_k=\id$, de modo que
+\[
+\begin{tikzcd}[column sep=huge]
+\pi_k(X)\arrow[r,"r_*",shift left=.7ex]
+&\pi_k(A)\arrow[l,"i_*K_k",shift left=.7ex]
+\end{tikzcd}
+\]
+también tiene sección. Como esto ocurre en todos los grados, las conexiones son cero y ambas filas se descomponen en sucesiones exactas cortas.
+
+Los mapas exteriores de la comparación son equivalencias estables: el izquierdo es la identidad y el derecho lo es por el triángulo
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+CF_r\vee A\arrow[r,"\widehat H\vee(ri)"]&A\\
+A\arrow[u,"\iota_2","\simeq"']\arrow[ur,"ri"',"\simeq"]&
+\end{tikzcd}
+\]
+y la propiedad de dos de tres. Al aplicar $\pi_k$ al primer diagrama obtenemos un morfismo de sucesiones exactas cortas con isomorfismos en los extremos. El lema de los cinco para sucesiones cortas da que $(j\vee i)_*$ es un isomorfismo para todo $k$, y concluye la demostración.
+\end{proof}
+
+Si $i$ y $r$ se dan directamente en la categoría homotópica, podemos elegir modelos cofibrantes y fibrantes para ambos objetos y representar las dos flechas por mapas estrictos. Que $ri$ sea invertible allí significa que su representante es una equivalencia estable. Esto aplica el argumento a todo retracto en la localización.
