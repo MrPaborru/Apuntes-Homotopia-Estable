@@ -1,0 +1,210 @@
+\section{Homotopía estable, homología y Hurewicz}\label{sec:homologia}
+
+Los grupos de homotopía inestables no satisfacen en general ni el axioma de suspensión ni la escisión de una teoría de homología. La estabilización remedia ambas dificultades. Fijemos ahora la esfera como dominio y dejemos variar el codominio. ¿Por qué funciona la aditividad en esta dirección?
+
+\subsection{La esfera como dominio}\label{sub:aditividad-esferas}
+Escribimos $\pi_n^s(X)=\set*{S^0_n,X_0}$. Para $f\colon X\to Y$ la aplicación inducida es la composición con $[f]$. Antes de comprobar todos los axiomas aislamos el de las cuñas.
+
+\begin{prop}\label{prop:aditividad-pi}
+Para toda familia de CW-complejos punteados $\{X_\alpha\}_{\alpha\in J}$, la aplicación canónica
+\[
+\Phi\colon\bigoplus_{\alpha\in J}\pi_n^s(X_\alpha)\longrightarrow\pi_n^s\Bigl(\bigvee\nolimits_{\!\alpha\in J}X_\alpha\Bigr),
+\qquad
+(f_\alpha)_\alpha\longmapsto\sum_{\alpha\in J}[\iota_\alpha]\circ f_\alpha,
+\]
+inducida por las inclusiones $\iota_\alpha\colon X_\alpha\to\bigvee_{\!\alpha}X_\alpha$, es un isomorfismo.
+\end{prop}
+\begin{proof}
+\emph{Inyectividad.} Sea $(f_\alpha)_\alpha$ un elemento del núcleo de $\Phi$. Como pertenece a la suma directa, hay índices $\alpha_1,\ldots,\alpha_m$ tales que $f_\alpha=0$ para $\alpha$ fuera de esa lista. Podemos representar las componentes en un nivel común $k$ por funciones $S^{n+k}\to\Sigma^k X_\alpha$, pues solo hay que elegir representantes de las componentes no nulas y tomar la función constante en los demás casos.
+
+Consideremos el diagrama
+\[
+\begin{tikzcd}[sep=large, every cell/.append style={nodes={execute at begin node=\textstyle}}]
+\bigoplus_{j=1}^m\pi_n^s(X_{\alpha_j}) \arrow[r,"{\Phi'}"] \arrow[d,hook] & \pi_n^s\Bigl(\bigvee_{j=1}^mX_{\alpha_j}\Bigr) \arrow[d,hook]\\
+\bigoplus_{\alpha\in J}\pi_n^s(X_\alpha) \arrow[r,"\Phi"'] & \pi_n^s\Bigl(\bigvee_{\alpha\in J}X_\alpha\Bigr),
+\end{tikzcd}
+\]
+que conmuta porque cada inclusión de un sumando de la subcuña seguida de su inclusión en la cuña total es la inclusión original. Las flechas verticales están inducidas por la inclusión de la subcuña finita, que es un \emph{retraído} de la cuña infinita. Existe una retracción $\bigvee_{\alpha\in J}X_\alpha\to\bigvee_{j=1}^mX_{\alpha_j}$ que colapsa los sumandos restantes, y de ahí que las flechas verticales sean inyectivas. El caso finito se identifica con los morfismos al biproducto en la categoría aditiva $\ESW$ por el cálculo de la \cref{sub:biproductos}.
+\[
+\begin{tikzcd}[sep=large, every cell/.append style={nodes={execute at begin node=\textstyle}}]
+\bigoplus_{j=1}^m\pi_n^s(X_{\alpha_j}) \arrow[r,"\Phi'"] \arrow[d,"\cong"'] & \pi_n^s\!\left(\bigvee_{j=1}^mX_{\alpha_j}\right) \arrow[d,"\cong"]\\
+\bigoplus_{j=1}^m\set*{S^0_n,(X_{\alpha_j})_0} \arrow[r,"\cong"'] & \set*{S^0_n,\left(\bigvee_{j=1}^mX_{\alpha_j}\right)_0}.
+\end{tikzcd}
+\]
+El cuadrado conmuta por la identificación natural con los morfismos desde la esfera. La cuña finita es a la vez coproducto y producto de los $(X_{\alpha_j})_0$. Por la propiedad universal del producto, la flecha inferior es un isomorfismo, con inversa inducida por las proyecciones. Así, $\Phi'$ también lo es. Como $\Phi((f_\alpha)_\alpha)=0$ y las flechas verticales son inyectivas, se sigue $\Phi'((f_{\alpha_j})_j)=0$, luego $f_{\alpha_j}=0$ para todo $j$. Esto prueba la inyectividad.
+
+\emph{Sobreyectividad.} Sea $g\in\pi_n^s(\bigvee_{\alpha\in J}X_\alpha)$. En un nivel $k$ suficientemente alto, $g$ está representada por una función
+\[
+f\colon S^{n+k}\longrightarrow\Sigma^k\bigvee_{\alpha\in J}X_\alpha=\bigvee_{\alpha\in J}\Sigma^kX_\alpha .
+\]
+Como $S^{n+k}$ es \emph{compacta}, su imagen es compacta y está contenida en un subcomplejo finito de la cuña de CW-complejos. Ese subcomplejo solo intersecta fuera del punto base un número finito de sumandos. Existe un subconjunto finito $\{\alpha_1,\dots,\alpha_m\}\subseteq J$ tal que $f$ factoriza por $\bigvee_{j=1}^m\Sigma^kX_{\alpha_j}$. Escribamos $g'$ para la clase de $f$ considerada con esa subcuña finita como codominio. Por el caso finito, $\Phi'$ es sobreyectiva, de modo que $g'=\Phi'((f_{\alpha_j})_j)$ para ciertas clases $f_{\alpha_j}\in\pi_n^s(X_{\alpha_j})$. Definiendo
+\[
+f_\alpha\coloneqq
+\begin{cases}
+f_{\alpha_j}, & \alpha=\alpha_j \text{ para algún } j,\\
+0, & \text{en otro caso},
+\end{cases}
+\]
+se tiene $\Phi(f_\alpha)=g$. Por tanto $\Phi$ es sobreyectiva, y con ello un isomorfismo.
+\end{proof}
+
+\begin{nota}
+La compacidad de la esfera representante es lo que permite reducir la sobreyectividad al caso finito. Al representar cohomología mediante $\set*{(X,-n),(Z,m)}$ la cuña aparece en el dominio. Ya no se dispone de esa reducción por compacidad y hay que comparar un colímite de productos con un producto de colímites.
+\end{nota}
+
+\subsection{Los axiomas para la homotopía estable}\label{sub:teoria-estable}
+\begin{lema}\label{lema:pisteor}
+La asignación $X\mapsto\pi_n^s(X)$ define una teoría de homología reducida sobre $\CWstar$.
+\end{lema}
+\begin{proof}
+\emph{Funtorialidad e invarianza homotópica.} Si $f\colon X\to Y$ y $r\colon S^{n+k}\to\Sigma^kX$ representa una clase estable, definimos $\pi_n^s(f)([r])=[\Sigma^kf\circ r]$. La composición es compatible con las homotopías y con la suspensión, de modo que induce un homomorfismo bien definido en el colímite y respeta identidades y composiciones. Si $f\simeq g$, entonces $\Sigma^kf\simeq\Sigma^kg$ y
+\[
+\pi_n^s(f)([r])=[\Sigma^kf\circ r]=[\Sigma^kg\circ r]=\pi_n^s(g)([r]).
+\]
+
+\emph{Suspensión.} El isomorfismo natural $\sigma_n\colon\pi_n^s\circ\Sigma\to\pi_{n-1}^s$ viene dado por
+\[
+\sigma_n\colon\pi_n^s(\Sigma X)\xrightarrow{\ \cong\ }\pi_{n-1}^s(X).
+\]
+En términos de morfismos se obtiene el diagrama
+\[
+\begin{tikzcd}[column sep=small,row sep=large]
+\set*{(S^0,n),(\Sigma X,0)} \arrow[rr,"\sigma_n"] \arrow[dr,"\cong"'] & & \set*{(S^0,n-1),(X,0)}\\
+& \set*{(S^0,n),(X,1)} \arrow[ur,"\cong"'] &
+\end{tikzcd}
+\]
+La primera identificación usa $(\Sigma X,0)\cong(X,1)$ y la segunda está inducida por $\sh^{-1}$. Ambas identificaciones son naturales respecto de las aplicaciones punteadas.
+
+\emph{Exactitud.} Sea $A\subseteq X$ un subcomplejo punteado. La sucesión cofibrada $A\to X\to X/A$ se completa a un triángulo distinguido en $\ESW$, y el funtor covariante $\set*{S^0_n,-}$ transforma triángulos distinguidos en sucesiones exactas por la \cref{prop:exacta}. Estas identificaciones forman el diagrama
+\[
+\begin{tikzcd}[column sep=small,row sep=large]
+\set*{S^0_n,A_0} \arrow[r,"i_*"] \arrow[d,"\cong"'] & \set*{S^0_n,X_0} \arrow[r,"q_*"] \arrow[d,"\cong"'] & \set*{S^0_n,(X/A)_0} \arrow[d,"\cong"]\\
+\pi_n^s(A) \arrow[r,"i_*"'] & \pi_n^s(X) \arrow[r,"q_*"'] & \pi_n^s(X/A).
+\arrow[phantom,from=1-1,to=2-2,"\color{grisCIMAT}\mathrm{(i)}"{description}]
+\arrow[phantom,from=1-2,to=2-3,"\color{grisCIMAT}\mathrm{(ii)}"{description}]
+\end{tikzcd}
+\]
+\begin{regiones}
+\item Componer con $[i]$ induce $i_*$ en homotopía estable.
+\item Componer con $[q]$ induce $q_*$.
+\end{regiones}
+La fila superior es exacta y, por tanto, también lo es la inferior.
+
+\emph{Aditividad.} La \cref{prop:aditividad-pi} proporciona el isomorfismo requerido para cualquier familia.
+\end{proof}
+
+\subsection{Producto smash y coeficientes}\label{sub:coeficientes}
+
+La construcción anterior admite una generalización inmediata. Fijemos un CW-complejo punteado $K$ y definamos
+\[
+\tilde h_n(X)\coloneqq\pi_n^s(X\wedge K).
+\]
+El smash es asociativo y conmutativo salvo homeomorfismos naturales. Su compatibilidad con la suspensión permite repetir la construcción anterior. En términos de morfismos, ahora calculamos $\set*{(S^0,n),(X\wedge K,0)}$.
+
+\begin{prop}\label{prop:smash}
+Para todo CW-complejo punteado $K$, la asignación $X\mapsto\pi_n^s(X\wedge K)$ es una teoría de homología reducida. Sus coeficientes son
+\[
+\tilde h_n(S^0)=\pi_n^s(S^0\wedge K)=\pi_n^s(K).
+\]
+\end{prop}
+\begin{proof}
+El isomorfismo de suspensión proviene de $\Sigma(X\wedge K)\cong\Sigma X\wedge K$. Para la exactitud, $A\wedge K$ es un subcomplejo de $X\wedge K$ y el cociente es $(X/A)\wedge K$, usando la topología compactamente generada. Aplicamos el \cref{lema:pisteor} a esta sucesión cofibrada. La invarianza homotópica se sigue de que $f\simeq g$ implica $f\wedge\id_K\simeq g\wedge\id_K$. Por último, la aditividad se deduce de
+\[
+\Bigl(\bigvee_{\alpha\in J}X_\alpha\Bigr)\wedge K\cong\bigvee_{\alpha\in J}(X_\alpha\wedge K)
+\]
+y de la \cref{prop:aditividad-pi}. Finalmente, $\tilde h_n(S^0)=\pi_n^s(S^0\wedge K)=\pi_n^s(K)$.
+\end{proof}
+
+\begin{nota}
+   La teoría de la \cref{prop:smash} tiene por coeficientes los grupos de homotopía estable de $K$, y para $K=S^0$ los de las esferas. Sus valores no se conocen en su totalidad, y sin embargo eso no impide disponer de la teoría y operar con ella.
+\end{nota}
+
+\begin{nota}
+   \anclaLibro{disjunto}La versión no reducida de una teoría reducida se define por $h_n(X)=\tilde h_n(X_+)$, donde $X_+=X\sqcup\{*\}$. Análogamente, $h^n(X)=\tilde h^n(X_+)$. Para la teoría $\tilde h_n(X)=\pi_n^s(X\wedge K)$, los coeficientes son
+\[
+h_n(*)=\tilde h_n(*_+)=\tilde h_n(S^0)=\pi_n^s(S^0\wedge K)=\pi_n^s(K).
+\]
+En el caso $K=S^0$ coinciden también con los grupos $\pi^s_n$.
+
+También se emplea $\pi_n^s(-)$ para la teoría no reducida. La diferencia se aprecia al evaluar las dos teorías en el punto.
+\[
+\begin{tikzcd}[column sep=95pt,row sep=small,esquema/.style={decorate,decoration={zigzag,amplitude=.8pt,segment length=4pt,pre length=4pt,post length=4pt}}]
+& 0\\
+\pi_n^s(*) \arrow[esquema,ur,"\text{reducida}" sloped] \arrow[esquema,dr,"\text{no reducida}"' sloped] &\\
+& \pi_n^s
+\end{tikzcd}
+\]
+\end{nota}
+
+\subsection{El teorema de Hurewicz estable}\label{sub:hurewicz}
+
+La teoría $\pi_n^s(-)$ del \cref{lema:pisteor} permite relacionar el primer grupo no nulo de homotopía estable de un espacio con su homología ordinaria.
+
+\begin{teo}[Hurewicz estable]\label{teo:hurewicz}
+Sea $Z$ un CW-complejo punteado y sea $n\ge0$. Si $\pi_k^s(Z)=0$ para todo $k<n$, entonces $\tilde H_k(Z)=0$ para todo $k<n$ y $\pi_n^s(Z)\cong\tilde H_n(Z)$.
+\end{teo}
+
+\begin{proof}
+\anclaLibro{ahss}Aplicamos la sucesión espectral de Atiyah--Hirzebruch de la teoría de homología reducida $\pi_*^s(-)$ al par $(Z,z_0)$, con la filtración por esqueletos \parencite[parte~III, \S7]{adams1974}. Tenemos
+\[
+E^2_{p,q}=H_p(Z,z_0;\pi_q^s)=\tilde H_p(Z;\pi_q^s)
+\quad\Longrightarrow\quad\pi_{p+q}^s(Z),
+\]
+donde $\pi_q^s=\pi_q^s(S^0)$ son los coeficientes de la teoría, es decir, la teoría \emph{no reducida} evaluada en el punto. En cambio, el grupo al que converge es la teoría \emph{reducida} evaluada en $Z$. Recordemos que $\pi_0^s\cong\mathbb Z$, $\pi_1^s\cong\mathbb Z/2$ y $\pi_q^s=0$ para $q<0$. Por tanto, la sucesión está concentrada en el primer cuadrante y su fila $q=0$ es la homología reducida de $Z$. Sus diferenciales tienen la forma $d_r\colon E^r_{p,q}\to E^r_{p-r,q+r-1}$, con $r\ge2$.
+
+La convergencia en cada grado se entiende también para $Z$ infinito. Al adjuntar celdas de dimensión $p$ los grupos relativos en grado $i$ son sumas de $\pi_{i-p}^s$. Para $p>i+1$ se anulan tanto en grado $i$ como en $i+1$, de modo que el grupo en grado $i$ ya no cambia. El paso a la unión se justifica por compacidad de las esferas y de los cilindros de las homotopías. Así, en cada grado la filtración es finita y exhaustiva.
+
+Los recuadros rojos señalan los términos de grado total $1$. El diferencial dibujado será nulo una vez anulada la primera columna.
+\[
+\begin{tikzpicture}[x=1.45cm,y=1.05cm,every node/.style={font=\small}]
+    \draw[->] (-1.1,-.55) -- (6.1,-.55) node[right] {$p$};
+    \draw[->] (-1.1,-.55) -- (-1.1,3.1) node[above] {$q$};
+    \node at (-1.35,0) {$0$};
+    \node at (-1.35,1.15) {$1$};
+    \node at (-1.35,2.6) {$q$};
+    \node at (0,-.85) {$0$};
+    \node at (1.5,-.85) {$1$};
+    \node at (3,-.85) {$2$};
+    \node at (5.5,-.85) {$n$};
+    \node (h00) at (0,0) {$\tilde H_0(Z)$};
+    \node[draw=rojoCIMAT,inner sep=4pt] (h10) at (1.5,0) {$\tilde H_1(Z)$};
+    \node (h20) at (3,0) {$\tilde H_2(Z)$};
+    \node at (4.25,0) {$\cdots$};
+    \node at (5.5,0) {$\tilde H_n(Z)$};
+    \node[draw=rojoCIMAT,inner sep=4pt] (h01) at (0,1.15) {$\tilde H_0(Z;\mathbb Z/2)$};
+    \node at (3,1.15) {$\cdots$};
+    \node at (0,1.9) {$\vdots$};
+    \node at (0,2.6) {$\tilde H_0(Z;\pi_q^s)$};
+    \draw[->,dashed] (h20.north) to[bend right=15]
+        node[above=3pt] {$d_2=0$} (h01.east);
+\end{tikzpicture}
+\]
+Comenzamos en grado $0$. El único término de la antidiagonal $p+q=0$ es $E^2_{0,0}=\tilde H_0(Z)$, y ningún diferencial puede entrar o salir de él con origen o destino no nulo. En consecuencia, $\pi_0^s(Z)\cong E^\infty_{0,0}=\tilde H_0(Z)$. Si $n=0$, esto prueba el resultado. Si $n>0$, la hipótesis implica que $\tilde H_0(Z)=0$ y, por el teorema de coeficientes universales, también $\tilde H_0(Z;\pi_q^s)=0$ para todo $q$. Así, toda la columna $p=0$ es nula desde la página $E^2$.
+
+Si $1<n$, pasamos al grado $1$. Los términos que pueden contribuir a $\pi_1^s(Z)$ son $E^\infty_{0,1}$ y $E^\infty_{1,0}$. El primero ya es cero, mientras que $E^2_{1,0}=\tilde H_1(Z)$ tampoco puede ser modificado por ningún diferencial. Los salientes llegan a $p<0$ y los entrantes provienen de $q<0$. Por tanto, $\tilde H_1(Z)\cong\pi_1^s(Z)=0$. Como ya sabemos que $\tilde H_0(Z)=0$, coeficientes universales da $\tilde H_1(Z;\pi_q^s)=0$ para todo $q$, de modo que también se anula toda la columna $p=1$.
+
+Si $2<n$, en grado $2$ pueden contribuir las posiciones $(0,2)$, $(1,1)$ y $(2,0)$, pero las dos primeras ya son nulas. Ahora sí hay un posible diferencial desde $E^2_{2,0}=\tilde H_2(Z)$ dentro del primer cuadrante, a saber, $d_2\colon E^2_{2,0}\to E^2_{0,1}$. Sin embargo, la primera columna ya es cero. Los demás diferenciales salientes llegan a $p<0$ y los entrantes provienen de $q<0$, por lo que
+\[
+\tilde H_2(Z)=E^\infty_{2,0}\cong\pi_2^s(Z)=0.
+\]
+Aplicando de nuevo coeficientes universales, se anula toda la columna $p=2$.
+
+Continuamos de esta manera hasta el grado $n-1$. En efecto, si $k<n$ y ya hemos probado que $\tilde H_p(Z)=0$ para $p<k$, el teorema de coeficientes universales da $\tilde H_p(Z;\pi_q^s)=0$ para $p<k$ y todo $q$. Por tanto, en la antidiagonal $p+q=k$ solo puede contribuir $E^\infty_{k,0}$. Además, los diferenciales que salen de $E^r_{k,0}$ llegan a columnas anteriores, ya nulas, y los que entran provienen de $q<0$. Así,
+\[
+\tilde H_k(Z)=E^2_{k,0}=E^\infty_{k,0}\cong\pi_k^s(Z)=0.
+\]
+El teorema de coeficientes universales anula entonces también la columna $p=k$. Esto prueba que $\tilde H_k(Z)=0$ para todo $k<n$.
+
+Finalmente, $\pi_n^s(Z)$ está determinado por la antidiagonal $p+q=n$ de la página $E^\infty$. Como todas las columnas $p<n$ son nulas, el único término posiblemente no nulo es $E^\infty_{n,0}$. Por el mismo argumento sobre los diferenciales, este coincide con $E^2_{n,0}=\tilde H_n(Z)$. La filtración de $\pi_n^s(Z)$ tiene un único cociente graduado posiblemente no nulo y, por tanto,
+\[
+\pi_n^s(Z)\cong E^\infty_{n,0}=E^2_{n,0}=\tilde H_n(Z).\qedhere
+\]
+\end{proof}
+
+\begin{nota}
+El homomorfismo de Hurewicz estable se obtiene estabilizando los homomorfismos de Hurewicz de las suspensiones de $Z$. La compatibilidad con la suspensión se sigue al suspender la clase fundamental de la esfera. Esto da una transformación natural a la homología reducida integral que en grado cero sobre $S^0$ es la identidad de $\mathbb Z$ con la elección usual del generador. Al aplicarla a las filtraciones celulares se obtiene en la fila $q=0$ de $E^2$ la identidad y en las demás filas el mapa a cero. Como en grado total $n$ solo sobrevive el término de esa fila, el isomorfismo anterior es precisamente el de Hurewicz estable. Para $n\ge1$, el homomorfismo clásico $\pi_n(Z)\to\tilde H_n(Z)$ se factoriza por la estabilización $\pi_n(Z)\to\pi_n^s(Z)$.
+\end{nota}
+
+\begin{nota}
+En cada paso, coeficientes universales permite anular la columna completa porque ya se han anulado tanto $\tilde H_k(Z)$ como $\tilde H_{k-1}(Z)$. Esto elimina los dos términos que pueden contribuir a $\tilde H_k(Z;G)$, el producto tensorial con $\tilde H_k(Z)$ y el término $\operatorname{Tor}_1^{\mathbb Z}(\tilde H_{k-1}(Z),G)$. Para $k=0$ usamos $\tilde H_{-1}(Z)=0$.
+\end{nota}

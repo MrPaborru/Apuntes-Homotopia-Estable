@@ -1,0 +1,370 @@
+\section{Axiomas y consecuencias de la triangulación}\label{sec:axiomas}
+
+\subsection{Triángulos y morfismos de triángulos}
+
+Para hacer álgebra homológica en la categoría aditiva $\SW$ podemos sustituir las sucesiones exactas cortas de una categoría abeliana por ciertos diagramas de tres flechas. La rotación de estos diagramas permite estudiar simultáneamente las dos factorizaciones que en una categoría abeliana se abordarían mediante núcleos y conúcleos.
+
+Sea $\mathcal C$ una categoría aditiva dotada de un isomorfismo aditivo
+\[
+\Sigma\colon\mathcal C\longrightarrow\mathcal C .
+\]
+En topología lo llamamos \emph{suspensión} y escribimos $\Sigma$. En álgebra se emplean también $[1]$ para el desplazamiento y $T$ para la traslación.
+
+\begin{defi}\label{defi:triangulo}
+Un \emph{triángulo} en $\mathcal C$ es una sucesión de morfismos
+\[
+X\xrightarrow{\ f\ }Y\xrightarrow{\ g\ }Z\xrightarrow{\ h\ }\Sigma X .
+\]
+El nombre proviene de que la última flecha regresa al vértice inicial salvo suspensión. Si $X$, $Y$ y $Z$ se imaginan como los vértices de un triángulo, el morfismo $h$ cierra el recorrido tras desplazar $X$.
+\end{defi}
+
+\begin{nota}
+   En la literatura es frecuente dibujar el triángulo como un diagrama triangular cerrado, con los
+   tres objetos en los vértices y los tres morfismos sobre los lados, sobreentendiendo que la
+tercera flecha tiene codominio $\Sigma X$. El dibujo es esquemático.
+\[
+\begin{tikzcd}[column sep=huge,row sep=small]
+& X \arrow[dr,"f"] &\\
+Z \arrow[ur,"{h\ \text{(hacia }\Sigma X\text{)}}" sloped] & & Y \arrow[ll,"g"]
+\end{tikzcd}
+\]
+   Esa notación se descarta en los argumentos porque obliga
+   a fijar un vértice de referencia para decidir cuál es el primero. En la notación lineal el orden de las flechas fija el vértice inicial.
+\end{nota}
+
+\Needspace{12\baselineskip}
+\begin{defi}\label{defi:morfismo-triangulos}
+Un \emph{morfismo entre triángulos} es un diagrama conmutativo
+\[
+\begin{tikzcd}[column sep=large]
+X \arrow[r,"f"] \arrow[d,"a"'] & Y \arrow[r,"g"] \arrow[d,"b"'] & Z \arrow[r,"h"] \arrow[d,"c"'] & \Sigma X \arrow[d,"\Sigma a"]\\
+X' \arrow[r,"f'"'] & Y' \arrow[r,"g'"'] & Z' \arrow[r,"h'"'] & \Sigma X'
+\arrow[phantom,from=1-1,to=2-2,"\color{grisCIMAT}\mathrm{(i)}"{description}]
+\arrow[phantom,from=1-2,to=2-3,"\color{grisCIMAT}\mathrm{(ii)}"{description}]
+\arrow[phantom,from=1-3,to=2-4,"\color{grisCIMAT}\mathrm{(iii)}"{description}]
+\end{tikzcd}
+\]
+\begin{regiones}
+\item El primer cuadrado expresa que $bf=f'a$.
+\item La compatibilidad con la segunda flecha exige $cg=g'b$.
+\item Para la tercera se pide $(\Sigma a)h=h'c$.
+\end{regiones}
+Las tres primeras flechas verticales determinan el morfismo. La cuarta está forzada a ser $\Sigma a$. Escribiremos $(a,b,c)$ para esta terna. Es un isomorfismo si y solo si sus tres componentes lo son, pues en ese caso las inversas vuelven a satisfacer las tres igualdades.
+\end{defi}
+
+\subsection{La definición de categoría triangulada}
+
+\begin{defi}\label{defi:triangulada}
+Una \emph{categoría triangulada} es una terna $(\mathcal C,\Sigma,J)$, donde $\mathcal C$ es una categoría aditiva, $\Sigma$ es un isomorfismo aditivo y $J$ es una clase de triángulos de $\mathcal C$, llamados \emph{triángulos distinguidos}, que satisfacen los axiomas siguientes.
+\begin{enumerate}[label = \textup{TR\arabic*.},leftmargin=2.5em]
+\item $J$ es cerrado bajo isomorfismos de triángulos.
+
+\item Un triángulo
+\[
+X\xrightarrow{\ f\ }Y\xrightarrow{\ g\ }Z\xrightarrow{\ h\ }\Sigma X
+\]
+está en $J$ si y solo si su \emph{desplazado hacia la derecha}
+\[
+Y\xrightarrow{\ g\ }Z\xrightarrow{\ h\ }\Sigma X\xrightarrow{\ -\Sigma f\ }\Sigma Y
+\]
+está en $J$. En otras palabras, $J$ es cerrado bajo rotación.
+
+\item Para todo objeto $X$, el triángulo
+\[
+X\xrightarrow{\ \id_X\ }X\longrightarrow0\longrightarrow\Sigma X
+\]
+está en $J$.
+
+\item Todo morfismo $f\colon X\to Y$ es el primer morfismo de algún triángulo distinguido
+\[
+X\xrightarrow{\ f\ }Y\xrightarrow{\ g\ }Z\xrightarrow{\ h\ }\Sigma X .
+\]
+
+\needspace{12\baselineskip}
+\item Para dos triángulos distinguidos y un cuadrado conmutativo sobre sus primeras flechas se puede completar el diagrama
+\[
+\begin{tikzcd}[column sep=large]
+X \arrow[r,"f"] \arrow[d,"\varphi"'] & Y \arrow[r,"g"] \arrow[d,"\psi"'] & Z \arrow[r,"h"] \arrow[d,dashed,"w"'] & \Sigma X \arrow[d,"\Sigma\varphi"]\\
+X' \arrow[r,"f'"'] & Y' \arrow[r,"g'"'] & Z' \arrow[r,"h'"'] & \Sigma X'
+\arrow[phantom,from=1-1,to=2-2,"\color{grisCIMAT}\mathrm{(i)}"{description}]
+\arrow[phantom,from=1-2,to=2-3,"\color{grisCIMAT}\mathrm{(ii)}"{description}]
+\arrow[phantom,from=1-3,to=2-4,"\color{grisCIMAT}\mathrm{(iii)}"{description}]
+\end{tikzcd}
+\]
+\begin{regiones}
+\item Se parte de $\psi f=f'\varphi$.
+\item Se pide que $wg=g'\psi$.
+\item El mismo $w$ debe satisfacer $h'w=(\Sigma\varphi)h$.
+\end{regiones}
+Este es el \emph{axioma del relleno}. Garantiza la existencia de $w\colon Z\to Z'$ para el cual $(\varphi,\psi,w)$ es un morfismo de triángulos. No exige que $w$ sea único.
+
+\item (\emph{Axioma del octaedro}.) Sean $f\colon X\to Y$ y $g\colon Y\to Z$ y fijemos triángulos distinguidos para $f$, $gf$ y $g$. Usamos $Z'$, $Y'$ y $X'$ para sus respectivos terceros objetos. Existen $h\colon Z'\to Y'$ y $k\colon Y'\to X'$ que completan el diagrama
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+X \arrow[r,"f"] \arrow[d,equal] & Y \arrow[r,"p_1"] \arrow[d,"g"'] & Z' \arrow[r,"d_1"] \arrow[d,rojoCIMAT,"h"] & \Sigma X \arrow[d,equal]\\
+X \arrow[r,"gf"'] & Z \arrow[r,"p_2"'] \arrow[d,"p_3"'] & Y' \arrow[r,"d_2"'] \arrow[d,rojoCIMAT,"k"] & \Sigma X\\
+& X' \arrow[d,"d_3"'] \arrow[r,equal] & X' \arrow[d,rojoCIMAT,"{(\Sigma p_1)d_3}"] &\\
+& \Sigma Y\arrow[r,"\Sigma p_1"'] & \Sigma Z' &
+\arrow[phantom,from=1-1,to=2-2,"\color{grisCIMAT}\mathrm{(i)}"{description}]
+\arrow[phantom,from=1-2,to=2-3,"\color{grisCIMAT}\mathrm{(ii)}"{description}]
+\arrow[phantom,from=1-3,to=2-4,"\color{grisCIMAT}\mathrm{(iii)}"{description}]
+\arrow[phantom,from=2-2,to=3-3,"\color{grisCIMAT}\mathrm{(iv)}"{description}]
+\arrow[phantom,from=3-2,to=4-3,"\color{grisCIMAT}\mathrm{(v)}"{description}]
+\end{tikzcd}
+\]
+\begin{regiones}
+\item Los dos caminos dan $gf$.
+\item La flecha $h$ prolonga el cuadrado anterior, de modo que $hp_1=p_2g$.
+\item El morfismo de triángulos exige $d_2h=d_1$.
+\item La flecha $k$ satisface $kp_2=p_3$.
+\item La última flecha de la tercera columna es la compuesta $(\Sigma p_1)d_3$.
+\end{regiones}
+Las dos primeras filas y la segunda columna son los triángulos dados. Se exige que la tercera columna sea un triángulo distinguido y que las dos filas superiores formen un morfismo de triángulos. Además, la segunda fila se relaciona con la segunda columna mediante el siguiente morfismo de triángulos.
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+X \arrow[r,"gf"] \arrow[d,rojoCIMATdiagramas,"f"'] & Z \arrow[r,"p_2"] \arrow[d,equal] & Y' \arrow[r,"d_2"] \arrow[d,rojoCIMATdiagramas,"k"'] & \Sigma X \arrow[d,rojoCIMATdiagramas,"\Sigma f"]\\
+Y \arrow[r,"g"'] & Z \arrow[r,"p_3"'] & X' \arrow[r,"d_3"'] & \Sigma Y.
+\arrow[phantom,from=1-1,to=2-2,"\color{grisCIMAT}\mathrm{(i)}"{description}]
+\arrow[phantom,from=1-2,to=2-3,"\color{grisCIMAT}\mathrm{(ii)}"{description}]
+\arrow[phantom,from=1-3,to=2-4,"\color{grisCIMAT}\mathrm{(iii)}"{description}]
+\end{tikzcd}
+\]
+\begin{regiones}
+\item La primera igualdad es $gf=g\circ f$.
+\item La segunda es de nuevo $kp_2=p_3$.
+\item El último cuadrado añade la condición $d_3k=(\Sigma f)d_2$.
+\end{regiones}
+\end{enumerate}
+\end{defi}
+
+\begin{obs}
+La idea de triángulo distinguido es que el tercer objeto $Z$ es la \emph{cofibra homotópica} del morfismo $f$. En un contexto puramente algebraico se piensa simplemente en la cofibra, pero viniendo de la topología conviene conservar la palabra «homotópica». Recíprocamente, el morfismo $\Sigma^{-1}Z\to X$ que aparece al rotar el triángulo hacia la izquierda exhibe $\Sigma^{-1}Z$ como la \emph{fibra homotópica} de $f$. Que fibras y cofibras queden así directamente relacionadas es un rasgo característico de los contextos estables, y contrasta con la homotopía inestable, donde en general no basta desuspender una cofibra para obtener la fibra.
+
+El axioma del octaedro relaciona la cofibra de una composición con las cofibras de sus factores. $Z'$ es la cofibra de $f$, $Y'$ la de $gf$ y $X'$ la de $g$, y el nuevo triángulo exhibe $X'$ como cofibra de $h\colon Z'\to Y'$. La notación de cocientes formales resume la idea.
+\[
+\text{``}Z/Y\text{''}=X'
+=\text{``}Y'/Z'\text{''}
+=\frac{\text{``}Z/X\text{''}}{\text{``}Y/X\text{''}}.
+\]
+Esto recuerda al teorema de isomorfismo $(Z/X)/(Y/X)\cong Z/Y$. Los cocientes entre comillas solo expresan una analogía, no cocientes categóricos ordinarios. Para evitar la repetición de la letra $Z$ del diagrama, hemos llamado $Z'$ a la cofibra de $f$ y reservado $Z$ para el codominio de $g$.
+\end{obs}
+
+\begin{nota}
+En los ejemplos de este capítulo admitiremos el axioma del octaedro. Las consecuencias siguientes solo utilizan los cinco primeros axiomas.
+\end{nota}
+
+\begin{nota}
+   En la definición se ha pedido que $\Sigma$ sea un isomorfismo aditivo. También es posible axiomatizar las categorías trianguladas pidiendo únicamente que $\Sigma$ sea una autoequivalencia. Ambas formulaciones son equivalentes, pues toda autoequivalencia puede convertirse en un isomorfismo reemplazando la categoría por una categoría equivalente. Trabajar con un isomorfismo es más cómodo, ya que evita arrastrar equivalencias naturales en cada cálculo.
+\end{nota}
+
+\subsection{Composiciones y rotaciones}\label{sub:consecuencias}
+
+El relleno permite anular los compuestos de flechas consecutivas.
+
+\begin{prop}\label{prop:compuesta}
+Si $X\xrightarrow{f}Y\xrightarrow{g}Z\xrightarrow{h}\Sigma X$ es un triángulo distinguido, entonces $g\circ f=0$ y $h\circ g=0$.
+\end{prop}
+\begin{proof}
+Por el axioma \textup{TR3}, el triángulo
+\[
+X\xrightarrow{\ \id_X\ }X\longrightarrow0\longrightarrow\Sigma X
+\]
+es distinguido. Apliquemos el axioma del relleno al diagrama
+\[
+\begin{tikzcd}[column sep=large, row sep=large]
+X \arrow[r,"\id_X"] \arrow[d,"\id_X"'] & X \arrow[r] \arrow[d,"f"'] & 0 \arrow[r] \arrow[d,dashed] & \Sigma X \arrow[d,"\id_{\Sigma X}"']\\
+X \arrow[r,"f"'] & Y \arrow[r,"g"'] & Z \arrow[r,"h"'] & \Sigma X .
+\arrow[phantom,from=1-1,to=2-2,"\color{grisCIMAT}\mathrm{(i)}"{description}]
+\arrow[phantom,from=1-2,to=2-3,"\color{grisCIMAT}\mathrm{(ii)}"{description}]
+\arrow[phantom,from=1-3,to=2-4,"\color{grisCIMAT}\mathrm{(iii)}"{description}]
+\end{tikzcd}
+\]
+\begin{regiones}
+\item Ambos recorridos son $f$.
+\item Por \textup{TR5} existe el relleno $0\to Z$, necesariamente nulo. El recorrido que pasa por $0$ da $gf=0$.
+\item Ambas composiciones parten del objeto cero.
+\end{regiones}
+La igualdad $hg=0$ se obtiene aplicando el mismo argumento al triángulo rotado, distinguido por el axioma de rotación.
+\end{proof}
+
+Por tanto, los morfismos consecutivos de un triángulo distinguido componen a cero. La exactitud mostrará que esta condición de complejo por sí sola no caracteriza a los triángulos distinguidos.
+
+\begin{prop}\label{prop:infinita}
+Todo triángulo distinguido se prolonga indefinidamente mediante rotaciones.
+\[\begin{tikzcd}[cramped]
+\cdots
+\arrow[r] &
+\Sigma^{-1}Y
+\arrow[r,"-\Sigma^{-1}g"] &
+\Sigma^{-1}Z
+\arrow[r,"-\Sigma^{-1}h"] &
+X
+\arrow[r,"f"] &
+Y
+\arrow[r,"g"] &
+Z
+\arrow[r,"h"] &
+\Sigma X
+\arrow[r,"-\Sigma f"] &
+\Sigma Y
+\arrow[r] &
+\cdots
+\end{tikzcd}\]
+Cada bloque de cuatro términos consecutivos es un triángulo distinguido.
+\end{prop}
+\begin{proof}
+Es consecuencia directa de \textup{TR2}. Al rotar el triángulo $X\to Y\to Z\to\Sigma X$ se obtiene el triángulo $Y\to Z\to\Sigma X\to\Sigma Y$, y al rotar de nuevo, $Z\to\Sigma X\to\Sigma Y\to\Sigma Z$. Iterando el proceso hacia la derecha y, usando la rotación inversa, hacia la izquierda, resultan todos los términos de la sucesión. Los signos provienen de que cada rotación introduce un signo menos en la suspensión del primer morfismo.
+\end{proof}
+
+\begin{obs}
+En virtud de la proposición anterior, el objeto $\Sigma^{-1}Z$ es la fibra homotópica de $f$, y el objeto $Z$ su cofibra homotópica. Así, en una categoría triangulada todo morfismo puede completarse con una fibra y una cofibra en este sentido. Estos objetos se eligen mediante un triángulo distinguido. No se les atribuye la propiedad universal de un núcleo o conúcleo categórico.
+\end{obs}
+
+\subsection{Sucesiones exactas largas asociadas a un triángulo}\label{sub:exactitud-triangulos}
+
+La consecuencia más importante de la definición es que los triángulos distinguidos producen sucesiones exactas largas de grupos abelianos, tal como ocurría en $\SW$ con las sucesiones cofibradas.
+
+\Needspace{13\baselineskip}
+\begin{prop}\label{prop:exacta}
+Sea $X\xrightarrow{f}Y\xrightarrow{g}Z\xrightarrow{h}\Sigma X$ un triángulo distinguido y sea $A\in\mathcal C$. Al aplicar $\hom_{\mathcal C}(A,-)$ y $\hom_{\mathcal C}(-,A)$ a su prolongación se obtienen sucesiones exactas.
+\[
+\begin{tikzcd}[column sep=30pt,row sep=25pt]
+\cdots\arrow[r]&\hom_{\mathcal C}(A,\Sigma^{-1}Z)\arrow[r,"{(-\Sigma^{-1}h)_*}"]&
+\hom_{\mathcal C}(A,X)\arrow[r,"f_*"]&\hom_{\mathcal C}(A,Y)\arrow[d,"g_*"]\\
+\hom_{\mathcal C}(A,\Sigma Z)\arrow[d,"{(-\Sigma h)_*}"']&
+\hom_{\mathcal C}(A,\Sigma Y)\arrow[l,"{(-\Sigma g)_*}"']&
+\hom_{\mathcal C}(A,\Sigma X)\arrow[l,"{(-\Sigma f)_*}"']&
+\hom_{\mathcal C}(A,Z)\arrow[l,"h_*"']\\
+\hom_{\mathcal C}(A,\Sigma^2 X)\arrow[r,"{(\Sigma^2 f)_*}"']&\hom_{\mathcal C}(A,\Sigma^2 Y)\arrow[r]&\cdots&
+\end{tikzcd}
+\]
+En el caso contravariante las flechas invierten su sentido.
+\[
+\begin{aligned}\cdots\leftarrow\hom_{\mathcal C}(\Sigma^{-1}Z,A)&\leftarrow
+\hom_{\mathcal C}(X,A)\xleftarrow{f^*}\hom_{\mathcal C}(Y,A)\\ &\hspace{25mm}
+\xleftarrow{g^*}\hom_{\mathcal C}(Z,A)
+\xleftarrow{h^*}\hom_{\mathcal C}(\Sigma X,A)\leftarrow\cdots\end{aligned}
+\]
+\end{prop}
+\begin{proof}
+Demostraremos el caso de $\hom_{\mathcal C}(A,-)$. El otro es análogo y se propone como ejercicio.
+La inclusión $\operatorname{Im}(f_*)\subseteq\ker(g_*)$ se sigue de la \cref{prop:compuesta}, pues $g_*f_*=(gf)_*=0$.
+
+Veamos la inclusión recíproca. Sea $\varphi\colon A\to Y$ tal que $g\varphi=0$. Por rotación, el triángulo
+\[
+Y\xrightarrow{\ g\ }Z\xrightarrow{\ h\ }\Sigma X\xrightarrow{-\Sigma f}\Sigma Y
+\]
+es distinguido. Por \textup{TR3} y \textup{TR2}, el triángulo
+\[
+A\xrightarrow{\ 0\ }0\longrightarrow\Sigma A\xrightarrow{-\id_{\Sigma A}}\Sigma A
+\]
+también lo es, pues es el desplazado del triángulo $A\xrightarrow{\id_A}A\to0\to\Sigma A$. Consideremos el diagrama
+\[
+\begin{tikzcd}[column sep=large, row sep=large]
+A \arrow[r,"\id_A"] \arrow[d,"\Sigma^{-1}r"'] & A \arrow[r,"0"] \arrow[d,"\varphi"'] & 0 \arrow[r] \arrow[d,"0"'] & \Sigma A \arrow[r,"-\id_{\Sigma A}"] \arrow[d,dashed,"r"'] & \Sigma A \arrow[d,"\Sigma\varphi"']\\
+X \arrow[r,"f"'] & Y \arrow[r,"g"'] & Z \arrow[r,"h"'] & \Sigma X \arrow[r,"-\Sigma f"'] & \Sigma Y .
+\arrow[phantom,from=1-1,to=2-2,"\color{grisCIMAT}\mathrm{(i)}"{description}]
+\arrow[phantom,from=1-2,to=2-3,"\color{grisCIMAT}\mathrm{(ii)}"{description}]
+\arrow[phantom,from=1-3,to=2-4,"\color{grisCIMAT}\mathrm{(iii)}"{description}]
+\arrow[phantom,from=1-4,to=2-5,"\color{grisCIMAT}\mathrm{(iv)}"{description}]
+\end{tikzcd}
+\]
+\begin{regiones}
+\item La primera columna se construye al final desuspendiendo $r$.
+\item El cuadrado del que partimos conmuta por la hipótesis $g\varphi=0$.
+\item Aplicamos \textup{TR5} a las cuatro columnas de la derecha y obtenemos $r\colon\Sigma A\to\Sigma X$. En este cuadrado ambos caminos son nulos.
+\item La condición restante sobre $r$ es $(-\Sigma f)r=(\Sigma\varphi)(-\id_{\Sigma A})$.
+\end{regiones}
+Para comprobar la primera región basta desarrollar la igualdad de la última. Tenemos
+\[
+(-\Sigma f)\circ r=\Sigma\varphi\circ(-\id_{\Sigma A})=-\Sigma\varphi,
+\]
+de donde $\Sigma f\circ r=\Sigma\varphi$. Desuspendiendo, $f\circ(\Sigma^{-1}r)=\varphi$, es decir, $\varphi=f_*(\Sigma^{-1}r)$ y por tanto $\varphi\in\operatorname{Im}(f_*)$. Esto prueba $\ker(g_*)\subseteq\operatorname{Im}(f_*)$.
+
+Finalmente, como cada cuatro términos consecutivos de la sucesión infinita de la \cref{prop:infinita} forman un triángulo distinguido, el argumento anterior puede repetirse con cada bloque de cuatro términos, tanto hacia la derecha como hacia la izquierda. Se obtiene así la exactitud de la sucesión completa.
+\end{proof}
+
+\begin{ejer}[El funtor contravariante]\label{ejer:triangulo-dual}
+Probar la exactitud de la sucesión inducida por $\hom_{\mathcal C}(-,A)$, repitiendo el argumento anterior con las flechas invertidas.
+\end{ejer}
+
+\begin{sol}
+Como $f^*g^*=(g\circ f)^*=0$, obtenemos directamente $\operatorname{Im}(g^*)\subseteq\ker(f^*)$.
+
+Para la inclusión recíproca, sea $\psi\colon Y\to A$ con $\psi\circ f=0$. El triángulo
+\[
+0\longrightarrow A\xrightarrow{\ \id_A\ }A\longrightarrow 0
+\]
+es distinguido. Al rotar dos veces el triángulo de la identidad de $\Sigma^{-1}A$ aparece $-\id_A$. El isomorfismo que introduce $-\id_A$ en el tercer objeto y mantiene los demás lo cambia por $\id_A$. Consideremos el diagrama
+\[
+\begin{tikzcd}[column sep=large, row sep=large]
+X \arrow[r,"f"] \arrow[d,"0"'] & Y \arrow[r,"g"] \arrow[d,"\psi"'] & Z \arrow[r,"h"] \arrow[d,dashed,"\varphi"'] & \Sigma X \arrow[d,"0"']\\
+0 \arrow[r] & A \arrow[r,"\id_A"'] & A \arrow[r] & 0 .
+\arrow[phantom,from=1-1,to=2-2,"\color{grisCIMAT}\mathrm{(i)}"{description}]
+\arrow[phantom,from=1-2,to=2-3,"\color{grisCIMAT}\mathrm{(ii)}"{description}]
+\arrow[phantom,from=1-3,to=2-4,"\color{grisCIMAT}\mathrm{(iii)}"{description}]
+\end{tikzcd}
+\]
+\begin{regiones}
+\item El primer cuadrado conmuta precisamente porque $\psi f=0$.
+\item El relleno proporciona $\varphi\colon Z\to A$ que prolonga $\psi$.
+\item El último cuadrado conmuta porque su vértice inferior derecho es cero.
+\end{regiones}
+Por el segundo cuadrado,
+\[
+\varphi\circ g=\id_A\circ\psi=\psi,
+\]
+es decir, $\psi=g^*(\varphi)$, y por tanto $\psi\in\operatorname{Im}(g^*)$. Esto prueba $\ker(f^*)\subseteq\operatorname{Im}(g^*)$.
+
+Finalmente, como cada cuatro términos consecutivos de la sucesión infinita de la \cref{prop:infinita} forman un triángulo distinguido, el argumento puede repetirse con cada bloque de cuatro términos, tanto hacia la derecha como hacia la izquierda, y se obtiene la exactitud de la sucesión completa.
+\end{sol}
+
+\begin{nota}
+   Los signos menos no desaparecen al aplicar los funtores de morfismos, pero pueden omitirse si solo interesa la exactitud. Como en un grupo abeliano la imagen y el núcleo de $-\Sigma f_*$ coinciden con los de $\Sigma f_*$, la sucesión sigue siendo exacta si se omiten los signos. Sí es importante, en cambio, conservarlos en los triángulos distinguidos, pues el axioma de rotación afirma que es la rotación \emph{con} el signo la que vuelve a ser distinguida. El mismo triángulo sin el signo podría no serlo.
+\end{nota}
+
+Ahora se ve por qué la anulación de los compuestos no caracteriza los triángulos distinguidos. Si $Y\ne0$, la sucesión $0\to Y\to0\to0$ tiene compuestos nulos, pero al aplicar $\hom_{\mathcal C}(Y,-)$ la identidad de $Y$ contradice la exactitud en el término central.
+
+\subsection{La categoría homotópica de complejos de cocadenas}\label{sub:cocadenas}
+
+Un ejemplo fundamental es $\mathcal K(\mathcal A)$, la categoría cuyos objetos son complejos de cocadenas en una categoría abeliana $\mathcal A$ y cuyos morfismos son clases de homotopía de morfismos de complejos. La categoría $\mathcal K(\mathcal A)$ es triangulada y no es abeliana en general.
+
+El funtor de desplazamiento es
+\[
+[1]\colon\mathcal K(\mathcal A)\longrightarrow\mathcal K(\mathcal A),
+\qquad
+C\longmapsto C[1],
+\]
+donde el complejo desplazado se define por $(C[1])^k=C^{k+1}$, y su diferencial es el del complejo original con signo opuesto, es decir, $\delta^k_{C[1]}=-\delta^{k+1}_C$. En particular, tenemos el diagrama
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+(C[1])^k \arrow[r,equal] \arrow[d,"\delta_{C[1]}^k"'] & C^{k+1} \arrow[d,"-\delta_C^{k+1}"]\\
+(C[1])^{k+1} \arrow[r,equal] & C^{k+2}.
+\end{tikzcd}
+\]
+Este funtor sustituye a la suspensión y es un automorfismo aditivo.
+
+Los triángulos distinguidos son los isomorfos a los de la forma
+\[
+C\xrightarrow{\ f\ }D\xrightarrow{\ i\ }C(f)\xrightarrow{\ P\ }C[1],
+\]
+donde $C(f)$ es el \emph{cono} de $f$, definido en grado $n$ por
+\[
+C(f)^n=D^n\oplus C^{n+1},
+\qquad
+d^n=\begin{pmatrix}\delta_D^n&f^{n+1}\\0&-\delta_C^{n+1}\end{pmatrix}.
+\]
+En efecto, el término superior derecho de $d^{n+1}d^n$ es
+$\delta_D^{n+1}f^{n+1}-f^{n+2}\delta_C^{n+1}=0$ y los términos diagonales son cero porque $C$ y $D$ son complejos.
+La inclusión $i$ es la del primer sumando y $P=-p$ es el negativo de la proyección al segundo sumando. Esta es la convención de signos que utilizaremos.
+
+La sucesión de complejos $0\to D\to C(f)\xrightarrow{p}C[1]\to0$ es escindida en cada grado. Al levantar un cociclo $x$ de $C^{n+1}$ al segundo sumando obtenemos $d^n(0,x)=(f^{n+1}x,0)$. Así, la conexión es la inducida por $f$. En una categoría abeliana general el mismo cálculo con la sección graduada da $d\,s-s\,d_{C[1]}=if[1]$. Con la convención $P=-p$ obtenemos, cambiando el signo de una flecha sin alterar la exactitud,
+\[
+ \cdots\to H^n(C)\xrightarrow{H^n(f)}H^n(D)\xrightarrow{H^n(i)}
+ H^n(C(f))\xrightarrow{H^n(P)} H^{n+1}(C)\xrightarrow{H^{n+1}(f)}H^{n+1}(D)\to\cdots .
+\]
+El cono es la cofibra de $f$ en este sentido. La exactitud muestra que $f$ induce isomorfismos en todos los grados si y solo si $C(f)$ es acíclico. En efecto, $H^n(C(f))$ queda entre el conúcleo de $H^n(f)$ y el núcleo de $H^{n+1}(f)$ en una sucesión exacta corta.
+
+\begin{nota}
+   Otros ejemplos son las categorías homotópicas de categorías de modelos estables y las categorías derivadas. En particular, $\mathcal D(\mathcal A)$ se obtiene de $\mathcal K(\mathcal A)$ invirtiendo los cuasi-isomorfismos de complejos y también es triangulada.
+\end{nota}

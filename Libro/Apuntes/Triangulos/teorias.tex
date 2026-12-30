@@ -1,0 +1,118 @@
+\section{Axiomas de homología y cohomología}\label{sec:teorias}
+
+¿De qué datos se obtiene una sucesión exacta que enlaza grupos de grados consecutivos? En $\SW$ pudimos deducir la exactitud para cada tramo estabilizando los conjuntos de morfismos. En $\ESW$ puede faltar tal estabilización, pero el relleno y la \cref{prop:exacta} dan igualmente sucesiones exactas largas. Para decidir si proceden de una teoría de homología o de cohomología recordemos los axiomas de Eilenberg--Steenrod en su forma reducida, sin exigir el axioma de dimensión.
+
+\subsection{Exactitud, invarianza y aditividad}\label{sub:reducidas}
+
+\begin{defi}\label{defi:cohomologia-reducida}
+Una \emph{teoría de cohomología reducida} es una sucesión de funtores contravariantes
+\[
+\tilde h^n\colon\CWstar^{\mathrm{op}}\longrightarrow\Ab,
+\qquad n\in\mathbb Z,
+\]
+junto con isomorfismos naturales
+$\sigma^n\colon\tilde h^n\longrightarrow\tilde h^{n+1}\circ\Sigma$,
+que satisfacen las propiedades siguientes.
+\begin{enumerate}[label = \textup{\arabic*.}]
+\item \emph{Exactitud.} Si $A$ es un subcomplejo punteado de $X$, la sucesión
+\[
+\tilde h^n(X/A)\xrightarrow{\ q^*\ }\tilde h^n(X)\xrightarrow{\ i^*\ }\tilde h^n(A)
+\]
+es exacta para todo $n\in\mathbb Z$, donde $i\colon A\hookrightarrow X$ es la inclusión y $q\colon X\to X/A$ el cociente.
+
+\item \emph{Invarianza homotópica.} Si $f\simeq g\colon X\to Y$, entonces $f^*=g^*$ en todas las dimensiones.
+
+\item \emph{Aditividad.} Para cualquier familia de CW-complejos punteados $\{X_\alpha\}_{\alpha\in J}$, la aplicación
+\[\textstyle
+\tilde h^n\Bigl(\bigvee_{\alpha\in J}X_\alpha\Bigr)\xrightarrow{\ (\iota_\alpha^*)\ }\prod_{\alpha\in J}\tilde h^n(X_\alpha)
+\]
+inducida por las inclusiones es un isomorfismo.
+\end{enumerate}
+\end{defi}
+
+La versión homológica se obtiene dualizando.
+
+\begin{defi}\label{defi:homologia-reducida}
+Una \emph{teoría de homología reducida} es una sucesión de funtores covariantes
+\[
+\tilde h_n\colon\CWstar\longrightarrow\Ab,
+\qquad n\in\mathbb Z,
+\]
+junto con isomorfismos naturales $\sigma_n\colon\tilde h_n\circ\Sigma\to\tilde h_{n-1}$, con esta orientación. Se exige la invarianza homotópica, la exactitud de $\tilde h_n(A)\to\tilde h_n(X)\to\tilde h_n(X/A)$ para cada subcomplejo punteado $A\subseteq X$, y la aditividad en la forma
+\[\textstyle
+\bigoplus_{\alpha\in J}\tilde h_n(X_\alpha)\xrightarrow{\ \cong\ }\tilde h_n\Bigl(\bigvee_{\alpha\in J}X_\alpha\Bigr).
+\]
+\end{defi}
+
+En ambas definiciones las flechas de aditividad proceden de las inclusiones de los sumandos. La familia vacía da $\tilde h^n(*)=\tilde h_n(*)=0$, pues su cuña es el punto. Si trabajamos solo con complejos finitos pediremos aditividad para familias finitas.
+
+\subsection{El morfismo de conexión}\label{sub:conexion}
+El axioma de exactitud se enuncia solo para tres términos porque, junto con los isomorfismos de suspensión, produce automáticamente una sucesión exacta larga mediante una flecha que enlaza el grado $n$ con el grado $n+1$. Esa flecha es el \emph{morfismo de conexión}.
+
+Consideremos un subcomplejo punteado $A\subseteq X$ y pongamos $C_i=X\cup_A CA$, donde $i\colon A\hookrightarrow X$. Consideremos los cocientes
+\[
+\begin{tikzcd}[column sep=large]
+X/A \arrow[r,"\cong"] & C_i/CA & C_i \arrow[l,"c"',"\simeq"] \arrow[r,"p"] & \Sigma A.
+\end{tikzcd}
+\]
+El cociente $c$ es una equivalencia homotópica porque $CA$ es un subcomplejo contráctil de $C_i$. En cambio, $p$ es el cociente por $X$, pues $C_i/X\cong\Sigma A$. Denotemos por $e\colon C_i\to X/A$ la equivalencia obtenida componiendo $c$ con el inverso del homeomorfismo anterior.
+
+\begin{defi}\label{defi:conexion}
+El \emph{morfismo de conexión} $\delta\colon\tilde h^n(A)\to\tilde h^{n+1}(X/A)$ es la composición
+\[
+\begin{tikzcd}[column sep=small]
+\tilde h^n(A) \arrow[r,"\sigma^n_A"] & \tilde h^{n+1}(\Sigma A) \arrow[r,"p^*"] & \tilde h^{n+1}(C_i) \arrow[r,"(e^*)^{-1}"] & \tilde h^{n+1}(X/A).
+\end{tikzcd}
+\]
+En particular, su relación con la suspensión se resume en el diagrama conmutativo
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\tilde h^n(A) \arrow[r,"\delta"] \arrow[d,"\sigma^n_A"',"\cong"] & \tilde h^{n+1}(X/A)\\
+\tilde h^{n+1}(\Sigma A) \arrow[ur,"{(e^*)^{-1}p^*}"'] &
+\end{tikzcd}
+\]
+La inversa de $e^*$ existe por invarianza homotópica.
+\end{defi}
+
+\begin{ejer}[La sucesión exacta larga del par]\label{ejer:par}
+Sea $\tilde h^*$ una teoría de cohomología reducida y sea $A\subseteq X$ un subcomplejo punteado. Demostrar que la sucesión
+\[
+\begin{aligned}
+\cdots\longrightarrow\tilde h^n(X/A)\longrightarrow\tilde h^n(X)\longrightarrow\tilde h^n(A)&\\
+&\xrightarrow{\ \delta\ }\tilde h^{n+1}(X/A)\longrightarrow\tilde h^{n+1}(X)\longrightarrow\tilde h^{n+1}(A)\longrightarrow\cdots
+\end{aligned}
+\]
+es exacta. Describir también la conexión en homología.
+\end{ejer}
+
+\begin{sol}
+Para completar el ejercicio seguimos la construcción con conos utilizada al definir $\delta$. La sucesión de Puppe de la inclusión $i\colon A\hookrightarrow X$ es
+\[
+A\xrightarrow{i}X\longrightarrow C_i\xrightarrow{p}\Sigma A
+\xrightarrow{\Sigma i}\Sigma X\longrightarrow\Sigma C_i\longrightarrow\cdots .
+\]
+Como en la \cref{sub:cono}, la conexión procede de los dos cocientes del cono. Hemos omitido los signos de rotación de las flechas suspendidas. Para justificar la exactitud basta usar el axioma en los pares $(X,A)$, $(C_i,X)$ y $(C_j,C_i)$, donde $j\colon X\hookrightarrow C_i$. El último cociente es $\Sigma X$. La equivalencia $r\colon\Sigma A\to C_j$ de la \cref{sub:rotacion} identifica la inclusión de $C_i$ con $p$ y el cociente siguiente con la reflexión seguida de $\Sigma i$. La reflexión es una equivalencia, y el signo tampoco cambia la imagen ni el núcleo. Más explícitamente, el pinchamiento de $\Sigma A$ induce la suma en cohomología por aditividad y las dos proyecciones. Como la suma de la identidad y la reflexión es nula, la reflexión induce el negativo de la identidad. Lo mismo vale en homología. Iterando los conos obtenemos cada tramo de tres espacios como un par y su cociente, salvo equivalencias homotópicas. En grado $n+1$ obtenemos
+\[
+\tilde h^{n+1}(\Sigma X)\longrightarrow\tilde h^{n+1}(\Sigma A)
+\xrightarrow{p^*}\tilde h^{n+1}(C_i)\longrightarrow\tilde h^{n+1}(X).
+\]
+Por naturalidad de $\sigma^n$, los dos primeros términos se identifican con $\tilde h^n(X)$ y $\tilde h^n(A)$ y la primera flecha con $i^*$. Por la equivalencia $e$, el tercer término se identifica con $\tilde h^{n+1}(X/A)$. Bajo estas identificaciones, la flecha que lo precede es precisamente $\delta$ y la que lo sigue es $q^*$, pues $e$ restringida a $X$ es $q$. Así obtenemos la exactitud en los dos términos que enlazan grados consecutivos. El axioma original aporta la exactitud en $\tilde h^n(X)$. Dejando variar $n$ se obtiene toda la sucesión.
+
+En homología se aplica el funtor covariante a los mismos tramos. La conexión es
+\[
+\delta=\sigma_n^A\,p_*\,(e_*)^{-1},
+\]
+con dominio $\tilde h_n(X/A)$ y codominio $\tilde h_{n-1}(A)$. Ahora $e_*j_*=q_*$ y la naturalidad de $\sigma_n$ identifica $(\Sigma i)_*$ con $i_*$. La exactitud de los mismos tres pares da
+\[
+ \cdots\to\tilde h_n(A)\to\tilde h_n(X)\to\tilde h_n(X/A)
+ \xrightarrow{\delta}\tilde h_{n-1}(A)\to\tilde h_{n-1}(X)\to\cdots .
+\]
+\end{sol}
+
+\begin{nota}
+   En la literatura, la sucesión del \cref{ejer:par} suele escribirse directamente como la sucesión exacta larga del par $(X,A)$,
+   \[
+   \cdots\to\tilde h^n(X/A)\to\tilde h^n(X)\to\tilde h^n(A)\xrightarrow{\delta}\tilde h^{n+1}(X/A)\to\cdots,
+   \]
+   sin mencionar el cono. La construcción de la \cref{defi:conexion} es la que explica de dónde sale $\delta$ y por qué es natural en $A$ y en $X$. Una aplicación de pares induce por restricción y paso al cociente aplicaciones entre los conos y entre los cocientes. Estas conmutan con $e$ y $p$, y la naturalidad del isomorfismo de suspensión completa la comprobación.
+\end{nota}

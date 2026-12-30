@@ -1,0 +1,168 @@
+\section{La obstrucción a representar la cohomología singular}\label{sec:obstruccion}
+
+\subsection{Qué exigiría una representación finita}\label{sub:reduccion}
+El \cref{ejem:cuna} muestra que la aditividad falla cuando el objeto representante es $S^0_0$. Este ejemplo deja abierta la posibilidad de que se cumpla para otras elecciones de $(Z,m)$. Para la cohomología singular se inicia un argumento distinto. Se evalúa en $S^0$ y se reduce el problema a excluir un complejo finito cuyo único grupo de homotopía estable no nulo sea $\mathbb Z$. El \cref{teo:hurewicz} permitirá traducir la condición a un dato de homología.
+En adelante $\tilde H^n$ sin indicación de coeficientes denota la cohomología singular reducida con coeficientes enteros. Si un mismo par $(Z,m)$ representara todos sus grados en los complejos finitos, tendríamos
+\[
+ \tilde H^n(X)\cong\set*{(X,-n),(Z,m)} .
+\]
+Evaluemos en $X=S^0$. Por el desplazamiento de ambos índices y el cálculo de la cohomología reducida de la esfera de dimensión cero obtenemos
+\[
+\pi^s_{-n-m}(Z)
+\cong\set*{(S^0,-n-m),(Z,0)}
+\cong\set*{(S^0,-n),(Z,m)}
+\cong \tilde H^n(S^0)
+\cong
+\begin{cases}
+\mathbb Z, & n=0,\\
+0, & n\neq0 .
+\end{cases}
+\]
+Es decir, $Z$ tendría todos sus grupos de homotopía estable triviales excepto uno, en el que sería $\mathbb Z$. Como $\pi^s_k(Z)=0$ para $k<0$, ese único grado no nulo es $-m\ge0$.
+Veamos por qué la finitud de $Z$ impide este comportamiento.
+
+\subsection{La doble suspensión y el rango de Freudenthal}\label{sub:doble}
+\begin{prop}\label{prop:no-existe}
+No existe un CW-complejo finito $Z$ ni un entero $n\ge0$ tales que
+\[
+\pi_k^s(Z)\cong
+\begin{cases}
+\mathbb Z, & k=n,\\
+0, & k\neq n .
+\end{cases}
+\]
+\end{prop}
+
+\begin{proof}[Primera parte de la demostración]
+Supongamos que tales $Z$ y $n$ existen. La doble suspensión desplaza los grupos de homotopía estable, de modo que
+\[
+\pi_k^s(\Sigma^2Z)\cong\pi_{k-2}^s(Z)\cong
+\begin{cases}
+\mathbb Z, & k=n+2,\\
+0, & k\neq n+2 .
+\end{cases}
+\]
+En efecto, por la misma relación de desplazamiento usada al evaluar en $S^0$,
+\[
+\pi_k^s(\Sigma^2Z)=\bigl\{(S^0,k),(\Sigma^2Z,0)\bigr\}
+\cong\bigl\{(S^0,k-2),(Z,0)\bigr\}
+=\pi_{k-2}^s(Z).
+\]
+
+El espacio $\Sigma^2Z$ es una doble suspensión, luego es simplemente conexo. Aplicando el \cref{teo:hurewicz} a $\Sigma^2Z$ con $n+2$ en lugar de $n$ ---la hipótesis se cumple porque $\pi_k^s(\Sigma^2Z)=0$ para $k<n+2$--- se obtiene
+\[
+\tilde H_i(\Sigma^2Z)=0\quad(i<n+2),\qquad
+ \tilde H_{n+2}(\Sigma^2Z)\cong\mathbb Z.
+\]
+Apliquemos ahora Hurewicz inestable. Si hubiera un primer grupo de homotopía no nulo en algún grado entre $2$ y $n+1$, sería isomorfo a la homología de ese grado, que es cero. Luego $\Sigma^2Z$ es $(n+1)$-conexo y su primer grupo no nulo es $\pi_{n+2}(\Sigma^2Z)\cong\mathbb Z$. Escribamos
+\[
+X\coloneqq\Sigma^2Z,
+\]
+de modo que $X$ es un CW-complejo finito $(n+1)$-conexo con
+\[
+\pi_k^s(X)\cong
+\begin{cases}
+\mathbb Z, & k=n+2,\\
+0, & k\neq n+2 .
+\end{cases}
+\]
+
+Apliquemos ahora el teorema de suspensión de Freudenthal a $X$. Como $X$ es $(n+1)$-conexo, su $N$-ésima suspensión $\Sigma^NX$ es $(N+n+1)$-conexa, y la aplicación de suspensión
+\[
+\pi_i(\Sigma^NX)\xrightarrow{\ \cong\ }\pi_{i+1}(\Sigma^{N+1}X)
+\]
+es un isomorfismo para $i<2(N+n+2)-1$. Cada vez que se aumenta $N$ en uno, el índice de la izquierda aumenta en uno y el límite superior en dos. Todas las suspensiones posteriores siguen, pues, dentro del rango. Por definición de los grupos estables, en ese intervalo se tiene
+\[
+\pi_i(\Sigma^NX)\cong\pi^s_{i-N}(X)\cong\pi^s_{i-N-2}(Z).
+\]
+El último grupo es $\mathbb Z$ exactamente cuando $i-N-2=n$, es decir, cuando $i=N+n+2$, y es nulo en cualquier otro caso. Reuniendo todo,
+\[
+\pi_i(\Sigma^NX)\cong
+\begin{cases}
+0, & i\le N+n+1,\\
+\mathbb Z, & i=N+n+2,\\
+0, & N+n+2<i<2(N+n)+3,\\
+\text{?} & i\ge2(N+n)+3 .
+\end{cases}
+\]
+La primera línea refleja la $(N+n+1)$-conexidad de $\Sigma^NX$. La segunda, que $\pi^s_n(Z)\cong\mathbb Z$. La tercera, que fuera del grado $n+2$ los grupos de homotopía estable de $X$ se anulan, mientras Freudenthal garantiza que la suspensión es un isomorfismo. La cuarta línea recoge los grados que el argumento no determina. Fuera del rango indicado, Freudenthal ya no garantiza que la suspensión sea un isomorfismo y no se sabe si aparecen nuevos grupos no nulos.
+
+Si $d=\dim Z$, la dimensión de la estructura celular suspendida es a lo sumo $N+d+2$, mientras que el rango controlado por Freudenthal se extiende hasta el límite estricto $2(N+n)+3$. Al aumentar $N$ queda una franja cada vez mayor por encima de la dimensión del espacio donde aún conocemos los grupos de homotopía.
+\end{proof}
+
+\begin{nota}
+La igualdad $2(N+n+2)-1=2(N+n)+3$ determina también la cota de la comparación cohomológica.\footnote{En la clase 4 se obtuvo por error $2(N+n)-3$. La misma cota se usó en la clase 5.}
+\end{nota}
+
+La doble suspensión y las suspensiones posteriores tienen funciones distintas. Las dos primeras garantizan la simple conexidad necesaria para pasar de la homología a la conectividad por Hurewicz inestable. Las demás permiten ampliar el rango en el que un dato estable determina grupos inestables. El signo de interrogación en la tabla indica exactamente dónde cesa ese control. En lugar de calcular esos grupos, vamos a anularlos adjuntando celdas.
+
+\subsection{Comparación con un espacio de Eilenberg--Mac Lane}\label{sub:comparacion-celular}
+Bajo la hipótesis de la \cref{prop:no-existe}, pongamos $Y=\Sigma^NX=\Sigma^{N+2}Z$. Como $Y$ tiene dimensión a lo sumo $N+2+d$, se tiene $H^k(Y;\mathbb F_2)=0$ para $k>N+2+d$.
+
+\begin{prop}\label{prop:Y}
+Se puede transformar $Y$ en un espacio $\bar Y$ de tipo $K(\mathbb Z,N+n+2)$ pegando celdas de dimensión al menos $2(N+n)+4$. La inclusión induce isomorfismos
+\[
+H^k\bigl(K(\mathbb Z,N+n+2);\mathbb F_2\bigr)
+\cong H^k(Y;\mathbb F_2)
+\qquad\text{si }k\le2(N+n)+2.
+\]
+\end{prop}
+\begin{proof}
+Por la tabla, el primer grupo superior que puede requerir anulación está en grado $2(N+n)+3$. Para anular $\pi_j$ pegamos celdas de dimensión $j+1$ a lo largo de representantes de sus elementos y repetimos el proceso en dimensiones crecientes. Por aproximación celular, la inclusión en cada etapa induce isomorfismos por debajo de $j$ y una sobreyección en grado $j$. Como todos los representantes elegidos se extienden a discos, esa sobreyección es nula. En la unión se conservan los cálculos en cada grado por compacidad de las esferas y de sus homotopías. Obtenemos un CW-complejo $\bar Y$ con un único grupo de homotopía no nulo, $\pi_{N+n+2}(\bar Y)\cong\mathbb Z$. Por tanto, $\bar Y$ es un $K(\mathbb Z,N+n+2)$.
+
+Las celdas relativas de $(\bar Y,Y)$ tienen dimensión al menos $2(N+n)+4$, luego $H^j(\bar Y,Y;\mathbb F_2)=0$ para $j<2(N+n)+4$. En la sucesión exacta del par,
+\[
+\begin{tikzcd}[column sep=15pt]
+H^k(\bar Y,Y;\mathbb F_2) \arrow[r] &
+H^k(\bar Y;\mathbb F_2) \arrow[r] &
+H^k(Y;\mathbb F_2) \arrow[r] &
+H^{k+1}(\bar Y,Y;\mathbb F_2),
+\end{tikzcd}
+\]
+los términos extremos se anulan para $k\le2(N+n)+2$, que es el rango requerido.
+\end{proof}
+
+\subsection{Una clase por encima de la dimensión del complejo}\label{sub:steenrod}
+
+\begin{proof}[Conclusión de la demostración de la \cref{prop:no-existe}]
+Escojamos los parámetros con $N+n\ge6$. Sea $\iota$ la reducción módulo dos de la clase fundamental integral del espacio $K(\mathbb Z,N+n+2)$. Necesitamos solo una consecuencia del cálculo de su cohomología.\footnote{En la clase 5 se atribuyó el cálculo a Cartan. Usaremos la formulación de Serre.} Los cuadrados de Steenrod $\Sq^j$ son operaciones en cohomología módulo dos que aumentan el grado en $j$. En la formulación de \textcite[\S2, teorema~3]{serre1953}, si $I=(i_1,\ldots,i_r)$ es admisible, es decir, $i_a\ge 2i_{a+1}$ para $a<r$, con último índice mayor que uno y exceso
+\[
+ e(I)=i_1-i_2-\cdots-i_r<N+n+2,
+\]
+la clase $\Sq^{i_1}\cdots\Sq^{i_r}(\iota)$ es un generador polinómico. Para $I=(2^r,2^{r-1},\ldots,2)$ las desigualdades de admisibilidad son igualdades y el exceso es $2^r-(2^r-2)=2$. Obtenemos así las clases no nulas
+\[
+\Sq^{2^r}\Sq^{2^{r-1}}\cdots\Sq^2(\iota),\qquad r\ge1.
+\]
+La suma de los índices es $2+4+\cdots+2^r=2^{r+1}-2$. Por tanto, la clase tiene grado $(N+n+2)+(2^{r+1}-2)=N+n+2^{r+1}$. Queremos que este grado supere la dimensión de $Y$ y esté aún en el intervalo de la \cref{prop:Y}. Buscamos $r$ y $N$ tales que
+\[
+\begin{gathered}
+N+d+2<N+n+2^{r+1}\le2(N+n)+2,\\
+\text{equivalentemente}\qquad d+2<n+2^{r+1}\le N+2n+2.
+\end{gathered}
+\]
+Primero elegimos $r$ de modo que $d+2<n+2^{r+1}$. Fijado $r$, aumentamos $N$ hasta que se cumpla la segunda desigualdad y $N+n\ge6$. Así, en grado $q=N+n+2^{r+1}$, la dimensión de $Y$ y la \cref{prop:Y} dan
+\[
+\underbrace{H^q(Y;\mathbb F_2)}_{=\,0}
+\cong
+\underbrace{H^q\bigl(K(\mathbb Z,N+n+2);\mathbb F_2\bigr)}_{\ni\,\Sq^{2^r}\cdots\Sq^2(\iota)\,\ne\,0},
+\]
+una contradicción. Por tanto, no existe un complejo finito $Z$ con el patrón de grupos estables supuesto.
+\end{proof}
+
+\begin{nota}
+La no anulación de las clases anteriores utiliza el cálculo de la cohomología de los espacios de Eilenberg--Mac Lane. No se deduce únicamente de la fórmula de Cartan para el cuadrado de un producto. Este resultado se usa como un hecho conocido, sin demostrarlo aquí.
+\end{nota}
+
+\needspace{12\baselineskip}
+\begin{teo}\label{teo:no-representable}
+No existe un CW-complejo finito $Z$ ni un entero $m$ tales que, para todo $n\in\mathbb Z$, se tenga un isomorfismo
+\[
+\tilde H^n(X)\cong\set*{(X,-n),(Z,m)}
+\]
+naturalmente para todo $X\in\CWstar^{\mathrm{fin}}$, con el mismo par $(Z,m)$ para todos los grados.
+\end{teo}
+\begin{proof}
+El cálculo en $S^0$ de la \cref{sub:reduccion} obligaría a que $\pi^s_{-m}(Z)\cong\mathbb Z$ y todos los demás grupos estables fueran cero. Como $-m\ge0$, la \cref{prop:no-existe} se aplica con $n=-m$ y excluye precisamente esa posibilidad.
+\end{proof}
+
+La cuña infinita del \cref{ejem:cuna} pertenece a $\ESW$ y muestra el fallo de la aditividad para un codominio concreto. La obstrucción que acabamos de probar utiliza solo espacios finitos como argumentos de la teoría y descarta todos los representantes finitos de la cohomología singular. Para parametrizar las teorías de cohomología habrá que ampliar la categoría de representantes. Antes de hacerlo, estudiaremos el producto smash y la dualidad en la propia categoría $\SW$.

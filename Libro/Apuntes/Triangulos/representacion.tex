@@ -1,0 +1,183 @@
+\section{Representación por un objeto finito y aditividad}\label{sec:representacion}
+
+\subsection{Un solo objeto para todos los grados}\label{sub:candidato}
+\anclaLibro{em}En cohomología singular las clases de grado $n\ge1$ se representan mediante aplicaciones punteadas a un espacio de Eilenberg--Mac Lane $K(\mathbb Z,n)$, conexo por caminos y cuyo único grupo de homotopía no nulo es $\mathbb Z$ en grado $n$. ¿Podremos utilizar un único objeto para todos los grados si desplazamos el dominio? Por la \cref{prop:exacta}, el funtor $\set*{-,C}$ ya convierte triángulos distinguidos en sucesiones exactas largas. Ensayemos esta construcción en $\SW$. Fijemos $(Z,m)$ y pongamos
+\[
+\tilde h^n(X)\coloneqq\set*{(X,-n),(Z,m)}.
+\]
+
+Obtenemos funtores contravariantes sobre los CW-complejos punteados finitos. Por la \cref{prop:desplazamiento} tenemos
+\[
+(\Sigma X,-n-1)\cong(X,-n),
+\]
+mediante $\eta_{X_{-n-1}}$. La precomposición con este isomorfismo induce el isomorfismo natural
+\[
+\begin{tikzcd}[column sep=large]
+\tilde h^n(X) \arrow[r,"\sigma^n_X","\cong"'] \arrow[d,equal] & \tilde h^{n+1}(\Sigma X) \arrow[d,equal]\\
+\set*{(X,-n),(Z,m)} \arrow[r,"\cong"'] & \set*{(\Sigma X,-n-1),(Z,m)}.
+\end{tikzcd}
+\]
+El candidato es, por tanto, una teoría de cohomología reducida sobre $\CWstar^{\mathrm{fin}}$ siempre que verifiquemos los tres axiomas. Veamos qué ocurre con cada uno.
+
+Empecemos por la invarianza homotópica. Basta examinar los representantes en un nivel común.
+
+\begin{prop}\label{prop:invarianza}
+Si $(Z,m)\in\SW$, el funtor $X\mapsto\set*{(X,-n),(Z,m)}$ es invariante por homotopía.
+\end{prop}
+\begin{proof}
+Sean $f,g\colon X\to Y$ y sea $[f]\colon(X,-n)\to(Y,-n)$ el morfismo inducido. Si $f\simeq g$, entonces $[f]=[g]$ en $\set*{(X,-n),(Y,-n)}$. En efecto, ambos están representados por funciones homótopas en cualquier nivel común, y la homotopía se conserva al pasar al colímite. Componiendo con $\set*{(Y,-n),(Z,m)}$ se sigue $f^*=g^*$ en todas las dimensiones.
+\end{proof}
+
+La exactitud también se hereda de la estructura triangulada. Recordemos que la \cref{prop:exacta} afirma que si
+\[
+(X,-n)\xrightarrow{\ f\ }(Y,-n)\xrightarrow{\ g\ }(Z',-n)\xrightarrow{\ h\ }(X,-n+1)
+\]
+es un triángulo distinguido, entonces la sucesión inducida por $\set*{-,W}$ o por $\set*{W,-}$ es exacta. Como las sucesiones cofibradas de CW-complejos finitos dan lugar a triángulos distinguidos en $\SW$, se obtiene la exactitud deseada.
+
+\begin{prop}\label{prop:exactitud}
+Sea $(Z,m)$ un objeto de $\SW$ y sea $A\subseteq X$ un subcomplejo punteado de un CW-complejo finito. Entonces la sucesión
+\[
+\set*{(X/A,-n),(Z,m)}\longrightarrow\set*{(X,-n),(Z,m)}\longrightarrow\set*{(A,-n),(Z,m)}
+\]
+es exacta para todo $n\in\mathbb Z$.
+\end{prop}
+\begin{proof}
+Completemos la inclusión a su triángulo de cono y desplacemos por $-n$ con el signo de la \cref{defi:cono-estable}. La \cref{prop:exacta} aplicada a $\set*{-,(Z,m)}$ da la exactitud de
+\[
+\set*{(C_i,-n),(Z,m)}\longrightarrow\set*{(X,-n),(Z,m)}\longrightarrow\set*{(A,-n),(Z,m)}.
+\]
+La identificación procede de la equivalencia $e\colon C_i=X\cup_A CA\to X/A$. Si $j\colon X\to C_i$ es la inclusión, entonces $ej=q$, de modo que tenemos el diagrama conmutativo
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\set*{(X/A,-n),(Z,m)} \arrow[r,"e^*","\cong"'] \arrow[dr,"q^*"'] & \set*{(C_i,-n),(Z,m)} \arrow[d,"j^*"]\\
+& \set*{(X,-n),(Z,m)} \arrow[r,"i^*"] & \set*{(A,-n),(Z,m)}.
+\end{tikzcd}
+\]
+Esto identifica la flecha que llega a $\tilde h^n(X)$ con $q^*$, como exige el axioma.
+\end{proof}
+
+\subsection{De los productos finitos a los infinitos}\label{sub:productos-morfismos}
+La aditividad para familias finitas se deduce de una propiedad elemental de los coproductos. Para entender qué cambia al pasar a familias infinitas conviene seguir el cálculo nivel por nivel.
+
+\begin{lema}\label{lema:prod-morfismos}
+En una categoría con coproductos, las inclusiones $\iota_j\colon X_j\to\coprod_{j\in J}X_j$ inducen una biyección
+\[
+\hom_{\mathcal C}\Bigl(\coprod_{j\in J}X_j,\ Y\Bigr)\xrightarrow{\ (\iota_j^*)\ }\prod_{j\in J}\hom_{\mathcal C}(X_j,Y).
+\]
+\end{lema}
+\begin{proof}
+Es exactamente la propiedad universal. Dar un morfismo desde $\coprod_jX_j$ equivale a dar una familia de morfismos desde cada $X_j$, y la correspondencia es natural en $Y$.
+\end{proof}
+
+En $\CWstar^{\mathrm{fin}}$ la cuña de una familia finita es su coproducto, y también lo es en $\SW$. Para estudiar la misma fórmula en CW-complejos no necesariamente finitos, trabajamos en $\ESW$, donde la cuña infinita sí es un objeto. La cuestión es si ese objeto conserva la propiedad universal del coproducto.
+
+\begin{prop}\label{prop:aditividad-familias}
+Para toda familia de CW-complejos punteados $\{X_j\}_{j\in J}$ y todo objeto fijo $(Z,m)$, las inclusiones inducen en $\ESW$ la aplicación
+\[
+\Bigl\{\Bigl(\bigvee_{j\in J}X_j,-n\Bigr),(Z,m)\Bigr\}\xrightarrow{\ (\iota_j^*)\ }\prod_{j\in J}\set*{(X_j,-n),(Z,m)}
+\]
+que es un isomorfismo cuando $J$ es finito. Si $J$ es infinito, la aplicación puede no ser sobreyectiva, como muestra el \cref{ejem:cuna}.
+\end{prop}
+\begin{proof}
+Escribiendo la definición del colímite,
+\[
+\Bigl\{\Bigl(\bigvee_{j\in J}X_j,-n\Bigr),(Z,m)\Bigr\}
+=\varinjlim\nolimits_k\Bigl[\Sigma^{-n+k}\bigvee_{j\in J}X_j,\ \Sigma^{m+k}Z\Bigr]_* .
+\]
+La suspensión conmuta con la cuña. El dominio es $\bigvee_{j\in J}\Sigma^{-n+k}X_j$, y por el \cref{lema:prod-morfismos} aplicado a $\Ho(\CWstar)$,
+\[
+\Bigl[\bigvee_{j\in J}\Sigma^{-n+k}X_j,\ \Sigma^{m+k}Z\Bigr]_*
+\cong\prod_{j\in J}\Bigl[\Sigma^{-n+k}X_j,\ \Sigma^{m+k}Z\Bigr]_* .
+\]
+Para obtener la aditividad habría que conmutar el colímite sobre $k$ con el producto sobre $J$. Para $J$ finito podemos hacerlo porque los colímites filtrados conmutan con productos finitos. Si $J=\{1,\ldots,r\}$ resulta
+\[\begin{aligned}
+\varinjlim\nolimits_k\prod_{j=1}^r\Bigl[\Sigma^{-n+k}X_j,\Sigma^{m+k}Z\Bigr]_*
+&\cong\prod_{j=1}^r\varinjlim\nolimits_k\Bigl[\Sigma^{-n+k}X_j,\Sigma^{m+k}Z\Bigr]_*\\
+&=\prod_{j=1}^r\set*{(X_j,-n),(Z,m)},
+\end{aligned}\]
+que es el isomorfismo enunciado. Para $J$ infinito solo se obtiene la flecha canónica del colímite al producto de los colímites, sin que este cálculo permita afirmar que sea inyectiva o sobreyectiva. El ejemplo siguiente mostrará que la sobreyectividad puede fallar.
+\end{proof}
+
+\begin{nota}
+La cuña infinita existe como espacio y en cada nivel obtenemos el producto completo. En el colímite hay que encontrar un nivel común para todos los representantes y, para comparar dos familias, un nivel común para todas las homotopías. Para un número finito de índices basta tomar el máximo de los niveles necesarios. Para una familia infinita pueden no estar acotados. Esta dificultad afecta a la aditividad y es independiente de la exactitud por sucesiones cofibradas.
+\end{nota}
+
+\subsection{La cuña de las esferas}\label{sub:esferas-cuna}
+
+El fallo de la aditividad tiene un ejemplo concreto, y es el que muestra que la cuña infinita no se comporta como coproducto de sus sumandos.
+
+\begin{ejem}\label{ejem:cuna}
+Consideremos $X\coloneq\bigvee_{r\ge0} S^r$.
+Entonces el morfismo inducido por las inclusiones,
+\[
+\Psi\colon\set*{X_0,S^0_0}\longrightarrow\prod_{r\ge0}\set*{S^r_0,S^0_0},
+\]
+no es sobreyectivo. Así, $X_0$ con sus inclusiones no es el coproducto de las esferas $S^r_0$.
+\end{ejem}
+
+Desarrollemos primero ambos miembros, tomando niveles $n\ge2$. Por un lado,
+\[\textstyle
+\set*{X_0,S^0_0}=\varinjlim\nolimits_n[\Sigma^nX,S^n]_*=\varinjlim\nolimits_n\Bigl[\bigvee_{r\ge0}S^{n+r},S^n\Bigr]_*,
+\]
+y como la cuña es el coproducto en $\Ho(\CWstar)$, el conjunto de clases de homotopía de una cuña en un espacio es el producto de los conjuntos de clases de cada sumando:
+\[
+\Bigl[\bigvee\nolimits_{r\ge0}S^{n+r},S^n\Bigr]_*\cong\prod_{r\ge0}\bigl[S^{n+r},S^n\bigr]_*=\prod_{r\ge0}\pi_{n+r}(S^n).
+\]
+Por otro lado,
+\[
+\prod_{r\ge0}\set*{S^r_0,S^0_0}=\prod_{r\ge0}\varinjlim\nolimits_n\pi_{n+r}(S^n)=\prod_{r\ge0}\pi_r^s(S^0).
+\]
+El morfismo $\Psi$ es, con estas identificaciones, la aplicación canónica del colímite al producto de los colímites,
+\[
+\varinjlim\nolimits_n\prod_{r\ge0}\pi_{n+r}(S^n)\longrightarrow\prod_{r\ge0}\varinjlim\nolimits_n\pi_{n+r}(S^n),
+\]
+que envía la clase de una familia $(x_r)_{r\ge0}$ en el nivel $n$ a la familia de sus estabilizaciones.
+
+Veamos primero qué restricción satisfacen las familias de la imagen de $\Psi$. Sea $f\in\set*{X_0,S^0_0}$ y supongamos que $f$ está representado, en un nivel $n\geq2$ suficientemente alto, por una función punteada
+\[
+\varphi\colon\Sigma^nX\longrightarrow S^n,
+\]
+es decir, $f$ es la clase estable del representante $\varphi$. Escribiendo $\iota_r\colon S^r\to X$ para la inclusión de la $r$-ésima esfera, las componentes de $\Psi(f)$ son las clases
+\[
+\varphi\circ\Sigma^n\iota_r\colon S^{n+r}\longrightarrow S^n,
+\]
+entendidas como clases en $\pi_{n+r}(S^n)$ antes de estabilizar.
+
+Para $r\ge n$, el grupo $\pi_{n+r}(S^n)$ es finito por el teorema de finitud de Serre. Las únicas excepciones posibles en grados positivos son $n$ y, si $n$ es par, $2n-1$. Aquí $n+r\ge2n$.
+Por tanto cada clase $\varphi\circ\Sigma^n\iota_r$ tiene orden finito. Sea $e_r$ ese orden y sea $3^{a_r}$ la mayor potencia de $3$ que divide a $e_r$.
+La conclusión se obtiene mediante dos resultados de la literatura.
+
+\Needspace{13\baselineskip}
+\begin{teo}[Cota en dimensión fija]\label{teo:toda}
+Fijemos $n\ge2$ y sea $\varphi\colon\bigvee_{r\ge0}S^{n+r}\to S^n$ una aplicación punteada. Con la notación anterior, la sucesión $(a_r)_{r\ge n}$ está acotada.
+\end{teo}
+Usamos la siguiente versión,\footnote{En la clase 4 se atribuyó la cota a Toda \parencite{toda1956}.} que admite incluso una cota independiente de $\varphi$ \parencite[teorema~1.1 y fórmula~(1.1)]{glw2018}. Si $n=2u+1$, el exponente de la torsión $3$-primaria de los grupos de homotopía de $S^{2u+1}$ es $3^u$. Es decir, $3^u$ es la menor potencia de $3$ que anula simultáneamente todos los elementos de orden potencia de $3$ en estos grupos. Si $n=2u$, la componente $3$-primaria en grado $j=n+r$ se descompone como
+\[
+ \pi_j(S^{2u})_{(3)}
+ \cong\pi_{j-1}(S^{2u-1})_{(3)}
+ \oplus\pi_j(S^{4u-1})_{(3)}.
+\]
+En estos grados todos los grupos son finitos y el subíndice indica su componente $3$-primaria. Los exponentes de los dos sumandos dividen a $3^{u-1}$ y $3^{2u-1}$, respectivamente. Para $u=1$ el primer sumando es cero, pues $j-1>1$. En ambos casos se obtiene $a_r\le C(n)$ para todo $r\ge n$.
+
+\begin{teo}[Órdenes estables no acotados]\label{teo:milnor}
+Existe una familia
+\[
+(f_r)_{r\ge0}\in\prod_{r\ge0}\set*{S^r_0,S^0_0}=\prod_{r\ge0}\pi_r^s(S^0)
+\]
+con $f_0=0$, tal que la sucesión $(b_r)_{r\ge1}$, definida por $3^{b_r}$ igual a la máxima potencia de $3$ que divide a $\ord(f_r)$, no está acotada.
+\end{teo}
+Para obtener la familia, tomemos $q=3$ y $s=2(q-1)q^i=4\cdot3^i$ en \textcite[teorema~2]{milnor1958}. Para $N>s$ la imagen del homomorfismo de Whitehead $J$ en $\pi_{N+s-1}(S^N)$ contiene un subgrupo cíclico de orden $3^{i+1}$. Como $N+s-1\le2N-2$, Freudenthal identifica este grupo de homotopía con el tallo estable de grado $s-1$. Elegimos un generador del subgrupo para $f_{4\cdot3^i-1}$, con $i\ge0$, y ponemos cero en los demás grados. Entonces $b_{4\cdot3^i-1}=i+1$.
+
+\begin{proof}[Conclusión del \cref{ejem:cuna}]
+Sea $(f_r)_{r\ge0}$ la familia del \cref{teo:milnor} y supongamos que está en la imagen de $\Psi$. Entonces existe $f\in\set*{X_0,S^0_0}$ con $\Psi(f)=(f_r)_{r\ge0}$, representado en algún nivel $n\geq2$ por una función $\varphi\colon\Sigma^nX\to S^n$, y las componentes de $\Psi(f)$ son las clases $\varphi\circ\Sigma^n\iota_r\in\pi_{n+r}(S^n)$.
+
+Fijémonos en un índice $r\ge n$. La clase $f_r\in\pi_r^s(S^0)$ es la estabilización de $\varphi\circ\Sigma^n\iota_r$. Como la estabilización es un homomorfismo, el orden de $f_r$ divide al orden $e_r$ de $\varphi\circ\Sigma^n\iota_r$. En particular, la parte $3$-primaria de $\ord(f_r)$ divide a $3^{a_r}$, y por el \cref{teo:toda} está acotada por $3^{C(n)}$ uniformemente en $r$. Equivalentemente, $b_r\le a_r\le C(n)$.
+
+Como los términos $b_1,\ldots,b_{n-1}$ son finitos en número, el máximo de estos términos y de $C(n)$ acotaría toda la sucesión $(b_r)_{r\ge1}$. Esto contradice el \cref{teo:milnor}. Por tanto, $\Psi$ no es sobreyectiva.
+
+Finalmente, si $X_0$ fuera el coproducto de la familia $\{S^r_0\}_{r\ge0}$, la aplicación $\Psi$ sería una biyección por el \cref{lema:prod-morfismos}, lo que acabamos de refutar.
+\end{proof}
+
+\begin{nota}
+El contraejemplo descarta el candidato natural con sus inclusiones. La existencia de algún otro coproducto de esa familia en $\ESW$ queda fuera de este argumento. Tampoco se ha excluido aquí la aditividad para otras elecciones de $(Z,m)$.
+\end{nota}

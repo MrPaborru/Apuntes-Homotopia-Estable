@@ -1,0 +1,393 @@
+\section{Triángulos de cono y lema de relleno}\label{sec:conos}
+
+\subsection{La conexión y el índice del cono}\label{sub:modelos-cono}
+Volvamos a $\SW$. El automorfismo aditivo de traslación es $\sh^1(X,n)=(X,n+1)$, naturalmente isomorfo a la suspensión. Cuando sea necesario distinguir ambas operaciones, escribiremos $\sigma(X_n)=(\Sigma X)_n$ y $\eta_{X_n}\colon(\Sigma X)_n\to X_{n+1}$ para el isomorfismo natural de la \cref{prop:desplazamiento}.
+Para una aplicación punteada $f\colon X\to Y$ tomemos su cono de mapeo $C_f=Y\cup_f CX$, la inclusión $i$ de $Y$ y el cociente $q\colon C_f\to\Sigma X$ por $Y$. Podemos elegir una aproximación celular punteada de $f$ para que $C_f$ sea un CW-complejo, finito si lo son $X$ y $Y$. Abreviamos $\sh^n\Sigma^\infty f$ por $[f]$ cuando el índice $n$ se lee en los objetos. La aplicación de conexión sin signo se obtiene componiendo $[q]$ con $\eta_{X_n}$.
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+X_n \arrow[r,"{[f]}"] & Y_n \arrow[r,"{[i]}"] & (C_f)_n \arrow[r,"P_n"] \arrow[dr,"{[q]}"'] & X_{n+1}\\
+& & & (\Sigma X)_n \arrow[u,"\eta_{X_n}"',"\cong"]
+\end{tikzcd}
+\]
+
+\begin{defi}\label{defi:cono-estable}
+Los \emph{triángulos distinguidos} en $\SW$ son los isomorfos a los modelos
+\[
+ X_n\xrightarrow{[f]}Y_n\xrightarrow{[i]}(C_f)_n
+ \xrightarrow{\,(-1)^n P_n\,}X_{n+1},\qquad P_n=\eta_{X_n}[q],\quad n\in\mathbb Z.
+\]
+En $\ESW$ usamos la misma definición permitiendo complejos infinitos.
+\end{defi}
+
+\begin{nota}
+Con las identificaciones por la identidad de la \cref{prop:desplazamiento} hay que tener en cuenta el signo $(-1)^n$.\footnote{En la clase 3 se escribió $P_n$ en todos los índices.} Para verlo, representemos el mismo morfismo mediante $\Sigma^r f$ en índice $n-r$, con $r\ge0$. Las dos primeras flechas se identifican por los isomorfismos canónicos y el homeomorfismo
+\[
+ \Sigma^r C_f\cong C_{\Sigma^r f}.
+\]
+En efecto, al suspender la adjunción del cono se conserva el subespacio $\Sigma^rY$. En el cono se pasa de los parámetros $(u,t,x)$ a $(t,u,x)$, donde $u\in S^r$ y $t$ es la coordenada del cono. Al colapsar $\Sigma^rY$, los dos órdenes difieren por la permutación $S^r\wedge S^1\to S^1\wedge S^r$. Cada intercambio de dos círculos invierte la orientación de $S^2$. Por tanto, tras identificar las esferas, esta permutación tiene grado $(-1)^r$ y actúa por ese signo en las clases estables. La nueva conexión sin signo corresponde a $(-1)^rP_n$. Al incluir el signo del índice resulta $(-1)^{n-r}(-1)^rP_n=(-1)^nP_n$.
+\end{nota}
+
+Así, desplazar un triángulo distinguido por $\sh^a$ y multiplicar la última flecha por $(-1)^a$ da otro triángulo distinguido. Basta comprobarlo en los modelos, donde el índice pasa de $n$ a $n+a$. El desplazamiento con esta convención tiene inverso dado por $-a$.
+
+\subsection{La rotación y el segundo cono}\label{sub:rotacion}
+
+El axioma \textup{TR1} se cumple por definición. Para \textup{TR2}, comenzamos con un modelo de cono de índice $n$ y comparamos su rotación
+\[
+Y_n\xrightarrow{[i]}(C_f)_n\xrightarrow{(-1)^nP_n}X_{n+1}
+\xrightarrow{-\sh^1([f])}Y_{n+1}
+\]
+con el triángulo del cono de $i$. Sean $C_i=C_f\cup_i CY=(Y\cup_f CX)\cup_i CY$, $j\colon C_f\to C_i$ la inclusión y $q'\colon C_i\to\Sigma Y$ el cociente por $C_f$. Usamos conos con la base en $t=0$ y el vértice en $t=1$. Escribimos $[x,t]$ para la clase de $(t,x)$, tanto en el cono como en la suspensión. Definimos $r\colon\Sigma X\to C_i$ mediante
+\[
+r([x,t])=
+\begin{cases}
+[x,2t-1]\in CX,&\frac12\leq t\leq1,\\
+[f(x),1-2t]\in CY,&0\leq t\leq\frac12.
+\end{cases}
+\]
+En $t=\frac12$ las dos fórmulas coinciden porque $[x,0]$ se identifica con $f(x)\in Y$. Este mapeo manda la mitad superior de $\Sigma X$ a $CX$ y la mitad inferior a $CY$ mediante $f$.
+\input{Figuras/ConoRotacion}
+
+Primero probaremos que $rq\simeq j$. Definimos $H\colon C_f\times I\to C_i$ por $H([y],s)=[y,s]\in CY$ y
+\[
+H([x,t],s)=
+\begin{cases}
+\bigl[x,\frac{2t-s}{2-s}\bigr]\in CX,&\frac{s}{2}\leq t\leq1,\\[3pt]
+[f(x),s-2t]\in CY,&0\leq t\leq\frac{s}{2}.
+\end{cases}
+\]
+En la frontera $t=s/2$ ambas expresiones representan $f(x)\in Y$. En $t=0$ coinciden con la fórmula de $H$ sobre $Y$, y los puntos base permanecen fijos. Se comprueba que $H_0=j$ y $H_1=rq$. La fórmula $H([y],s)=[y,s]$ describe el movimiento de los puntos de $Y$ por $CY$.
+
+Para ver que $r$ es una equivalencia homotópica, colapsemos $CY$ en $C_i$. Esta proyección es una equivalencia porque $CY$ es un subcomplejo contráctil, y el cociente se identifica con $\Sigma X$. La compuesta con $r$ colapsa la primera mitad y recorre la segunda a velocidad doble. Se deforma a la identidad interpolando linealmente entre $\max(0,2t-1)$ y $t$.
+
+Para la última flecha del triángulo comparamos el compuesto
+\[
+\begin{tikzcd}[column sep=large]
+\Sigma X \arrow[r,"r"] & C_i \arrow[r,"q'"] & \Sigma Y
+\end{tikzcd}
+\]
+con la suspensión de $f$ seguida de una reflexión. Se tiene $q'r\simeq-\Sigma f$ mediante $F\colon\Sigma X\times I\to\Sigma Y$, dada por
+\[
+F([x,t],s)=
+\begin{cases}
+*,&\frac{1+s}{2}\leq t\leq1,\\[3pt]
+\bigl[f(x),1-\frac{2t}{1+s}\bigr],&0\leq t\leq\frac{1+s}{2}.
+\end{cases}
+\]
+Las fórmulas coinciden en la frontera y respetan las identificaciones de la suspensión. Además, $F_0=q'r$ y $F_1([x,t])=[f(x),1-t]$, que representa $-\Sigma f$. Durante esta homotopía se reduce el tramo que se envía al punto base y se amplía el tramo que recorre la suspensión de $Y$. El signo proviene de invertir la coordenada del intervalo.
+
+Escribamos $\varepsilon=(-1)^n$. Las dos homotopías de la rotación \parencite[cap.~8, \S4]{may1999} dan las igualdades centrales del diagrama estable
+\[
+\begin{tikzcd}[column sep=57pt,row sep=43pt]
+Y_n \arrow[r,"{[i]}"] \arrow[d,equal] & (C_f)_n \arrow[r,"\varepsilon P_n"] \arrow[d,equal] & X_{n+1} \arrow[r,"{-\sh^1([f])}"] \arrow[d,"\varepsilon\eta_{X_n}^{-1}"'] & Y_{n+1} \arrow[d,"\varepsilon\eta_{Y_n}^{-1}"]\\
+Y_n \arrow[r,"{[i]}"'] \arrow[d,equal] & (C_f)_n \arrow[r,"{[q]}"'] \arrow[d,equal] & (\Sigma X)_n \arrow[r,"{[-\Sigma f]}"'] \arrow[d,"{[r]}"'] & (\Sigma Y)_n \arrow[d,equal]\\
+Y_n \arrow[r,"{[i]}"'] \arrow[d,equal] & (C_f)_n \arrow[r,"{[j]}"'] \arrow[d,equal] & (C_i)_n \arrow[r,"{[q']}"'] \arrow[d,equal] & (\Sigma Y)_n \arrow[d,"\varepsilon\eta_{Y_n}"]\\
+Y_n \arrow[r,"{[i]}"'] & (C_f)_n \arrow[r,"{[j]}"'] & (C_i)_n \arrow[r,"\varepsilon P'_n"'] & Y_{n+1}.
+\arrow[phantom,from=1-1,to=2-2,"\color{grisCIMAT}\mathrm{(i)}"{description}]
+\arrow[phantom,from=1-2,to=2-3,"\color{grisCIMAT}\mathrm{(ii)}"{description}]
+\arrow[phantom,from=1-3,to=2-4,"\color{grisCIMAT}\mathrm{(iii)}"{description}]
+\arrow[phantom,from=2-1,to=3-2,"\color{grisCIMAT}\mathrm{(iv)}"{description}]
+\arrow[phantom,from=2-2,to=3-3,"\color{grisCIMAT}\mathrm{(v)}"{description}]
+\arrow[phantom,from=2-3,to=3-4,"\color{grisCIMAT}\mathrm{(vi)}"{description}]
+\arrow[phantom,from=3-1,to=4-2,"\color{grisCIMAT}\mathrm{(vii)}"{description}]
+\arrow[phantom,from=3-2,to=4-3,"\color{grisCIMAT}\mathrm{(viii)}"{description}]
+\arrow[phantom,from=3-3,to=4-4,"\color{grisCIMAT}\mathrm{(ix)}"{description}]
+\end{tikzcd}
+\]
+\begin{regiones}
+\item El primer morfismo se mantiene fijo.
+\item Se cancela $\eta_{X_n}$ y se usa $\varepsilon^2=1$.
+\item Se aplica la naturalidad de $\eta^{-1}$ con el mismo signo en ambas verticales.
+\item Las identidades conservan $[i]$.
+\item La homotopía $H$ da $[r][q]=[j]$.
+\item Por $F$ se tiene $[q'][r]=[-\Sigma f]$.
+\item Se conserva de nuevo $[i]$.
+\item Las identidades conservan $[j]$.
+\item Se usa $P'_n=\eta_{Y_n}[q']$.
+\end{regiones}
+Las flechas verticales son isomorfismos. En la última columna la compuesta es la identidad, pues $\varepsilon^2=1$. De la primera fila a la última obtenemos, por tanto, un isomorfismo de triángulos. La última fila es un modelo de cono, luego la rotación es distinguida.
+
+Para la implicación recíproca, si la rotación de $(f,g,h)$ es distinguida, lo es también la tercera rotación $(-\Sigma f,-\Sigma g,-\Sigma h)$. Cambiando el signo en el segundo objeto obtenemos $(\Sigma f,\Sigma g,-\Sigma h)$. El desplazamiento inverso con su signo recupera $(f,g,h)$. Esto prueba las dos implicaciones de \textup{TR2}.
+
+\Needspace{8\baselineskip}
+\subsection{La identidad y el cono de un morfismo estable}\label{sub:identidad}
+
+Para $X_n$, el axioma \textup{TR3} se obtiene del triángulo de cono de la identidad. El cono de la identidad es $C_{\id_X}=X\cup_{\id_X}CX\cong CX$, que es contráctil. El diagrama queda, manteniendo fijo el último objeto,
+\[
+\begin{tikzcd}[column sep=52pt,row sep=36pt]
+X_n \arrow[r,"\id"] \arrow[d,equal] & X_n \arrow[r,"{[i]}"] \arrow[d,equal] & (C_{\id_X})_n \arrow[r,"\varepsilon P_n"] \arrow[d,"\cong"'] & X_{n+1} \arrow[d,equal]\\
+X_n \arrow[r,"\id"] \arrow[d,equal] & X_n \arrow[r,"{[i]}"'] \arrow[d,equal] & (CX)_n \arrow[r,"{\varepsilon\eta_{X_n}[q]}"] \arrow[d,"{[c]}"',"\cong"] & X_{n+1} \arrow[d,equal]\\
+X_n \arrow[r,"\id"] \arrow[d,equal] & X_n \arrow[r,"0"'] \arrow[d,equal] & *_n \arrow[r,"0"] \arrow[d,"\cong"'] & X_{n+1} \arrow[d,equal]\\
+X_n \arrow[r,"\id"] & X_n \arrow[r,"0"'] & *_0 \arrow[r,"0"'] & X_{n+1}.
+\arrow[phantom,from=1-1,to=2-2,"\color{grisCIMAT}\mathrm{(i)}"{description}]
+\arrow[phantom,from=1-2,to=2-3,"\color{grisCIMAT}\mathrm{(ii)}"{description}]
+\arrow[phantom,from=1-3,to=2-4,"\color{grisCIMAT}\mathrm{(iii)}"{description}]
+\arrow[phantom,from=2-1,to=3-2,"\color{grisCIMAT}\mathrm{(iv)}"{description}]
+\arrow[phantom,from=2-2,to=3-3,"\color{grisCIMAT}\mathrm{(v)}"{description}]
+\arrow[phantom,from=2-3,to=3-4,"\color{grisCIMAT}\mathrm{(vi)}"{description}]
+\arrow[phantom,from=3-1,to=4-2,"\color{grisCIMAT}\mathrm{(vii)}"{description}]
+\arrow[phantom,from=3-2,to=4-3,"\color{grisCIMAT}\mathrm{(viii)}"{description}]
+\arrow[phantom,from=3-3,to=4-4,"\color{grisCIMAT}\mathrm{(ix)}"{description}]
+\end{tikzcd}
+\]
+\begin{regiones}
+\item Las horizontales son identidades.
+\item La identificación $C_{\id_X}\cong CX$ conserva la base.
+\item El cociente por esa base es $q$.
+\item Se mantiene la identidad de $X_n$.
+\item El colapso $c$ anula la inclusión.
+\item El cociente $q$ es nulhomotópico por contractibilidad de $CX$.
+\item Se conservan las dos primeras columnas.
+\item La flecha al objeto cero es única.
+\item También es única la flecha desde el objeto cero.
+\end{regiones}
+Todas las verticales son isomorfismos. La última fila es, por tanto, distinguida, como exige \textup{TR3}.
+
+\begin{teo}[Axioma del cono]\label{teo:cono}
+Todo morfismo $f\colon X_n\to Y_m$ en $\SW$ o en $\ESW$ es el primer morfismo de un triángulo distinguido.
+\end{teo}
+\begin{proof}
+Si $n\ge m$, podemos comenzar identificando los índices del dominio y del codominio mediante
+\[
+\begin{tikzcd}[column sep=large]
+X_n \arrow[r,"f"] & Y_m\\
+(\Sigma^{n-m}X)_m \arrow[u,"\cong"] \arrow[ur,"\widetilde f"'] &
+\end{tikzcd}
+\]
+Elijamos un entero $k\ge0$ suficientemente grande para que $f$ esté representado por una función celular $g\colon\Sigma^{n+k}X\to\Sigma^{m+k}Y$. Su triángulo de cono, de índice cero, se relaciona con los objetos desplazados mediante
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+(\Sigma^{n+k}X)_0 \arrow[r,"{[g]}"] \arrow[d,"\cong"'] & (\Sigma^{m+k}Y)_0 \arrow[r,"{[i]}"] \arrow[d,"\cong"'] & (C_g)_0 \arrow[r,"P"] \arrow[d,equal] & (\Sigma^{n+k}X)_1 \arrow[d,"\cong"]\\
+X_{n+k} \arrow[r,"\sh^k f"'] & Y_{m+k} \arrow[r] & (C_g)_0 \arrow[r] & X_{n+k+1}.
+\arrow[phantom,from=1-1,to=2-2,"\color{grisCIMAT}\mathrm{(i)}"{description}]
+\arrow[phantom,from=1-2,to=2-3,"\color{grisCIMAT}\mathrm{(ii)}"{description}]
+\arrow[phantom,from=1-3,to=2-4,"\color{grisCIMAT}\mathrm{(iii)}"{description}]
+\end{tikzcd}
+\]
+\begin{regiones}
+\item En el nivel desplazado, $g$ representa precisamente $\sh^k f$.
+\item Se transporta la inclusión del codominio de $g$ en $C_g$.
+\item La cuarta vertical es el desplazamiento de la primera y transporta la conexión $P=P_0$.
+\end{regiones}
+Para regresar a los objetos iniciales rotamos tres veces a la izquierda por cada unidad de desplazamiento. Como en la prueba de \textup{TR2}, se absorben los signos de las dos primeras flechas cambiando el signo del segundo objeto. En total se aplica $\sh^{-k}$ con el factor $(-1)^k$ en la conexión. Se obtiene el triángulo distinguido
+\[
+X_n\xrightarrow{f}Y_m\longrightarrow(C_g)_{-k}\longrightarrow X_{n+1}.
+\]
+Su primer morfismo es $f$, como se quería.
+\end{proof}
+
+\begin{ejer}[El caso $n<m$]\label{ejer:cono-menor}
+Completar la demostración anterior cuando $n<m$.
+\end{ejer}
+\begin{sol}
+Ahora usamos $Y_m\cong(\Sigma^{m-n}Y)_n$ y representamos $f$ por
+\[
+g\colon\Sigma^{n+k}X\to\Sigma^{n+k}(\Sigma^{m-n}Y)=\Sigma^{m+k}Y,
+\]
+ con $k$ suficientemente grande. A partir del triángulo de cono de $g$ en índice cero, mediante las rotaciones e identificaciones anteriores, obtenemos $X_n\xrightarrow{f}Y_m\to(C_g)_{-k}\to X_{n+1}$. Por tanto, la diferencia entre los casos solo afecta a la identificación inicial. La construcción mediante representantes funciona para cualesquiera $n,m\in\mathbb Z$.
+\end{sol}
+
+\begin{ejem}\label{ejem:cono-dos}
+Para el morfismo estable $2\colon S^0_0\to S^0_0$ usamos su representante $2\colon S^1\to S^1$. Como en la \cref{sub:dos}, su cono es el plano proyectivo real. Comparemos el triángulo espacial con el desplazamiento formal.
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+S^1_0 \arrow[r,"2"] \arrow[d,"\cong"'] & S^1_0 \arrow[r] \arrow[d,"\cong"'] & \mathbb{RP}^2_0 \arrow[r] \arrow[d,equal] & S^1_1 \arrow[d,"\cong"]\\
+S^0_1 \arrow[r,"2"'] & S^0_1 \arrow[r] & \mathbb{RP}^2_0 \arrow[r] & S^0_2.
+\arrow[phantom,from=1-1,to=2-2,"\color{grisCIMAT}\mathrm{(i)}"{description}]
+\arrow[phantom,from=1-2,to=2-3,"\color{grisCIMAT}\mathrm{(ii)}"{description}]
+\arrow[phantom,from=1-3,to=2-4,"\color{grisCIMAT}\mathrm{(iii)}"{description}]
+\end{tikzcd}
+\]
+\begin{regiones}
+\item La identificación $S^1_0\cong S^0_1$ lleva la aplicación de grado dos al doble de la identidad.
+\item La inclusión del $1$-esqueleto se transporta por esa identificación.
+\item La proyección sobre la celda superior se identifica con la conexión en $S^0_2$.
+\end{regiones}
+Al rotar tres veces a la izquierda obtenemos un segmento $S^0_0\xrightarrow{-2}S^0_0\to\mathbb{RP}^2_{-1}\to S^0_1$. Multiplicar por $-1$ en el segundo objeto cambia el signo de las dos primeras flechas y conserva la tercera. Así obtenemos
+\[
+S^0_0\xrightarrow{2}S^0_0\longrightarrow\mathbb{RP}^2_{-1}\longrightarrow S^0_1.
+\]
+La cofibra estable de $2$ es, por tanto, $\mathbb{RP}^2_{-1}$.
+\end{ejem}
+
+\subsection{El relleno entre conos}\label{sub:relleno}
+
+Un cuadrado de morfismos estables conmutativo se puede realizar, tras suspender, mediante un cuadrado de espacios que conmuta salvo homotopía. Para construir la tercera flecha necesitamos saber cómo utilizar esa homotopía. La demostración del lema siguiente explica qué parte de la construcción depende de la homotopía elegida.
+
+\begin{lema}[Lema de relleno]\label{lema:relleno}
+Sean $f\colon X\to Y$ y $f'\colon X'\to Y'$ funciones punteadas. Si $\beta f\simeq f'\alpha$ mediante una homotopía punteada, existe $\gamma\colon C_f\to C_{f'}$ en el diagrama
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+X \arrow[r,"f"] \arrow[d,"\alpha"'] & Y \arrow[r,"i"] \arrow[d,"\beta"'] & C_f \arrow[r,"\pi"] \arrow[d,dashed,"\gamma"'] & \Sigma X \arrow[d,"\Sigma\alpha"]\\
+X' \arrow[r,"f'"'] & Y' \arrow[r,"i'"'] & C_{f'} \arrow[r,"\pi'"'] & \Sigma X'
+\arrow[phantom,from=1-1,to=2-2,"\color{grisCIMAT}\mathrm{(i)}"{description}]
+\arrow[phantom,from=1-2,to=2-3,"\color{grisCIMAT}\mathrm{(ii)}"{description}]
+\arrow[phantom,from=1-3,to=2-4,"\color{grisCIMAT}\mathrm{(iii)}"{description}]
+\end{tikzcd}
+\]
+\begin{regiones}
+\item Se da una homotopía $\beta f\simeq f'\alpha$.
+\item Se exige la igualdad $\gamma i=i'\beta$.
+\item Para los cocientes basta una homotopía $\pi'\gamma\simeq(\Sigma\alpha)\pi$.
+\end{regiones}
+\end{lema}
+\begin{proof}
+Sea $H\colon X\times I\longrightarrow Y'$ una homotopía punteada de $\beta\circ f$ a $f'\circ\alpha$, es decir, $H_0=\beta f$ y $H_1=f'\alpha$. Recordemos que
+\[
+C_f=Y\cup_f CX,\qquad C_{f'}=Y'\cup_{f'}CX',
+\]
+y escribamos $[y]$ para la clase de $y\in Y$ en $C_f$ y $[x,t]$ para la clase de $(x,t)\in X\times I$, de modo que $[x,0]=[f(x)]$ en $C_f$ y análogamente en $C_{f'}$.
+
+\emph{Definición de $\gamma$.} Se define $\gamma\colon C_f\to C_{f'}$ por
+\[
+\gamma([y])\coloneqq[\beta(y)],
+\qquad
+\gamma([x,t])\coloneqq
+\begin{cases}
+\bigl[H(x,2t)\bigr], & 0\le t\le\tfrac12,\\[4pt]
+\bigl[\alpha(x),\ 2t-1\bigr], & \tfrac12\le t\le1 .
+\end{cases}
+\]
+La aplicación respeta la identificación en la base del cono porque
+\[
+ \gamma([x,0])=[H(x,0)]=[\beta f(x)]=\gamma([f(x)]).
+\]
+Al llegar a $t=\tfrac12$ las dos ramas coinciden, pues
+\[
+\gamma\bigl([x,\tfrac12]\bigr)=[H(x,1)]=[f'\alpha(x)]=[\alpha(x),0].
+\]
+En $t=1$ la imagen es el vértice del cono, y sobre la recta del punto base es el punto base porque $H$ es punteada. La continuidad se sigue de la continuidad de $H$ y de la topología cociente, ya que ambas ramas son continuas y coinciden en la costura.
+
+\emph{La primera condición.} Como $i(y)=[y]$ y $i'(\beta(y))=[\beta(y)]$, se tiene
+\[
+(\gamma\circ i)(y)=\gamma([y])=[\beta(y)]=(i'\circ\beta)(y)
+\]
+para todo $y\in Y$, es decir, $\gamma\circ i=i'\circ\beta$.
+
+\emph{La segunda condición.} Calculamos primero $\pi'\circ\gamma$. Por un lado,
+\[
+\pi'\gamma([y])=\pi'([\beta(y)])=[x'_0,0],
+\]
+donde $x'_0$ es el punto base de $X'$, pues $\pi'$ colapsa $Y'$ al punto base. Por otro,
+\[
+\pi'\gamma([x,t])=
+\begin{cases}
+[x'_0,0], & 0\le t\le\tfrac12,\\[4pt]
+[\alpha(x),\ 2t-1], & \tfrac12\le t\le1 .
+\end{cases}
+\]
+Análogamente, como $\pi$ colapsa $Y$ y $\alpha$ es punteada,
+\[
+\Sigma\alpha\circ\pi([y])=\Sigma\alpha([x_0,0])=[\alpha(x_0),0]=[x'_0,0],
+\] \[
+\Sigma\alpha\circ\pi([x,t])=[\alpha(x),t].
+\]
+Las dos aplicaciones coinciden sobre $Y$, y ambas son constantes iguales al punto base en ese subespacio. Por tanto ambas factorizan por el cociente $C_f\to C_f/Y=\Sigma X$, y para compararlas basta estudiar cómo recorren la coordenada del cono.
+
+\emph{La homotopía.} Se define $F\colon C_f\times I\to\Sigma X'$ por
+\[
+F([y],s)\coloneqq[x'_0,0],
+\qquad
+F([x,t],s)\coloneqq
+\begin{cases}
+[x'_0,0], & 0\le t\le\dfrac{s}{2},\\[6pt]
+\left[\alpha(x),\ \dfrac{2t-s}{2-s}\right], & \dfrac{s}{2}\le t\le1 .
+\end{cases}
+\]
+En $t=\tfrac s2$ la segunda rama vale $[\alpha(x),0]=[x'_0,0]$, de modo que $F$ está bien definida y es continua. Además
+\[
+F_0([x,t])=[\alpha(x),t]=\Sigma\alpha\circ\pi([x,t]),
+\] \[
+F_1([x,t])=
+\begin{cases}
+[x'_0,0], & 0\le t\le\tfrac12,\\[4pt]
+[\alpha(x),2t-1], & \tfrac12\le t\le1,
+\end{cases}
+\]
+es decir, $F_0=\Sigma\alpha\circ\pi$ y $F_1=\pi'\circ\gamma$. Así, $\pi'\circ\gamma\simeq\Sigma\alpha\circ\pi$, como se quería.
+Podemos leer de nuevo el diagrama, ahora con el relleno construido.
+\[
+\begin{tikzcd}[column sep=large, row sep=large]
+X \arrow[r,"f"] \arrow[d,"\alpha"'] & Y \arrow[r,"i"] \arrow[d,"\beta"'] & C_f \arrow[r,"\pi"] \arrow[d,"\gamma"'] & \Sigma X \arrow[d,"\Sigma\alpha"']\\
+X' \arrow[r,"f'"'] & Y' \arrow[r,"i'"'] & C_{f'} \arrow[r,"\pi'"'] & \Sigma X'
+\arrow[phantom,from=1-1,to=2-2,"\color{grisCIMAT}\mathrm{(i)}"{description}]
+\arrow[phantom,from=1-2,to=2-3,"\color{grisCIMAT}\mathrm{(ii)}"{description}]
+\arrow[phantom,from=1-3,to=2-4,"\color{grisCIMAT}\mathrm{(iii)}"{description}]
+\end{tikzcd}
+\]
+\begin{regiones}
+\item La región de la izquierda conmuta por $H$.
+\item La del centro conmuta estrictamente al restringir $\gamma$ a $Y$.
+\item La de la derecha conmuta salvo la homotopía $F$.
+\end{regiones}
+En resumen, para estas sucesiones de cofibras se tiene
+\[
+\gamma\circ i=i'\circ\beta,
+\qquad
+\pi'\circ\gamma\simeq\Sigma\alpha\circ\pi .
+\]
+\end{proof}
+
+\begin{nota}
+   La homotopía $F$ reparametriza el intervalo. El tramo constante es $[0,s/2]$ y el restante se lleva linealmente a $[0,1]$ mediante $t\mapsto(2t-s)/(2-s)$. Cuando $s$ aumenta de $0$ a $1$, el tramo constante crece hasta ocupar la primera mitad.\footnote{En la clase 4 se dio la fórmula inversa $(1-\tfrac{s}{2})t+\tfrac{s}{2}$.}
+\end{nota}
+\begin{nota}
+   La igualdad $\gamma i=i'\beta$ determina $\gamma$ sobre $Y$. Sobre el cono, la homotopía $H$ permite enlazar esa prescripción con la aplicación inducida por $\alpha$. El argumento se realiza entre espacios y luego se aplica a representantes de los morfismos estables.
+\end{nota}
+
+\paragraph{Aplicación al axioma del relleno.}
+Para verificar \textup{TR5} transportamos los triángulos dados a modelos de cono de índices $n,m$. Antes de identificar las suspensiones con los desplazamientos formales, el problema es completar el diagrama
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+X_n \arrow[r,"{[f]}"] \arrow[d,"\varphi"'] & Y_n \arrow[r,"{[i]}"] \arrow[d,"\psi"'] & (C_f)_n \arrow[r,"{(-1)^n[q]}"] \arrow[d,dashed,"w"'] & (\Sigma X)_n \arrow[d,"\sigma\varphi"]\\
+Z_m \arrow[r,"{[f']}"'] & W_m \arrow[r,"{[i']}"'] & (C_{f'})_m \arrow[r,"{(-1)^m[q']}"'] & (\Sigma Z)_m.
+\arrow[phantom,from=1-1,to=2-2,"\color{grisCIMAT}\mathrm{(i)}"{description}]
+\arrow[phantom,from=1-2,to=2-3,"\color{grisCIMAT}\mathrm{(ii)}"{description}]
+\arrow[phantom,from=1-3,to=2-4,"\color{grisCIMAT}\mathrm{(iii)}"{description}]
+\end{tikzcd}
+\]
+\begin{regiones}
+\item Partimos de la igualdad $\psi[f]=[f']\varphi$.
+\item Buscamos $w$ tal que $w[i]=[i']\psi$.
+\item Debe cumplirse también $(-1)^m[q']w=(-1)^n(\sigma\varphi)[q]$.
+\end{regiones}
+Se sobreentienden las identificaciones naturales del último objeto con el desplazamiento del primero. Elegimos un nivel común $k$ suficientemente alto y representantes $g\colon\Sigma^{n+k}X\to\Sigma^{m+k}Z$ y $h\colon\Sigma^{n+k}Y\to\Sigma^{m+k}W$ de $\varphi$ y $\psi$. El cuadrado
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+(\Sigma^{n+k}X)_0 \arrow[r,"{[\Sigma^{n+k}f]}"] \arrow[d,"{[g]}"'] & (\Sigma^{n+k}Y)_0 \arrow[d,"{[h]}"]\\
+(\Sigma^{m+k}Z)_0 \arrow[r,"{[\Sigma^{m+k}f']}"'] & (\Sigma^{m+k}W)_0
+\end{tikzcd}
+\]
+conmuta establemente. La igualdad de clases estables implica que, después de suspender los representantes un número adicional de veces, los dos compuestos son homotópicos como funciones. Aumentamos $k$ hasta que
+$h\circ\Sigma^{n+k}f\simeq(\Sigma^{m+k}f')\circ g$. Este paso es necesario antes de aplicar el lema inestable.
+Aplicando el \cref{lema:relleno} a las funciones suspendidas y pasando a clases obtenemos
+\[
+\begin{tikzcd}[column sep=39pt,row sep=43pt]
+ (\Sigma^{n+k}X)_0 \arrow[r,"{[\Sigma^{n+k}f]}"] \arrow[d,"{[g]}"'] &
+ (\Sigma^{n+k}Y)_0 \arrow[r] \arrow[d,"{[h]}"'] &
+ (C_{\Sigma^{n+k}f})_0 \arrow[r] \arrow[d,dashed,"{[\gamma]}"'] &
+ (\Sigma^{n+k+1}X)_0 \arrow[d,"{[\Sigma g]}"]\\
+ (\Sigma^{m+k}Z)_0 \arrow[r,"{[\Sigma^{m+k}f']}"'] &
+ (\Sigma^{m+k}W)_0 \arrow[r] &
+ (C_{\Sigma^{m+k}f'})_0 \arrow[r] & (\Sigma^{m+k+1}Z)_0 .
+\arrow[phantom,from=1-1,to=2-2,"\color{grisCIMAT}\mathrm{(i)}"{description}]
+\arrow[phantom,from=1-2,to=2-3,"\color{grisCIMAT}\mathrm{(ii)}"{description}]
+\arrow[phantom,from=1-3,to=2-4,"\color{grisCIMAT}\mathrm{(iii)}"{description}]
+\end{tikzcd}
+\]
+\begin{regiones}
+\item La primera homotopía se eligió al aumentar $k$.
+\item El relleno restringido al codominio de $\Sigma^{n+k}f$ es la aplicación inducida por $h$.
+\item La homotopía entre las proyecciones da la conmutatividad tras pasar a clases.
+\end{regiones}
+Desplacemos ambas filas por $\sh^{-k}$, como al deshacer las rotaciones en el \cref{teo:cono}. En cada conexión aparece el factor $(-1)^k$. El homeomorfismo de los conos añade los factores $(-1)^{n+k}$ y $(-1)^{m+k}$, respectivamente. Los signos resultantes son $(-1)^n$ y $(-1)^m$. Bajo estas identificaciones $\gamma$ representa el morfismo $w\colon(C_f)_n\to(C_{f'})_m$ y $\Sigma g$ representa $\sigma\varphi$. Por naturalidad de $\eta$, la última vertical se convierte en $\sh^1\varphi$. Esto verifica \textup{TR5} también en $\ESW$. Solo se necesitó realizar una igualdad concreta en un nivel común.
+
+\subsection{Alcance de la triangulación}\label{sub:octaedro}
+\begin{teo}\label{teo:triangulada}
+Los triángulos de cono y la traslación $\sh^1$ dotan a $\SW$ y a $\ESW$ de estructuras de categoría triangulada.
+\end{teo}
+Hemos verificado \textup{TR1}--\textup{TR5}. Admitimos \textup{TR6}. Para la categoría extendida véase \textcite[lema~3.5.10, teorema~4.2.6 y observación~4.2.7]{moggach2020}. La categoría finita es plena, está cerrada bajo desplazamientos y admite los conos finitos del \cref{teo:cono}. Por ello las flechas del octaedro entre los objetos dados pertenecen a $\SW$. También el nuevo triángulo es distinguido en $\SW$. En efecto, completemos su primera flecha mediante un cono finito y comparemos los dos triángulos por \textup{TR5} con identidades en los dos primeros objetos. El relleno es un isomorfismo por la \cref{prop:exacta} y el lema de los cinco aplicados a $\hom(A,-)$ para todo $A$. Por plenitud, este isomorfismo y su inverso están en $\SW$.
+
+\begin{nota}
+La noción de categoría triangulada se debe a Verdier. Si se suprime el octaedro y se conservan los otros axiomas se obtiene lo que aquí llamaremos una categoría \emph{pretriangulada}. Ese marco basta para los cálculos de exactitud anteriores. La utilidad del octaedro en los cálculos concretos es que permite conocer la cofibra de una composición a partir de las de sus factores mediante un nuevo triángulo. Su versión dual relaciona las fibras.
+Dejamos sin resolver aquí si el cuadrado entre las cofibras del octaedro es un \emph{pushout}.
+\end{nota}
