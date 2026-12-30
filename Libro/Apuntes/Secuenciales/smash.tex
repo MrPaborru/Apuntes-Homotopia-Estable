@@ -1,0 +1,167 @@
+\section{El smash secuencial y el papel de la esfera}\label{sec:smash-secuencial}
+
+Un espectro tiene un solo índice y el producto de dos sucesiones ofrece dos. ¿En qué orden debemos recorrerlos? Si avanzamos unas veces en el primero y otras en el segundo, el círculo de suspensión no siempre estará junto al factor sobre el que debe actuar.
+
+\subsection{La construcción artesanal}
+
+Sean $X$ e $Y$ espectros secuenciales. Fijemos una sucesión de parejas $(p_n,q_n)\in\mathbb N^2$ tal que $(p_0,q_0)=(0,0)$, en cada paso aumente exactamente uno de los índices en una unidad y ambos tiendan a infinito. Es decir, para cada $n$ se cumple una de las dos posibilidades
+\[
+(p_{n+1},q_{n+1})=(p_n+1,q_n)
+\quad\text{o}\quad
+(p_{n+1},q_{n+1})=(p_n,q_n+1),
+\]
+y $\lim_n p_n=\lim_n q_n=\infty$. En particular, $p_n+q_n=n$.
+
+\Needspace{4\baselineskip}
+\begin{defi}\label{defi:smash-artesanal}
+El \emph{producto smash artesanal} de $X$ e $Y$, relativo a la sucesión elegida, tiene por niveles $(X\wedge Y)_n=X_{p_n}\wedge Y_{q_n}$. Si aumenta $q_n$, su morfismo estructural es
+\[
+\begin{tikzcd}[column sep=large]
+X_{p_n}\wedge Y_{q_n}\wedge S^1
+\arrow[r,"1\wedge\xi^Y_{q_n}"] & X_{p_n}\wedge Y_{q_n+1}.
+\end{tikzcd}
+\]
+Si aumenta $p_n$, el morfismo estructural es la composición del siguiente triángulo:
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+X_{p_n}\wedge Y_{q_n}\wedge S^1
+\arrow[r,"1\wedge\tau_{q_n}"] \arrow[dr,swap,"\xi^{X\wedge Y}_n"]
+& X_{p_n}\wedge S^1\wedge Y_{q_n}
+\arrow[d,"\xi^X_{p_n}\wedge1"]\\
+& X_{p_n+1}\wedge Y_{q_n}.
+\end{tikzcd}
+\]
+Aquí $\tau_q\colon Y_q\wedge S^1\to S^1\wedge Y_q$ está dada por $\tau_q[y,z]=[z^{(-1)^q},y]$. Visto $S^1$ como el círculo unidad de $\mathbb C$, se tiene $z^{(-1)^q}=z$ si $q$ es par y $z^{(-1)^q}=\overline z$ si $q$ es impar.
+\end{defi}
+
+La elección de $(p_n,q_n)$ forma parte de esta definición. El resultado de \textcite[parte~III, \S4, teorema~4.2]{adams1974} afirma que distintas elecciones producen espectros establemente equivalentes; su demostración no se desarrollará aquí. El objetivo inmediato es entender el signo de la definición y comprobar que los grupos de homotopía no dependen del camino elegido.
+
+\subsection{Por qué aparecen los signos}\label{sub:signos-malla}
+
+La motivación es que $\pi_k(X\wedge Y)$ sea el colímite de una malla cuyos términos sean $\pi_{k+p+q}(X_p\wedge Y_q)$ y cuyas flechas procedan de los morfismos estructurales. El comienzo de la malla es
+\[
+\begin{tikzcd}[row sep=large]
+\vdots & \vdots & \vdots\\
+\pi_{k+2}(X_0\wedge Y_2) \arrow[u] \arrow[r]
+& \pi_{k+3}(X_1\wedge Y_2) \arrow[u] \arrow[r]
+& \pi_{k+4}(X_2\wedge Y_2) \arrow[u] \arrow[r] & \cdots\\
+\pi_{k+1}(X_0\wedge Y_1) \arrow[u] \arrow[r]
+& \pi_{k+2}(X_1\wedge Y_1) \arrow[u] \arrow[r]
+& \pi_{k+3}(X_2\wedge Y_1) \arrow[u] \arrow[r] & \cdots\\
+\pi_k(X_0\wedge Y_0) \arrow[u] \arrow[r]
+& \pi_{k+1}(X_1\wedge Y_0) \arrow[u] \arrow[r]
+& \pi_{k+2}(X_2\wedge Y_0) \arrow[u] \arrow[r] & \cdots
+\end{tikzcd}
+\]
+Cada flecha consiste en suspender una clase y componer con el correspondiente morfismo estructural. Las verticales utilizan $1\wedge\xi^Y_q$ y las horizontales utilizan $(\xi^X_p\wedge1)\circ(1\wedge\tau_q)$. Para representar esta malla como un diagrama sobre el conjunto ordenado $\mathbb N^2$ necesitamos que todos sus cuadrados conmuten. Si $k<0$, se omiten los términos cuyo índice de homotopía aún no está definido; en cualquier caso podemos restringirnos a una región cofinal donde esos índices sean al menos dos.
+
+Veamos qué ocurriría si usáramos la permutación ordinaria $\tau[y,z]=[z,y]$, sin conjugación. Escribamos $v_{p,q}=(1\wedge\xi_q^Y)_*\circ\Sigma$ y $u_{p,q}=((\xi_p^X\wedge1)\circ(1\wedge\tau))_*\circ\Sigma$ para las transiciones sin signo. El primer cuadrado sería
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\pi_{k+1}(X_0\wedge Y_1) \arrow[r,"u_{0,1}"]
+& \pi_{k+2}(X_1\wedge Y_1)\\
+\pi_k(X_0\wedge Y_0) \arrow[u,"v_{0,0}"] \arrow[r,"u_{0,0}"']
+& \pi_{k+1}(X_1\wedge Y_0) \arrow[u,"v_{1,0}"'].
+\end{tikzcd}
+\]
+Este cuadrado no conmuta en general. Para ver la diferencia, tomemos una clase representada por $g\colon S^k\to X_0\wedge Y_0$; en este primer cuadrado suponemos $k\ge0$, y para los demás grados hacemos la misma cuenta a partir de un término donde el grupo esté definido. El camino vertical seguido del horizontal daría la clase de
+\[
+(\xi^X_0\wedge1)\circ(1\wedge\tau)
+\circ(1\wedge\xi^Y_0\wedge1)\circ(g\wedge1\wedge1),
+\]
+mientras que el camino horizontal seguido del vertical daría la clase de
+\[
+(1\wedge\xi^Y_0)\circ(\xi^X_0\wedge1\wedge1)
+\circ(1\wedge\tau\wedge1)\circ(g\wedge1\wedge1).
+\]
+Ambas composiciones empiezan con $g\wedge1\wedge1$. Por tanto, basta comparar los dos caminos del siguiente diagrama, que \emph{no} conmuta en general:
+\[
+\begin{tikzcd}[column sep=3.2em,row sep=large]
+X_0\wedge Y_0\wedge S^1\wedge S^1
+\arrow[r,"1\wedge\xi^Y_0\wedge1"] \arrow[d,"1\wedge\tau\wedge1"']
+& X_0\wedge Y_1\wedge S^1 \arrow[r,"1\wedge\tau"]
+& X_0\wedge S^1\wedge Y_1 \arrow[d,"\xi^X_0\wedge1"]\\
+X_0\wedge S^1\wedge Y_0\wedge S^1
+\arrow[r,"\xi^X_0\wedge1\wedge1"']
+& X_1\wedge Y_0\wedge S^1 \arrow[r,"1\wedge\xi^Y_0"']
+& X_1\wedge Y_1.
+\end{tikzcd}
+\]
+En efecto, el camino superior lleva $[x,y,z_1,z_2]$ sucesivamente a $[x,\xi^Y_0(y,z_1),z_2]$, a $[x,z_2,\xi^Y_0(y,z_1)]$ y finalmente a $[\xi^X_0(x,z_2),\xi^Y_0(y,z_1)]$. El inferior lo lleva a $[x,z_1,y,z_2]$, después a $[\xi^X_0(x,z_1),y,z_2]$ y finalmente a $[\xi^X_0(x,z_1),\xi^Y_0(y,z_2)]$. La diferencia es precisamente el intercambio de $z_1$ y $z_2$.
+
+Así, los dos caminos se vuelven iguales si precomponemos uno de ellos con
+\[
+1\wedge1\wedge\tau\colon
+X_0\wedge Y_0\wedge S^1\wedge S^1
+\longrightarrow X_0\wedge Y_0\wedge S^1\wedge S^1.
+\]
+Pero la transposición $\tau\colon S^1\wedge S^1\to S^1\wedge S^1$ tiene grado $-1$. Para compensarla, cambiamos la flecha $X_0\wedge Y_1\wedge S^1\to X_0\wedge S^1\wedge Y_1$ por la aplicación $[x,y,z]\mapsto[x,\overline z,y]$. Este cambio afecta solo al camino superior y aporta otro grado $-1$. La composición de ambos cambios en $S^1\wedge S^1\cong S^2$ tiene grado $1$ y, por tanto, es homotópica a la identidad mediante una homotopía punteada. El cuadrado resultante sí conmuta al pasar a grupos de homotopía.
+
+La misma corrección debe alternarse de una fila a la siguiente. En el cuadrado que parte de $(p,q)$, los valores finales de los caminos superior e inferior son, respectivamente,
+\[
+[\xi^X_p(x,z_2^{(-1)^{q+1}}),\xi^Y_q(y,z_1)]
+\quad\text{y}\quad
+[\xi^X_p(x,z_1^{(-1)^q}),\xi^Y_q(y,z_2)].
+\] Precomponer este último con la aplicación de las dos coordenadas circulares $[z_1,z_2]\mapsto[\overline z_2,z_1]$ produce exactamente el primero. Esta aplicación vuelve a tener grado $1$. Por ello todos los cuadrados conmutan salvo homotopía antes de tomar grupos de homotopía y conmutan estrictamente después de tomarlos. Esto explica el factor $(-1)^q$ de la definición.
+
+\subsection{Cofinalidad y el espectro esfera}\label{sub:camino}
+
+La sucesión $(p_n,q_n)$ determina un camino cofinal en la malla: dada cualquier pareja $(p,q)$, existe $n$ tal que $p\le p_n$ y $q\le q_n$, pues ambos índices tienden a infinito. Como $p_n+q_n=n$, obtenemos
+\[
+\varinjlim_{(p,q)\in\mathbb N^2}
+\pi_{k+p+q}(X_p\wedge Y_q)
+\cong \varinjlim\nolimits_n\pi_{k+n}(X_{p_n}\wedge Y_{q_n})
+=\pi_k(X\wedge Y).
+\]
+Por tanto, todas las elecciones del camino dan los mismos grupos de homotopía. Esto no demuestra por sí solo la equivalencia estable entre las construcciones: todavía haría falta un morfismo, o un zigzag de morfismos, que indujera los isomorfismos. Esa es la parte adicional del resultado de Adams mencionado antes.
+
+\Needspace{6\baselineskip}
+\begin{ejer}[La esfera como unidad por la derecha]\label{ejer:unidad-smash}
+Sea $\Sph$ el espectro esfera. Probar que $Y\wedge\Sph\simeq_s Y$. Como pista, elegir una sucesión $(p_n,q_n)$ conveniente y utilizar las composiciones de los morfismos estructurales $Y_p\wedge S^q\to Y_{p+q}$, teniendo en cuenta los signos del producto smash.
+\end{ejer}
+\begin{sol}
+Identificamos $S^q=(S^1)^{\wedge q}$ y escribimos $\sigma_{p,q}\colon Y_p\wedge S^q\to Y_{p+q}$ para la composición de $q$ morfismos estructurales, con $\sigma_{p,0}=1$. Fijado un camino admisible, pongamos $Z=Y\wedge\Sph$ y definamos $a_n=\sigma_{p_n,q_n}\colon Z_n\to Y_n$.
+
+\emph{Estas aplicaciones forman un morfismo débil.} Si aumenta $q_n$, el cuadrado estructural conmuta estrictamente, pues $\sigma_{p,q+1}=\xi_{p+q}^Y\circ(\sigma_{p,q}\wedge1)$. Si aumenta $p_n$, los dos caminos son $\sigma_{p,q+1}$ y $\sigma_{p,q+1}\circ(1\wedge\beta_q)$, donde
+\[
+\beta_q[z_1,\ldots,z_q,t]
+=[t^{(-1)^q},z_1,\ldots,z_q].
+\]
+La permutación cíclica tiene grado $(-1)^q$ y la posible conjugación aporta otro factor $(-1)^q$. Por tanto, $\beta_q$ tiene grado $1$ y es homotópica a la identidad; para $q=0$ es la identidad. Así, los cuadrados conmutan hasta homotopía punteada. Por el \cref{teo:zigzag-morfismo-debil}, obtenemos un zigzag $Z\xleftarrow{r}C\xrightarrow{a'}Y$, con $r$ una equivalencia nivel a nivel y $a'_n\simeq a_n\circ r_n$.
+
+\emph{El morfismo inducido en homotopía estable es un isomorfismo.} Fijemos $k\in\mathbb Z$ y consideremos $A_{p,q}=\pi_{k+p+q}(Y_p\wedge S^q)$, restringiéndonos, si hace falta, a $p\ge\max\{0,2-k\}$. Sean $H_{p,q}$ y $V_{p,q}$ las transiciones horizontal y vertical de la malla con signos; aquí $V_{p,q}$ es simplemente la suspensión. Hay además diagonales
+\[
+D_{p,q+1}=(\xi_p^Y\wedge1_{S^q})_*\colon
+A_{p,q+1}\longrightarrow A_{p+1,q}.
+\]
+Estas dividen cada cuadrado en dos triángulos conmutativos:
+\[
+\begin{tikzcd}[column sep=5em,row sep=4em,execute at end picture={
+\node[grisCIMAT] at ($(\tikzcdmatrixname-1-1)!.65!(\tikzcdmatrixname-2-1)+(1,0)$) {\small(i)};
+\node[grisCIMAT] at ($(\tikzcdmatrixname-1-2)!.35!(\tikzcdmatrixname-2-2)+(-1,0)$) {\small(ii)};}]
+A_{p,q+1} \arrow[r,"H_{p,q+1}"] \arrow[dr,"D_{p,q+1}" description]
+& A_{p+1,q+1}\\
+A_{p,q} \arrow[u,"V_{p,q}"] \arrow[r,"H_{p,q}"']
+& A_{p+1,q} \arrow[u,"V_{p+1,q}"'].
+\end{tikzcd}
+\]
+\begin{regiones}
+\item $D_{p,q+1}V_{p,q}=H_{p,q}$ porque las aplicaciones que las inducen difieren por $1\wedge\beta_q\simeq1$.
+\item $V_{p+1,q}D_{p,q+1}=H_{p,q+1}$ por el mismo argumento con $\beta_{q+1}\simeq1$.
+\end{regiones}
+Estas identidades hacen compatibles las diagonales con las transiciones horizontales, pues
+\[
+D_{p+1,q+1}H_{p,q+1}
+=D_{p+1,q+1}V_{p+1,q}D_{p,q+1}
+=H_{p+1,q}D_{p,q+1}.
+\]
+Al tomar colímites en $p$, las verticales y las diagonales inducen aplicaciones inversas: sus composiciones son transiciones horizontales, que representan la identidad en el colímite. Por ello todos los colímites de las filas se identifican con el de la fila $q=0$, que es $\pi_k(Y)$, y
+\[
+\pi_k(Z)\cong\varinjlim\nolimits_{q}\varinjlim\nolimits_{p}A_{p,q}
+\cong\varinjlim\nolimits_{p}A_{p,0}=\pi_k(Y).
+\]
+El primer isomorfismo es el de cofinalidad probado antes. El segundo está inducido por aplicar sucesivamente las diagonales; sobre $A_{p,q}$, su composición es precisamente $(\sigma_{p,q})_*$. Por tanto, el isomorfismo obtenido es el inducido por $(a_n)$. Como $a'_n\simeq a_n r_n$ y $r$ es una equivalencia estable, $a'$ también induce isomorfismos en todos los grupos estables. El zigzag anterior demuestra $Y\wedge\Sph\simeq_sY$.
+\end{sol}
+
+El ejercicio expresa el papel del espectro esfera como unidad por la derecha del producto smash en la categoría homotópica estable. También se tiene que $\Sph\wedge Y\simeq_sY$, aunque el ejercicio propuesto se limita al caso anterior. No se trata de una igualdad nivel a nivel: en general, un nivel de $Y\wedge\Sph$ tiene la forma $Y_{p_n}\wedge S^{q_n}$, que no coincide con $Y_n$. Ni el argumento con la malla ni la comparación de caminos proporcionan asociadores y simetrías coherentes antes de localizar. Para obtener una estructura monoidal simétrica en ese sentido estudiaremos otros modelos.
+

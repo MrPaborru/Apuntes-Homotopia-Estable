@@ -1,0 +1,205 @@
+\section{Grupos de homotopía y equivalencias estables}\label{sec:grupos-espectros}
+
+Un espectro no es un espacio. Para cada grado $k$ reuniremos las clases que aparecen en todos los niveles, identificando una clase con su imagen en el nivel siguiente. La elección del grado en cada nivel debe recuperar, para $\Sigma^\infty A$, los grupos estables del espacio $A$.
+
+\subsection{Los grupos de homotopía de un espectro}
+
+\Needspace{4\baselineskip}
+\begin{defi}\label{defi:pi-espectro}
+Sea $X$ un espectro secuencial y $k\in\mathbb Z$. Se define su \emph{$k$-ésimo grupo de homotopía}:
+\[
+\pi_k(X)\coloneqq\varinjlim_{\substack{n\\ n+k\ge0}}\pi_{n+k}(X_n),
+\]
+donde el sistema dirigido tiene por flechas
+\[
+\pi_{n+k}(X_n) \xrightarrow{\Sigma} \pi_{n+k+1}(\Sigma X_n) \xrightarrow{(\xi_n)_*} \pi_{n+k+1}(X_{n+1}),
+\]
+es decir, se suspende la clase y se compone con el mapa estructural. A la izquierda se representa esta transición $(\xi_n)_*\circ\Sigma$ para un espectro cualquiera. A la derecha se particulariza a $X=\Sigma^\infty A$.
+\[
+\begin{tikzcd}[column sep=large]
+\pi_{n+k}(X_n) \arrow[r] \arrow[dr,"\Sigma"'] & \pi_{n+k+1}(X_{n+1})\\
+& \pi_{n+k+1}(\Sigma X_n)\arrow[u,"(\xi_n)_*"']
+\end{tikzcd}
+\qquad
+\begin{tikzcd}[column sep=large]
+\pi_{n+k}(\Sigma^n A) \arrow[r,"\Sigma"] \arrow[dr,"\Sigma"'] & \pi_{n+k+1}(\Sigma^{n+1} A)\\
+& \pi_{n+k+1}(\Sigma^{n+1} A)\arrow[u,"1"']
+\end{tikzcd}
+\]
+\end{defi}
+
+El grado $k$ permanece fijo y el índice $n$ recorre los niveles. Para un espectro $\mathbb Z$-secuencial dejamos recorrer a $n$ todos los enteros con $n+k\ge0$. En grado cero tenemos en principio conjuntos punteados. La cola cofinal $n+k\ge2$ da la estructura de grupo abeliano que justificaremos en el \cref{ejer:pi-abeliano}.
+Podemos restringir el sistema a cualquier subconjunto cofinal. Esto no significa que las transiciones acaben siendo isomorfismos. Por ejemplo, si $X_n=S^n$ y todos los mapas estructurales son constantes, en grado estable cero la cola tiene términos $\mathbb Z$ y todas sus transiciones son nulas.
+
+\Needspace{4\baselineskip}
+\begin{ejem}\label{ejem:pi-suspension-infinito}
+Para todo espacio punteado $A$ y todo $k\in\mathbb Z$,
+\[
+\pi_k(\Sigma^\infty A)\cong\pi_k^s(A).
+\]
+En efecto, por definición $(\Sigma^\infty A)_n=\Sigma^nA$, de modo que el sistema dirigido que define $\pi_k(\Sigma^\infty A)$ tiene por aplicaciones las suspensiones
+\[
+\pi_{n+k}(\Sigma^nA)\longrightarrow\pi_{n+k+1}(\Sigma^{n+1}A),
+\]
+y los mapas estructurales son las identidades. Es el sistema de la homotopía estable de $A$ escrito con el círculo a la derecha. Si se parte de la convención izquierda, se trasladan los círculos a la derecha en el orden en que se añadieron, tanto en el dominio como en el codominio. Al suspender una vez más, el círculo nuevo queda al final en ambos. Así se identifican las transiciones y obtenemos
+\[\textstyle
+\pi_k(\Sigma^\infty A)\cong\varinjlim\nolimits_n\pi_{n+k}(\Sigma^nA)\cong \pi_k^s(A).
+\]
+Esto presenta a $\pi_k$ en espectros como generalización de $\pi^s_k$ en espacios punteados.
+\end{ejem}
+
+\subsection{Dos descripciones de la transición}\label{sub:adjuntos-grupos}
+
+Para calcular $\pi_k$ del espectro de una teoría de cohomología usaremos varias veces la siguiente identidad para los adjuntos.
+
+Sean $F\colon\mathcal C\to\mathcal D$ y $G\colon\mathcal D\to\mathcal C$ funtores con $F\dashv G$, y sea $\varepsilon\colon FG\to\id_{\mathcal D}$ la counidad de la adjunción. Para $f\colon X\to GY$ escribimos $f^{\perp}\colon FX\to Y$ su adjunta. Entonces, para $r\colon Z\to X$,
+\begin{align*}
+\operatorname{adj}\bigl(f_*(r)\bigr)&=\operatorname{adj}(f\circ r)=\varepsilon_Y\circ F(f\circ r),\\
+(f^{\perp})_*\bigl(F(r)\bigr)&=f^{\perp}\circ F(r)=\varepsilon_Y\circ F(f)\circ F(r),
+\end{align*}
+y como $F$ es un funtor las dos expresiones coinciden. Es decir: \emph{adjuntar y después componer es lo mismo que componer y después adjuntar}, lo que se resume en la conmutatividad del diagrama
+\[
+\begin{tikzcd}[column sep=4em,row sep=large,execute at end picture={
+\node[grisCIMAT] at ($(\tikzcdmatrixname-1-1)!.5!(\tikzcdmatrixname-2-2)$) {\small(i)};
+\node[grisCIMAT] at ($(\tikzcdmatrixname-1-2)!.5!(\tikzcdmatrixname-2-2)+(1,0)$) {\small(ii)};}]
+\hom_{\mathcal C}(Z,X) \arrow[r,"f_*"] \arrow[d,"F"'] & \hom_{\mathcal C}(Z,GY) \arrow[d,"\operatorname{adj}"'] \arrow[dr,"F"] & \\
+\hom_{\mathcal D}(FZ,FX) \arrow[r,"(f^{\perp})_*"'] & \hom_{\mathcal D}(FZ,Y) & \hom_{\mathcal D}(FZ,FGY)\arrow[l,"(\varepsilon_Y)_*"']
+\end{tikzcd}
+\]
+\begin{regiones}
+\item En el cuadrado, $F$ actúa sobre $r$ y la flecha vertical derecha es la biyección adjunta. La igualdad resulta de $F(fr)=F(f)F(r)$.
+\item El triángulo expresa la biyección por medio de la counidad $\varepsilon_Y$.
+\end{regiones}
+
+En la situación que nos ocupa, $F=\Sigma$ y $G=\Omega$. Los morfismos estructurales de un espectro dan, por adjunción, aplicaciones
+\[
+\xi_n^{\perp}\colon X_n\longrightarrow\Omega X_{n+1},
+\]
+y el diagrama anterior permite describir las aplicaciones del sistema dirigido de la \cref{defi:pi-espectro} sin mencionar explícitamente el morfismo estructural.
+
+\begin{nota}
+Las cuatro flechas de la comparación se ven al tomar $f=\xi_n^\perp$, cuya adjunta es $\xi_n$. La flecha horizontal es la transición que queremos calcular.
+\[
+\begin{tikzcd}[column sep=1.5em,row sep=2.3em]
+& \pi_{n+k}(\Omega X_{n+1})\arrow[dr,"\operatorname{adj}"] & \\
+\pi_{n+k}(X_n)\arrow[ur,"(\xi_n^\perp)_*"]\arrow[rr]\arrow[dr,"\Sigma"'] &
+\arrow[u,phantom,"{\color{grisCIMAT}\text{(i)}}" description]
+\arrow[d,phantom,"{\color{grisCIMAT}\text{(ii)}}" description] & \pi_{n+k+1}(X_{n+1})\\
+&\pi_{n+k+1}(\Sigma X_n)\arrow[ur,"(\xi_n)_*"']&
+\end{tikzcd}
+\]
+\begin{regiones}
+\item Arriba componemos con el adjunto y después adjuntamos. Sobre una clase $[r]$ resulta $[(\xi_n^\perp r)^\perp]$.
+\item Abajo suspendemos y componemos con $\xi_n$. Obtenemos $[\xi_n\circ\Sigma r]$, la misma clase por el cálculo con la counidad.
+\end{regiones}
+\end{nota}
+
+\subsection{Los coeficientes de una teoría de cohomología}\label{sub:coeficientes-espectro}
+
+Recordemos del \cref{ejem:espcoho} que una teoría de cohomología reducida $\widetilde{E}^*$ induce un espectro $\mathbb Z$-secuencial $E$ cuyos mapas estructurales dan una representación
+\[
+\widetilde{E}^n\cong[-,E_n]_*\xrightarrow{(\xi_n)_*\circ \Sigma} [\Sigma(-),E_{n+1}]_*.
+\]
+Entonces afirmamos, para todo $k\in\mathbb Z$:
+\[
+\pi_k(E)\cong\widetilde E^{\,-k}(S^0)\underset{k\ge0}{\cong}\widetilde E^{\,0}(S^k).
+\]
+Por la \cref{defi:pi-espectro} y la descripción de los niveles,
+\[\textstyle
+\pi_k(E)\cong \varinjlim\nolimits_n\pi_{n+k}(E_n)\cong\varinjlim\nolimits_n\bigl[S^{n+k},E_n\bigr]_*.
+\]
+En el sistema de este último colímite, con $j=n+k$, tenemos
+\[
+\begin{tikzcd}[column sep=1em,row sep=large]
+\pi_j(E_n)\arrow[rr]\arrow[dr,"(\xi_n^\perp)_*"'] && \pi_{j+1}(E_{n+1})\\
+& \pi_j(\Omega E_{n+1})\arrow[ur,"\operatorname{adj}"']&
+\end{tikzcd}
+\qquad
+\begin{tikzcd}[column sep=1em,row sep=large]
+{[S^j,E_n]_*}\arrow[rr]\arrow[dr,"(\xi_n^\perp)_*"'] && {[S^{j+1},E_{n+1}]_*}\\
+& {[S^j,\Omega E_{n+1}]_*}\arrow[ur,"\operatorname{adj}"']&
+\end{tikzcd}
+\]
+Los dos triángulos describen la misma transición. Por representabilidad, la flecha horizontal se identifica con el isomorfismo de suspensión
+\[
+\widetilde E^{\,n}(S^j)\xrightarrow[\cong]{\sigma_n}\widetilde E^{\,n+1}(S^{j+1}).
+\]
+El sistema es, por tanto, naturalmente isomorfo a uno constante. Para todo $n_0\in\mathbb Z$ con $n_0+k\ge0$,
+\[\textstyle
+\pi_k(E)
+\cong \varinjlim\nolimits_n\bigl[S^{n+k},E_n\bigr]_*
+\cong [S^{n_0+k},E_{n_0}]_* \cong \widetilde{E}^{n_0}(S^{n_0+k}).
+\]
+Tomemos $n_0=-k$ para obtener la primera fórmula. Si $k\ge0$, podemos tomar también $n_0=0$ y obtenemos la segunda. Para $k<0$ la expresión con $S^k$ no tiene sentido como evaluación de una teoría sobre espacios. Cuando $n_0+k=0$, la biyección de componentes transporta la estructura de grupo desde los niveles superiores.
+
+Los grupos $\pi_k(E)$ son, por tanto, los \emph{coeficientes} de la teoría de cohomología reducida $\widetilde E^{\,*}$, y el resultado dice que el espectro los codifica por completo. Dos ejemplos lo ilustran.
+
+\Needspace{4\baselineskip}
+\begin{ejem}\label{ejem:pi-ha-ku}
+Para el espectro de Eilenberg--Mac Lane $HA$ y para la $K$-teoría compleja $KU$,
+\[
+\pi_k(HA)\cong
+\begin{cases}
+A, & k=0,\\
+0, & k\neq0,
+\end{cases}
+\qquad\qquad
+\pi_k(KU)\cong
+\begin{cases}
+\mathbb Z, & k\ \text{par},\\
+0, & k\ \text{impar}.
+\end{cases}
+\]
+\end{ejem}
+
+En el primer caso la teoría es la cohomología singular con coeficientes en $A$, cuyos coeficientes se concentran en grado cero; en el segundo, los coeficientes de la $K$-teoría compleja son $\mathbb Z$ en los grados pares, y nulos en los impares. Aquí usamos la periodicidad de Bott, que admitimos. Para el producto por la clase de Bott en esferas, véase \textcite[teorema~2.11 y corolario~2.12]{hatcher2017vbkt}.
+
+\subsection{Morfismos y equivalencias estables}\label{sub:equivalencias}
+
+Sea $f\colon X\to Y$ un morfismo de espectros secuenciales. Para todo $k\in\mathbb Z$ induce una aplicación
+\[
+f_*\colon\pi_k(X)\longrightarrow\pi_k(Y).
+\]
+Debemos comprobar la compatibilidad de $(f_n)$ con los sistemas dirigidos de $X$ e $Y$. Para ello consideremos el prisma
+\[\begin{tikzcd}[cramped,column sep=large,row sep=2.2em,execute at end picture={
+\node[grisCIMAT] at ($(\tikzcdmatrixname-1-1)!.5!(\tikzcdmatrixname-4-2)$) {\small(i)};
+\node[grisCIMAT] at ($(\tikzcdmatrixname-1-3)!.5!(\tikzcdmatrixname-4-2)$) {\small(ii)};}]
+	{\pi_{n+k}(X_n)} && {\pi_{n+k+1}(X_{n+1})} \\
+	& {\pi_{k+n+1}(\Sigma X_n)} \\
+	{\pi_{n+k}(Y_n)} && {\pi_{n+k+1}(Y_{n+1})} \\
+	& {\pi_{k+n+1}(\Sigma Y_n)}
+	\arrow[from=1-1, to=1-3]
+	\arrow["{\Sigma}"', from=1-1, to=2-2]
+	\arrow["{(f_n)_*}"', from=1-1, to=3-1]
+	\arrow["{(f_{n+1})_*}", from=1-3, to=3-3]
+	\arrow["{(\xi_n)_*}"', from=2-2, to=1-3]
+    \arrow[from=3-1, to=3-3]
+	\arrow["(\Sigma f_n)_*"{pos=0.8},from=2-2, to=4-2, crossing over]
+	\arrow["{\Sigma}"', from=3-1, to=4-2]
+	\arrow["{(\zeta_n)_*}"', from=4-2, to=3-3]
+\end{tikzcd}\]
+\begin{regiones}
+\item La cara izquierda conmuta por naturalidad de la suspensión respecto de $f_n$.
+\item La derecha conmuta por el cuadrado estricto de la \cref{defi:spn}, pues $f_{n+1}\xi_n=\zeta_n\Sigma f_n$.
+\end{regiones}
+Los dos triángulos definen las transiciones. Así conmuta también la cara posterior y la familia induce $f_*$ entre colímites. La funtorialidad se hereda de las aplicaciones de cada nivel.
+
+\Needspace{6\baselineskip}
+\begin{ejer}[La estructura abeliana]\label{ejer:pi-abeliano}
+Demostrar que $\pi_k(X)$ es un grupo abeliano para todo espectro $X$ y todo $k$, y que las aplicaciones $f_*$ son homomorfismos de grupos.
+\end{ejer}
+
+\begin{sol}
+Cada $\pi_{n+k}(X_n)$ es un grupo abeliano para $n$ suficientemente grande. Hay que tener cuidado con el umbral: los grupos de homotopía de un espacio punteado son abelianos en grado $\ge2$, y no en grado $1$. Pero eso no es un obstáculo, porque la condición $n+k\ge0$ permite restringir el sistema a la cola cofinal $n+k\ge2$, donde todos los grupos que aparecen son de grado al menos $2$ y por tanto abelianos. Las aplicaciones del sistema dirigido son homomorfismos de grupos, de modo que $\pi_k(X)$ es el colímite de un sistema dirigido de grupos abelianos y homomorfismos, que es de nuevo un grupo abeliano. Para la segunda afirmación, $f_*$ está inducida por los homomorfismos $(f_n)_*$, y el paso al colímite de homomorfismos es un homomorfismo.
+\end{sol}
+
+\Needspace{4\baselineskip}
+\begin{defi}\label{defi:equiv-estable}
+Un morfismo $f\colon X\to Y$ de espectros secuenciales es una \emph{equivalencia estable} si induce un isomorfismo $f_*\colon\pi_k(X)\to\pi_k(Y)$ para todo $k\in\mathbb Z$. Dos espectros $X$ e $Y$ son \emph{establemente equivalentes} si existe un zigzag de equivalencias estables que los conecta,
+\[
+X\xrightarrow{\ \simeq\ }X_1\xleftarrow{\ \simeq\ }X_2\xrightarrow{\ \simeq\ }\cdots\xleftarrow{\ \simeq\ }Y .
+\]
+\end{defi}
+
+Toda equivalencia nivel a nivel es estable. En efecto, en cada grado induce un isomorfismo de las colas de grupos y, por tanto, de sus colímites. Así aprovecharemos comparaciones construidas espacio por espacio. ¿Es necesario exigir equivalencias en todos los niveles? Y si dos espectros son establemente equivalentes, ¿podemos elegir de antemano la dirección de una sola equivalencia que los conecte?
+

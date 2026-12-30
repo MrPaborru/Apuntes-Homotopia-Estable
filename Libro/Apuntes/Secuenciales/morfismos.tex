@@ -1,0 +1,108 @@
+\section{Morfismos, ejemplos y desplazamientos}\label{sec:categoria-secuencial}
+
+El espectro suspensión de un espacio y el asociado a una teoría de cohomología tienen en común una sucesión de espacios punteados $X_n$ y mapas estructurales $\xi_n\colon\Sigma X_n\to X_{n+1}$. Antes de compararlos, veamos cómo cambia la sucesión al mover el nivel que tomamos como origen.
+\subsection{El desplazamiento de un espectro}
+
+\Needspace{4\baselineskip}
+\begin{defi}\label{defi:desplazamiento}
+Para un espectro $\mathbb Z$-secuencial $E$ y $d\in\mathbb Z$, definimos $(\sh^dE)_n=E_{n+d}$. Sus mapas estructurales se especifican por el diagrama
+\[
+\begin{tikzcd}[column sep=large]
+\Sigma(\sh^dE)_n \arrow[r,"\xi'_n"] \arrow[d,equal] & (\sh^dE)_{n+1} \arrow[d,equal]\\
+\Sigma E_{n+d} \arrow[r,"\xi_{n+d}"'] & E_{n+d+1}.
+\end{tikzcd}
+\]
+Es decir, $\xi'_n=\xi_{n+d}$. Los niveles se reorganizan como
+\[
+\begin{array}{c|ccccc}
+\text{nivel}&-1&0&1&2&\cdots\\\hline
+E&E_{-1}&E_0&E_1&E_2&\cdots\\
+\sh^dE&E_{d-1}&E_d&E_{d+1}&E_{d+2}&\cdots.
+\end{array}
+\]
+\end{defi}
+
+Si $E$ es solamente secuencial, primero lo extendemos por puntos en los índices negativos y después desplazamos y restringimos a $n\ge0$. Así,
+\[
+(\sh^dE)_n=
+\begin{cases}
+*,&n+d<0,\\
+E_{n+d},&n+d\ge0,
+\end{cases}
+\qquad
+\xi'_n=
+\begin{cases}
+1\colon *\to*,&n+d<-1,\\
+*\to E_0,&n+d=-1,\\
+\xi_{n+d},&n+d\ge0.
+\end{cases}
+\]
+En la segunda línea de la definición de $\xi'_n$ se toma la inclusión del punto base. Por ejemplo,
+\[
+\begin{array}{c|ccccc}
+ n&0&1&2&3&4\\\hline
+(\sh^3\Sph)_n&S^3&S^4&S^5&S^6&S^7\\
+(\sh^{-2}\Sph)_n&*&*&S^0&S^1&S^2.
+\end{array}
+\]
+En $\sh^{-2}\Sph$ los dos primeros mapas estructurales son $\Sigma*\xrightarrow{1}*$ y $\Sigma*\to S^0$; después aparecen las identificaciones $\Sigma S^j\cong S^{j+1}$.
+
+\anclaLibro{suspension-desplazada}Usaremos la notación $\Sigma^{\infty+d}A\coloneqq\sh^d\Sigma^\infty A$. La notación $\Sigma^dE$ para $\sh^dE$ se reserva para más adelante; por ahora conservamos $\sh^dE$.
+
+La ventaja de indexar por $\mathbb Z$ es que podemos desplazar los niveles en ambos sentidos sin tener que completar la sucesión por puntos. También resulta natural usar estos índices para las cubiertas conexas de espectros, pues el grado de conexidad puede ser negativo.
+
+¿Perdemos información al conservar solo los niveles no negativos? Para cada entero $m$, los índices $n\ge m$ forman un subconjunto cofinal de $\mathbb Z$. Al definir los grupos de homotopía mediante colímites veremos que esa cola conserva incluso los grupos de grado negativo.
+\anclaLibro{punto-disjunto}Si $X$ es un espacio sin punto base, escribimos
+\[
+\Sigma^\infty_+X\coloneqq\Sigma^\infty(X_+),
+\]
+donde $X_+$ es $X$ con un punto base disjunto. Así, $\Sigma^\infty_+X$ es un espectro secuencial construido a partir de un espacio que no venía punteado, lo que permite aplicar la maquinaria a espacios como las variedades cerradas del \cref{teo:atiyah}.
+
+\subsection{Tipos especiales de espectros}
+
+\Needspace{4\baselineskip}
+\begin{defi}\label{defi:espectro-celular}
+Un espectro secuencial $X$ es un \emph{espectro celular} si cada $X_n$ es un complejo celular generalizado punteado y cada morfismo estructural $\xi_n$ es la inclusión de un subcomplejo. Es un \emph{CW-espectro} si los $X_n$ son complejos CW \emph{y} los morfismos estructurales siguen siendo inclusiones de subcomplejos: las dos condiciones son necesarias, y no basta con que cada nivel sea un complejo CW por separado.
+\end{defi}
+
+La condición es de naturaleza técnica: garantiza que los espectros se comporten bien respecto de las construcciones homotópicas, del mismo modo que los complejos CW lo hacen entre los espacios. La generalidad de los complejos celulares generalizados ---frente a los CW--- es la que permite construir espectros cuyos niveles no se obtienen adjuntando celdas en orden creciente de dimensión, que es lo que aparece de forma natural al reemplazar un espectro arbitrario por uno celular equivalente. El ejemplo básico es inmediato.
+
+\Needspace{4\baselineskip}
+\begin{ejem}\label{ejem:suspension-cw}
+Si $A$ es un CW-complejo punteado, entonces $\Sigma^\infty A$ es un CW-espectro.
+\end{ejem}
+
+\begin{proof}
+Por definición $(\Sigma^\infty A)_n=\Sigma^nA$, que es un CW-complejo punteado, y el morfismo estructural $\xi_n\colon\Sigma\Sigma^nA\to\Sigma^{n+1}A$ es la identidad una vez identificadas las dos formas de suspender: no es una inclusión propia, sino la identidad de $\Sigma^{n+1}A$ vista como inclusión del complejo en sí mismo. \qedhere
+\end{proof}
+
+\subsection{Los morfismos estrictos}
+
+Con los espectros como objetos se forma una categoría, y la decisión importante es qué se toma como morfismo. La elección es la más rígida posible: se pide que la conmutatividad con los morfismos estructurales sea \emph{estricta}, no salvo homotopía.
+
+\Needspace{4\baselineskip}
+\begin{defi}\label{defi:spn}
+La categoría $\Sp^{\mathbb{N}}$ tiene por objetos los espectros secuenciales. Sus morfismos de $\{E_n\}$ a $\{F_n\}$ son las familias $(f_n\colon E_n\to F_n)_n$ de aplicaciones punteadas para las que el diagrama
+\[
+\begin{tikzcd}[column sep=large, row sep=large]
+\Sigma E_n \arrow[r,"\xi_n"] \arrow[d,"\Sigma f_n"'] & E_{n+1} \arrow[d,"f_{n+1}"]\\
+\Sigma F_n \arrow[r,"\zeta_n"'] & F_{n+1}
+\end{tikzcd}
+\]
+conmuta para todo $n$, donde $\xi_n$ y $\zeta_n$ son los morfismos estructurales de $E$ y de $F$, respectivamente. Así,
+\[
+\hom_{\Sp^{\mathbb{N}}}\bigl(\{E_n\},\{F_n\}\bigr)=
+\set[\big]{(f_n\colon E_n \to F_n)_n\ \given f_{n+1} \circ \xi_n = \zeta_n \circ \Sigma f_n,\;\forall n\en\mathbb N }.
+\]
+La composición se realiza entrada por entrada: $(g_n)\circ(f_n)=(g_n\circ f_n)$.
+\end{defi}
+
+Que la composición esté bien definida es inmediato: el compuesto de dos cuadrados conmutativos es un cuadrado conmutativo, y la asociatividad y las identidades se heredan de $\Topstar$. Usaremos también $\Sp^{\mathbb Z}$ con los mismos cuadrados en todos los índices enteros. Cuando no haya ambigüedad, $\Sp$ denotará $\Sp^{\mathbb N}$ como en el \S\ref{sub:espectros}. El desplazamiento actúa sobre una familia de morfismos desplazando sus componentes y tomando la identidad del punto donde se ha extendido por puntos.
+
+\Needspace{4\baselineskip}
+\begin{defi}\label{defi:equiv-nivel}
+Un morfismo $f\colon E\to F$ de espectros secuenciales es una \emph{equivalencia nivel a nivel} si cada $f_n\colon E_n\to F_n$ es una equivalencia débil de espacios.
+\end{defi}
+
+Las equivalencias nivel a nivel son fáciles de comprobar porque basta estudiar cada aplicación de espacios. Pero exigen información incluso sobre niveles que podríamos descartar al pasar a una cola. ¿Qué condición habría que imponer a un morfismo para que conserve precisamente la información estable? ¿Cómo aprovechar las equivalencias nivel a nivel para verificarla?
+

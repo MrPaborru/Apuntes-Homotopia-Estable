@@ -1,0 +1,118 @@
+\section{Truncación, zigzags y localización}\label{sec:localizacion-espectros}
+
+\subsection{El ejemplo de la truncación}
+
+El primer ejemplo de equivalencia estable no trivial es el de recortar un espectro $\mathbb Z$-secuencial por debajo de cero. El morfismo va en la dirección contraria a la esperada. Su estudio aprovecha que los grupos de homotopía se calculan por colímites.
+
+\Needspace{4\baselineskip}
+\begin{ejem}\label{ejem:truncacion}
+Sea $X$ un espectro $\mathbb Z$-secuencial. Se define su \emph{truncación} $X_{\ge0}$ por
+\[
+(X_{\ge0})_n=
+\begin{cases}
+\ast, & n<0,\\
+X_n, & n\ge0,
+\end{cases}
+\]
+con morfismos estructurales los mismos $\xi_n$ de $X$ para $n\ge0$, la inclusión del punto base $\Sigma\ast\to X_0$ para $n=-1$, y $\Sigma\ast\to\ast$ para $n<-1$. Entonces el morfismo
+\[
+f\colon X_{\ge0}\longrightarrow X,
+\qquad
+f_n=
+\begin{cases}
+\text{la inclusión del punto base}, & n<0,\\
+1_{X_n}, & n\ge0,
+\end{cases}
+\]
+es una equivalencia estable. En efecto, hay que ver que $f_*\colon\pi_k(X_{\ge0})\to\pi_k(X)$ es un isomorfismo para todo $k$. Los dos grupos son colímites sobre el mismo sistema de índices,
+\[
+\pi_k(X_{\ge0})=\varinjlim_{\substack{n\\ n+k\ge0}}\pi_{n+k}\bigl((X_{\ge0})_n\bigr),
+\qquad
+\pi_k(X)=\varinjlim_{\substack{n\\ n+k\ge0}}\pi_{n+k}(X_n),
+\]
+La aplicación entre ambos colímites está inducida por $(f_n)_*$. Para $n<0$, los términos definidos de la truncación son triviales, pues $\pi_{n+k}(*)$ lo es. Pero la razón que permite descartar los índices negativos en ambos sistemas es la cofinalidad de la cola $n\ge0$. El cuadrado correspondiente es
+\[
+\begin{tikzcd}[row sep=large,cramped]
+{\smash{\varinjlim_{\substack{n\\ n+k\ge0}}}}\pi_{n+k}\bigl((X_{\ge0})_n\bigr)%
+    \arrow[r,"f_*"] \arrow[d,"\cong"'] & %
+{\smash{\varinjlim_{\substack{n\\ n+k\ge0}}}}\pi_{n+k}\bigl(X_n\bigr)%
+    \arrow[d,"\cong"]\\
+\varinjlim_{\substack{n\ge0\\ n+k\ge0}}\pi_{n+k}\bigl((X_{\ge0})_n\bigr) 
+    \arrow[r,equal] & %
+\varinjlim_{\substack{n\ge0\\ n+k\ge0}}\pi_{n+k}(X_n)
+\end{tikzcd}
+\]
+y conmuta por naturalidad. Las verticales son inversas de los isomorfismos de cofinalidad y la flecha inferior es la identidad porque para $n\ge0$ se tiene $(X_{\ge0})_n=X_n$ y $\xi'_n=\xi_n$. Por tanto $f_* \colon \pi_k(X_{\ge0}) \to \pi_k(X)$ es un isomorfismo para cada $k\en\mathbb Z$. Luego $f$ es una equivalencia estable. 
+\end{ejem}
+
+\Needspace{6\baselineskip}
+\begin{ejer}[La inclusión de la truncación]\label{ejer:inclusion-truncada}
+Comprobar que las componentes $f_n$ del \cref{ejem:truncacion} definen un morfismo $f\colon X_{\ge0}\to X$.
+\end{ejer}
+\begin{sol}
+Si $\xi'_n$ son los mapas estructurales de $X_{\ge0}$, debemos probar $f_{n+1}\circ\xi'_n=\xi_n\circ\Sigma f_n$. Para $n\ge0$, ambos lados son $\xi_n$, pues las dos componentes de $f$ son identidades. Para $n=-1$, ambos son la única aplicación punteada $\Sigma *\to X_0$: a la izquierda se usa $f_0=1_{X_0}$ y a la derecha que $\xi_{-1}$ preserva el punto base. Para $n<-1$, ambos son igualmente la única aplicación punteada $\Sigma *\to X_{n+1}$. Así conmutan todos los cuadrados estructurales.
+\end{sol}
+
+Vale la pena subrayar el mecanismo, porque es fácil describirlo mal: la truncación \emph{reemplaza} los niveles negativos por el punto, no los añade, y los niveles negativos del espectro original pueden perfectamente ser no triviales. Lo que hace que el colímite no cambie es que los índices $n\ge0$ forman una cola cofinal del sistema de índices: todo término del sistema está conectado hacia adelante con un término de la cola, de modo que el colímite no ve lo que queda por detrás. No es, por tanto, que los términos descartados sean triviales, sino que son irrelevantes para el colímite.
+
+\subsection{Los grupos de un desplazamiento}\label{sub:grupos-desplazamiento}
+Al calcular los grupos de $\sh^dX$ basta comenzar donde $n+d\ge0$ si $X$ es secuencial. En ambos modelos, el cambio de índice $m=n+d$ identifica las transiciones y da
+\[\textstyle
+\pi_k(\sh^dX) = \varinjlim\nolimits_n\pi_{n+k}(X_{n+d})
+\;\underset{\scriptscriptstyle m=n+d}{\cong}\;
+\varinjlim\nolimits_{m}\pi_{m+k-d}(X_{m}) = \pi_{k-d}(X).
+\]
+Es el análogo de la relación $\pi^s_k(\Sigma^d A)\cong\pi^s_{k-d}(A)$ para espacios y $d\ge0$. El desplazamiento tiene así el efecto de una suspensión en los grupos estables. En homotopía inestable, en cambio, la suspensión solo garantiza un isomorfismo dentro del rango de Freudenthal. Queda por averiguar si la comparación proviene de morfismos de espectros.
+\subsection{Por qué el zigzag es necesario}\label{subsec:zigzag-necesario}
+
+La \cref{defi:equiv-estable} admite zigzags. La esfera desplazada mostrará que no se puede exigir una equivalencia en una dirección prefijada.
+
+Tomemos la esfera $\mathbb Z$-secuencial extendida por puntos y sea $X=\sh^1\Sph$. Sus niveles son
+\[
+X=(\ldots,\ \ast,\ \underset{-1}{S^0},\ \underset{0}{S^1},\ \underset{1}{S^2},\ \ldots),
+\]
+donde el rótulo bajo cada entrada indica el nivel, y su truncación es
+\[
+X_{\ge0}=(\ldots,\ \ast,\ \underset{-1}{\ast},\ \underset{0}{S^1},\ \underset{1}{S^2},\ \ldots).
+\]
+No puede haber una equivalencia estable $X\to X_{\ge0}$. Para cualquier morfismo $h$ en ese sentido, el cuadrado del nivel $-1$ es
+\[
+\begin{tikzcd}
+\Sigma S^0 \arrow[r,"1"] \arrow[d,"\Sigma h_{-1}"'] & S^1 \arrow[d,"h_0"]\\
+\Sigma\ast \arrow[hook,r,"c"'] & S^1
+\end{tikzcd}
+\]
+y conmuta estrictamente. Como el camino inferior es constante, la conmutatividad obliga a que $h_0$ sea constante. Repitiendo el argumento nivel a nivel, $h_1$ es constante, y por inducción $h_n$ es constante para todo $n\ge0$. Por tanto $h$ induce la aplicación nula en todos los grupos de homotopía, pero $\pi_1(X)\cong\pi_0(\Sph)\cong\mathbb Z$ por el cálculo del grado, así que $h_*$ no puede ser isomorfismo. 
+
+Por el \cref{ejem:truncacion}, $X$ y $X_{\ge0}$ son establemente equivalentes y, por tanto, se vuelven isomorfos al localizar respecto de las equivalencias estables. Sin embargo, no existe una equivalencia estable $X\to X_{\ge0}$. El ejemplo muestra por qué no podemos exigir una equivalencia estable en una dirección prefijada. Además, la inclusión en sentido opuesto falla como equivalencia de nivel en $-1$, pues $*\to S^0$ no induce una biyección en componentes. El mismo ejemplo, con el corte trasladado del nivel cero al uno, sirve para espectros indexados por $\mathbb N$.
+
+\subsection{La categoría homotópica estable}
+
+Con las equivalencias estables se puede ya construir la categoría que interesa.
+
+\Needspace{4\baselineskip}
+\begin{defi}\label{defi:categoria-estable}
+La \emph{categoría homotópica estable} es la localización de $\Sp^{\mathbb{N}}$ respecto de las equivalencias estables,
+\[
+\Sp^{\mathbb{N}}\bigl[\text{equiv.\ estables}^{-1}\bigr],
+\]
+obtenida al invertir formalmente esas equivalencias.
+\end{defi}
+
+Denotaremos esta categoría también por $\Ho(\Sp)$. Los objetos siguen siendo espectros secuenciales. Un morfismo se representa por un zigzag cuyas flechas hacia atrás son equivalencias estables. Se imponen las relaciones de composición, identidad e inversión. A diferencia del zigzag de la \cref{defi:equiv-estable}, las flechas hacia delante pueden ser arbitrarias. La propiedad universal dice que todo funtor que invierta las equivalencias estables se factoriza por la localización.
+
+Este es el modelo en que queremos reconocer las propiedades del \S\ref{sub:espectros}. Falta justificar, entre otras cosas, la pequeñez local. Una localización formal no garantiza por sí sola que las clases de zigzags entre dos objetos formen un conjunto. Para los espectros esto se cumple, como veremos al disponer de representantes celulares. Tanto la cuestión del tamaño como la dificultad de calcular con clases de zigzags motivan la búsqueda de otros modelos.
+
+\Needspace{6\baselineskip}
+\begin{ejer}[Dos categorías de índices]\label{ejer:localizaciones-equivalentes}
+Comprobar que el modelo con espectros $\mathbb N$-secuenciales es equivalente al que usa espectros $\mathbb Z$-secuenciales,
+\[
+\Sp^{\mathbb{N}}\bigl[\text{equiv.\ estables}^{-1}\bigr]\simeq\Sp^{\mathbb Z}\bigl[\text{equiv.\ estables}^{-1}\bigr].
+\]
+\end{ejer}
+\begin{sol}
+Sean $i\colon\Sp^{\mathbb N}\to\Sp^{\mathbb Z}$ el funtor que extiende por puntos en los niveles negativos y $r\colon\Sp^{\mathbb Z}\to\Sp^{\mathbb N}$ el que restringe a los niveles no negativos. Ambos preservan los grupos de homotopía por cofinalidad y, por tanto, las equivalencias estables; así, inducen funtores $\ubar i$ y $\ubar r$ entre las localizaciones.
+
+Se tiene $ri=1$ estrictamente, mientras que $ir(X)=X_{\ge0}$. Por el \cref{ejem:truncacion}, la inclusión canónica $\eta_X\colon X_{\ge0}\to X$ es una equivalencia estable. Estas inclusiones son naturales en $X$, pues para todo morfismo $f\colon X\to Y$ se cumple $f\circ\eta_X=\eta_Y\circ ir(f)$. Al localizar, obtenemos entonces $\ubar r\,\ubar i=1$ y un isomorfismo natural $\ubar i\,\ubar r\cong1$. Por tanto, los funtores inducidos son equivalencias inversas.
+\end{sol}
+

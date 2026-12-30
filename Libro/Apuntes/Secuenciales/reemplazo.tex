@@ -1,0 +1,359 @@
+\section{\texorpdfstring{$\Omega$}{\unichar{"03A9}}-espectros y reemplazo por telescopios}\label{sec:reemplazo}
+
+Un representante de una clase estable puede aparecer muy lejos en la sucesión. ¿Cuándo podemos fijar de antemano el nivel en el que vamos a calcularla? La respuesta permitirá reemplazar cualquier espectro por uno en el que las equivalencias estables se reconocen nivel a nivel.
+
+\subsection{Grupos de homotopía y espacios de lazos infinitos}\label{sub:lazos-infinitos}
+
+Recordemos (\S\ref{sec:espectros-secuenciales}) que $X$ es un \emph{$\Omega$-espectro} si cada adjunto $\xi_n^{\perp}\colon X_n\to\Omega X_{n+1}$ es una equivalencia débil. En ese caso se simplifica el cálculo de los grupos de homotopía estable: las transiciones del sistema que define $\pi_k(X)$ se pueden escribir como
+\[
+\pi_{k+n}(X_n)
+\xrightarrow{(\xi_n^{\perp})_*}
+\pi_{k+n}(\Omega X_{n+1})
+\xrightarrow[\cong]{\operatorname{adj}}
+\pi_{k+n+1}(X_{n+1}).
+\]
+El primer morfismo es un isomorfismo porque $\xi_n^{\perp}$ es una equivalencia débil y el segundo lo es por adjunción. Por tanto, el colímite se identifica con cualquiera de sus términos: $\pi_k(X)\cong\pi_{k+n}(X_n)$ siempre que $n\ge0$ y $k+n\ge0$. Para índice cero obtenemos primero una biyección de componentes; las identificaciones con espacios de lazos le dan la estructura de grupo.
+
+En particular, $\pi_k(X)\cong\pi_k(X_0)$ para $k\ge0$, mientras que para $k\le0$ podemos escribir $\pi_k(X)\cong\pi_0(X_{-k})$. La expresión uniforme es $\pi_k(X)\cong\pi_{n_0}(X_{n_0-k})$, con $n_0\ge\max\{k,0\}$. No se utiliza el nivel $X_{-k}$ cuando $-k<0$ en un espectro indexado por $\mathbb N$.
+
+Las equivalencias estructurales proporcionan además una sucesión
+\[
+X_0\xrightarrow{\simeq_w}\Omega X_1
+\xrightarrow{\simeq_w}\Omega^2X_2
+\xrightarrow{\simeq_w}\cdots
+\xrightarrow{\simeq_w}\Omega^rX_r\xrightarrow{\simeq_w}\cdots.
+\]
+Así, $X_0$ admite una estructura compatible de lazos iterados y es un \emph{espacio de lazos infinitos}. Para un $\Omega$-espectro escribimos $\Omega^\infty X=X_0$. Esta descripción permite construir teorías de cohomología a partir de métodos de reconocimiento y construcciones combinatorias de espacios de lazos infinitos, tema al que se volverá más adelante.
+
+\begin{nota}
+La estructura de espacio de lazos infinitos incluye la compatibilidad de las identificaciones sucesivas; no consiste únicamente en un espacio topológico. Además, $X_0$ detecta los grupos estables de grados no negativos, pero no los negativos. La equivalencia habitual entre espacios de lazos infinitos y espectros se formula para espectros conectivos, es decir, aquellos con $\pi_k=0$ para $k<0$.\footnote{En la clase 10 se enunció la correspondencia sin la restricción de conectividad. El nivel cero por sí solo no permite recuperar los grupos de grado negativo.} Por ejemplo, si $A\ne0$, $\sh^{-1}HA$ en el modelo $\mathbb Z$-secuencial, restringido después a niveles no negativos, tiene nivel cero trivial y $\pi_{-1}\cong A$. Aquí usamos el modelo con niveles negativos puntuales antes de desplazar.
+\end{nota}
+
+\subsection{Equivalencias entre espectros de lazos}
+
+\Needspace{4\baselineskip}
+\begin{prop}\label{prop:omega-equivalencias}
+Una equivalencia estable entre $\Omega$-espectros es una equivalencia nivel a nivel. En consecuencia, para un morfismo entre $\Omega$-espectros ambas condiciones son equivalentes.
+\end{prop}
+\begin{proof}
+Sea $f\colon X\to Y$ una equivalencia estable. Para todo $n\ge0$ y $k\ge1$ tenemos el cuadrado conmutativo
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\pi_k(X_n) \arrow[r,"(f_n)_*"] \arrow[d,"\cong"']
+& \pi_k(Y_n) \arrow[d,"\cong"]\\
+\pi_{k-n}(X) \arrow[r,"f_*"',"\cong"]
+& \pi_{k-n}(Y).
+\end{tikzcd}
+\]
+Las verticales son los isomorfismos calculados antes y la horizontal inferior es un isomorfismo por hipótesis. Por ello $(f_n)_*$ también es un isomorfismo.
+
+Esto prueba que $f_n$ restringe a una equivalencia débil entre las componentes del punto base. Para concluir que es una equivalencia débil de todo el espacio hay que considerar las demás componentes. Aplicamos lo anterior en el nivel $n+1$: todo lazo basado en $X_{n+1}$ permanece en su componente del punto base, y lo mismo ocurre en $Y_{n+1}$. Así, $\Omega f_{n+1}$ es una equivalencia débil. En detalle, induce una biyección en componentes porque estas son los elementos de $\pi_1$, y los grupos de homotopía en cualquier componente se trasladan a los de la componente del lazo constante mediante concatenación con un lazo y su inverso.
+
+La condición de que $f$ sea un morfismo de espectros, escrita mediante adjuntos, da el siguiente cuadrado, con los índices y la orientación correspondientes a $\xi_n^\perp\colon X_n\to\Omega X_{n+1}$:
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+X_n \arrow[r,"f_n"] \arrow[d,"\xi_n^{X,\perp}"',"\simeq_w"]
+& Y_n \arrow[d,"\xi_n^{Y,\perp}","\simeq_w"']\\
+\Omega X_{n+1} \arrow[r,"\Omega f_{n+1}"',"\simeq_w"]
+& \Omega Y_{n+1}.
+\end{tikzcd}
+\]
+Las verticales son equivalencias débiles porque $X$ e $Y$ son $\Omega$-espectros. Por la propiedad de dos de tres, $f_n$ también es una equivalencia débil. Esto vale para todo $n\ge0$, incluido $n=0$. El recíproco, que una equivalencia nivel a nivel induce isomorfismos en los colímites que definen los grupos estables, vale para cualesquiera espectros.
+\end{proof}
+
+\subsection{Construcción del reemplazo mediante telescopios}\label{sub:telescopio-infinito}
+
+En la rectificación de un morfismo débil usamos un número finito de cilindros para cada nivel. Ahora incorporamos a cada nivel la información de toda su cola. Para un espectro secuencial $X$ definimos
+\[
+(RX)_n=\operatorname*{hocolim}_{m\ge0}
+\bigl(X_n\xrightarrow{\xi_n^{\perp}}\Omega X_{n+1}
+\xrightarrow{\Omega\xi_{n+1}^{\perp}}\Omega^2X_{n+2}
+\xrightarrow{\Omega^2\xi_{n+2}^{\perp}}\cdots\bigr).
+\]
+Este colímite homotópico es el telescopio punteado de la sucesión. Se forma con los cilindros $(\Omega^mX_{n+m})\wedge I_+$, pegando el extremo $s=1$ del cilindro $m$ al extremo $s=0$ del siguiente por $\Omega^m\xi_{n+m}^{\perp}$. Para $a\in\Omega^mX_{n+m}$, la pegadura es
+\[
+[a,1]=[\Omega^m\xi_{n+m}^{\perp}(a),0],
+\]
+y todos los segmentos de los puntos base quedan colapsados al punto base. El cilindro al que pertenece $a$ se sobreentiende en la notación $[a,s]$.
+
+\begin{center}
+\input{Figuras/telescopio-lazos}
+\end{center}
+
+Para fijar el orden de las coordenadas, identificamos $\Omega^m Z$ con las aplicaciones punteadas $(S^1)^{\wedge m}\to Z$. En $\Omega^m\xi_j^{\perp}$, la coordenada de lazo nueva se coloca a la derecha: para $a\in\Omega^mX_j$,
+\[
+\bigl(\Omega^m\xi_j^{\perp}(a)\bigr)(u_1,\ldots,u_m,v)
+=\xi_j\bigl(a(u_1,\ldots,u_m),v\bigr).
+\]
+Por otra parte, al identificar $\Omega^{m+1}Z$ con $\Omega(\Omega^mZ)$, la coordenada exterior es la primera. Esta distinción es la que permite que las adjunciones utilizadas más adelante sean compatibles.
+
+Comparemos ahora la sucesión anterior con la que resulta al omitir su primer término:
+\[
+\begin{tikzcd}[column sep=large,row sep=large,execute at end picture={
+\node[grisCIMAT] at ($(\tikzcdmatrixname-1-1)!.5!(\tikzcdmatrixname-2-2)$) {\small(i)};
+\node[grisCIMAT] at ($(\tikzcdmatrixname-1-2)!.5!(\tikzcdmatrixname-2-3)$) {\small(ii)};}]
+X_n \arrow[r,"\xi_n^{\perp}"] \arrow[d,"\xi_n^{\perp}"']
+& \Omega X_{n+1} \arrow[r,"\Omega\xi_{n+1}^{\perp}"] \arrow[d,"\Omega\xi_{n+1}^{\perp}"']
+& \Omega^2X_{n+2} \arrow[r] \arrow[d,"\Omega^2\xi_{n+2}^{\perp}"] & \cdots\\
+\Omega X_{n+1} \arrow[r,"\Omega\xi_{n+1}^{\perp}"']
+& \Omega^2X_{n+2} \arrow[r,"\Omega^2\xi_{n+2}^{\perp}"']
+& \Omega^3X_{n+3} \arrow[r] & \cdots.
+\end{tikzcd}
+\]
+\begin{regiones}
+\item Ambos caminos aplican $\xi_n^\perp$ y luego $\Omega\xi_{n+1}^\perp$.
+\item Ambos aplican $\Omega\xi_{n+1}^\perp$ y luego $\Omega^2\xi_{n+2}^\perp$. El mismo argumento vale en cada columna.
+\end{regiones}
+Por la conmutatividad estricta, al tomar telescopios obtenemos
+\[
+g_n\colon(RX)_n\longrightarrow
+\operatorname*{hocolim}_{m\ge0}\Omega^{m+1}X_{n+m+1}.
+\]
+Su fórmula es $g_n[a,s]=[\Omega^m\xi_{n+m}^{\perp}(a),s]$ para $a\in\Omega^mX_{n+m}$; a la derecha, el elemento pertenece al cilindro $m$ de la sucesión que empieza con $\Omega X_{n+1}$.
+
+Existe asimismo una aplicación natural que saca un lazo del telescopio:
+\[
+\lambda_n\colon
+\operatorname*{hocolim}_{m\ge0}\Omega^{m+1}X_{n+m+1}
+\longrightarrow\Omega(RX)_{n+1},
+\qquad
+\lambda_n[a,s](t)=[a(t),s].
+\]
+Aquí $a$ se considera un lazo con valores en $\Omega^mX_{n+m+1}$. La fórmula respeta las pegaduras porque evaluar la coordenada exterior conmuta con las aplicaciones del sistema.
+
+La aplicación $\lambda_n$ es una equivalencia débil. Usamos aquí el cálculo de homotopía del telescopio \parencite[proposición~2.2.0.9]{malkiewich}. Recordemos por qué se aplica incluso al telescopio punteado. Una aplicación desde un compacto tiene imagen contenida en un tramo finito. En efecto, si la imagen alcanzara cilindros arbitrariamente lejanos, podríamos escoger puntos distintos de la base en cilindros separados entre sí por al menos otro cilindro. El conjunto elegido y cualquiera de sus subconjuntos son cerrados, pues su preimagen en cada cilindro es cerrada y la topología es la del pegado. En una cara pegada se toma la preimagen de un punto cerrado por la aplicación de transición. Tendríamos así un subespacio cerrado, discreto e infinito de un compacto.
+
+Cada tramo finito que termina en una etapa se retrae sobre ella aplastando los cilindros hacia ese extremo. Aplicamos esto a esferas y a sus homotopías para obtener respectivamente representantes y relaciones en etapas finitas. Por tanto, los grupos de homotopía del telescopio son los colímites de los de sus términos. Usando además la adjunción suspensión--lazos obtenemos, para $i\ge0$,
+\[
+\begin{aligned}
+\pi_i\!\left(\operatorname*{hocolim}_m\Omega^{m+1}X_{n+m+1}\right)
+&\cong\varinjlim\nolimits_m\pi_{i+1}(\Omega^mX_{n+m+1})\\
+&\cong\pi_{i+1}((RX)_{n+1})
+\cong\pi_i(\Omega(RX)_{n+1}).
+\end{aligned}
+\]
+Estos isomorfismos los induce $\lambda_n$, pues sobre cada etapa envía un lazo al mismo lazo seguido de la inclusión de la etapa. Para $i=0$ se trata de una biyección de componentes. En cualquier otra componente elegimos un lazo representante en una etapa finita. Podemos trasladar el punto base a ese lazo por concatenación, con inversa homotópica dada por el lazo inverso. Las aplicaciones entre etapas y sus inclusiones, al aplicar $\Omega$, respetan la concatenación. El mismo cálculo de grupos vale entonces en la componente elegida.
+
+Definimos los adjuntos de los morfismos estructurales de $RX$ por la composición del triángulo
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+(RX)_n \arrow[r,"g_n"] \arrow[dr,"(\xi'_n)^{\perp}"']
+& \smash[b]{\operatorname*{hocolim}_{m\ge0}}\Omega^{m+1}X_{n+m+1}
+\arrow[d,"\lambda_n", "\simeq_w"']\\
+& \Omega(RX)_{n+1}.
+\end{tikzcd}
+\]
+Por adjunción, esto define aplicaciones $\xi'_n\colon(RX)_n\wedge S^1\to(RX)_{n+1}$ y, con ellas, un espectro $RX$.
+
+\subsection{La homotopía que elimina el primer cilindro}\label{sub:homotopia-reemplazo}
+
+Probemos que $g_n$ es una equivalencia homotópica. Consideremos la homotopía
+\[
+H\colon(RX)_n\times I\longrightarrow
+\operatorname*{hocolim}_{m\ge0}\Omega^{m+1}X_{n+m+1}
+\]
+definida por
+\[
+H([a,s],t)=
+\begin{cases}
+[\xi_n^{\perp}(a),st],&a\in X_n,\\[2pt]
+[a,s+t],&a\in\Omega^mX_{n+m},\ m\ge1,\ 0\le s\le1-t,\\[2pt]
+[\Omega^m\xi_{n+m}^{\perp}(a),s-(1-t)],
+&a\in\Omega^mX_{n+m},\ m\ge1,\ 1-t\le s\le1.
+\end{cases}
+\]
+Geométricamente, el primer cilindro se aplasta sobre el comienzo del telescopio de llegada, mientras que los demás se desplazan, repartiendo cada cilindro entre dos cilindros consecutivos. En la segunda rama se usa el cilindro $m-1$ del telescopio de llegada y en la tercera el cilindro $m$.
+
+Comprobemos que las fórmulas se pegan. En el punto $s=1-t$ del cilindro $m\ge1$, la segunda da $[a,1]$ y la tercera da $[\Omega^m\xi_{n+m}^{\perp}(a),0]$; son el mismo punto por la relación del telescopio. Para la primera pegadura, si $a\in X_n$, tanto $H([a,1],t)$ como $H([\xi_n^{\perp}(a),0],t)$ son $[\xi_n^{\perp}(a),t]$. Para las demás pegaduras, si $a\in\Omega^mX_{n+m}$ con $m\ge1$, las imágenes de $[a,1]$ y $[\Omega^m\xi_{n+m}^{\perp}(a),0]$ son ambas $[\Omega^m\xi_{n+m}^{\perp}(a),t]$. Las fórmulas son continuas en cada pieza y preservan el punto base, por lo que definen una homotopía punteada. Los segmentos rojos indican las imágenes de los intervalos para un valor fijo de $t$.
+
+\begin{center}
+\input{Figuras/homotopia-telescopio}
+\end{center}
+
+Cuando $t=1$, cada cilindro pasa al siguiente mediante la aplicación estructural correspondiente, conservando $s$; por tanto, $H_1=g_n$. Cuando $t=0$, el primer cilindro se aplasta sobre $\Omega X_{n+1}$ y todos los restantes quedan fijos. Este último mapa es la retracción del primer cilindro de aplicación sobre su extremo de llegada, así que es una equivalencia homotópica. Por consiguiente, $g_n$ también lo es. Como $\lambda_n$ es una equivalencia débil, $(\xi'_n)^{\perp}=\lambda_n\circ g_n$ es una equivalencia débil para todo $n$. Luego $RX$ es un $\Omega$-espectro.
+
+\subsection{La inclusión en el reemplazo}
+
+Definimos $h_n\colon X_n\to(RX)_n$ mediante $h_n(x)=[x,0]$, es decir, incluyendo $X_n$ en el comienzo del primer cilindro.
+
+\Needspace{6\baselineskip}
+\begin{ejer}[La inclusión en el telescopio]\label{ejer:inclusion-reemplazo}
+Comprobar que las aplicaciones $h_n$ forman un morfismo de espectros $h\colon X\to RX$.
+\end{ejer}
+\begin{sol}
+Basta comprobar que conmuta el cuadrado de adjuntos
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+X_n \arrow[r,"h_n"] \arrow[d,"\xi_n^{\perp}"']
+& (RX)_n \arrow[d,"(\xi'_n)^{\perp}"]\\
+\Omega X_{n+1} \arrow[r,"\Omega h_{n+1}"'] & \Omega(RX)_{n+1}.
+\end{tikzcd}
+\]
+Al evaluar ambas composiciones en $x\in X_n$ y después en $t\in S^1$, se obtiene en los dos casos $[\xi_n^{\perp}(x)(t),0]$: $g_n$ aplica $\xi_n^\perp$ en el primer cilindro y $\lambda_n$ evalúa el lazo, mientras que $\Omega h_{n+1}$ incluye su valor en el comienzo del telescopio siguiente. Por adjunción también conmuta el cuadrado de los morfismos estructurales, de modo que $h$ es un morfismo de espectros.
+\end{sol}
+
+Falta demostrar que este morfismo induce los isomorfismos de homotopía estable.
+
+\subsection{El doble sistema de grupos de homotopía}\label{sub:doble-sistema}
+
+Fijemos $k\in\mathbb Z$ y tomemos $n$ suficientemente grande para que $k+n\ge2$. Consideremos la malla
+\[
+\begin{tikzcd}[column sep=2.5em,row sep=large]
+\pi_{k+n}(X_n)
+\arrow[r,"(\xi_n^{\perp})_*"]
+\arrow[d,"\operatorname{adj}\circ(\xi_n^{\perp})_*"']
+& \pi_{k+n}(\Omega X_{n+1})
+\arrow[r,"(\Omega\xi_{n+1}^{\perp})_*"] \arrow[d]
+& \pi_{k+n}(\Omega^2X_{n+2}) \arrow[r] \arrow[d] & \cdots\\
+\pi_{k+n+1}(X_{n+1}) \arrow[r,"(\xi_{n+1}^{\perp})_*"'] \arrow[d]
+& \pi_{k+n+1}(\Omega X_{n+2}) \arrow[r] \arrow[d]
+& \pi_{k+n+1}(\Omega^2X_{n+3}) \arrow[r] \arrow[d] & \cdots\\
+\pi_{k+n+2}(X_{n+2}) \arrow[r] \arrow[d]
+& \pi_{k+n+2}(\Omega X_{n+3}) \arrow[r] \arrow[d]
+& \pi_{k+n+2}(\Omega^2X_{n+4}) \arrow[r] \arrow[d] & \cdots\\
+\vdots & \vdots & \vdots
+\end{tikzcd}
+\]
+En cada fila, el índice de homotopía permanece fijo y las aplicaciones son las inducidas por las transiciones del telescopio. En cada columna, primero se aplica la transición del telescopio y después se usa la adjunción para convertir la primera coordenada de lazo en una coordenada de la esfera del dominio. El cuadrado general es
+\[
+\begin{tikzcd}[column sep=4.5em,row sep=huge]
+\pi_{k+n}(\Omega^mX_{n+m})
+\arrow[r,"(\Omega^m\xi_{n+m}^{\perp})_*"]
+\arrow[d,"\operatorname{adj}\circ(\Omega^m\xi_{n+m}^{\perp})_*"']
+& \pi_{k+n}(\Omega^{m+1}X_{n+m+1})
+\arrow[d,"\operatorname{adj}\circ(\Omega^{m+1}\xi_{n+m+1}^{\perp})_*"]\\
+\pi_{k+n+1}(\Omega^mX_{n+m+1})
+\arrow[r,"(\Omega^m\xi_{n+m+1}^{\perp})_*"']
+& \pi_{k+n+1}(\Omega^{m+1}X_{n+m+2}).
+\end{tikzcd}
+\]
+Para comprobar la conmutatividad, precisemos dónde se toma el adjunto. Sea $g\colon S^{k+n}\to\Omega^mX_{n+m}$. El camino superior seguido del derecho está representado por
+\[
+\Bigl((\Omega^{m+1}\xi_{n+m+1}^{\perp})
+\circ(\Omega^m\xi_{n+m}^{\perp})\circ g\Bigr)^{\perp},
+\]
+y el camino izquierdo seguido del inferior está representado por
+\[
+(\Omega^m\xi_{n+m+1}^{\perp})
+\circ\Bigl((\Omega^m\xi_{n+m}^{\perp})\circ g\Bigr)^{\perp}.
+\]
+En estas dos fórmulas el símbolo ${}^{\perp}$ pasa de una aplicación hacia un espacio de lazos a una aplicación desde la suspensión. Para escribir las evaluaciones de forma legible, pongamos únicamente durante esta comprobación $b=(\Omega^m\xi_{n+m}^{\perp})\circ g$ y $F=\Omega^m\xi_{n+m+1}^{\perp}$. Las dos aplicaciones son $(\Omega F\circ b)^{\perp}$ y $F\circ b^{\perp}$, respectivamente. Evaluándolas en $[x,t]\in S^{k+n}\wedge S^1$, resulta
+\[
+\begin{aligned}
+(\Omega F\circ b)^{\perp}[x,t]
+&=(\Omega F)(b(x))(t)\\
+&=F\bigl(b(x)(t)\bigr)
+=F\bigl(b^{\perp}[x,t]\bigr).
+\end{aligned}
+\]
+La igualdad es la naturalidad de la adjunción, pero podemos verificarla también en las coordenadas restantes. Si $m\ge1$, ambos valores, evaluados en $(u_1,\ldots,u_{m+1})$, son
+\[
+\xi_{n+m+1}\!\left(
+\xi_{n+m}\bigl(g(x)(t,u_1,\ldots,u_{m-1}),u_m\bigr),
+u_{m+1}\right).
+\]
+Para $m=0$, ambos son $\xi_{n+1}(\xi_n(g(x),t),u_1)$. Así, los caminos coinciden como aplicaciones, y el cuadrado conmuta. La variable $t$ pasa a ser la primera coordenada de lazo al evaluar $b(x)$; intercambiarla con otra coordenada modificaría el argumento.
+
+\subsection{Paso a colímites y equivalencia estable}\label{sub:paso-colimites}
+
+Por la descripción de los grupos de homotopía del telescopio y la conmutatividad anterior,
+\[
+\begin{aligned}
+\pi_k(RX)
+&=\varinjlim\nolimits_n\pi_{k+n}((RX)_n)\\
+&\cong\varinjlim\nolimits_n\varinjlim\nolimits_m
+\pi_{k+n}(\Omega^mX_{n+m})\\
+&\cong\varinjlim\nolimits_m\varinjlim\nolimits_n
+\pi_{k+n}(\Omega^mX_{n+m}).
+\end{aligned}
+\]
+La primera identificación está inducida por las inclusiones de las etapas en el telescopio. La segunda cambia el orden de los colímites: ambos colímites iterados son el colímite del mismo diagrama sobre las parejas $(n,m)$. No se cambian los elementos ni las aplicaciones del sistema.
+
+Ahora tomaremos primero los colímites verticales. La primera columna ya da $\pi_k(X)$; probaremos que las flechas horizontales inducen isomorfismos entre los colímites de cualesquiera dos columnas consecutivas. Para ello añadimos al cuadrado general la diagonal de adjunción:
+\[
+\begin{tikzcd}[column sep=4.5em,row sep=huge,execute at end picture={
+\node[grisCIMAT] at ($(\tikzcdmatrixname-1-1)!.30!(\tikzcdmatrixname-2-2)$) {\small(i)};
+\node[grisCIMAT] at ($(\tikzcdmatrixname-1-1)!.70!(\tikzcdmatrixname-2-2)$) {\small(ii)};}]
+\pi_{k+n}(\Omega^mX_{n+m})
+\arrow[r,"(\Omega^m\xi_{n+m}^{\perp})_*"]
+\arrow[d,"\operatorname{adj}\circ(\Omega^m\xi_{n+m}^{\perp})_*"']
+& \pi_{k+n}(\Omega^{m+1}X_{n+m+1})
+\arrow[dl,"\operatorname{adj}" description]
+\arrow[d,"\operatorname{adj}\circ(\Omega^{m+1}\xi_{n+m+1}^{\perp})_*"]\\
+\pi_{k+n+1}(\Omega^mX_{n+m+1})
+\arrow[r,"(\Omega^m\xi_{n+m+1}^{\perp})_*"']
+& \pi_{k+n+1}(\Omega^{m+1}X_{n+m+2}).
+\end{tikzcd}
+\]
+\begin{regiones}
+\item El triángulo superior izquierdo conmuta por la definición de la flecha vertical.
+\item El inferior derecho conmuta por la naturalidad de la adjunción que acabamos de comprobar.
+\end{regiones}
+Las horizontales inducen, por tanto, un morfismo
+\[
+\varinjlim\nolimits_n\pi_{k+n}(\Omega^mX_{n+m})
+\longrightarrow
+\varinjlim\nolimits_n\pi_{k+n}(\Omega^{m+1}X_{n+m+1}),
+\]
+mientras que las diagonales inducen otro en sentido contrario, usando que eliminar el primer término de un sistema secuencial no cambia su colímite. Para explicitar su compatibilidad con las transiciones verticales, escribamos aquí $A_{n,m}=\pi_{k+n}(\Omega^mX_{n+m})$, y denotemos por $a_{n,m}$, $v_{n,m}$ y $d_{n,m}$ las flechas horizontal, vertical y diagonal, respectivamente. Los dos triángulos anteriores afirman que $d_{n,m}a_{n,m}=v_{n,m}$ y $a_{n+1,m}d_{n,m}=v_{n,m+1}$. Al pegarlos se obtiene el diagrama auxiliar
+\[
+\begin{tikzcd}[column sep=5em,row sep=large,execute at end picture={
+\node[grisCIMAT] at ($(\tikzcdmatrixname-2-1)!.65!(\tikzcdmatrixname-1-2)+(0,-.32)$) {\small(i)};
+\node[grisCIMAT] at ($(\tikzcdmatrixname-3-1)!.35!(\tikzcdmatrixname-2-2)+(0,.32)$) {\small(ii)};}]
+& A_{n,m+1} \arrow[dl,"d_{n,m}"'] \arrow[d,"v_{n,m+1}"]\\
+A_{n+1,m} \arrow[r,"a_{n+1,m}"] \arrow[d,"v_{n+1,m}"']
+& A_{n+1,m+1} \arrow[dl,"d_{n+1,m}"]\\
+A_{n+2,m} &
+\end{tikzcd}
+\]
+\begin{regiones}
+\item El triángulo superior expresa $a_{n+1,m}d_{n,m}=v_{n,m+1}$.
+\item El inferior expresa $d_{n+1,m}a_{n+1,m}=v_{n+1,m}$.
+\end{regiones}
+Por tanto, el contorno exterior también conmuta: $d_{n+1,m}v_{n,m+1}=v_{n+1,m}d_{n,m}$. Esta es exactamente la compatibilidad necesaria para que las diagonales induzcan el morfismo entre colímites.
+
+Las composiciones de los dos morfismos inducidos son las identidades: horizontal seguida de diagonal es una transición vertical de la primera columna, y diagonal seguida de horizontal es una transición vertical de la segunda. En un colímite, avanzar un paso mediante una transición representa el mismo elemento. Por ello cada flecha horizontal entre colímites de columnas es un isomorfismo. Identificándolos sucesivamente con el de la primera columna, el sistema horizontal se vuelve constante y obtenemos
+\[
+\begin{aligned}
+\varinjlim\nolimits_m\varinjlim\nolimits_n
+\pi_{k+n}(\Omega^mX_{n+m})
+&\cong\varinjlim\nolimits_m
+\left(\varinjlim\nolimits_n\pi_{k+n}(X_n)\right)\\
+&\cong\varinjlim\nolimits_n\pi_{k+n}(X_n)
+=\pi_k(X).
+\end{aligned}
+\]
+No basta con obtener un isomorfismo abstracto: debemos identificar el morfismo que lo induce. En el sentido $\pi_k(X)\to\pi_k(RX)$, las identificaciones anteriores proceden de avanzar horizontalmente una cantidad finita de pasos y luego incluir el término alcanzado en el telescopio. Para $m\ge1$, la composición de esos pasos es
+\[
+\Omega^{m-1}\xi_{n+m-1}^{\perp}\circ\cdots
+\circ\Omega\xi_{n+1}^{\perp}\circ\xi_n^{\perp}
+\colon X_n\longrightarrow\Omega^mX_{n+m}.
+\]
+Si $i_m\colon\Omega^mX_{n+m}\to(RX)_n$ denota la inclusión en $s=0$ del cilindro $m$, tenemos el triángulo que conmuta salvo homotopía
+\[
+\begin{tikzcd}[column sep=9em,row sep=large]
+X_n
+\arrow[r,"\Omega^{m-1}\xi_{n+m-1}^{\perp}\circ\cdots\circ\xi_n^{\perp}"]
+\arrow[dr,"h_n"']
+& \Omega^mX_{n+m} \arrow[d,"i_m"]\\
+& (RX)_n.
+\end{tikzcd}
+\]
+En efecto, el primer cilindro da una homotopía entre $h_n$ e $i_1\circ\xi_n^{\perp}$; concatenando las homotopías de los primeros $m$ cilindros se obtiene la comparación con $i_m$. Así, todos los isomorfismos calculados componen precisamente a $h_*\colon\pi_k(X)\to\pi_k(RX)$. Hemos probado que $h$ es una equivalencia estable.
+
+\Needspace{4\baselineskip}
+\begin{prop}\label{prop:reemplazo-omega}
+Para todo espectro secuencial $X$, la construcción anterior proporciona un $\Omega$-espectro $RX$ y una equivalencia estable $h\colon X\to RX$, naturales en $X$.
+\end{prop}
+\begin{proof}
+Solo resta justificar la naturalidad. Un morfismo $f\colon X\to Y$ induce en la etapa $m$ del telescopio del nivel $n$ la aplicación $\Omega^m f_{n+m}$. Estas aplicaciones conmutan con las pegaduras porque $f$ respeta los morfismos estructurales. Dejando fija la coordenada del cilindro, definen $(Rf)_n$ y son compatibles con $\xi'_n$. Además, en la primera etapa se cumple $(Rf)_n\circ h_n^X=h_n^Y\circ f_n$. Por tanto, $R$ es un funtor y $h$ una transformación natural.
+\end{proof}
+
+\subsection{El funtor de lazos infinitos}\label{sub:omega-infinito}
+
+El reemplazo permite definir, para un espectro arbitrario, $\Omega^\infty E=(RE)_0$, y para un morfismo $f$ la aplicación $\Omega^\infty f=(Rf)_0$. La naturalidad de $h$ y la propiedad de dos de tres muestran que $R$ preserva equivalencias estables. Como sus valores son $\Omega$-espectros, la proposición~\ref{prop:omega-equivalencias} implica que $\Omega^\infty$ las transforma en equivalencias débiles de espacios. Cuando $E$ ya es un $\Omega$-espectro, la misma proposición aplicada a $h\colon E\to RE$ muestra que $E_0\to(RE)_0$ es una equivalencia débil. Por ello la nueva definición coincide, salvo equivalencia débil natural, con la notación anterior $\Omega^\infty E=E_0$.
+
+La interpretación mediante funtores derivados se desarrollará más adelante. Adelantamos su contenido. La construcción representa el derivado derecho de la evaluación en el nivel cero. En las categorías homotópicas el derivado de suspensión infinita es adjunto izquierdo de $\Omega^\infty$. Para un espacio punteado arbitrario $A$ se puede usar $\Sigma^\infty(QA)$, donde $QA\to A$ es un reemplazo cofibrante del \emph{espacio}, por ejemplo una aproximación CW punteada. No suponemos que se pueda omitir este paso para todo $A$.\footnote{En la discusión final de la clase 10 quedó pendiente precisar cuándo se puede prescindir de ese reemplazo.}
+
+Volvamos al problema inicial. Los espacios $K(A,n)$ y los isomorfismos de suspensión encajan en un solo objeto $HA$. La localización permite desplazar sus grados en ambos sentidos, y el reemplazo permite leer los grupos estables en niveles concretos. Nos queda una dificultad de otra naturaleza. ¿Cómo describir los morfismos de la categoría localizada sin recorrer todas las clases de zigzags? Para ello aprovecharemos la estructura celular de los espectros de partida.
+

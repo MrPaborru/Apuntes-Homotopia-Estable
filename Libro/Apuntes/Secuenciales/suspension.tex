@@ -1,0 +1,581 @@
+\section{Suspensión, morfismos débiles y espectros pares}\label{sec:estabilidad-secuencial}
+
+Al indexar por $\mathbb Z$, el desplazamiento $\sh^1$ tiene inverso estricto $\sh^{-1}$. Para índices naturales, $\sh^1\sh^{-1}X=X$, mientras que $\sh^{-1}\sh^1 X$ reemplaza $X_0$ por el punto. La inclusión natural en $X$ es una equivalencia estable por el argumento del \cref{ejem:truncacion}. Como ambos desplazamientos preservan las equivalencias estables por reindexación, descienden a la localización y allí son inversos salvo isomorfismo natural.
+
+Para que la categoría homotópica sea estable, queremos invertir la suspensión. ¿Podríamos extender la de los espacios usando directamente $\sh^1$? El problema ya se ve antes de localizar.
+
+\subsection{El funtor de suspensión}
+
+Conviene distinguir el orden de los factores. En los morfismos estructurales de $X$ se utiliza $\xi_n\colon X_n\wedge S^1\to X_{n+1}$, mientras que para suspender $X$ pondremos la esfera a la izquierda. En particular, al hablar aquí de la suspensión de un espacio $A$ que queremos extender, escribimos $\Sigma A=S^1\wedge A$; las suspensiones iteradas que forman $\Sigma^\infty A$ están dadas por $(\Sigma^\infty A)_n=A\wedge(S^1)^{\wedge n}$.
+
+\Needspace{4\baselineskip}
+\begin{defi}\label{defi:suspension-espectro}
+Sea $X=(X_n,\xi_n)$ un espectro secuencial. Su \emph{suspensión} $\Sigma X$ tiene por niveles $(\Sigma X)_n\coloneqq S^1\wedge X_n$ y por morfismos estructurales
+\[
+(S^1\wedge X_n)\wedge S^1\xrightarrow{\ 1\wedge\xi_n\ }S^1\wedge X_{n+1}.
+\]
+Si $f\colon X\to Y$ es un morfismo de espectros, definimos $(\Sigma f)_n\coloneqq 1\wedge f_n$.
+\end{defi}
+
+Esta construcción es funtorial: el cuadrado estructural de $\Sigma f$ conmuta porque
+\[
+f_{n+1}\circ\xi_n=\zeta_n\circ(f_n\wedge1).
+\]
+ El orden de los factores permite escribir $1\wedge\xi_n$ sin introducir permutaciones.
+
+\Needspace{4\baselineskip}
+\begin{prop}\label{prop:suspension-extiende}
+Para todo espacio punteado $A$ se tiene
+\[
+\Sigma(\Sigma^\infty A)=\Sigma^\infty(\Sigma A).
+\]
+Así, el funtor de suspensión de espectros extiende el de espacios punteados.
+\end{prop}
+\begin{proof}
+En el nivel $n$, el espectro de la izquierda tiene $S^1\wedge A\wedge(S^1)^{\wedge n}$, y el de la derecha tiene $(S^1\wedge A)\wedge(S^1)^{\wedge n}$; son el mismo espacio tras asociar los factores. En ambos espectros, el morfismo estructural del nivel $n$ al $n+1$ es la identidad entre $S^1\wedge A\wedge(S^1)^{\wedge(n+1)}$ y sí mismo. Por tanto coinciden también los morfismos estructurales. Los dos cuadrados de identificación son
+\[
+\begin{tikzcd}[column sep=4em,row sep=large]
+(\Sigma\Sigma^\infty A)_n\wedge S^1 \arrow[r,"1\wedge\xi_n"] \arrow[d,equal]
+ &(\Sigma\Sigma^\infty A)_{n+1}\arrow[d,equal]\\
+S^1\wedge A\wedge S^n\wedge S^1\arrow[r,"1\wedge 1"'] & S^1\wedge A\wedge S^{n+1}.
+\end{tikzcd}
+\qquad
+\begin{tikzcd}[column sep=large,row sep=large]
+(\Sigma^\infty\Sigma A)_n\wedge S^1 \arrow[r,"1"] \arrow[d,equal]
+ &(\Sigma^\infty\Sigma A)_{n+1}\arrow[d,equal]\\
+S^1\wedge A\wedge S^n\wedge S^1\arrow[r,"1"'] & S^1\wedge A\wedge S^{n+1}.
+\end{tikzcd}
+\]
+En el primero se deja fijo el círculo de la izquierda y en el segundo se lo considera parte de $\Sigma A$. Los dos añaden el círculo nuevo a la derecha.
+\end{proof}
+
+En particular, el cuadrado de funtores de espacios punteados a espectros
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\Topstar \arrow[r,"\Sigma^\infty"] \arrow[d,"\Sigma"'] & \Sp^{\mathbb N} \arrow[d,"\Sigma"] \\
+\Topstar \arrow[r,"\Sigma^\infty"'] & \Sp^{\mathbb N}
+\end{tikzcd}
+\]
+conmuta bajo dichas identificaciones. El funtor $\sh^1$ no hace conmutar estrictamente este cuadrado: $(\sh^1\Sigma^\infty A)_n=A\wedge(S^1)^{\wedge(n+1)}$, mientras que $(\Sigma^\infty\Sigma A)_n=S^1\wedge A\wedge(S^1)^{\wedge n}$.
+
+Al pasar a homotopía, la pregunta puede representarse por el diagrama
+\[
+\begin{tikzcd}[column sep=6em,row sep=3.8em]
+\Ho(\Topstar)\arrow[r,"\mathbf L\Sigma^\infty"]\arrow[d,"S^1\wedge -"']&
+\Sp^{\mathbb N}[\text{equiv.\ estables}^{-1}]
+\arrow[d,shift right=1.6ex,"\sh^1"']\arrow[d,shift left=1.6ex,"\Sigma"]\\
+\Ho(\Topstar)\arrow[r,"\mathbf L\Sigma^\infty"']&
+\Sp^{\mathbb N}[\text{equiv.\ estables}^{-1}].
+\end{tikzcd}
+\]
+Aquí usamos representantes CW punteados para los espacios. La letra $\mathbf L$ recuerda esa elección. El cuadrado de la suspensión procede del anterior. Para usar en su lugar el desplazamiento debemos comparar las dos flechas de la derecha. Probaremos a la vez que la suspensión pasa a la localización y que allí $\Sigma$ y $\sh^1$ son naturalmente isomorfos. Omitiremos a menudo el signo de composición.
+
+\subsection{La comparación en los niveles pares}
+
+Buscamos primero isomorfismos $\pi_n(\Sigma X)\cong\pi_n(\sh^1 X)$. Aunque sean naturales en $X$, aún tendremos que realizarlos mediante aplicaciones de espectros.
+
+\Needspace{4\baselineskip}
+\begin{prop}\label{prop:pi-suspension}
+Para todo espectro secuencial $X$ y todo $k\en\mathbb Z$ hay un isomorfismo natural
+\[
+\pi_{k+1}(\Sigma X)\cong\pi_k(X)\cong\pi_{k+1}(\sh^1X).
+\]
+\end{prop}
+\begin{proof}
+La última identificación se obtiene reindexando el colímite que define los grupos de homotopía del desplazamiento (como ya vimos en \S \ref{sub:grupos-desplazamiento}). Nos ocuparemos de la primera.  En todos los sistemas siguientes prescindimos de los primeros niveles, si es necesario, para trabajar con grupos abelianos.
+
+Por definición, $\pi_{k+1}(\Sigma X)$ es el colímite de los grupos $\pi_{n+k+1}(S^1\wedge X_n)$, con transición $(1\wedge\xi_n)_*\Sigma$. Podemos restringirnos a los niveles pares: entonces las transiciones son los compuestos de los pasos correspondientes a $2n$ y $2n+1$, como ilustra el triángulo
+\[
+\begin{tikzcd}[column sep=5em,row sep=large]
+\pi_{2n+k+1}(S^1\wedge X_{2n})
+\arrow[r,"(1\wedge\xi_{2n})_*\Sigma"]\arrow[dr]
+& \pi_{2n+k+2}(S^1\wedge X_{2n+1})\arrow[d,"(1\wedge\xi_{2n+1})_*\Sigma"]\\
+&\pi_{2n+k+3}(S^1\wedge X_{2n+2}).
+\end{tikzcd}
+\]
+Al tomar el colímite obtenemos
+\begin{equation}\label{eq:colsuspar}\textstyle
+\pi_{k+1}(\Sigma X)\cong\varinjlim\nolimits_n\pi_{2n+k+1}(S^1\wedge X_{2n})
+\quad\text{con transición}\quad
+(1\wedge\xi_{2n+1})_*\Sigma(1\wedge\xi_{2n})_*\Sigma.
+\end{equation}
+En cambio, $\pi_k(X)=\varinjlim\nolimits_n\pi_{n+k}(X_n)$ se calcula mediante las transiciones $(\xi_n)_* \Sigma$, es decir,
+\[
+\begin{tikzcd}[cramped,column sep=2.9em,row sep=3.5em]
+\cdots \arrow[r,"(\xi_{n-1})_*"] \arrow[rr,bend right=18,"\Sigma(\xi_{n-1})_*"']
+& \pi_{n+k}(X_n)\arrow[r,"\Sigma"]
+& \pi_{n+k+1}(X_n\wedge S^1)\arrow[r,"(\xi_n)_*"]\arrow[d,"\Sigma(\xi_n)_*"']
+& \pi_{n+k+1}(X_{n+1})\arrow[dl,"\Sigma"]\\
+\cdots &
+\pi_{n+k+2}(X_{n+2}) \arrow[l,"\Sigma"']
+& \pi_{n+k+2}(X_{n+1}\wedge S^1)\arrow[l,"(\xi_{n+1})_*"']\arrow[ll,bend left=18,"\Sigma(\xi_{n+1})_*"]&
+\end{tikzcd}
+\]
+En cada triángulo la flecha que salta un término es el compuesto de las otras dos. En la sucesión intercalada conservamos, entre los términos suspendidos, los que tienen exponente $2n+k+1$. Forman un subsistema cofinal y obtenemos
+\begin{equation}\label{eq:colimpar}\textstyle
+\pi_k(X)\cong\varinjlim\nolimits_n\pi_{2n+k+1}(X_{2n}\wedge S^1)
+\quad\text{con transición}\quad
+\Sigma(\xi_{2n+1})_*\Sigma(\xi_{2n})_*.
+\end{equation}
+Recordemos que $\Sigma (\xi_m)_*=(\xi_m\wedge1)_* \Sigma$ por naturalidad. De \eqref{eq:colsuspar} y \eqref{eq:colimpar} tenemos que $\pi_{k+1}(\Sigma X)$ y $\pi_{k}(X)$ son colímites de sistemas con objetos isomorfos, pero falta comparar sus transiciones.
+
+Sea $f_n\colon X_{2n}\wedge S^1\longrightarrow S^1\wedge X_{2n}$ el homeomorfismo $f_n[x,z]=[z,x]$. Afirmamos que $f_n$ induce un isomorfismo entre los grupos de homotopía, el cual conmuta con los mapas de transición. Tomemos un representante $g\colon S^{2n+k+1}\to X_{2n}\wedge S^1$. Sigamos su clase en rojo.
+
+\input{Figuras/comparacion-par}
+
+Como ambos empiezan con $g\wedge1\wedge1$, podemos comparar solo lo que viene después. Esto conduce al siguiente cuadrado de espacios, cuya conmutatividad se entiende \emph{salvo homotopía}:
+\[
+\begin{tikzcd}[column sep=7em,row sep=large]
+X_{2n}\wedge(S^1)^{\wedge3} \arrow[r,"(\xi_{2n+1}\wedge1) (\xi_{2n}\wedge1\wedge1)"] \arrow[d,"f_n\wedge1\wedge1"'] & X_{2n+2}\wedge S^1 \arrow[d,"f_{n+1}"] \\
+S^1\wedge X_{2n}\wedge(S^1)^{\wedge2} \arrow[r,"(1\wedge\xi_{2n+1}) (1\wedge\xi_{2n}\wedge1)"'] & S^1\wedge X_{2n+2}
+\end{tikzcd}
+\]
+En coordenadas, si $x\in X_{2n}$ y $z_1,z_2,z_3\in S^1$, los caminos superior e inferior llevan $[x,z_1,z_2,z_3]$, respectivamente, a
+\[
+\bigl[z_3,\xi_{2n+1}(\xi_{2n}(x,z_1),z_2)\bigr]
+\quad\text{y}\quad
+\bigl[z_1,\xi_{2n+1}(\xi_{2n}(x,z_2),z_3)\bigr].
+\]
+Sea $\tau\colon(S^1)^{\wedge3}\to(S^1)^{\wedge3}$ la permutación cíclica $[z_1,z_2,z_3]\mapsto[z_2,z_3,z_1]$. El camino superior precompuesto con $1_{X_{2n}}\wedge\tau$ coincide exactamente con el inferior. La permutación $\tau$ es producto de dos transposiciones de factores $S^1$, cada una de grado $-1$ sobre $S^1\wedge S^1$; por ello $\tau$ tiene grado $+1$ sobre $(S^1)^{\wedge3}\cong S^3$. Como las aplicaciones $S^3\to S^3$ se clasifican hasta homotopía por su grado, $\tau\simeq1_{S^3}$. Al tomar el smash con $X_{2n}$ obtenemos $1_{X_{2n}}\wedge\tau\simeq1$, de modo que el cuadrado conmuta salvo homotopía.
+En consecuencia, los isomorfismos $(f_n)_*$ son compatibles con las transiciones de los sistemas de niveles pares. Inducen un isomorfismo entre sus colímites y, por (\ref{eq:colsuspar}) y (\ref{eq:colimpar}), $\pi_k(X)\cong\pi_{k+1}(\Sigma X)$. La trenza es natural en $X_{2n}$ y los cambios de índice respetan las aplicaciones inducidas. También el isomorfismo de colímites es natural.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{ejer}[La obstrucción en niveles consecutivos]\label{ejer:transposicion}
+Intentar la comparación de la prueba anterior usando niveles consecutivos en lugar de niveles pares e identificar la obstrucción para las mismas trenzas.
+\end{ejer}
+\begin{sol}
+Sea $b_n\colon X_n\wedge S^1\to S^1\wedge X_n$ la transposición de factores. Desde $X_n\wedge S^1\wedge S^1$, los recorridos $b_{n+1}(\xi_n\wedge1)$ y $(1\wedge\xi_n)(b_n\wedge1)$ tienen evaluaciones
+\[
+\begin{aligned}
+b_{n+1}(\xi_n\wedge1)[x,z_1,z_2]&=[z_2,\xi_n(x,z_1)],\\
+(1\wedge\xi_n)(b_n\wedge1)[x,z_1,z_2]&=[z_1,\xi_n(x,z_2)].
+\end{aligned}
+\]
+El primero precompuesto con $1_{X_n}\wedge T$, donde $T$ intercambia los dos factores $S^1$, coincide con el segundo. Pero $T\colon S^1\wedge S^1\to S^1\wedge S^1$ tiene grado $-1$, de modo que no es homótopo a la identidad y el cuadrado no conmuta salvo homotopía en general. En efecto, para $X=\Sph$ y $n=0$ los recorridos son la identidad y la transposición de $S^2$, de grados distintos. El paso a niveles pares reemplaza esta transposición por la permutación cíclica de tres factores, de grado $+1$, utilizada en la prueba. Esto no impide definir otras comparaciones con ajustes de signo; explica por qué funciona la construcción anterior.
+\end{sol}
+
+\subsection{Morfismos débiles y rectificación}\label{sub:debil}
+
+Tenemos $\pi_{k+1}(\Sigma X)\cong\pi_k(X)\cong\pi_{k+1}(\sh^1X)$. ¿Qué impide concluir que $\Sigma X$ y $\sh^1 X$ son establemente equivalentes? Un isomorfismo abstracto de grupos no proporciona un morfismo de espectros que lo induzca. Incluso las trenzas que acabamos de usar solo dan cuadrados conmutativos salvo homotopía, y eso después de avanzar dos niveles.
+
+Resolveremos las dos dificultades por separado. Primero incorporaremos las homotopías a unos cilindros para obtener morfismos estrictos. Después construiremos un espectro que solo necesita los niveles pares y las transiciones entre ellos. Al combinar ambos pasos, la comparación de grupos se convertirá en un zigzag de equivalencias estables.
+
+\Needspace{4\baselineskip}
+\begin{defi}\label{defi:morfismo-debil}
+Sean $A$ y $B$ espectros secuenciales. Un \emph{morfismo débil} de $A$ a $B$ consiste en aplicaciones punteadas $f_n\colon A_n\to B_n$ y homotopías punteadas
+\[
+H_n\colon\Sigma A_n\wedge I_+\longrightarrow B_{n+1}
+\]
+tales que el siguiente diagrama conmuta salvo la homotopía $H_n$:
+\[
+\begin{tikzcd}[column sep=huge, row sep=large]
+\Sigma A_n \arrow[r,"\Sigma f_n"] \arrow[d,"\xi_n"'] & \Sigma B_n \arrow[d,"\xi'_n"]\\
+A_{n+1} \arrow[r,"f_{n+1}"'] \arrow[ur,Rightarrow,shorten >=15pt,shorten <=15pt,"H_n"] & B_{n+1}
+\end{tikzcd}
+\]
+Es decir, $H_n$ es una homotopía de $f_{n+1}\circ\xi_n$ a $\xi'_n\circ\Sigma f_n$, donde $\xi_*$ y $\xi'_*$ son los morfismos estructurales de $A$ y de $B$.
+\end{defi}
+
+Un morfismo de espectros es, en particular, un morfismo débil: basta tomar $H_n$ constante. Los morfismos débiles son más fáciles de construir. La construcción siguiente permite representar un morfismo débil por dos morfismos estrictos, uno de ellos una equivalencia nivel a nivel.
+
+\subsection{El telescopio asociado a un morfismo débil}
+
+Sea $(f_*,H_*)\colon A\to B$ un morfismo débil. La idea es reemplazar $A$ por un espectro equivalente sobre el que las homotopías se hayan vuelto conmutatividades estrictas. El reemplazo se construye nivel a nivel mediante telescopios finitos.
+
+\Needspace{4\baselineskip}
+\begin{defi}\label{defi:telescopio}
+Se define $C_0=A_0$ y, para cada $n\ge1$,
+\[
+C_n\coloneqq A_n
+\cup_{\xi_{n-1}}(\Sigma A_{n-1}\wedge I_+)
+\cup_{\Sigma\xi_{n-2}}(\Sigma^2A_{n-2}\wedge I_+)
+\cup\cdots
+\cup_{\Sigma^{n-1}\xi_0}(\Sigma^nA_0\wedge I_+).
+\]
+El extremo $t=0$ del primer cilindro se pega a $A_n$ mediante $\xi_{n-1}$; para $2\le k\le n$, el extremo $t=0$ del cilindro con base $\Sigma^kA_{n-k}$ se pega al extremo $t=1$ del anterior mediante $\Sigma^{k-1}\xi_{n-k}$. Usamos $I_+=I\amalg\{*\}$, de modo que el segmento de la base está colapsado en cada cilindro.
+\end{defi}
+
+Geométricamente, $C_{n}$ se construye empezando con $A_{n}$ y pegando sucesivamente \enquote{cilindros} con base $\Sigma^k A_{n-k}$ mediante los mapas $\Sigma^{k-1}\xi_{n-k}$. La siguiente figura lo esquematiza.
+
+\begin{center}
+\input{Figuras/telescopio-finito}
+\end{center}
+
+\Needspace{4\baselineskip}
+\begin{prop}\label{prop:nu-bien-definido}
+Las asignaciones
+\[
+\nu_n\colon\Sigma C_n\longrightarrow C_{n+1},
+\]
+definidas sobre el sumando $\Sigma A_n\subseteq\Sigma C_n$ por
+$\nu_n[a,u]=[a,u,1]$,%
+\footnote{
+En la clase 9 se dio la fórmula en los cilindros. El caso del sumando inicial es necesario también cuando $n=0$.
+}
+donde el lado derecho pertenece al primer cilindro de $C_{n+1}$, con base $\Sigma A_n$, y sobre los demás cilindros por
+\[
+\nu_n[x,s,t,u]=[x,s,u,t],
+\]
+donde $x\in A_k$ con $k<n$, $s$ recoge las coordenadas de suspensión en $\Sigma^{n-k}A_k$, $t$ es la coordenada en $I_+$ y $u$ la coordenada de la última suspensión, están bien definidas y dotan a $C=(C_n,\nu_n)$ de estructura de espectro secuencial.
+\end{prop}
+\begin{proof}
+Hay que comprobar que las fórmulas respetan las pegaduras del telescopio. Consideremos primero la pegadura del primer cilindro con $A_n$. Si $x\in A_{n-1}$, en $\Sigma C_n$ se identifican
+\[
+[x,s,0,u]
+\qquad\text{y}\qquad
+[\xi_{n-1}(x,s),u].
+\]
+Sus imágenes por $\nu_n$ son, respectivamente,
+\[
+[x,s,u,0]
+\qquad\text{y}\qquad
+[\xi_{n-1}(x,s),u,1].
+\]
+Estas clases coinciden en $C_{n+1}$ por la pegadura del segundo cilindro con el primero, inducida por $\Sigma\xi_{n-1}$.
+Para las demás pegaduras, si $k\le n-2$, los representantes
+\[
+[x,s,0,u]
+\qquad\text{y}\qquad
+[\Sigma^{n-k-1}\xi_k(x,s),1,u]
+\]
+tienen por imágenes
+\[
+[x,s,u,0]
+\qquad\text{y}\qquad
+[\Sigma^{n-k-1}\xi_k(x,s),u,1],
+\]
+que nuevamente representan la misma clase en $C_{n+1}$ por la relación de pegadura correspondiente. Por tanto, $\nu_n$ está bien definida. \qedhere
+\end{proof}
+
+\Needspace{9\baselineskip}
+\subsection{Los dos morfismos que salen del telescopio}
+
+\Needspace{4\baselineskip}
+\begin{prop}\label{prop:p-espectro}
+Las equivalencias homotópicas
+\[
+p_n\colon C_n\longrightarrow A_n
+\]
+que aplastan todos los cilindros del telescopio sobre $A_n$ conforman un morfismo de espectros $p\colon C\to A$. Es decir, $p$ es una equivalencia nivel a nivel.
+\end{prop}
+
+\begin{proof}
+Cada $p_n$ es una equivalencia homotópica. Empezando por el último cilindro adjuntado, retraemos cada cilindro de aplicación sobre su extremo de llegada. El proceso termina tras $n$ pasos y deja fijo $A_n$. Probemos que conmuta el cuadrado
+\[
+\begin{tikzcd}[column sep=huge, row sep=large]
+\Sigma C_n \arrow[r,"\nu_n"] \arrow[d,"\Sigma p_n"'] & C_{n+1} \arrow[d,"p_{n+1}"]\\
+\Sigma A_n \arrow[r,"\xi_n"'] & A_{n+1}
+\end{tikzcd}
+\]
+Sobre el sumando $\Sigma A_n\subseteq\Sigma C_n$ la conmutatividad es inmediata: para $a\in A_n$,
+\[
+p_{n+1}\bigl(\nu_n[a,u]\bigr)
+=p_{n+1}[a,u,1]
+=\xi_n[a,u]
+=\xi_n\bigl(\Sigma p_n[a,u]\bigr).
+\]
+Sobre los cilindros, tomando $[x,s,t,u]\in\Sigma C_n$ con $x\in A_k$, tenemos
+\[
+\Sigma p_n[x,s,t,u]=\bigl[\xi_{n-1}\circ\cdots\circ\Sigma^{n-k-1}\xi_k(x,s),\,u\bigr],
+\]
+De esta igualdad se sigue
+\[
+\xi_n\bigl(\Sigma p_n[x,s,t,u]\bigr) = \xi_n\circ\Sigma\xi_{n-1}\circ\cdots\circ\Sigma^{n-k}\xi_k(x,s,u).
+\]
+Asimismo, $\nu_n[x,s,t,u] = [x,s,u,t]$, así que
+\[
+p_{n+1}\bigl(\nu_n[x,s,t,u]\bigr) = \xi_n\circ\Sigma\xi_{n-1}\circ\cdots\circ\Sigma^{n-k}\xi_k(x,s,u).
+\]
+Las dos fórmulas coinciden, de modo que $p\colon C\to A$ es una equivalencia nivel a nivel y, en particular, una equivalencia estable.
+\end{proof}
+
+En el segundo morfismo intervienen las homotopías. En una suspensión de $H_k$ colocamos al final el parámetro del intervalo. Por ejemplo, $\Sigma H_k[x,s,u,t]=[H_k[x,s,t],u]$. Esta identificación respeta el orden de todas las coordenadas esféricas.
+
+\Needspace{4\baselineskip}
+\begin{prop}\label{prop:fprima-espectro}
+Sea $(f_*,H_*)\colon A\to B$ un morfismo débil. Entonces existe un morfismo de espectros $f'\colon C\to B$ cuyas componentes
+\[
+f'_n\colon C_n\longrightarrow B_n
+\]
+se definen según la pieza del telescopio. Los primeros casos son
+\[
+f'_n\bigl([x]\bigr)=f_n(x)\quad\text{si }x\in A_n,
+\]
+\[
+f'_n\bigl([x,s_1,t]\bigr)=H_{n-1}\bigl([x,s_1,t]\bigr)\quad\text{si }x\in A_{n-1},
+\]
+\[
+f'_n\bigl([x,s_1,s_2,t]\bigr)=\xi'_{n-1}\circ\Sigma H_{n-2}\bigl([x,s_1,s_2,t]\bigr)\quad\text{si }x\in A_{n-2},
+\]
+y, en general, para $x\in A_k$ con $k<n$, con la convención de que el producto de mapas estructurales es la identidad para $k=n-1$,
+\[
+f'_n\bigl([x,s,t]\bigr)=\xi'_{n-1}\circ\Sigma\xi'_{n-2}\circ\cdots\circ\Sigma^{n-k-2}\xi'_{k+1}\circ\Sigma^{n-k-1}H_{k}\bigl([x,s,t]\bigr).
+\]
+\end{prop}
+
+\begin{proof}
+Para $x\in A_k$, la homotopía $H_k$ toma valores en $B_{k+1}$. Al suspenderla $n-k-1$ veces obtenemos valores en $\Sigma^{n-k-1}B_{k+1}$, y los morfismos estructurales de $B$ permiten llegar después a $B_n$. La comprobación de que $f'_n$ está bien definida es la parte delicada, y consiste en verificar que los dos representantes de una misma clase del telescopio reciben la misma imagen.
+
+En la primera pegadura la fórmula $H_{n-1}(-,0)=f_n\xi_{n-1}$ da precisamente el valor sobre $A_n$. Para $0\le k\le n-2$ comparemos dos cilindros consecutivos. Sean $[x,s,0]\in\Sigma^{n-k}A_k \wedge I_+$ y $[\Sigma^{n-k-1}\xi_k(x,s),1]\in\Sigma^{n-k-1}A_{k+1} \wedge I_+$ los dos representantes de un punto de pegado del telescopio. Por una parte, aplicando la fórmula al primer representante y usando que la homotopía en cero es $H_{k}([-,-,0])=f_{k+1}\circ\xi_{k}(-,-)$, se obtiene
+\begin{align*}
+f'_n([x,s,0])
+&= \xi'_{n-1}\circ\Sigma\xi'_{n-2}\circ\cdots\circ\Sigma^{n-k-2}\xi'_{k+1}\circ\Sigma^{n-k-1}H_{k}\bigl([x,s,0]\bigr)\\
+&= \xi'_{n-1}\circ\Sigma\xi'_{n-2}\circ\cdots\circ\Sigma^{n-k-2}\xi'_{k+1}\circ\Sigma^{n-k-1}f_{k+1}\circ\Sigma^{n-k-1}\xi_{k}(x,s).
+\end{align*}
+Por otra parte, aplicando la fórmula al segundo representante, y usando que la homotopía en uno es $H_{k+1}([-,-,1])=\xi'_{k+1}\circ\Sigma f_{k+1}(-,-)$, se obtiene
+\begin{align*}
+f'_n([\Sigma^{n-k-1}\xi_k(x,s),1])
+&= \xi'_{n-1}\circ\Sigma\xi'_{n-2}\circ\cdots\circ\Sigma^{n-k-2}H_{k+1}\bigl([\Sigma^{n-k-1}\xi_k(x,s),1]\bigr)\\
+&= \xi'_{n-1}\circ\Sigma\xi'_{n-2}\circ\cdots\circ\Sigma^{n-k-2}\xi'_{k+1}\circ\Sigma^{n-k-1} f_{k+1}\bigl(\Sigma^{n-k-1}\xi_k(x,s)\bigr)\\
+&= \xi'_{n-1}\circ\Sigma\xi'_{n-2}\circ\cdots\circ\Sigma^{n-k-2}\xi'_{k+1}\circ\Sigma^{n-k-1}f_{k+1}\circ\Sigma^{n-k-1}\xi_{k}(x,s).
+\end{align*}
+Esto prueba que $f'_n \colon C_n \to B_n$ está bien definida.
+La verificación de que $f'$ conmuta con los morfismos estructurales, es decir, que el siguiente cuadrado conmuta estrictamente
+\[
+\begin{tikzcd}[column sep=huge, row sep=large]
+\Sigma C_n \arrow[r,"\Sigma f'_n"] \arrow[d,"\nu_n"'] & \Sigma B_n \arrow[d,"\xi'_n"]\\
+C_{n+1} \arrow[r,"f'_{n+1}"'] & B_{n+1}
+\end{tikzcd}
+\]
+es un cálculo parecido al de la \cref{prop:p-espectro}. Sobre el sumando $\Sigma A_n$, para $a\in A_n$ se tiene
+\[
+f'_{n+1}\circ\nu_n[a,u]
+=f'_{n+1}[a,u,1]
+=H_n[a,u,1]
+=\xi'_n\circ\Sigma f_n[a,u]
+=\xi'_n\circ\Sigma f'_n[a,u],
+\]
+pues $H_n(-,1)=\xi'_n\circ\Sigma f_n$. Sobre los demás cilindros, si $x\en A_k$ con $k<n$, entonces
+\begin{align*}
+\xi'_n\circ\Sigma f'_n([x,s,t,u])
+&= \xi'_n\left(\bigl[\xi'_{n-1}\circ\Sigma\xi'_{n-2}\circ\cdots\circ\Sigma^{n-k-1}H_{k}(x,s,t),\,u\bigr]\right)\\
+&= \xi'_n\circ\Sigma\xi'_{n-1}\circ\Sigma^2\xi'_{n-2}\circ\cdots\circ\Sigma^{n-k}H_{k}(x,s,u,t).
+\end{align*}
+Por el otro camino obtenemos
+\begin{align*}
+f'_{n+1} \circ \nu_n([x,s,t,u])
+&= f'_{n+1}([x,s,u,t])
+=\xi'_n\circ\Sigma\xi'_{n-1}\circ\Sigma^2\xi'_{n-2}\circ\cdots\circ\Sigma^{n-k}H_{k}(x,s,u,t).
+\end{align*}
+En ambas expresiones se usó la identificación $\Sigma H([x,s,u,t])=[H([x,s,t]),u]$. El parámetro $t$ pasa detrás de $u$, sin intercambiar dos coordenadas de suspensión. Esto prueba la conmutatividad estricta.
+\end{proof}
+
+\Needspace{4\baselineskip}
+\begin{teo}\label{teo:zigzag-morfismo-debil}
+Sea $(f_*,H_*)\colon A\to B$ un morfismo débil. Entonces el zigzag
+\[
+A\xleftarrow{\ p\ }C\xrightarrow{\ f'\ }B
+\]
+define un morfismo de $A$ a $B$ en la categoría $\Sp^{\mathbb{N}}[\text{equiv.\ estables}^{-1}]$, es decir, en la categoría homotópica estable. Además el diagrama
+\[
+\begin{tikzcd}[column sep=huge, row sep=large]
+C_n \arrow[r,"f'_n"] \arrow[d,"p_n"'] & B_n\\
+A_n \arrow[ru,"f_n"'] &
+\end{tikzcd}
+\]
+conmuta salvo homotopía.
+\end{teo}
+
+\begin{proof}
+La primera afirmación es consecuencia de la \cref{prop:p-espectro}: como $p$ es una equivalencia nivel a nivel, y en particular una equivalencia estable, se puede invertir formalmente en la categoría localizada, y el zigzag define un morfismo de $A$ a $B$.
+
+Para la conmutatividad salvo homotopía, sea $i_n\colon A_n\to C_n$ la inclusión del nivel $A_n$ en el telescopio. Las dos relaciones entre la inclusión y la retracción son
+\[
+\begin{tikzcd}[column sep=large]
+A_n\arrow[r,"i_n"]\arrow[dr,"1"']&C_n\arrow[d,"p_n"]\\
+&A_n
+\end{tikzcd}
+\qquad
+\begin{tikzcd}[column sep=large]
+C_n\arrow[r,"p_n"]\arrow[dr,"1"']&A_n\arrow[d,"i_n"]\\
+&C_n .
+\end{tikzcd}
+\]
+El primer triángulo conmuta estrictamente y el segundo por la deformación anterior. Por construcción de $f'$, sobre $A_n$ la fórmula es simplemente $f'_n\circ i_n=f_n$, es decir, $f'_n i_n=f_n$ como aplicaciones. Por otra parte, se tiene $i_n\circ p_n\simeq1_{C_n}$ mediante la retracción por deformación obtenida al aplastar sucesivamente los cilindros de aplicación sobre sus espacios de llegada. Componiendo la igualdad $f'_ni_n=f_n$ con $p_n$ por la derecha se obtiene $f'_n i_n p_n=f_n p_n$,
+y como $i_np_n\simeq\id$, concluimos que $f'_n\simeq f_np_n$.
+\end{proof}
+
+\Needspace{4\baselineskip}
+\begin{coro}\label{coro:debil-equivalencia}
+Si en un morfismo débil todas las aplicaciones $f_n$ son equivalencias homotópicas, entonces el morfismo $f'$ del \cref{teo:zigzag-morfismo-debil} es una equivalencia nivel a nivel y, por tanto, una equivalencia estable.
+\end{coro}
+\begin{proof}
+Por el \cref{teo:zigzag-morfismo-debil}, $f'_n\simeq f_n\circ p_n$. Como $f_n$ y $p_n$ son equivalencias homotópicas, también lo es $f'_n$. Por tanto, $f'$ es una equivalencia nivel a nivel.
+\end{proof}
+
+
+
+\subsection{El espectro par}
+
+La segunda herramienta es una construcción que permite ``quedarse con los niveles pares'' de un espectro. El obstáculo es evidente: un espectro secuencial tiene niveles en \emph{todos} los grados, de modo que no se puede simplemente descartar los impares. Lo que se hace es conservar los niveles pares y rellenar los impares con lo mínimo necesario para que el espectro siga existiendo y para que los niveles pares queden conectados entre sí.
+
+\Needspace{4\baselineskip}
+\begin{defi}\label{defi:espectro-par}
+Sea $X$ un espectro secuencial. Su \emph{espectro par} $X^{\mathrm{even}}$ es el espectro secuencial cuyos niveles son
+\[
+X^{\mathrm{even}}_{2n}\coloneqq X_{2n},
+\qquad
+X^{\mathrm{even}}_{2n+1}\coloneqq X_{2n}\wedge S^1,
+\]
+y cuyos morfismos estructurales son
+\[
+\xi^{\mathrm{even}}_{2n}\colon X_{2n}\wedge S^1\xrightarrow{\ 1\ }X_{2n}\wedge S^1 ,
+\qquad
+\xi^{\mathrm{even}}_{2n+1}\colon X_{2n}\wedge S^1\wedge S^1\longrightarrow X_{2n+2},
+\]
+donde el segundo es el compuesto
+\[
+X_{2n}\wedge S^1\wedge S^1\xrightarrow{\ \xi_{2n}\wedge1\ }X_{2n+1}\wedge S^1\xrightarrow{\ \xi_{2n+1}\ }X_{2n+2}.
+\]
+El triángulo muestra el papel de cada flecha en ese compuesto
+\[
+\begin{tikzcd}[column sep=large]
+X_{2n}\wedge S^1\wedge S^1\arrow[r,"\xi_{2n}\wedge1"]\arrow[dr,"\xi^{\mathrm{even}}_{2n+1}"']&
+X_{2n+1}\wedge S^1\arrow[d,"\xi_{2n+1}"]\\
+&X_{2n+2}.
+\end{tikzcd}
+\]
+\end{defi}
+
+No necesitamos conservar el espacio $X_{2n+1}$ como nivel; en su lugar se pone $X_{2n}\wedge S^1$, que es el nivel par anterior con una esfera adjuntada. El mapa estructural del nivel par al impar es la identidad, y el del impar al par siguiente usa los dos morfismos estructurales originales.
+
+\Needspace{4\baselineskip}
+\begin{prop}\label{prop:g-morfismo}
+Sea $X$ un espectro secuencial. Las aplicaciones determinadas por el triángulo y la identidad de los niveles pares,
+\[
+\begin{tikzcd}[column sep=large]
+X^{\mathrm{even}}_{2n+1}\arrow[r,equal]\arrow[dr,"g_{2n+1}"'] & X_{2n}\wedge S^1\arrow[d,"\xi_{2n}"]\\
+& X_{2n+1}
+\end{tikzcd}
+\qquad
+g_{2n}\colon X^{\mathrm{even}}_{2n}\xrightarrow{\ 1\ }X_{2n},\quad
+\qquad
+\]
+definen un morfismo de espectros $g\colon X^{\mathrm{even}}\to X$.
+\end{prop}
+
+\begin{proof}
+Hay que comprobar dos tipos de cuadrados, según la paridad del nivel de partida. Para el paso de un nivel par a un nivel impar, el cuadrado es
+\[
+\begin{tikzcd}[column sep=huge, row sep=large]
+\Sigma X^{\mathrm{even}}_{2n} \arrow[r,"\Sigma g_{2n}"] \arrow[d,"\xi^{\mathrm{even}}_{2n}"'] & \Sigma X_{2n} \arrow[d,"\xi_{2n}"]\\
+X^{\mathrm{even}}_{2n+1} \arrow[r,"g_{2n+1}"'] & X_{2n+1}
+\end{tikzcd}
+\]
+el cual conmuta trivialmente porque $\xi^{\mathrm{even}}_{2n} = 1 = \Sigma1=\Sigma g_{2n}$ y $g_{2n+1}=\xi_{2n}$. Para el paso de un nivel impar a un nivel par, el cuadrado es
+\[
+\begin{tikzcd}[column sep=huge, row sep=large]
+\Sigma X^{\mathrm{even}}_{2n+1} \arrow[r,"\Sigma g_{2n+1}"] \arrow[d,"\xi^{\mathrm{even}}_{2n+1}"'] & \Sigma X_{2n+1} \arrow[d,"\xi_{2n+1}"]\\
+X^{\mathrm{even}}_{2n+2} \arrow[r,"g_{2n+2}"'] & X_{2n+2}
+\end{tikzcd}
+\]
+y conmuta porque, por definición, $\xi^{\mathrm{even}}_{2n+1}=\xi_{2n+1}\circ(\xi_{2n}\wedge1) = \xi_{2n+1}\circ \Sigma g_{2n+1}$ y además $g_{2n+2}=1$.
+\end{proof}
+
+\Needspace{4\baselineskip}
+\begin{teo}\label{teo:par-equivalente}
+Para todo espectro secuencial $X$, el morfismo $g\colon X^{\mathrm{even}}\to X$ de la \cref{prop:g-morfismo} es una equivalencia estable.
+\end{teo}
+
+\begin{proof}
+Hay que ver que $g_*\colon\pi_k(X^{\mathrm{even}})\to\pi_k(X)$ es un isomorfismo para todo $k$. Los dos grupos son colímites,
+\[\textstyle
+\pi_k\bigl(X^{\mathrm{even}}\bigr)=\varinjlim\nolimits_m\pi_{m+k}\bigl(X^{\mathrm{even}}_m\bigr),
+\qquad
+\pi_k(X)=\varinjlim\nolimits_m\pi_{m+k}(X_m),
+\]
+y el sistema de índices admite el subconjunto cofinal de los índices pares $m=2m'$. Restringiendo ambos sistemas a esos índices se obtiene el diagrama
+\[
+\begin{tikzcd}[sep=large]
+\pi_k\bigl(X^{\mathrm{even}}\bigr) \arrow[d,"\cong"',"g_*"] & \varinjlim\nolimits_m\pi_{m+k}\bigl(X^{\mathrm{even}}_m\bigr) \arrow[l,equal] \arrow[d,"\varinjlim\nolimits_m (g_m)_*"] & \varinjlim\nolimits_m\pi_{2m+k}\bigl(X^{\mathrm{even}}_{2m}\bigr) \arrow[l,"\cong"'] \arrow[d,"\varinjlim\nolimits_m (g_{2m})_*","1" swap]\\
+\pi_k(X) & \varinjlim\nolimits_m\pi_{m+k}(X_m) \arrow[l,equal] & \varinjlim\nolimits_m\pi_{2m+k}(X_{2m}) \arrow[l,"\cong"]
+\end{tikzcd}
+\]
+La primera flecha horizontal de cada fila, leída desde la derecha, es el isomorfismo de cofinalidad. La otra es la identificación que define el grupo estable. En la columna derecha, $X^{\mathrm{even}}_{2m}=X_{2m}$ y $g_{2m}=1$. Las transiciones compuestas coinciden, por lo que $\varinjlim\nolimits_m(g_{2m})_*=1$. La naturalidad de ambas identificaciones muestra que $g_*$ es un isomorfismo.
+\end{proof}
+
+\subsection{El zigzag entre el desplazamiento y la suspensión}
+
+El \cref{teo:par-equivalente} aplicado a $\Sigma X$ y a $\sh^1(X^{\mathrm{even}})$ nos da equivalencias estables:
+\[
+(\Sigma X)^{\mathrm{even}} \xrightarrow{\;\simeq_s\;} \Sigma X,
+\qquad
+(\sh^1(X^{\mathrm{even}}))^{\mathrm{even}} \xrightarrow{\;\simeq_s\;} \sh^1(X^{\mathrm{even}}).
+\]
+El mismo teorema da una equivalencia $X^{\mathrm{even}}\to X$. Al desplazarla obtenemos
+\[
+\sh^1(X^{\mathrm{even}}) \xrightarrow{\;\simeq_s\;} \sh^1(X).
+\]
+En efecto, al reindexar solo se cambia el grado de los grupos en que se comprueba el isomorfismo.
+Así, $\sh^1(X)$ queda conectado por equivalencias estables con $(\sh^1(X^{\mathrm{even}}))^{\mathrm{even}}$, mientras que $\Sigma X$ lo está con $(\Sigma X)^{\mathrm{even}}$. 
+
+Para ver por qué conviene tomar dos veces el espectro par, comparemos los tres primeros niveles. Cada flecha vertical parte de la suspensión del nivel que se muestra encima.
+\[
+\begin{array}{c|ccc}
+j & \sh^1 X & \sh^1(X^{\mathrm{even}})&
+(\sh^1(X^{\mathrm{even}}))^{\mathrm{even}}\\ \hline
+0& X_1 & X_0\wedge S^1 & X_0\wedge S^1\\
+&\downarrow\scriptstyle{\xi_1}&\downarrow\scriptstyle{\xi_1\Sigma\xi_0}&\downarrow\scriptstyle{1}\\
+1&X_2 & X_2 & X_0\wedge S^1\wedge S^1\\
+&\downarrow\scriptstyle{\xi_2}&\downarrow\scriptstyle{1}&\downarrow\scriptstyle{(\xi_1\Sigma\xi_0)\wedge1}\\
+2&X_3&X_2\wedge S^1&X_2\wedge S^1
+\end{array}
+\]
+En la última columna ambos pasos se pueden comparar con los de $(\Sigma X)^{\mathrm{even}}$ mediante la misma trenza y su suspensión.
+
+\Needspace{4\baselineskip}
+\begin{prop}\label{prop:debil-pares}
+Las aplicaciones $f_n\colon X_{2n}\wedge S^1\to S^1\wedge X_{2n}$ que intercambian los dos factores definen un morfismo débil
+\[
+\bigl(\sh^1(X^{\mathrm{even}})\bigr)^{\mathrm{even}}\longrightarrow\bigl(\Sigma X\bigr)^{\mathrm{even}},
+\]
+tomando $f_n$ en el nivel $2n$ y $f_n\wedge1$ en el nivel $2n+1$. Además, en cada nivel es un homeomorfismo.
+\end{prop}
+
+\begin{proof}
+Hay que comprobar los dos cuadrados, el que va de un nivel par a un nivel impar y el que va del impar al par siguiente. El primero es
+\[
+\begin{tikzcd}[column sep=huge, row sep=large]
+X_{2n}\wedge S^1\wedge S^1 \arrow[r,"\Sigma f_n"] \arrow[d,equal] & S^1\wedge X_{2n}\wedge S^1 \arrow[d,equal]\\
+X_{2n}\wedge S^1\wedge S^1 \arrow[r,"f_n\wedge1"'] & S^1\wedge X_{2n}\wedge S^1
+\end{tikzcd}
+\]
+y conmuta \emph{estrictamente}, porque los morfismos estructurales de los dos espectros pares son la identidad en este paso y $\Sigma f_n$ es, por definición de la suspensión de una aplicación, la misma aplicación que $f_n\wedge1$ una vez identificadas las suspensiones. El segundo cuadrado es
+\[
+\begin{tikzcd}[column sep=huge, row sep=large]
+X_{2n}\wedge S^1\wedge S^1\wedge S^1 \arrow[r,"\Sigma(f_n\wedge1)"] \arrow[d,"(\xi_{2n+1}\circ\Sigma\xi_{2n})\wedge1"'] & S^1\wedge X_{2n}\wedge S^1\wedge S^1 \arrow[d,"1\wedge(\xi_{2n+1}\circ\Sigma\xi_{2n})"]\\
+X_{2n+2}\wedge S^1 \arrow[r,"f_{n+1}"'] & S^1\wedge X_{2n+2}
+\end{tikzcd}
+\]
+Este es el cuadrado de espacios de la \cref{prop:pi-suspension}, ahora con las flechas horizontales y verticales intercambiadas. Fijemos una homotopía punteada del ciclo de tres círculos a la identidad. Aplicándola a las tres últimas coordenadas obtenemos la homotopía requerida, invirtiendo el parámetro si es preciso para orientarla como en la \cref{defi:morfismo-debil}.
+En los niveles pares la aplicación es la trenza y en los impares su smash con una identidad. En ambos casos se trata de un homeomorfismo.
+\end{proof}
+
+\Needspace{9\baselineskip}
+\subsection{La invertibilidad de la suspensión}
+
+\Needspace{4\baselineskip}
+\begin{teo}\label{teo:suspension-desplazamiento}
+La suspensión preserva las equivalencias estables. En $\Ho(\Sp)$ los funtores $\Sigma$ y $\sh^1$ son naturalmente isomorfos. En particular, la suspensión es invertible salvo isomorfismo natural, y la categoría homotópica estable es estable.
+\end{teo}
+
+\begin{proof}
+La primera afirmación se sigue de la naturalidad de los isomorfismos de la \cref{prop:pi-suspension}. Ambos funtores descienden, pues, a la localización. Por la \cref{prop:debil-pares} se tiene un morfismo débil entre los espectros pares, y por el \cref{coro:debil-equivalencia}, como cada nivel es un homeomorfismo y en particular una equivalencia homotópica, el morfismo $f'$ que produce el telescopio es una equivalencia nivel a nivel. Encadenando las equivalencias de la subsección anterior con el zigzag del \cref{teo:zigzag-morfismo-debil} se obtiene
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\sh^1X & \sh^1(X^{\mathrm{even}})\arrow[l,"\simeq_s"'] &
+(\sh^1(X^{\mathrm{even}}))^{\mathrm{even}}\arrow[l,"\simeq_s"']\\
+&&C\arrow[u,"\simeq_s"]\arrow[r,"\simeq_s"]&(\Sigma X)^{\mathrm{even}}\arrow[d,"\simeq_s"]\\
+&&&\Sigma X ,
+\end{tikzcd}
+\]
+es decir, un zigzag de equivalencias estables que conecta $\sh^1X$ con $\Sigma X$. Eso es precisamente un isomorfismo en la categoría localizada.
+
+Comprobemos la naturalidad. Para $u\colon X\to Y$ tomamos $u_{2n}$ en los niveles pares y $u_{2n}\wedge1$ en los impares del espectro par. Las dos identidades estructurales consecutivas de $u$ dan la compatibilidad con los pasos dobles y la naturalidad de $g$. La trenza es natural y la homotopía fija del ciclo solo modifica las coordenadas circulares. Por tanto, conmuta con la aplicación de $u$ en los niveles.
+
+En cada cilindro del telescopio, suspendemos la componente correspondiente del morfismo entre los espectros de partida y dejamos fijo el parámetro. Estas aplicaciones respetan las pegaduras y conmutan con $\nu$, con el aplastamiento $p$ y con $f'$ por la compatibilidad de las homotopías. Así, todo el zigzag es natural en los morfismos estrictos y, al invertir las equivalencias, también en sus inversos formales.
+\end{proof}
+
+Por la comparación inicial de los desplazamientos, la suspensión tiene como cuasiinverso a $\sh^{-1}$. Hemos pasado de la igualdad de grados en dos colímites a un isomorfismo natural en la categoría homotópica estable.
+

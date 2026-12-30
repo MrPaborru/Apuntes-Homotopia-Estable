@@ -1,0 +1,122 @@
+\section{De la cohomología a los espectros}\label{sec:espectros-secuenciales}
+
+\subsection{La suspensión y el lema de Yoneda}\label{sub:yoneda-espectros}
+
+Trabajamos con espacios punteados compactamente generados y débilmente Hausdorff, como en el \S\ref{sub:cgwh}. Las aplicaciones y las homotopías serán punteadas. En la categoría homotópica de los CW-complejos punteados admitimos dimensión y número de celdas arbitrarios.
+
+Para cada $n\ge0$, escogemos un modelo CW punteado $K_n=K(\mathbb Z,n)$. La representación natural $\widetilde H^n(-;\mathbb Z)\cong[-,K_n]_*$ y el isomorfismo de suspensión inducen el siguiente diagrama de isomorfismos naturales, cuya parte gris incorpora además la adjunción $\Sigma\dashv\Omega$:
+\[
+\begin{tikzcd}[column sep=large,row sep=large,cramped,execute at end picture={
+\node[grisCIMAT] at ($(\tikzcdmatrixname-1-1)!0.5!(\tikzcdmatrixname-2-2)$) {\small(i)};
+\node[grisCIMAT] at ($(\tikzcdmatrixname-2-1)!0.72!(\tikzcdmatrixname-3-2)+(0,.32)$) {\small(ii)};}]
+\widetilde H^n(-;\mathbb Z)
+    \arrow[r,"\sigma_n"] \arrow[d,"\cong"']
+& \widetilde H^{n+1}(\Sigma(-);\mathbb Z) \arrow[d,"\cong"]\\
+\bigl[-,K_n\bigr]_*
+    \arrow[r,"\tau_n","\cong"']
+    \arrow[dr,"\cong"',grisCIMAT]
+& \bigl[\Sigma(-),K_{n+1}\bigr]_*\\
+& \color{grisCIMAT}\bigl[-,\Omega K_{n+1}\bigr]_*
+    \arrow[u,"\operatorname{adj}^{-1}"',grisCIMAT].
+\end{tikzcd}
+\]
+Por Yoneda, $\tau_n$ está inducida por una única clase $[\xi_n]\in[\Sigma K_n,K_{n+1}]_*$.\footnote{Esta clase es la imagen de la identidad: $[\xi_n]=\tau_{n,K_n}([1_{K_n}])$.} Escogiendo un representante punteado $\xi_n\colon\Sigma K_n\to K_{n+1}$, la biyección natural queda dada por
+\[
+\tau_{n,X}\colon[X,K_n]_*\xrightarrow{\ \cong\ }[\Sigma X,K_{n+1}]_*,
+\qquad
+[u]\longmapsto[\xi_n\circ\Sigma u].
+\]
+Así, $\tau_n=(\xi_n)_*\circ\Sigma$: los espacios $K_n$ representan los grupos de cohomología y los mapas $\xi_n$ realizan sus isomorfismos de suspensión. Estos serán los mapas estructurales del espectro.
+
+\begin{nota}
+Utilizamos primero la adjunción $\Sigma\dashv\Omega$ y después aplicamos Yoneda al isomorfismo $[-,K_n]_*\cong[-,\Omega K_{n+1}]_*$ de la parte gris. Escogiendo un modelo CW del tipo de homotopía de $\Omega K_{n+1}$, obtenemos una equivalencia homotópica $\xi_n^\perp\colon K_n\to\Omega K_{n+1}$ y tomamos después su adjunta $\xi_n$.
+\begin{regiones}
+\item El cuadrado define $\tau_n$ al transportar la suspensión por los isomorfismos verticales.
+\item El triángulo conmuta por naturalidad de la adjunción. La adjunta de $\xi_n\circ\Sigma u$ es $\xi_n^\perp\circ u$.
+\end{regiones}
+
+Este paso por la adjunción no es necesario para obtener los mapas estructurales: Yoneda se aplica directamente a $\tau_n$. Su utilidad es reconocer que los adjuntos $\xi_n^\perp$ son equivalencias, propiedad que motiva la definición de $\Omega$-espectro.
+\end{nota}
+
+\subsection{Definición y espectros suspensión}
+
+Fijemos el orden de los factores. En los mapas estructurales escribiremos $\Sigma X=X\wedge S^1$. En $\SW$ usábamos $S^1\wedge X$. La simetría identifica las dos suspensiones, de modo que podemos transportar por ella el isomorfismo anterior. El cambio importa al permutar círculos en el smash de morfismos. Omitiremos los asociadores, pero indicaremos qué coordenada se evalúa en cada adjunción.
+
+\Needspace{4\baselineskip}
+\begin{defi}\label{defi:espectro-secuencial}
+Un \emph{espectro secuencial} es una sucesión $X=\{X_n\}_{n\in\mathbb N}$ de espacios punteados, con $\mathbb N=\{0,1,\ldots\}$, junto con mapas punteados $\xi_n\colon\Sigma X_n\to X_{n+1}$, llamados \emph{mapas estructurales}.
+\end{defi}
+
+\Needspace{4\baselineskip}
+\begin{defi}\label{defi:espectro-z}
+Un espectro $\mathbb Z$-secuencial se define de la misma manera, indexando los espacios y los mapas estructurales por todos los enteros.
+\end{defi}
+
+\begin{nota}
+\anclaLibro{omega-espectro}La propiedad observada en la construcción cohomológica motiva la siguiente noción: un espectro es un \emph{$\Omega$-espectro} si los adjuntos de sus mapas estructurales, $\xi_n^\perp\colon X_n\to\Omega X_{n+1}$, son equivalencias débiles. Esta condición se refiere a los adjuntos de los mapas estructurales escogidos; los mapas $\xi_n\colon\Sigma X_n\to X_{n+1}$ no tienen por qué ser equivalencias.
+\end{nota}
+
+\Needspace{4\baselineskip}
+\begin{ejem}[Espectro suspensión]\label{ejem:suspension-espectro}
+Para un espacio punteado $A$, el espectro suspensión $\Sigma^\infty A$ viene dado por $(\Sigma^\infty A)_n=\Sigma^nA$, con mapas estructurales
+\[
+\xi_n\colon\Sigma\Sigma^nA\xrightarrow{1}\Sigma^{n+1}A.
+\]
+Para $A=S^0$ obtenemos el espectro esfera $\Sph=\Sigma^\infty S^0$; para $A=*$, el espectro cero.
+\end{ejem}
+
+\begin{nota}
+Un espectro suspensión no es, en general, un $\Omega$-espectro. Por ejemplo, el adjunto $S^0\to\Omega S^1$ en el nivel cero del espectro esfera no induce una biyección en componentes: $S^0$ tiene dos componentes y $\pi_0(\Omega S^1)\cong\mathbb Z$.
+\end{nota}
+
+\Needspace{4\baselineskip}
+\begin{ejem}\label{ejem:espectro-z-secuencial}
+La versión $\mathbb Z$-secuencial del espectro suspensión es
+\[
+(\Sigma^\infty A)_n=
+\begin{cases}
+\Sigma^nA,&n\ge0,\\
+*,&n<0.
+\end{cases}
+\]
+Los mapas estructurales son, explícitamente,
+\[
+\begin{aligned}
+\xi_n&\colon\Sigma\Sigma^nA\xrightarrow{1}\Sigma^{n+1}A &&(n\ge0),\\
+\xi_{-1}&\colon\Sigma*=*\longrightarrow A &&\text{(inclusión del punto base)},\\
+\xi_n&\colon\Sigma*=*\xrightarrow{1}* &&(n<-1).
+\end{aligned}
+\]
+\end{ejem}
+
+\Needspace{4\baselineskip}
+\begin{ejem}[Espectro inducido por cohomología]\label{ejem:espcoho}
+Sea $\widetilde E^{\,*}$ una teoría de cohomología reducida sobre CW-complejos punteados que satisface el axioma de aditividad para cuñas arbitrarias. Admitimos la representabilidad de Brown en este dominio \parencite[teorema~2.5.2.11]{malkiewich}. Escogemos modelos CW punteados $E_n$ con $\widetilde E^{\,n}(X)\cong[X,E_n]_*$ para cada $n\in\mathbb Z$. La representación y la suspensión proporcionan isomorfismos naturales
+\[
+\tau_n\colon[-,E_n]_*\xrightarrow{\ \cong\ }[\Sigma(-),E_{n+1}]_*.
+\]
+No imponemos que los modelos sean conexos. Por ejemplo, $K(\mathbb Z,0)$ debe detectar todas las componentes. Aplicando directamente Yoneda, como antes, tomamos $[\xi_n]=\tau_{n,E_n}([1_{E_n}])$ y escogemos representantes $\xi_n\colon\Sigma E_n\to E_{n+1}$. Estos definen un espectro $\mathbb Z$-secuencial $E$ y realizan las representaciones mediante
+\[
+\widetilde E^{\,n}\cong[-,E_n]_*
+\xrightarrow[\cong]{\ (\xi_n)_*\circ\Sigma\ }
+[\Sigma(-),E_{n+1}]_*.
+\]
+En particular, cada aplicación $[u]\mapsto[\xi_n\circ\Sigma u]$ es una biyección; esta es la descripción que retomaremos al calcular los grupos de homotopía de $E$. Al componer con la adjunción, los mismos isomorfismos naturales muestran que los adjuntos $\xi_n^\perp\colon E_n\to\Omega E_{n+1}$ son equivalencias homotópicas. Por tanto, $E$ es un $\Omega$-espectro. Restringiendo a $n\ge0$ obtenemos un espectro secuencial.
+
+Consideremos los siguientes ejemplos:
+\begin{center}
+\begin{tabular}{ll}
+\hline
+Teoría & Espectro\\
+\hline
+Cohomología singular con coeficientes en $A$ & $HA$\\
+$K$-teoría compleja & $KU$\\
+$K$-teoría real & $KO$\\
+Cobordismo complejo & $MU$\\
+Cobordismo real & $MO$\\
+\hline
+\end{tabular}
+\end{center}
+Aquí $A$ es un grupo abeliano. Para $HA$ se pueden tomar $K(A,n)$ en grados no negativos y el punto en grados negativos. La lista identifica los espectros que representan las teorías; no afirma que cualquier modelo geométrico de estos espectros sea ya un $\Omega$-espectro.
+\end{ejem}
+

@@ -1,0 +1,281 @@
+\section{Construcciones por niveles y adjunciones}\label{sec:niveles}
+
+La suspensión de espectros deja actuar a un círculo a la izquierda y reserva el de la derecha para las transiciones. Podemos sustituir el primero por cualquier espacio punteado. Esta construcción y su adjunta nos permitirán describir también límites, colímites, fibras y cofibras comprobando en cada caso la compatibilidad entre niveles.
+
+\subsection{El producto smash con un espacio}
+
+\Needspace{4\baselineskip}
+\begin{defi}\label{defi:smash-espacio}
+Sea $K$ un espacio punteado y $X$ un espectro secuencial. El espectro $K\wedge X$ tiene por niveles
+\[
+(K\wedge X)_n\coloneqq K\wedge X_n
+\]
+y por morfismos estructurales
+\[
+K\wedge X_n\wedge S^1\xrightarrow{\ 1_K\wedge\xi_n\ }K\wedge X_{n+1}.
+\]
+\end{defi}
+
+Con esta definición la suspensión de un espectro es un caso particular:
+\[
+\Sigma X=S^1\wedge X .
+\]
+
+\subsection{El espectro de funciones y la adjunción}
+
+La construcción dual de la anterior es el espectro de funciones, que será la base del hom interno en la categoría estable.
+
+\Needspace{4\baselineskip}
+\begin{defi}\label{defi:espectro-funciones}
+Sea $K$ un espacio punteado y $X$ un espectro secuencial. El espectro $F(K,X)$ tiene por niveles
+\[
+F(K,X)_n\coloneqq\Map_*(K,X_n),
+\]
+el espacio de aplicaciones punteadas de $K$ en $X_n$. Sus morfismos estructurales se describen más cómodamente por sus adjuntos: el adjunto del morfismo estructural es la composición
+\[
+\Map_*(K,X_n)\longrightarrow\Map_*\bigl(K,\Omega X_{n+1}\bigr)\xrightarrow{\ \cong\ }\Omega\,\Map_*\bigl(K,X_{n+1}\bigr),
+\]
+donde la primera flecha está inducida por el adjunto del morfismo estructural de $X$ y la segunda es el homeomorfismo natural que intercambia el lazo con la variable de $K$.
+\end{defi}
+
+El caso que nos interesa es $K=S^1$: dar una aplicación punteada desde el círculo es dar un lazo, de modo que el espectro de lazos de $X$ es, por definición,
+\[
+\Omega X\coloneqq F(S^1,X).
+\]
+
+\Needspace{6\baselineskip}
+\begin{ejer}[El smash y el espectro de funciones]\label{ejer:adjuncion-smash-funciones}
+Sea $K$ un espacio punteado. Comprobar que para cualesquiera espectros $X$ e $Y$ existe una biyección natural
+\[
+\hom_{\Sp^{\mathbb N}}(K\wedge X,Y)
+\cong
+\hom_{\Sp^{\mathbb N}}\bigl(X,F(K,Y)\bigr).
+\]
+Deducir que $K\wedge(-)$ es adjunto izquierdo de $F(K,-)$ y, en particular, que $\Sigma$ es adjunto izquierdo de $\Omega$.
+\end{ejer}
+\begin{sol}
+La adjunción entre espacios punteados proporciona, en cada nivel, una biyección
+\[
+\hom_*(K\wedge X_n,Y_n)
+\cong
+\hom_*\bigl(X_n,\Map_*(K,Y_n)\bigr),
+\qquad
+f_n\longmapsto\widehat f_n,
+\]
+dada por $\widehat f_n(x)(a)=f_n([a,x])$. Basta comprobar que una familia $(f_n)$ define un morfismo de espectros si y solo si lo hace $(\widehat f_n)$.
+
+Denotemos por $\eta_n$ el morfismo estructural de $F(K,Y)$. Por su definición mediante adjuntos, se cumple $\eta_n([h,z])(a)=\xi_n^Y([h(a),z])$. Así, la condición de que $f\colon K\wedge X\to Y$ sea un morfismo de espectros es
+\[
+f_{n+1}([a,\xi_n^X([x,z])])
+=\xi_n^Y([f_n([a,x]),z])
+\]
+para todo $n$, $a\in K$, $x\in X_n$ y $z\in S^1$. Mediante la adjunción, esta igualdad se escribe
+\[
+\widehat f_{n+1}(\xi_n^X([x,z]))(a)
+=\eta_n([\widehat f_n(x),z])(a).
+\]
+Como vale para todo $a\in K$, equivale precisamente a
+$\widehat f_{n+1}\circ\xi_n^X
+=\eta_n\circ(\widehat f_n\wedge1)$, que es la condición de que $\widehat f\colon X\to F(K,Y)$ sea un morfismo de espectros. Por tanto, las biyecciones nivel a nivel se restringen a la biyección buscada.
+
+La naturalidad se hereda de la adjunción de espacios: si $u\colon X'\to X$ y $v\colon Y\to Y'$ son morfismos de espectros, entonces
+$\widehat{v\circ f\circ(1_K\wedge u)}
+=F(K,v)\circ\widehat f\circ u$.
+Esto demuestra la adjunción $K\wedge(-)\dashv F(K,-)$. Tomando $K=S^1$ y usando $\Sigma X=S^1\wedge X$ y $\Omega Y=F(S^1,Y)$, obtenemos $\Sigma\dashv\Omega$.
+\end{sol}
+
+\begin{nota}
+La adjunción anterior es estricta, en $\Sp^{\mathbb N}$. Su primer argumento $K$ es un espacio. En la categoría homotópica se buscará una adjunción análoga para dos espectros, con un espectro de funciones que represente el hom interno. El deseo de disponer de esta estructura ya antes de localizar es una de las razones para estudiar otros modelos.
+
+Se puede comparar asimismo $\Omega X$ con $\sh^{-1}X$ mediante niveles pares, como al comparar $\Sigma X$ con $\sh^1 X$. Indicamos el resultado sin repetir esa construcción. En la localización, $\Omega$ y $\Sigma$ son inversos salvo isomorfismo natural. Así, el inverso del desplazamiento admite también una interpretación geométrica por lazos.
+\end{nota}
+
+\subsection{Coproductos, colímites y límites}
+
+\Needspace{4\baselineskip}
+\begin{defi}\label{defi:coproducto-espectros}
+Sean $X$ e $Y$ espectros secuenciales. Su \emph{coproducto} $X\vee Y$ tiene por niveles
+\[
+(X\vee Y)_n\coloneqq X_n\vee Y_n
+\]
+y por morfismos estructurales
+\[
+\begin{tikzcd}[column sep=3em,row sep=large]
+(X_n\vee Y_n)\wedge S^1\arrow[r,"\cong"]\arrow[dr]&
+(X_n\wedge S^1)\vee(Y_n\wedge S^1)\arrow[d,"\xi_n\vee\xi'_n"]\\
+& X_{n+1}\vee Y_{n+1},
+\end{tikzcd}
+\]
+donde la primera flecha es el homeomorfismo que distribuye el producto smash sobre la unión por un punto y la segunda está inducida por los morfismos estructurales de $X$ y de $Y$ usando la propiedad universal del coproducto.
+\end{defi}
+
+\Needspace{6\baselineskip}
+\begin{ejer}[El producto de espectros]\label{ejer:producto-espectros}
+Construir el producto de dos espectros, dual de la construcción anterior, y comprobar que efectivamente es el producto en $\Sp^{\mathbb{N}}$.
+\end{ejer}
+
+\begin{sol}
+Definimos $(X\times Y)_n=X_n\times Y_n$. El adjunto del mapa estructural es
+\[
+X_n\times Y_n\xrightarrow{\xi_n^\perp\times(\xi'_n)^\perp}
+\Omega X_{n+1}\times\Omega Y_{n+1}\xrightarrow{\ \cong\ }\Omega(X_{n+1}\times Y_{n+1}).
+\]
+La última flecha reúne dos lazos en el lazo de pares. Las proyecciones conmutan con estos adjuntos y son morfismos de espectros. Dados $u\colon Z\to X$ y $v\colon Z\to Y$, el único candidato en el nivel $n$ es $(u_n,v_n)$. Las dos ramas de su cuadrado estructural coinciden después de componer con cada proyección, por las identidades de $u$ y $v$, luego coinciden en el producto. Se obtiene la propiedad universal, caso particular de la de los límites.
+\end{sol}
+
+La construcción de coproductos se generaliza sin trabajo a colímites y límites arbitrarios, y aquí conviene ser cuidadoso: al trabajar con espacios compactamente generados, los (co)límites no siempre coinciden con los de la categoría de conjuntos, de modo que los argumentos de teoría de conjuntos no son fiables. La manera de evitarlos es usar que $\Sigma$ es un adjunto izquierdo y $\Omega$ un adjunto derecho.
+
+\Needspace{4\baselineskip}
+\begin{prop}\label{prop:colimites-espectros}
+Sea $J$ una categoría pequeña y $X\colon J\to\Sp^{\mathbb N}$ un funtor. Entonces
+\begin{enumerate}
+\item el colímite de $X$ existe y tiene por niveles
+\[
+\Bigl(\varinjlim\nolimits_J X\Bigr)_n=\varinjlim\nolimits_J X(-)_n 
+\]
+con morfismos estructurales inducidos por los de cada $X(j)$;
+\item el límite de $X$ existe y tiene por niveles
+\[
+\Bigl(\varprojlim\nolimits_J X\Bigr)_n=\varprojlim\nolimits_J X(-)_n 
+\]
+con morfismos estructurales cuyos adjuntos están inducidos por los de cada $X(j)$.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Para el colímite, como $\Sigma$ es un adjunto izquierdo, preserva colímites. Por tanto, los morfismos estructurales de los espectros $X(j)$ inducen la composición
+\[
+\begin{tikzcd}[column sep=4em,row sep=large]
+\Sigma\Bigl(\varinjlim\nolimits_J X(-)_n\Bigr)\arrow[dr] &
+\varinjlim\nolimits_J\Sigma X(-)_n\arrow[l,"\cong"']\arrow[d,"\varinjlim\nolimits_J\xi_n"]\\
+& \varinjlim\nolimits_J X(-)_{n+1},
+\end{tikzcd}
+\]
+donde para obtener la diagonal se recorre la comparación canónica de izquierda a derecha en sentido inverso a su flecha, y después se baja. Solo la comparación es necesariamente un isomorfismo.
+
+Para el límite, usamos los adjuntos $\xi_n^\perp\colon X(-)_n\to\Omega X(-)_{n+1}$ de los morfismos estructurales. Como $\Omega$ es un adjunto derecho, preserva límites, y obtenemos la composición
+\[
+\begin{tikzcd}[column sep=4em,row sep=large]
+\varprojlim\nolimits_J X(-)_n\arrow[r,"\varprojlim\nolimits_J\xi_n^\perp"]\arrow[dr]&
+\varprojlim\nolimits_J\Omega X(-)_{n+1}\\
+&\Omega\Bigl(\varprojlim\nolimits_J X(-)_{n+1}\Bigr)\arrow[u,"\cong"'].
+\end{tikzcd}
+\]
+La diagonal se obtiene aplicando después de la horizontal la inversa de la comparación vertical. Su adjunta define el morfismo estructural del espectro buscado. En ambos casos, las aplicaciones canónicas del colímite o del límite de espacios son compatibles con estas estructuras por construcción.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{ejer}[Las propiedades universales]\label{ejer:colimite-es-el-colimite}
+Comprobar que las construcciones de la \cref{prop:colimites-espectros} definen efectivamente el colímite y el límite en $\Sp^{\mathbb{N}}$.
+\end{ejer}
+
+\begin{sol}
+Sea $(u_j\colon X(j)\to Z)_j$ un cocono. La propiedad universal en cada nivel da una única aplicación \(u_n\colon\varinjlim\nolimits_J X(-)_n\to Z_n\) que compuesta con cada aplicación canónica $\iota_{j,n}$ da $u_{j,n}$. Para comparar $u_{n+1}\xi_n$ y $\xi_n^Z\Sigma u_n$ precomponemos con $\Sigma\iota_{j,n}$. Obtenemos
+\[
+ u_{j,n+1}\xi_n^{X(j)}=\xi_n^Z\Sigma u_{j,n}.
+\]
+Estas igualdades bastan porque $\Sigma$ preserva el colímite. Así, los $u_n$ definen el único morfismo de espectros que factoriza el cocono.
+
+Para un cono $(v_j\colon Z\to X(j))_j$ formamos las únicas aplicaciones $v_n$ hacia los límites de cada nivel, con proyecciones $p_{j,n}v_n=v_{j,n}$. Comparamos ahora los adjuntos de los dos caminos componiendo con $\Omega p_{j,n+1}$. Para cada $j$ obtenemos
+\[
+ (\xi_n^{X(j)})^\perp v_{j,n}=(\Omega v_{j,n+1})(\xi_n^Z)^\perp.
+\]
+Como $\Omega$ preserva el límite, sus proyecciones distinguen aplicaciones. Por tanto, las dos ramas coinciden y la unicidad por niveles concluye la prueba.
+\end{sol}
+
+\subsection{Cofibras y fibras}
+
+Las dos últimas construcciones son las versiones estables de la cofibra y de la fibra de un morfismo, y serán la base de la estructura triangulada de la categoría estable.
+
+\Needspace{4\baselineskip}
+\begin{defi}\label{defi:cofibra-espectros}
+Sea $f\colon X\to Y$ un morfismo de espectros. La \emph{cofibra} de $f$ es el espectro $C_f$ con niveles
+\[
+(C_f)_n\coloneqq C_{f_n}=Y_n\cup_{f_n}CX_n=Y_n\cup_{f_n}\bigl(I\wedge X_n\bigr),
+\]
+la cofibra homotópica de $f_n$ en el nivel $n$. En $I\wedge X_n$ el punto base de $I$ es $1$ y la cara $0$ se pega mediante $f_n$. Su morfismo estructural está dado por
+\[
+\bigl[Y_n\cup_{f_n}(I\wedge X_n)\bigr]\wedge S^1\longrightarrow Y_{n+1}\cup_{f_{n+1}}(I\wedge X_{n+1}),
+\]
+que sobre las coordenadas actúa por
+\[
+[y,z]\longmapsto\bigl[\xi_n^Y(y,z)\bigr],
+\qquad
+[t,x,z]\longmapsto\bigl[t,\xi_n^X(x,z)\bigr].
+\]
+\end{defi}
+
+\Needspace{4\baselineskip}
+\begin{prop}\label{prop:cofibra-bien-definida}
+El morfismo estructural de la \cref{defi:cofibra-espectros} está bien definido, y el espectro $C_f$ viene provisto de un morfismo
+\[
+i\colon Y\longrightarrow C_f
+\]
+que en el nivel $n$ es la inclusión $Y_n\hookrightarrow Y_n\cup_{f_n}CX_n$.
+\end{prop}
+
+\begin{proof}
+Las dos ramas respetan los puntos base y la punta del cono. Como el smash con $S^1$ preserva el pushout, basta verificar la relación de pegado
+\[
+[0,x,z]=[f_n(x),z],
+\]
+pues la base del cono se pega mediante $f_n$. La primera rama da $[0,\xi_n^X(x,z)]$ y la segunda $[\xi_n^Y(f_n(x),z)]$. En el nivel de llegada tenemos
+\[
+[0,\xi_n^X(x,z)]=[f_{n+1}(\xi_n^X(x,z))]=[\xi_n^Y(f_n(x),z)].
+\]
+La última igualdad es el cuadrado estructural de $f$. Sobre $Y_n\wedge S^1$ actúa la primera fórmula de la definición, que da la compatibilidad de $i$ que detallamos enseguida.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{ejer}[La inclusión en la cofibra]\label{ejer:i-es-morfismo}
+Comprobar que el morfismo $i\colon Y\to C_f$ de la \cref{prop:cofibra-bien-definida} es un morfismo de espectros, es decir, que conmuta con los morfismos estructurales.
+\end{ejer}
+
+\begin{sol}
+Hay que ver que el cuadrado
+\[
+\begin{tikzcd}[column sep=huge, row sep=large]
+\Sigma Y_n \arrow[r,"\Sigma i_n"] \arrow[d,"\xi_n^Y"'] & \Sigma (C_f)_n \arrow[d,"\nu_n"]\\
+Y_{n+1} \arrow[r,"i_{n+1}"'] & (C_f)_{n+1}
+\end{tikzcd}
+\]
+conmuta. Sobre un elemento $[y,z]$ con $y\in Y_n$, el camino que baja primero aplica $\xi_n^Y$ y luego incluye, y el que va primero a la derecha suspende la inclusión y aplica el morfismo estructural de $C_f$, que sobre la parte de $Y$ es precisamente $\xi_n^Y$. Las dos composiciones coinciden. \qedhere
+\end{sol}
+
+\Needspace{4\baselineskip}
+\begin{defi}\label{defi:fibra-espectros}
+Sea $f\colon X\to Y$ un morfismo de espectros. La \emph{fibra homotópica} de $f$ es el espectro $F_f$ con niveles
+\[
+(F_f)_n\coloneqq X_n\times_{Y_n}PY_n=F_{f_n},
+\]
+el pullback del diagrama
+\[
+\begin{tikzcd}[column sep=large, row sep=large]
+F_{f_n} \arrow[r] \arrow[d] & PY_n \arrow[d,"\mathrm{ev}_1"]\\
+X_n \arrow[r,"f_n"'] & Y_n
+\end{tikzcd}
+\]
+donde $PY_n$ es el espacio de caminos basados en $Y_n$, que empiezan en el punto base, y $\mathrm{ev}_1$ es la evaluación en $1$. En el \S\ref{sub:comparacion} los caminos terminaban en la base. La inversión del parámetro identifica las dos convenciones.
+\end{defi}
+
+Sus morfismos estructurales se describen por sus adjuntos: el adjunto es la aplicación
+\[\begin{gathered}
+X_n\times_{Y_n}PY_n\longrightarrow\Omega\bigl(X_{n+1}\times_{Y_{n+1}}PY_{n+1}\bigr),\\
+(x,\alpha)\longmapsto\Bigl[t\longmapsto\bigl((\xi_n^X)^{\perp}(x)(t),\,(\xi_n^Y)^{\perp}\alpha(-)(t)\bigr)\Bigr],
+\end{gathered}\]
+donde el superíndice $\perp$ denota el adjunto del morfismo estructural correspondiente. Para cada $t$ fijo, el camino de la segunda componente comienza en la base y termina en $(\xi_n^Y)^\perp(f_n(x))(t)$. Por el cuadrado de $f$, este valor es $f_{n+1}((\xi_n^X)^\perp(x)(t))$. Así se cumple la condición del pullback.
+
+\Needspace{6\baselineskip}
+\begin{ejer}[La proyección de la fibra]\label{ejer:proyeccion-fibra}
+Probar que las proyecciones $p_n\colon F_{f_n}\to X_n$ definen un morfismo de espectros $p\colon F_f\to X$.
+\end{ejer}
+\begin{sol}
+La primera componente de la fórmula del adjunto estructural de $F_f$ da, para todo $(x,\alpha)\in F_{f_n}$ y $t\in S^1$,
+\[
+p_{n+1}\bigl((\xi_n^{F_f})^\perp(x,\alpha)(t)\bigr)
+=(\xi_n^X)^\perp(x)(t).
+\]
+Por tanto, $\Omega p_{n+1}\circ(\xi_n^{F_f})^\perp=(\xi_n^X)^\perp\circ p_n$. Tomando adjuntos obtenemos $p_{n+1}\circ\xi_n^{F_f}=\xi_n^X\circ\Sigma p_n$, que es precisamente la compatibilidad estructural requerida.
+\end{sol}
+
+Más adelante necesitaremos límites y colímites homotópicos. Antes de pasar a ellos, intentemos extender a dos espectros la construcción $K\wedge X$. Aparecerá una dificultad que no se veía al dejar fijo un espacio. Después volveremos a los $\Omega$-espectros para estudiar cuándo los grupos estables se pueden calcular en un solo nivel.
