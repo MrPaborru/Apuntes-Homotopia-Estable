@@ -1,0 +1,231 @@
+\section{Celdas estables y espectros libres}\label{sec:celdas}
+
+\subsection{La suspensión de un complejo celular}\label{sub:suspender-celda}
+
+Volvamos a la \cref{defi:espectro-celular}. Ahora nos interesa seguir cada celda a lo largo del espectro.
+
+\Needspace{4\baselineskip}
+\begin{defi}\label{defi:celular-base}
+Un \emph{espectro celular} es un espectro secuencial $X$ tal que cada $X_n$ es un complejo celular punteado y cada morfismo estructural $\xi_n\colon\Sigma X_n\to X_{n+1}$ es la inclusión de un subcomplejo. Si cada nivel es un CW-complejo, hablamos de un \emph{CW-espectro}. El punto base es una $0$-celda. Entendemos las suspensiones con el círculo a la derecha, como en la definición de los mapas estructurales.
+\end{defi}
+
+Aquí ``complejo celular'' se usa en el sentido generalizado: no se imponen de entrada todas las condiciones adicionales de un CW-complejo. Estos espectros desempeñarán el papel dual al de los $\Omega$-espectros en la estructura de modelos: los objetos cofibrantes serán retractos de espectros celulares. Veamos primero la estructura celular natural de $\Sigma X_n$.
+
+Supongamos que se obtiene $X$ a partir de $Y$ adjuntando una $n$-celda. Tenemos el pushout no punteado de la izquierda; al añadir un punto base disjunto a la esfera y al disco, obtenemos el pushout punteado de la derecha:
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+S^{n-1} \arrow[r,"f"] \arrow[d,hook]
+& Y \arrow[d]\\
+D^n \arrow[r] & X \arrow[ul,phantom,"\ulcorner",very near start]
+\end{tikzcd}
+\qquad
+\begin{tikzcd}[column sep=large,row sep=large]
+(S^{n-1})_+ \arrow[r,"f_+"] \arrow[d,hook]
+& Y \arrow[d]\\
+(D^n)_+ \arrow[r] & X \arrow[ul,phantom,"\ulcorner",very near start].
+\end{tikzcd}
+\]
+La notación $f_+$ significa aquí que extendemos $f$ enviando el punto añadido al punto base de $Y$. Este punto adicional no crea un punto nuevo en el pushout: se identifica con el punto base de $Y$.
+
+Como la suspensión reducida es un adjunto izquierdo, preserva pushouts. Obtenemos, por tanto,
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\Sigma S^{n-1}_+ \arrow[r,"\Sigma f_+"] \arrow[d,hook]
+& \Sigma Y \arrow[d]\\
+\Sigma D^n_+ \arrow[r]
+& \Sigma X \arrow[ul,phantom,"\ulcorner",very near start].
+\end{tikzcd}
+\]
+Para interpretar este diagrama como la adjunción de una celda, usamos el disco parametrizador $D^n\times I\cong D^{n+1}$. Para $n\ge1$, su borde es $(S^{n-1}\times I)\cup(D^n\times\{0,1\})\cong S^n$. La aplicación de adjunción a $\Sigma Y$ vale $[f(a),t]$ en el borde lateral y el punto base en ambos extremos. Estas fórmulas coinciden en las intersecciones. El disco parametrizador no debe confundirse con $\Sigma D^n_+$: este último es el cociente que colapsa conjuntamente $D^n\times\{0,1\}$ al punto base.
+
+Como la aplicación del borde ya envía ambos extremos al punto base, colapsarlos antes de formar el pushout no cambia el espacio adjuntado. Por la propiedad universal, el diagrama anterior equivale al pushout no punteado
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+S^n
+\arrow[r,"\widetilde{\Sigma f}"] \arrow[d,hook]
+& \Sigma Y \arrow[d]\\
+D^{n+1} \arrow[r]
+& \Sigma X \arrow[ul,phantom,"\ulcorner",very near start].
+\end{tikzcd}
+\]
+La aplicación $\widetilde{\Sigma f}$ del borde es la descrita arriba. Así, suspender una adjunción de una $n$-celda equivale a adjuntar una $(n+1)$-celda. Para $n=0$, el disco parametrizador es $D^0\times I\cong I$ y su borde consta de los dos extremos: adjuntar una $0$-celda distinta del punto base añade, después de suspender, un intervalo con sus dos extremos en el punto base, es decir, una $1$-celda.
+
+Para $D^1$ podemos ver el colapso de los extremos si conservamos en el dibujo el segmento correspondiente al punto añadido.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,line width=.65pt,line cap=round,line join=round]
+\coordinate (N) at (0,1.2);
+\coordinate (S) at (0,-1.2);
+\coordinate (L) at (-1.25,0);
+\coordinate (R) at (1.25,0);
+\coordinate (B) at (2.35,0);
+\fill[gray!12] (N)--(R)--(S)--(L)--cycle;
+\draw (N)--(L)--(S)--(R)--cycle;
+\draw (L)--(R);
+\draw[very thick] (N)--(B)--(S);
+\foreach \p in {N,S,L,R,B}{\fill (\p) circle (1.5pt);}
+\node[above=2pt] at (N) {$N$};
+\node[below=2pt] at (S) {$S$};
+\node[below=2pt] at (0,0) {$D^1$};
+\node[right=3pt] at (B) {$*$};
+\node[align=center,text width=3.6cm] at (5,0) {El segmento quebrado $N* S$ se colapsa al punto base.};
+\end{tikzpicture}
+\end{center}
+El rombo es un disco $D^2$; puede obtenerse de $D^1\times I$ colapsando cada extremo por separado a $N$ y $S$. El segmento quebrado $N* S$ se colapsa después al punto base, identificando esos vértices. En el pushout podemos usar directamente $D^1\times I\cong D^2$, porque su aplicación de borde ya envía ambos extremos al punto base.
+
+Repitiendo el argumento en las etapas de la construcción celular, y usando que la suspensión preserva también sus colímites, concluimos que $\Sigma X$ es un complejo celular. Su estructura tiene una $(n+1)$-celda por cada $n$-celda de $X$ distinta del punto base. El punto base permanece como una $0$-celda y no genera una celda adicional al suspender.
+
+\subsection{Celdas estables}\label{sub:celdas-estables}
+
+Sea $X$ un espectro celular. Como $\xi_r\colon\Sigma X_r\hookrightarrow X_{r+1}$ es una inclusión de subcomplejo, cada $m$-celda de $X_r$, distinta del punto base, determina una $(m+1)$-celda de $X_{r+1}$. Queremos considerar estas dos celdas como representantes de una misma celda del espectro.
+
+\anclaLibro{suspension-celda}Para suspender una función característica $\Psi\colon D^d\to X$, la extendemos a una aplicación punteada $\Psi_+\colon D^d_+\to X$. Su suspensión es $\Sigma^n\Psi_+\colon\Sigma^nD^d_+\to\Sigma^nX$. Aquí $\Sigma$ sigue siendo la suspensión reducida y el signo $+$ añade un punto base disjunto. Como en la construcción anterior, una función característica de la celda suspendida se obtiene precomponiendo con $q\colon D^{d+n}\to\Sigma^nD^d_+$; véase \parencite[Lema~2.6.1.1]{malkiewich}. Para $n\ge1$, $q$ es el cociente que, en el modelo $D^{d+n}\cong D^d\times I^n$, colapsa $D^d\times\partial I^n$ al punto base. Para $n=0$, es la inclusión $D^d\to D^d_+$. En particular, $\Sigma^nD^d_+$ no se identifica con el disco: ya $\Sigma D^0_+=S^1$.
+
+Sean ahora $\Phi\colon D^m\to X_r$ y $\Psi\colon D^{m-n}\to X_{r-n}$ funciones características, con $0\le n\le\min\{m,r\}$. La suspensión de la segunda celda está representada por $\Sigma^n\Psi_+\circ q\colon D^m\to\Sigma^nX_{r-n}$. Distinguimos así la aplicación punteada suspendida de la función característica cuyo dominio es un disco.
+
+Diremos que $\Phi$ es la \emph{$n$-ésima suspensión de $\Psi$ en el espectro} si, con funciones características compatibles, conmuta el diagrama
+\[
+\begin{tikzcd}[column sep=large]
+D^m \arrow[r,"q"] \arrow[ddddrr,"\Phi"']
+& \Sigma^nD^{m-n}_+ \arrow[r,"\Sigma^n\Psi_+"]
+& \Sigma^nX_{r-n}
+\arrow[d,"\Sigma^{n-1}\xi_{r-n}"]\\
+&& \Sigma^{n-1}X_{r-n+1} \arrow[d]\\
+&& \vdots \arrow[d]\\
+&& \Sigma X_{r-1} \arrow[d,"\xi_{r-1}"]\\
+&& X_r.
+\end{tikzcd}
+\]
+El diagrama se escribe para $n\ge2$; para $n=1$, el compuesto es $\xi_{r-1}\circ\Sigma\Psi_+\circ q$. Si $n=0$, no intervienen morfismos estructurales y $\Psi_+\circ q=\Psi$. La expresión ``suspensión de una celda'' incluye, por tanto, tanto la suspensión como el paso a los niveles siguientes mediante los morfismos estructurales.
+
+\Needspace{4\baselineskip}
+\begin{defi}\label{defi:celda-estable}
+Una \emph{celda estable} de $X$ es una clase de celdas distintas del punto base bajo la relación de equivalencia generada por identificar cada celda con su suspensión en el nivel siguiente. Si una clase está representada por $\Phi\colon D^m\to X_r$, su \emph{dimensión estable} es $m-r$.
+\end{defi}
+
+La dimensión está bien definida: al suspender una vez, tanto la dimensión de la celda como el nivel del espectro aumentan en uno, de modo que $(m+1)-(r+1)=m-r$. En particular, una celda estable puede tener dimensión negativa. La relación se establece entre las celdas de la estructura celular elegida; las funciones características solo sirven para describirla y se escogen de manera compatible con la suspensión.
+
+\subsection{El espectro esfera}\label{sub:esfera-celular}
+
+Consideremos $\Sph=(S^0,S^1,S^2,\ldots)$ con su estructura celular habitual: en $S^0=\{-1,1\}$ tomamos $1$ como punto base y $-1$ como la otra $0$-celda. Esta última tiene función característica $\Phi\colon D^0\to\Sph_0$, con $\Phi(D^0)=\{-1\}$, y representa una celda estable de dimensión $0-0=0$.
+
+Al suspender, el segmento que procede del punto base se colapsa y el segmento procedente de $-1$ da la única $1$-celda no trivial de $S^1$. El siguiente dibujo representa ese paso:
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,line width=.7pt,line cap=round,line join=round]
+\coordinate (N) at (0,1.1);
+\coordinate (S) at (0,-1.1);
+\coordinate (L) at (-1,0);
+\coordinate (R) at (1,0);
+\draw[rojoCIMAT,very thick] (N)--(L)--(S);
+\draw[very thick] (N)--(R)--(S);
+\foreach \p in {N,S,L,R}{\fill (\p) circle (1.4pt);}
+\node[left=3pt] at (L) {$-1$};
+\node[right=3pt] at (R) {$1$};
+\node[rojoCIMAT,left=8pt] at (-.5,-.55) {$1$-celda};
+\node[align=center,text width=3.1cm] at (3.3,0) {El lado negro se identifica con el punto base.};
+\end{tikzpicture}
+\end{center}
+La $1$-celda de $S^1$ es la suspensión de la $0$-celda de $S^0$, y por ello representa la misma celda estable. De igual manera, la única $r$-celda distinta del punto base en $S^r$ es la suspensión iterada de aquella $0$-celda. Todas estas celdas representan una sola clase y tienen dimensión estable $r-r=0$. Con esta estructura, $\Sph$ tiene exactamente una $0$-celda estable.
+
+Esta afirmación depende de la estructura celular escogida. Se pueden elegir otras estructuras celulares compatibles en las esferas, con más celdas; el número de celdas estables no se afirma invariante bajo esos cambios.
+
+\subsection{Celdas estables y ejemplos}\label{sub:ejemplos-celdas}
+
+Para reconocer las celdas estables en otros ejemplos conviene aislar un solo paso. Una celda de $X_r$, distinta del punto base y con función característica $\Phi\colon D^m\to X_r$, determina una celda de $X_{r+1}$ mediante el diagrama
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+D^{m+1} \arrow[r,"q"] \arrow[drr,"\Phi'"']
+& \Sigma D^m_+ \arrow[r,"\Sigma\Phi_+"]
+& \Sigma X_r \arrow[d,"\xi_r"]\\
+&& X_{r+1}.
+\end{tikzcd}
+\]
+Aquí $\Phi_+\colon D^m_+\to X_r$ extiende $\Phi$ por el punto base y $q$ es el cociente descrito al estudiar la \hyperref[consulta:suspension-celda]{suspensión de una celda}. Así, $\Phi'=\xi_r\circ\Sigma\Phi_+\circ q$. Las \emph{celdas estables} son las clases de equivalencia generadas por estas identificaciones $\Phi\sim\Phi'$, omitiendo siempre el punto base. Su dimensión estable es $m-r$, invariante al pasar al nivel siguiente.
+
+\begin{enumerate}
+\item El espectro esfera $\Sph=(S^0,S^1,S^2,\ldots)$, con su estructura celular habitual, tiene una única $0$-celda estable. Está representada por la $0$-celda de $S^0$ distinta del punto base y por sus suspensiones sucesivas.
+\item Si $K$ es un complejo celular punteado, $\Sigma^\infty K$ tiene una $m$-celda estable por cada $m$-celda de $K$ distinta del punto base. Todas ellas tienen un representante en el nivel cero.
+\item El desplazamiento $\sh^m(\Sigma^\infty K)$ tiene una $(k+m)$-celda estable por cada $k$-celda de $K$ distinta del punto base. Para $m\ge0$, el primer representante tiene dimensión $k+m$ en el nivel cero. Para $m<0$, la celda de dimensión $k$ aparece en el nivel $-m$ y su dimensión estable es $k-(-m)=k+m$, que puede ser negativa.
+\item \anclaLibro{grado-dos-celular}Consideremos el espectro $X$ dado por $X_0=S^0$, $X_1=S^1$ y $X_n=\Sigma^{n-2}(S^2\cup_2D^3)$ para $n\ge2$, donde el subíndice $2$ indica que el disco se adjunta mediante una aplicación $S^2\to S^2$ de grado $2$. Sus primeros morfismos estructurales son
+\[
+\begin{tikzcd}[cramped,column sep=large]
+\Sigma S^0 \arrow[r,"\cong"] & S^1
+\end{tikzcd}
+\qquad
+\begin{tikzcd}[cramped,column sep=large]
+\Sigma S^1 \arrow[r,"\cong"] & S^2 \arrow[r,hook] & S^2\cup_2D^3,
+\end{tikzcd}
+\]
+y, a partir del nivel $2$, son los homeomorfismos de suspensión. Este espectro tiene una $0$-celda estable, originada en $X_0$, y una $1$-celda estable, representada por la $3$-celda adjuntada en el nivel $2$. Así, las celdas estables no tienen por qué originarse todas en un mismo nivel.
+\end{enumerate}
+
+\subsection{La construcción nivel a nivel}\label{sub:niveles-celulares}
+
+La idea es formar un espectro celular pegando celdas y, simultáneamente, sus suspensiones en los niveles posteriores. Empezamos con el espectro cero $\Sigma^\infty *=(*,*,\ldots)$ y adjuntamos las celdas necesarias para construir $X_0$. Esto genera el espectro de suspensión $\Sigma^\infty X_0$. A continuación adjuntamos las celdas necesarias para obtener $X_1$ a partir del subcomplejo $\Sigma X_0$ y propagamos nuevamente esas celdas por suspensión. El comienzo del proceso se resume en el diagrama
+\[
+\begin{tikzcd}[cramped,row sep=large]
+(*,*,*,\ldots)
+\arrow[d,"\text{\scriptsize celdas para formar }X_0"]\\
+(X_0,\Sigma X_0,\Sigma^2X_0,\ldots)
+\arrow[d,"\text{\scriptsize celdas para formar }X_1"]\\
+(X_0,X_1,\Sigma X_1,\Sigma^2X_1,\ldots)
+\arrow[d]\\
+\vdots
+\end{tikzcd}
+\]
+La expresión $\Sigma X_1$ de la tercera fila contiene tanto $\Sigma^2X_0$ como las suspensiones de las celdas añadidas al construir $X_1$. Esta unión se escribe esquemáticamente como $\Sigma^2X_0\cup\Sigma C$, donde $C$ representa las nuevas celdas, con sus respectivas aplicaciones de adjunción.
+
+\anclaLibro{relativo-celular}También podemos empezar con un espectro $A$ en lugar del espectro cero, adjuntar celdas en $A_0$ para formar $X_0$ y continuar de manera compatible en los niveles siguientes. El resultado viene acompañado de un morfismo $A\to X$. Un \emph{espectro celular relativo} se refiere a este morfismo y a su construcción por adjunción de celdas, no solo al espectro final $X$.
+
+\subsection{Espectros libres y adjunción de celdas}
+
+\anclaLibro{libre}Para expresar la construcción anterior directamente en la categoría de espectros, introducimos una notación. Si $K$ es un espacio punteado y $n\ge0$, definimos el \emph{espectro libre en el nivel $n$} por $F_nK=\sh^{-n}(\Sigma^\infty K)$. Explícitamente,
+\[
+(F_nK)_r=
+\begin{cases}
+*,&r<n,\\
+\Sigma^{r-n}K,&r\ge n.
+\end{cases}
+\]
+Así, $F_nK=(*,\ldots,*,K,\Sigma K,\Sigma^2K,\ldots)$, con $K$ en el nivel $n$ y los homeomorfismos canónicos como morfismos estructurales a partir de ese nivel. Si $K$ no está punteado, escribimos $K_+=K\amalg\{*\}$.
+
+\Needspace{4\baselineskip}
+\begin{lema}\label{lema:adjuncion-libre}
+Para todo espacio $K$, espectro secuencial $X$ y entero $n\ge0$, existe una biyección natural
+\[
+\hom_{\Sp^{\mathbb N}}(F_n(K_+),X)
+\cong\Map_*(K_+,X_n)\cong\Map(K,X_n),
+\]
+donde en esta fórmula consideramos los conjuntos de aplicaciones continuas, punteadas en el término intermedio.
+\end{lema}
+\begin{proof}
+Un morfismo $f\colon F_n(K_+)\to X$ está determinado por su componente $f_n\colon K_+\to X_n$: antes del nivel $n$ las componentes son los únicos mapas punteados desde $*$ y la compatibilidad estructural determina las demás a partir de ese nivel. El primer cuadrado es
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+\Sigma(K_+) \arrow[r,"\Sigma f_n"] \arrow[d,equal]
+& \Sigma X_n \arrow[d,"\xi_n"]\\
+\Sigma(K_+) \arrow[r,"f_{n+1}"'] & X_{n+1}.
+\end{tikzcd}
+\]
+Por tanto, $f_{n+1}=\xi_n\circ\Sigma f_n$, y la misma regla construye recursivamente todas las componentes posteriores. Recíprocamente, cualquier aplicación punteada $f_n$ produce de este modo un morfismo de espectros. Finalmente, dar $K_+\to X_n$ de manera punteada equivale a dar una aplicación, sin condición sobre puntos base, $K\to X_n$. Las correspondencias son naturales porque se obtienen restringiendo al nivel $n$ y componiendo con las aplicaciones dadas.
+\end{proof}
+
+\Needspace{4\baselineskip}
+\begin{defi}\label{defi:celda-libre}
+Para $n\ge0$ y $n+k\ge0$, el espectro $F_n((D^{n+k})_+)$ se llama una \emph{$k$-celda estable libre en el nivel $n$}. Su borde es $F_n((S^{n+k-1})_+)$. El término ``libre'' expresa que todos los niveles posteriores están generados por suspensión a partir del nivel $n$.
+\end{defi}
+
+Una aplicación de pegado $\varphi\colon S^{n+k-1}\to X_n$ induce $\operatorname{adj}(\varphi)\colon F_n(S^{n+k-1}_+)\to X$ por el lema. El resultado de \emph{pegar una $k$-celda estable a $X$ a lo largo de $\varphi$} es el pushout
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+F_n((S^{n+k-1})_+)
+\arrow[r,"\operatorname{adj}(\varphi)"] \arrow[d,hook]
+& X \arrow[d]\\
+F_n((D^{n+k})_+) \arrow[r]
+& X' \arrow[ul,phantom,"\ulcorner",very near start].
+\end{tikzcd}
+\]
+Para incluir las $0$-celdas ordinarias adoptamos la convención $S^{-1}=\varnothing$; entonces $(S^{-1})_+=*$. Como los pushouts de espectros se calculan nivel a nivel (\cref{prop:colimites-espectros}), los niveles anteriores a $n$ no cambian, en el nivel $n$ se adjunta una $(n+k)$-celda y en el nivel $n+r$ se adjunta su $r$-ésima suspensión, de dimensión $n+k+r$. Todas representan una misma celda estable, pues $(n+k+r)-(n+r)=k$. Explícitamente, para $r\ge0$, el pushout en ese nivel es
+\[
+X'_{n+r}\cong X_{n+r}\cup_{\Sigma^r S^{n+k-1}_+}\Sigma^rD^{n+k}_+.
+\]
+La aplicación desde $\Sigma^r S^{n+k-1}_+$ se obtiene suspendiendo $\varphi_+$ y aplicando los morfismos estructurales de $X$. Este pushout adjunta una celda ordinaria de dimensión $n+k+r$, aunque el espacio $\Sigma^rD^{n+k}_+$ no sea un disco cuando $r>0$; véase \parencite[Definición~2.6.2.2]{malkiewich}.

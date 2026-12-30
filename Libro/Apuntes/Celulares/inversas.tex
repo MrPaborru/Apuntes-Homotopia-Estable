@@ -1,0 +1,363 @@
+\section{Inversas eventuales y comparación con la localización}\label{sec:inversas}
+
+\subsection{Qué inversas necesitamos}
+
+Escribimos $\Sp^{\mathrm{CW}}$ para la subcategoría plena de CW-espectros y
+\[
+\Ho(\Sp^{\mathrm{CW}})=\Sp^{\mathrm{CW}}[\text{equiv.\ estables}^{-1}].
+\]
+\anclaLibro{clases-localizadas}Denotaremos sus morfismos por $[X,Y]_s$, y por $[u]_s$ la imagen de un morfismo ordinario $u$ en la localización.
+
+Para construir un funtor desde la localización por su propiedad universal necesitamos el siguiente resultado.
+\Needspace{4\baselineskip}
+\begin{lema}\label{lema:inversa-eventual}
+Una equivalencia estable entre CW-espectros tiene una inversa salvo homotopía eventualmente definida. En particular, su clase es un isomorfismo en $e\Sp^{\mathrm{CW}}$.
+\end{lema}
+Es una variante del teorema de Whitehead adaptada a $e\Sp^{\mathrm{CW}}$: la inversa y las homotopías solo se exigen sobre dominios cofinales.
+
+\subsection{El cilindro y los grupos relativos}\label{sub:cilindro-relativo}
+
+Probemos ahora el lema~\ref{lema:inversa-eventual}. La demostración muestra cómo trabajar con CW-espectros celda a celda y dónde se necesita controlar cuidadosamente los representantes de las celdas estables. Sea $f\colon X\to Y$ una equivalencia estable entre CW-espectros. Podemos suponer que cada $f_n$ es celular. En efecto, aproximamos $f_0$ por una aplicación celular rel punto base. En el nivel $n>0$ ya está prescrita sobre $\Sigma X_{n-1}$ la homotopía del nivel anterior suspendida y seguida del mapa estructural de $Y$. Su extremo es celular. Extendemos la homotopía a $X_n$ por la propiedad de extensión de homotopías y aproximamos el nuevo extremo relativamente a ese subcomplejo.
+
+Hay que conservar los tiempos para obtener una homotopía de espectros. Hagamos la primera aproximación en $[0,1/2]$. En el nivel $n$ extendemos la homotopía anterior hasta $1-2^{-n}$, efectuamos la aproximación relativa hasta $1-2^{-(n+1)}$ y dejamos fijo el resultado en el intervalo restante. Así las restricciones coinciden en todo $I$. El nuevo morfismo representa la misma clase eventual e induce los mismos isomorfismos en homotopía estable. Seguimos llamándolo $f$.
+
+Formamos el cilindro de aplicación nivel a nivel:
+\[
+(M_f)_n=Y_n\cup_{f_n}(I_+\wedge X_n),
+\]
+pegando $[0,x]$ a $f_n(x)$. Los morfismos estructurales usan los de $Y$ sobre la base y los de $X$ sobre el cilindro, dejando fija la coordenada del intervalo. Con la aproximación anterior, los extremos y los prismas de las celdas de $X_n$ junto con $Y_n$ dan una estructura CW. Los prismas sobre $\Sigma X_{n-1}$ y la copia de $\Sigma Y_{n-1}$ forman el subcomplejo suspendido. Así $M_f$ es un CW-espectro y el extremo libre es un subespectro celular. Tenemos
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+X \arrow[r,hook,"i"] \arrow[dr,"f"'] & M_f \arrow[d,"p"']\\
+& Y \arrow[u,bend right=30,"j"'].
+\end{tikzcd}
+\]
+Aquí $i_n(x)=[1,x]$, $j_n$ incluye $Y_n$, y $p_n$ es la identidad sobre $Y_n$ y satisface $p_n[t,x]=f_n(x)$. Se cumple $p\circ i=f$, $p\circ j=1_Y$ y $j\circ p\simeq1_{M_f}$ mediante el aplastamiento del cilindro. Esa homotopía es compatible con los morfismos estructurales, pues solo modifica la coordenada del intervalo. En consecuencia, $p$ tiene una inversa salvo homotopía globalmente definida y $[p]$ es un isomorfismo en $e\Sp^{\mathrm{CW}}$.
+
+Basta probar que $[i]$ también es invertible. Escribiremos $M=M_f$ e identificaremos $X$ con el extremo libre del cilindro. Como $p$ es una equivalencia nivel a nivel y $f$ es una equivalencia estable, para todo $k$ el triángulo
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+\pi_k(X) \arrow[r,"i_*","\cong"'] \arrow[dr,"f_*"',"\cong"]
+& \pi_k(M) \arrow[d,"p_*","\cong"']\\
+& \pi_k(Y)
+\end{tikzcd}
+\]
+muestra que $i_*$ es un isomorfismo.
+
+\anclaLibro{relativos-espectros}Para una pareja de espectros $(E,A)$, con $A\subseteq E$, definimos $\pi_k(E,A)=\varinjlim\nolimits_n\pi_{k+n}(E_n,A_n)$, con transiciones dadas por suspensión y los morfismos estructurales de la pareja. Tomamos niveles suficientemente altos para trabajar con grupos relativos. En el modelo cúbico de $\pi_d(E_n,A_n)$ enviamos la cara de primera coordenada cero a $A_n$ y las demás caras al punto base. La conexión restringe a la cara distinguida. Suspender añade la última coordenada, de modo que restringir esa primera cara y suspender conmutan sin signo.
+
+\Needspace{7\baselineskip}
+\begin{ejer}\label{ejer:sucesion-relativa}
+Probar que una pareja $(E,A)$ de espectros tiene una sucesión exacta larga
+\[
+\cdots\longrightarrow\pi_k(A)\longrightarrow\pi_k(E)
+\longrightarrow\pi_k(E,A)\longrightarrow\pi_{k-1}(A)
+\longrightarrow\pi_{k-1}(E)\longrightarrow\cdots.
+\]
+\end{ejer}
+\begin{sol}
+Fijemos $k\in\mathbb Z$ y tomemos $n+k\ge3$, de modo que todos los términos del tramo considerado sean grupos abelianos, incluidos los relativos. Restringirnos a esta cola cofinal no cambia los colímites, como en el ejercicio~\ref{ejer:pi-abeliano}. Para cada uno de esos niveles tenemos la sucesión exacta de la pareja de espacios
+\[
+\begin{aligned}
+\cdots\longrightarrow\pi_{k+n}(A_n)\longrightarrow\pi_{k+n}(E_n)
+\longrightarrow\pi_{k+n}(E_n,A_n)\\
+\xrightarrow{\ \partial_n\ }\pi_{k+n-1}(A_n)
+\longrightarrow\pi_{k+n-1}(E_n)\longrightarrow\cdots.
+\end{aligned}
+\]
+Las transiciones son la suspensión seguida de los morfismos estructurales. La naturalidad de la sucesión de la pareja y la compatibilidad de su conexión con la suspensión hacen conmutar los cuadrados entre niveles; para la conexión, esto se escribe
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+\pi_{k+n}(E_n,A_n) \arrow[r,"\partial_n"] \arrow[d,"t_n^{E,A}"']
+& \pi_{k+n-1}(A_n) \arrow[d,"t_n^A"]\\
+\pi_{k+n+1}(E_{n+1},A_{n+1}) \arrow[r,"\partial_{n+1}"']
+& \pi_{k+n}(A_{n+1}).
+\end{tikzcd}
+\]
+Así, las conexiones inducen un homomorfismo $\partial\colon\pi_k(E,A)\to\pi_{k-1}(A)$, dado en representantes por $\partial([u_n])=[\partial_nu_n]$. Los demás mapas se obtienen de igual manera. Los colímites de los cinco términos escritos son, por definición, $\pi_k(A)$, $\pi_k(E)$, $\pi_k(E,A)$, $\pi_{k-1}(A)$ y $\pi_{k-1}(E)$.
+
+Comprobemos explícitamente que se conserva la exactitud. Consideremos cualquier tramo compatible $U_n\xrightarrow{\alpha_n}V_n\xrightarrow{\beta_n}W_n$ de estas sucesiones. Como $\beta_n\alpha_n=0$, la imagen del primer mapa entre colímites está contenida en el núcleo del segundo. Recíprocamente, sea $v=[v_n]\in\varinjlim\nolimits_nV_n$ cuya imagen es cero en $\varinjlim\nolimits_nW_n$. Por la definición del colímite filtrado, existe $m\ge n$ tal que la imagen $v_m$ de $v_n$ satisface $\beta_m(v_m)=0$. La exactitud en ese nivel proporciona $u_m\in U_m$ con $\alpha_m(u_m)=v_m$. Por tanto,
+\[
+v=[v_m]=[\alpha_m(u_m)]
+=(\varinjlim\nolimits_n\alpha_n)([u_m]).
+\]
+Esto prueba la inclusión contraria. Aplicándolo a cada tramo, y dejando variar $k$, obtenemos toda la sucesión exacta larga enunciada.
+\end{sol}
+
+Al aplicar esta sucesión a $(M,X)$, vemos que los isomorfismos $i_*$ implican $\pi_k(M,X)=0$ para todo $k$. La idea será usar esta anulación para deformar las celdas de $M$ hacia $X$, después de suspenderlas lo suficiente.
+
+El objetivo preciso es construir una \emph{retracción por deformación eventualmente definida} de $M$ a $X$. Buscamos un subespectro cofinal $M'\subseteq M$ que contenga $X$, una retracción $r'\colon M'\to X$ y una homotopía, con valores en $M$, entre $i\circ r'$ y la restricción de $1_M$ a $M'$, relativa a $X$. Tanto la retracción como la homotopía estarán así eventualmente definidas. Esto basta: la primera composición será $1_X$ y la segunda representará $1_M$ en la categoría de morfismos eventuales.
+
+\subsection{La primera familia de celdas}\label{sub:primera-familia}
+
+Empezamos con $1_X\colon X\to X$ y la homotopía constante sobre $X$. Entre las celdas estables de $M$ que no están en $X$, consideramos primero las que nacen en el nivel más bajo $n$ y, entre ellas, las de dimensión estable mínima $k$. Una función característica $\Phi\colon D^{k+n}\to M_n$ tiene entonces su borde en $X_n$. Para obtener una clase relativa punteada, elijamos $b\ge1$ con $k+n+b\ge3$. En el disco suspendido tomamos el punto base en una de las caras colapsadas. Esto funciona incluso si $k+n=0$ o si el borde original no pasa por el punto base. Obtenemos
+\[
+[\xi^M_{n,b}\circ\Sigma^b\Phi_+\circ q]\in\pi_{k+n+b}(M_{n+b},X_{n+b})
+\longrightarrow\pi_k(M,X)=0.
+\]
+La igualdad con cero en el colímite significa que, después de un número suficiente $m\ge b$ en total de suspensiones, esta clase se vuelve nula.
+
+La función característica de la celda suspendida es
+$\psi=\xi^M_{n,m}\circ\Sigma^m\Phi_+\circ q\colon D^{k+n+m}\to M_{n+m}$, donde $q\colon D^{k+n+m}\to\Sigma^mD^{k+n}_+$ es el cociente de la \cref{sub:celdas-estables}. La anulación de la clase relativa permite deformar $\psi$ hacia una aplicación $r'\colon D^{k+n+m}\to X_{n+m}$, conservando su aplicación de borde. En efecto, una homotopía de parejas hasta la constante puede mover el borde dentro de $X$. Para fijarlo, en el instante $t$ ejecutamos la homotopía en el disco de radio $1-t/2$, reescalado, y en la corona recorremos el camino del borde desde el tiempo $t$ hasta cero, con parámetro $2(1-\rho)$ en el radio $\rho$. Al final todo el disco cae en $X$ y en $\rho=1$ nunca se ha cambiado la aplicación inicial. El diagrama conmuta salvo esa homotopía relativa al borde:
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+D^{k+n+m} \arrow[r,"q"] \arrow[ddr,dashed,"r'"']
+& \Sigma^mD^{k+n}_+ \arrow[r,"\Sigma^m\Phi_+"]
+& \Sigma^mM_n \arrow[d,"\xi^M_{n,m}"]\\
+&& M_{n+m}\\
+& X_{n+m} \arrow[ur,hook] &
+\end{tikzcd}
+\]
+Adjuntamos a $X$ este representante de la celda y todas sus suspensiones posteriores. La aplicación $r'$, junto con $1_X$, define una retracción sobre el espectro así obtenido. La homotopía de la celda se propaga por suspensión y se pega con la homotopía constante sobre $X$, porque coincide con ella en el borde. Obtenemos una homotopía, con valores en $M$, entre la inclusión de ese subespectro y el compuesto de la retracción con $i$, relativa a $X$.
+
+Hacemos lo mismo con todas las $k$-celdas estables nacidas en el nivel $n$. La familia puede ser no numerable; por eso tratamos simultáneamente todas las celdas de esa dimensión y ese nivel, sin escoger una enumeración celda por celda. Cada una puede necesitar un número diferente de suspensiones. Sus retracciones y homotopías se pegan porque en los bordes coinciden con la identidad y la homotopía constante de $X$. El resultado es un subespectro $M^{(1)}\subseteq M$ que contiene $X$ y los representantes escogidos, con una retracción $M^{(1)}\to X$ y la homotopía correspondiente.
+
+\subsection{Extensión de la retracción y de la homotopía}\label{sub:extension-eventual}
+
+La regla de inducción es tomar la siguiente dimensión de celdas estables del mismo nivel que no están en $X$. Si ya no quedan dimensiones por tratar en ese nivel, pasamos a la dimensión mínima del siguiente nivel de nacimiento que tenga celdas fuera de $X$. Así se recorre cada nivel por dimensiones crecientes antes de pasar al siguiente; cuando se han tratado todas sus dimensiones, se toma la unión de lo construido en ellas.
+
+En el paso siguiente no basta con repetir literalmente el anterior: el borde de la nueva celda puede estar en $M^{(1)}$, y la homotopía allí ya está prescrita. Sea $\Phi'\colon D^{r+n}\to M_n$ una función característica de una celda de la siguiente dimensión $r$. Por la minimalidad de $r$, las celdas de dimensiones inferiores fuera de $X$ en este nivel son las de dimensión $k$, ya tratadas. La aplicación de adjunción tiene imagen en un subcomplejo finito; por ello, aunque sus representantes hayan sido suspendidos números diferentes de veces, podemos escoger un único $a$ que alcance todos los que aparecen en ese borde. Obtenemos
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+\Sigma^aS^{r+n-1}_+ \arrow[r,hook] \arrow[d]
+& \Sigma^aD^{r+n}_+ \arrow[r,"\Sigma^a\Phi'_+"]
+& \Sigma^aM_n \arrow[d,"\xi^M_{n,a}"]\\
+M^{(1)}_{n+a} \arrow[rr,hook] && M_{n+a}.
+\end{tikzcd}
+\]
+Es decir, el borde de la celda suspendida cae en $M^{(1)}_{n+a}$. En las etapas posteriores se usa exactamente el mismo criterio con la parte ya construida, que contiene representantes de todas las celdas de las dimensiones anteriores.
+
+Aumentemos $a$ para que $a\ge1$ y $r+n+a\ge3$. Pongamos $N=r+n+a$ y sea $\psi\colon D^N\to M_{n+a}$ la función característica suspendida, incluyendo el cociente parametrizador. Orientamos la homotopía ya construida $H$ desde la retracción en $t=0$ hasta la inclusión en $t=1$. Sobre la tapa y las paredes del cilindro definimos
+\[
+W=(\{1\}\times D^N)\cup(I\times S^{N-1}),\qquad
+u\colon W\longrightarrow M_{n+a},
+\]
+por $u(1,z)=\psi(z)$ y $u(t,z)=H_{n+a}(t,\psi(z))$ en las paredes. En estas últimas pegamos simultáneamente todas las homotopías del diagrama: el paso anterior se describió para una celda, pero se realizó para toda la familia. Sobre el borde de la nueva celda solo intervienen finitísimas de ellas, y sus homotopías ya coinciden en los mapas de pegadura. Las fórmulas de $u$ coinciden en $\{1\}\times S^{N-1}$. Además, $u(0,z)=i_{n+a}r(\psi(z))$ está en $X_{n+a}$. Por ello tenemos el diagrama
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+\{0\}\times S^{N-1} \arrow[r,"u|_{\{0\}\times S^{N-1}}"] \arrow[d,hook]
+& X_{n+a} \arrow[d,hook]\\
+W \arrow[r,"u"'] & M_{n+a}.
+\end{tikzcd}
+\]
+La identificación de la pareja que aparece en este diagrama se propone como ejercicio de topología.
+
+\Needspace{7\baselineskip}
+\begin{ejer}[La tapa y las paredes de un cilindro]\label{ejer:tapa-paredes}
+Para $N\ge0$, sea $W=(\{1\}\times D^N)\cup(I\times S^{N-1})$. Construir un homeomorfismo de parejas
+\[
+(W,\{0\}\times S^{N-1})\cong(D^N,S^{N-1}).
+\]
+\end{ejer}
+\begin{sol}
+Para $N=0$, $W$ es un punto y ambos subespacios distinguidos son vacíos. Supongamos $N\ge1$ y representemos $D^N$ como el disco unitario de $\mathbb R^N$. Definimos
+\[
+h\colon W\longrightarrow D^N,\qquad
+h(t,z)=
+\begin{cases}
+z/2,&t=1,\ z\in D^N,\\
+(1-t/2)z,&t\in I,\ z\in S^{N-1}.
+\end{cases}
+\]
+Las fórmulas coinciden en $\{1\}\times S^{N-1}$, de modo que $h$ es continua por pegado. La tapa se envía biyectivamente al disco de radio $1/2$, y las paredes a la corona $1/2\le\lVert z\rVert\le1$; solo coinciden las imágenes de los puntos que ya están identificados en la intersección de ambas piezas. Por tanto, $h$ es biyectiva. Como $W$ es compacto y $D^N$ es Hausdorff, es un homeomorfismo. Además, $h(0,z)=z$ para todo $z\in S^{N-1}$, así que envía el subespacio distinguido exactamente al borde de $D^N$.
+\end{sol}
+
+Por el ejercicio~\ref{ejer:tapa-paredes}, $u$ determina una clase en $\pi_N(M_{n+a},X_{n+a})$ que se envía a cero en $\pi_r(M,X)$. Elegimos el punto base en el borde inferior sobre una cara colapsada. Para ver que estamos suspendiendo la obstrucción correcta, llamemos $W_N$ a la tapa con sus paredes. Al añadir una coordenada $z$, el nuevo dominio es
+\[
+ W_{N+1}=(W_N\times I_z)\cup(I_t\times D^N\times\partial I_z).
+\]
+En la primera pieza la aplicación es la suspensión de $u$ seguida del mapa estructural. Las dos paredes nuevas van al punto base. Son dos collares añadidos a las caras extremas del disco $W_N\times I_z$. Contraerlos sobre esas caras da la misma clase relativa que identificar linealmente los collares con sendas franjas del disco y reparametrizar, pues ambas operaciones son homótopas como mapas de parejas. Así, con orientaciones compatibles, obtenemos la transición de la sucesión de grupos relativos.
+
+Después de suspender más, esa clase relativa es nula. La deformamos al subespacio fijando el borde, como antes. Esto permite llenar el cilindro, con su extremo $t=0$ en $X$, conservando los valores de la tapa y las paredes. En efecto, el cilindro con $W$ y su base inferior es una bola con dos hemisferios en la frontera. Una deformación del disco relativa a su borde define una aplicación de esa bola al colapsar cada intervalo vertical del borde a un punto. Esto extiende simultáneamente la retracción y la homotopía a la nueva celda. Se realiza la misma construcción para toda la familia y se obtiene $M^{(2)}$. Recorriendo los niveles de nacimiento y las dimensiones de las celdas, repetimos el procedimiento. En cada extensión solo intervienen las finitísimas celdas de la imagen de la aplicación de adjunción.
+
+\begin{proof}[Conclusión de la prueba del \cref{lema:inversa-eventual}]
+En cada paso extendemos a todas las suspensiones mediante los mapas estructurales. Las aplicaciones y las homotopías se pegan en el colímite nivel a nivel, pues $I_+\wedge-$ preserva colímites. Obtenemos un subespectro $M'\subseteq M$, cofinal porque contiene un representante de cada celda estable, y un morfismo $r'\colon M'\to X$. Contiene todo $X$, y la construcción da
+\[
+r'\circ i'=1_X,\qquad i\circ r'\simeq j'\quad\text{rel }X,
+\]
+donde $i'\colon X\hookrightarrow M'$ y $j'\colon M'\hookrightarrow M$. La segunda homotopía tiene dominio $I_+\wedge M'$ y codominio $M$.
+
+La clase $[r']\in[M,X]_e$ es inversa de $[i]\in[X,M]_e$: la primera composición es $1_X$ y la segunda es eventualmente homótopa a $1_M$, pues $j'$ es su restricción a $M'$. Como $[f]=[p]\circ[i]$ y $[p]$ ya era invertible, $[f]$ es un isomorfismo.
+\end{proof}
+
+\subsection{El funtor hacia la localización}\label{sub:funtor-eventual}
+
+Definimos $F\colon e\Sp^{\mathrm{CW}}\to\Ho(\Sp^{\mathrm{CW}})$ como la identidad en objetos y, sobre una clase representada por $f\colon A\to Y$, mediante
+\[
+F([f])=
+\left[\begin{tikzcd}[cramped,column sep=large]
+X & A \arrow[l,hook',"i_A"'] \arrow[r,"f"] & Y
+\end{tikzcd}\right]
+=[f]_s\circ[i_A]_s^{-1}.
+\]
+Esto tiene sentido porque la inclusión cofinal $i_A$ es una equivalencia estable, por el lema~\ref{lema:cofinal-equivalencia}.
+
+\emph{Buena definición.} Supongamos que $f\colon A\to Y$ y $g\colon B\to Y$ representan la misma clase de $[X,Y]_e$. Existen $C\subseteq A\cap B$, cofinal en $X$, y $H\colon I_+\wedge C\to Y$ con $H\circ i_0=f|_C$ y $H\circ i_1=g|_C$. Consideremos la proyección del cilindro
+\[
+\begin{tikzcd}[cramped,column sep=large]
+C \arrow[r,shift left=1.5,"i_0"] \arrow[r,shift right=1.5,"i_1"']
+& I_+\wedge C \arrow[r,"c\wedge1"] \arrow[dr,"p"']
+& S^0\wedge C \arrow[d,"\cong"]\\
+&& C,
+\end{tikzcd}
+\]
+donde $c\colon I_+\to S^0$ envía todo $I$ al punto distinto del punto base. En cada nivel, $p_n[t,x]=x$, de modo que $p$ es una equivalencia nivel a nivel y $p\circ i_0=p\circ i_1=1_C$. En la localización, por tanto, $[i_0]_s=[p]_s^{-1}=[i_1]_s$.
+
+Aplicando $H$ a los dos extremos recuperamos las restricciones que queríamos comparar:
+\[
+\begin{tikzcd}[cramped,column sep=5em,row sep=large]
+C\arrow[r,shift left=2,"i_0"]\arrow[r,shift right=2,"i_1"']\arrow[rr,bend left=35,"f|_C"]\arrow[rr,bend right=35,"g|_C"']&
+I_+\wedge C\arrow[r,"H"]&Y.
+\end{tikzcd}
+\]
+\begin{nota}
+Usaremos dos reglas para calcular con zigzags en la categoría localizada. Dos flechas consecutivas en la misma dirección se sustituyen por su composición. Una equivalencia estable y la flecha que representa su inversa se cancelan, en cualquiera de los dos órdenes, dando la identidad. En particular, podemos insertar ese par de flechas en un zigzag sin cambiar su clase.
+\end{nota}
+
+Sea $j\colon C\hookrightarrow X$ la inclusión. El cálculo explícito consiste en insertar $p$ y su inversa después de $i_0$, componer $p\circ i_0=1_C$ y hacer el mismo proceso al revés con $i_1$:
+\[
+\begin{aligned}
+&\left[\begin{tikzcd}[cramped,column sep=small,ampersand replacement=\&]
+X \& C \arrow[l,"j"'] \arrow[r,"f|_C"] \& Y
+\end{tikzcd}\right]\\
+={}&\left[\begin{tikzcd}[cramped,column sep=small,ampersand replacement=\&]
+X \& C \arrow[l,"j"'] \arrow[r,"i_0"] \& I_+\wedge C \arrow[r,"H"] \& Y
+\end{tikzcd}\right]\\
+={}&\left[\begin{tikzcd}[cramped,column sep=small,ampersand replacement=\&]
+X \& C \arrow[l,"j"'] \arrow[r,"i_0"] \& I_+\wedge C \arrow[r,"p"] \& C
+\& I_+\wedge C \arrow[l,"p"'] \arrow[r,"H"] \& Y
+\end{tikzcd}\right]\\
+={}&\left[\begin{tikzcd}[cramped,column sep=small,ampersand replacement=\&]
+X \& C \arrow[l,"j"'] \& I_+\wedge C \arrow[l,"p"'] \arrow[r,"H"] \& Y
+\end{tikzcd}\right]\\
+={}&\left[\begin{tikzcd}[cramped,column sep=small,ampersand replacement=\&]
+X \& C \arrow[l,"j"'] \arrow[r,"i_1"] \& I_+\wedge C \arrow[r,"p"] \& C
+\& I_+\wedge C \arrow[l,"p"'] \arrow[r,"H"] \& Y
+\end{tikzcd}\right]\\
+={}&\left[\begin{tikzcd}[cramped,column sep=small,ampersand replacement=\&]
+X \& C \arrow[l,"j"'] \arrow[r,"i_1"] \& I_+\wedge C \arrow[r,"H"] \& Y
+\end{tikzcd}\right]\\
+={}&\left[\begin{tikzcd}[cramped,column sep=small,ampersand replacement=\&]
+X \& C \arrow[l,"j"'] \arrow[r,"g|_C"] \& Y
+\end{tikzcd}\right].
+\end{aligned}
+\]
+Las flechas hacia la izquierda etiquetadas por $p$ representan $[p]_s^{-1}$. La primera y la última igualdad usan $H\circ i_0=f|_C$ y $H\circ i_1=g|_C$; las demás usan precisamente las dos reglas anteriores.
+
+Si $\ell\colon C\hookrightarrow A$ es la inclusión, entonces $j=i_A\circ\ell$ y $f|_C=f\circ\ell$. Como $\ell$ es también una inclusión cofinal,
+\[
+[f|_C]_s\circ[j]_s^{-1}
+=[f]_s\circ[\ell]_s\circ([i_A]_s\circ[\ell]_s)^{-1}
+=[f]_s\circ[i_A]_s^{-1}.
+\]
+En términos de zigzags, al descomponer $j$ y $f|_C$ aparece el mismo par de flechas en sentidos opuestos:
+\[
+\begin{tikzcd}[cramped,column sep=large]
+X & A \arrow[l,"i_A"'] & C \arrow[l,"\ell"',rojoCIMATdiagramas] \arrow[r,"\ell",rojoCIMATdiagramas] & A \arrow[r,"f"] & Y.
+\end{tikzcd}
+\]
+Haciendo lo mismo con $B$, obtenemos $F([f])=F([g])$.
+
+\emph{Funtorialidad.} La identidad se envía al zigzag $X\xleftarrow{1_X}X\xrightarrow{1_X}X$, que es la identidad en la localización. Para la composición, tomemos $f\colon A\to Y$ y $g\colon R\to X$ con $g=i_A\circ\widehat g$, como arriba. El diagrama
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+& R \arrow[dl,hook',"i_R"'] \arrow[r,"\widehat g"] \arrow[dr,"g"']
+& A \arrow[d,hook,"i_A"] \arrow[r,"f"] & Y\\
+Z && X &
+\end{tikzcd}
+\]
+muestra que $g_n(R_n)\subseteq A_n$ y que el morfismo que representa la composición es $f\circ\widehat g\colon R\to Y$. Al concatenar los zigzags, reescribimos $g=i_A\circ\widehat g$ y cancelamos la inclusión $i_A$ con su inversa:
+\[
+\begin{aligned}
+&F([f])\circ F([g])\\
+={}&\left[\begin{tikzcd}[cramped,column sep=small,ampersand replacement=\&]
+X \& A \arrow[l,"i_A"'] \arrow[r,"f"] \& Y
+\end{tikzcd}\right]\circ
+\left[\begin{tikzcd}[cramped,column sep=small,ampersand replacement=\&]
+Z \& R \arrow[l,"i_R"'] \arrow[r,"g"] \& X
+\end{tikzcd}\right]\\
+={}&\left[\begin{tikzcd}[cramped,column sep=small,ampersand replacement=\&]
+Z \& R \arrow[l,"i_R"'] \arrow[r,"g"] \& X
+\& A \arrow[l,"i_A"'] \arrow[r,"f"] \& Y
+\end{tikzcd}\right]\\
+={}&\left[\begin{tikzcd}[cramped,column sep=small,ampersand replacement=\&]
+Z \& R \arrow[l,"i_R"'] \arrow[r,"\widehat g"] \& A \arrow[r,"i_A"] \& X
+\& A \arrow[l,"i_A"'] \arrow[r,"f"] \& Y
+\end{tikzcd}\right]\\
+={}&\left[\begin{tikzcd}[cramped,column sep=small,ampersand replacement=\&]
+Z \& R \arrow[l,"i_R"'] \arrow[r,"\widehat g"] \& A \arrow[r,"f"] \& Y
+\end{tikzcd}\right]\\
+={}&\left[\begin{tikzcd}[cramped,column sep=small,ampersand replacement=\&]
+Z \& R \arrow[l,"i_R"'] \arrow[r,"f\circ\widehat g"] \& Y
+\end{tikzcd}\right]
+=F([f]\circ[g]).
+\end{aligned}
+\]
+Podemos leer el mismo cálculo en los conjuntos de morfismos. Las flechas verticales aplican $F$ al representante o a cada uno de sus factores.
+\[
+\begin{tikzcd}[cramped,column sep=5em,row sep=large]
+{[X,Y]_e\times[Z,X]_e}\arrow[r,"\circ"]\arrow[d,"F\times F"']&
+{[Z,Y]_e}\arrow[d,"F"]\\
+{[X,Y]_s\times[Z,X]_s}\arrow[r,"\circ"']&{[Z,Y]_s}.
+\end{tikzcd}
+\]
+En términos de morfismos de la localización, la cancelación central es $[i_A]_s^{-1}\circ[g]_s=[\widehat g]_s$.
+
+\subsection{La inversa y la propiedad universal}
+
+\Needspace{4\baselineskip}
+\begin{teo}\label{teo:comparacion-eventual}
+El funtor $F\colon e\Sp^{\mathrm{CW}}\to\Ho(\Sp^{\mathrm{CW}})$ es un isomorfismo de categorías.
+\end{teo}
+\begin{proof}
+Consideremos el funtor $\mathcal Q\colon\Sp^{\mathrm{CW}}\to e\Sp^{\mathrm{CW}}$ que deja los objetos fijos y envía $u\colon X\to Y$ a su clase $[u]$, con dominio efectivo todo $X$. Por el lema~\ref{lema:inversa-eventual}, $\mathcal Q$ transforma las equivalencias estables en isomorfismos. La propiedad universal de la localización proporciona un funtor $G$ tal que
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+\Sp^{\mathrm{CW}} \arrow[r,"\operatorname{loc}"] \arrow[dr,"\mathcal Q"']
+& \Ho(\Sp^{\mathrm{CW}}) \arrow[d,dashed,"G"]\\
+& e\Sp^{\mathrm{CW}}.
+\end{tikzcd}
+\]
+
+Veamos que $GF=1$. Sea $f\colon A\to Y$ un representante de $[X,Y]_e$. Por la definición de $G$,
+\[
+GF([f])=G([f]_s\circ[i_A]_s^{-1})
+=\mathcal Q(f)\circ\mathcal Q(i_A)^{-1}.
+\]
+La inversa de $\mathcal Q(i_A)$ está representada por $1_A\colon A\to A$, considerado como morfismo eventualmente definido de $X$ a $A$. Una composición da $1_A$ y la otra da $i_A\colon A\to X$, que es la restricción de $1_X$ a $A$. Así, las dos clases compuestas son respectivamente $1_A$ y $1_X$ en $e\Sp^{\mathrm{CW}}$. Sustituyendo este representante de la inversa obtenemos el siguiente cálculo:
+\[
+\begin{aligned}
+GF([f])&=G\left(\left[\begin{tikzcd}[cramped,column sep=small,ampersand replacement=\&]
+X \& A \arrow[l,"i_A"'] \arrow[r,"f"] \& Y
+\end{tikzcd}\right]\right)\\
+&=\mathcal Q(f)\circ\mathcal Q(i_A)^{-1}\\
+&=[f\colon A\to Y]\circ[1_A\colon A\to A]\\
+&=[f\circ1_A\colon A\to Y]=[f\colon A\to Y].
+\end{aligned}
+\]
+En la tercera línea el segundo factor tiene dominio $X$, con dominio efectivo $A$, y el resultado tiene dominio $X$ y codominio $Y$. Por ello, la composición vuelve a ser exactamente la clase inicial, sin cambiar su dominio efectivo. En objetos ambos funtores son la identidad, luego $GF=1$.
+
+Para comprobar $FG=1$, basta calcular después de precomponer con $\operatorname{loc}$. Si $u\colon X\to Y$ es un morfismo ordinario,
+\[
+FG(\operatorname{loc}(u))=F(\mathcal Q(u))
+=\left[\begin{tikzcd}[cramped,column sep=large]
+X & X \arrow[l,"1_X"'] \arrow[r,"u"] & Y
+\end{tikzcd}\right]
+=\operatorname{loc}(u).
+\]
+La igualdad que acabamos de obtener identifica las dos rutas del diagrama
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+\Sp^{\mathrm{CW}}\arrow[r,"\operatorname{loc}"]\arrow[dr,"\operatorname{loc}"']&
+\Ho(\Sp^{\mathrm{CW}})\arrow[d,"FG"]\\
+&\Ho(\Sp^{\mathrm{CW}}).
+\end{tikzcd}
+\]
+Así, $FG\circ\operatorname{loc}=\operatorname{loc}=1\circ\operatorname{loc}$. La unicidad en la propiedad universal de la localización implica $FG=1$. Por tanto, $G$ es la inversa de $F$.
+\end{proof}
+
+La comparación no exige que los CW-espectros sean $\Omega$-espectros: la flexibilidad está en permitir que las aplicaciones y las homotopías se definan sobre subespectros cofinales. Es sorprendente que una localización, cuyos morfismos se presentan mediante zigzags arbitrarios, quede descrita por estas clases de aplicaciones. El lema de la inversa eventual es la clave: permite interpretar en $e\Sp^{\mathrm{CW}}$ las inversas formales de las equivalencias estables y, con ello, todos los zigzags de la localización.
+
+\begin{nota}
+Esta descripción no se obtiene directamente de la teoría general de categorías de modelos. Para describir sus morfismos homotópicos mediante clases de aplicaciones se usan reemplazos bifibrantes, o un reemplazo cofibrante del dominio y uno fibrante del codominio. Aquí trabajamos con CW-espectros, pero el codominio no necesita un reemplazo fibrante. La posibilidad de retrasar las celdas y permitir dominios cofinales es lo que proporciona la inversa y las homotopías de este resultado.
+\end{nota}

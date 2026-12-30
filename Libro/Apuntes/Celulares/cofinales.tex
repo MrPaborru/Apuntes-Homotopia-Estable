@@ -1,0 +1,85 @@
+\section{Subespectros cofinales}\label{sec:cofinales}
+
+¿Qué cambia si retrasamos el nacimiento de algunas celdas? Para que cada una contribuya al cálculo de los grupos estables basta con conservarla a partir de algún nivel. Veamos cómo precisar esta condición.
+
+\subsection{Definición y representantes de las celdas}
+
+\Needspace{4\baselineskip}
+\begin{defi}\label{defi:subespectro-cofinal}
+Sea $X$ un espectro secuencial. Un \emph{subespectro} $A\subseteq X$ consiste en subespacios punteados $A_n\subseteq X_n$ tales que $\xi^X_n(\Sigma A_n)\subseteq A_{n+1}$, con morfismos estructurales $\xi^A_n=\xi^X_n|_{\Sigma A_n}$, considerados con codominio $A_{n+1}$. Si $X$ es un CW-espectro, diremos que $A$ es \emph{cofinal} en $X$ cuando cada $A_n$ sea un subcomplejo de $X_n$ y toda celda estable de $X$ tenga un representante en $A$.
+\end{defi}
+
+\anclaLibro{estructura-iterada}La última condición significa que, dada una celda de $X_n$, al suspenderla suficientemente y aplicar los morfismos estructurales llegamos a una celda contenida en algún $A_{n+m}$. Para abreviar las composiciones, escribiremos
+\[
+\xi^X_{n,m}
+=\xi^X_{n+m-1}\circ\Sigma\xi^X_{n+m-2}\circ\cdots
+\circ\Sigma^{m-1}\xi^X_n\colon\Sigma^mX_n\longrightarrow X_{n+m}
+\qquad(m\ge1),
+\]
+y $\xi^X_{n,0}=1_{X_n}$. Omitiremos el superíndice cuando el espectro sea claro. Si la celda tiene función característica $\Phi\colon D^{n+k}\to X_n$, extendemos $\Phi$ a $\Phi_+\colon D^{n+k}_+\to X_n$. La cofinalidad afirma que, para algún $m$, el compuesto $\xi_{n,m}\circ\Sigma^m\Phi_+$ factoriza por $A_{n+m}$:
+\[
+\begin{tikzcd}[cramped,column sep=7em,row sep=large]
+\Sigma^mD^{n+k}_+
+\arrow[r,"\Sigma^m\Phi_+"]
+\arrow[dddd,dashed] \arrow[ddddr]
+& \Sigma^mX_n \arrow[d,"\Sigma^{m-1}\xi_n"]\\
+& \Sigma^{m-1}X_{n+1} \arrow[d,"\Sigma^{m-2}\xi_{n+1}"]\\
+& \vdots \arrow[d]\\
+& \Sigma X_{n+m-1} \arrow[d,"\xi_{n+m-1}"]\\
+A_{n+m} \arrow[r,hook] & X_{n+m}.
+\end{tikzcd}
+\]
+Para $m\ge1$, precomponer con el cociente sobreyectivo $q\colon D^{n+k+m}\to\Sigma^mD^{n+k}_+$ da la función característica de la celda suspendida, con la misma imagen. Por tanto, la factorización equivale a que esa celda esté en $A_{n+m}$. Para $m=0$, añadir el punto base tampoco cambia la condición, pues $A_n$ lo contiene. El diagrama se escribe para $m\ge2$; para $m=1$ solo interviene $\xi_n$, y para $m=0$ la celda ya está en $A_n$. Una vez que un representante pertenece a $A$, todas sus suspensiones posteriores también pertenecen a $A$, porque este es un subespectro. El número de suspensiones necesario puede depender de la celda: no se exige que $A_n=X_n$ a partir de un único nivel.
+
+\subsection{Colas y retrasos de celdas}\label{sub:retraso}
+
+\anclaLibro{cola-espectro}\emph{Una cola del espectro esfera.} Sea $N\ge1$. El espectro $A=F_N(S^N)=\sh^{-N}(\Sigma^\infty S^N)$ tiene niveles $A_n=*$ para $n<N$ y $A_n=S^n$ para $n\ge N$. Es un subespectro de $\Sph$, pues sus morfismos estructurales son las restricciones de los de $\Sph$, y cada nivel es un subcomplejo de la esfera correspondiente. Tanto $A$ como $\Sph$ tienen una única $0$-celda estable: en $\Sph$ comienza con la celda de $S^0$ distinta del punto base; en $A$, con la $N$-celda de $S^N$ situada en el nivel $N$. Estas celdas representan la misma clase en $\Sph$. Por tanto, $A$ es cofinal, aunque no coincide con $\Sph$ en los primeros niveles.
+
+Usaremos también la notación $X^{\ge N}$ para el subespectro con niveles $*$ si $n<N$ y $X_n$ si $n\ge N$, con los morfismos estructurales inducidos. Si $X$ es un CW-espectro, $X^{\ge N}$ es cofinal en $X$: toda celda estable tiene representantes en niveles arbitrariamente altos.
+
+\emph{Retrasar solo una celda.} Retomemos el espectro $X$ con $X_0=S^0$, $X_1=S^1$ y $X_n=\Sigma^{n-2}(S^2\cup_2D^3)$ para $n\ge2$. Definimos $Y\subseteq X$ mediante
+\[
+Y_0=S^0,\qquad Y_1=S^1,\qquad Y_2=S^2,\qquad
+Y_n=\Sigma^{n-2}(S^2\cup_2D^3)\quad(n\ge3).
+\]
+Los morfismos estructurales son las restricciones de los de $X$; en particular, $\Sigma Y_2=S^3$ se incluye como subcomplejo en $Y_3=\Sigma(S^2\cup_2D^3)$. La $0$-celda estable de $X$ ya tiene un representante en $Y_0$. La $1$-celda estable no aparece en $Y_2$, pero sí en $Y_3$, donde está representada por la $4$-celda que suspende la $3$-celda de $X_2$. Así, $Y$ es cofinal en $X$. Este ejemplo conserva la primera celda desde el principio y retrasa únicamente la aparición de la segunda.
+
+\subsection{Las inclusiones cofinales son equivalencias estables}
+
+\Needspace{4\baselineskip}
+\begin{lema}\label{lema:cofinal-equivalencia}
+Si $X$ es un CW-espectro y $A\subseteq X$ es un subespectro cofinal, entonces la inclusión $i\colon A\hookrightarrow X$ es una equivalencia estable.
+\end{lema}
+\begin{proof}
+Fijemos $k\in\mathbb Z$. Probaremos que $i_*\colon\pi_k(A)\to\pi_k(X)$ es un isomorfismo. Los representantes pueden tomarse en niveles suficientemente altos para que los grupos de homotopía de espacios que aparecen estén definidos y sean abelianos (\cref{ejer:pi-abeliano}).
+
+\emph{Sobreyectividad.} Sea una clase de $\pi_k(X)$ representada por $f\colon S^{k+n}\to X_n$. Como $S^{k+n}$ es compacto y $X_n$ es un CW-complejo, la imagen de $f$ está contenida en un subcomplejo finito $K\subseteq X_n$. Por cofinalidad, cada una de las finitísimas celdas de $K$ tiene una suspensión que pertenece a $A$. Tomando el máximo de los números de suspensiones necesarios y usando que $A$ es un subespectro, obtenemos un mismo $m$ tal que $\xi^X_{n,m}(\Sigma^mK)\subseteq A_{n+m}$. En particular, la aplicación $\xi^X_{n,m}\circ\Sigma^m f$ tiene imagen en $A_{n+m}$. Sea $\bar f\colon S^{k+n+m}\to A_{n+m}$ esa misma aplicación con el codominio restringido. Por la definición de las transiciones del colímite,
+\[
+i_*[\bar f]
+=[i_{n+m}\circ\bar f]
+=[\xi^X_{n,m}\circ\Sigma^m f]
+=[f]\quad\text{en }\pi_k(X).
+\]
+Luego $i_*$ es sobreyectiva.
+
+\emph{Inyectividad.} Sea $[g]\in\pi_k(A)$, representada por $g\colon S^{k+n}\to A_n$, y supongamos que $i_*[g]=0$. La igualdad con cero en el colímite significa que existe $m\ge0$ y una homotopía punteada $H\colon I_+\wedge S^{k+n+m}\to X_{n+m}$ desde $\xi^X_{n,m}\circ\Sigma^m(i_n\circ g)$ hasta la aplicación constante $c$. El dominio de $H$ es compacto, así que su imagen está contenida en un subcomplejo finito de $X_{n+m}$. Aplicando el mismo argumento de cofinalidad, existe $r\ge0$ tal que, después de suspender $r$ veces y aplicar los morfismos estructurales, toda esa imagen queda en $A_{n+m+r}$.
+
+Suspendemos la homotopía dejando fija su coordenada en $I$; mediante la identificación
+\[
+\Sigma^r(I_+\wedge S^{k+n+m})\cong I_+\wedge S^{k+n+m+r},
+\]
+la homotopía suspendida queda expresada como
+\[
+H'=\xi^X_{n+m,r}\circ\Sigma^rH
+\colon I_+\wedge S^{k+n+m+r}\longrightarrow A_{n+m+r}.
+\]
+Aquí restringimos el codominio a $A_{n+m+r}$. La identidad $\xi^X_{n+m,r}\circ\Sigma^r\xi^X_{n,m}=\xi^X_{n,m+r}$ y la compatibilidad de la inclusión $i$ con los morfismos estructurales muestran que $H'$ es una homotopía, ya dentro de $A_{n+m+r}$, desde $\xi^A_{n,m+r}\circ\Sigma^{m+r}g$ hasta la constante. Por tanto, $[g]=[\xi^A_{n,m+r}\circ\Sigma^{m+r}g]=0$ en $\pi_k(A)$. Esto prueba la inyectividad y concluye la demostración.
+\end{proof}
+
+La importancia del lema es que las inclusiones cofinales se vuelven invertibles en la categoría homotópica $\operatorname{Ho}(\Sp^{\mathbb N})=\Sp^{\mathbb N}[\text{equiv.\ estables}^{-1}]$. Si $A\subseteq X$ es cofinal y $f\colon A\to Y$ es un morfismo de espectros, el zigzag
+\[
+\begin{tikzcd}[cramped,column sep=large]
+X & A \arrow[l,hook',"i"'] \arrow[r,"f"] & Y
+\end{tikzcd}
+\]
+representa el morfismo $[f]\circ[i]^{-1}$ de $X$ a $Y$ en esa localización. Esta observación motiva la definición siguiente.

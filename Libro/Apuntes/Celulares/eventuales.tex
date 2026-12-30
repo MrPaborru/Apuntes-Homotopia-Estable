@@ -1,0 +1,269 @@
+\Needspace{11\baselineskip}
+\section{Morfismos y homotopías eventuales}\label{sec:eventuales}
+
+\subsection{Morfismos eventualmente definidos}
+
+\Needspace{4\baselineskip}
+\begin{defi}\label{defi:morfismo-eventual}
+Sean $X$ un CW-espectro e $Y$ un espectro secuencial. Un \emph{morfismo eventualmente definido de $X$ a $Y$} consiste en un subespectro cofinal $A\subseteq X$ y un morfismo de espectros $f\colon A\to Y$.
+\end{defi}
+
+Aunque el dominio efectivo de $f$ sea $A$, lo consideramos un morfismo eventualmente definido desde $X$: toda celda estable de $X$ tiene algún representante en $A$, y sobre ese representante y sus suspensiones posteriores sí está definido $f$. No se exige que $f$ esté definido en todas las celdas de todos los niveles de $X$ desde el comienzo. En particular, cualquier morfismo ordinario $X\to Y$ es eventualmente definido tomando $A=X$. La asociación con el zigzag anterior será la base de la comparación con la categoría homotópica.
+
+\subsection{El primer grupo estable de las esferas}\label{sub:hopf-eventual}
+
+Esperamos recuperar $\pi_1^S=\pi_1(\Sph)$ mediante los morfismos de $\Sigma^\infty S^1$ a $\Sph$ en la categoría homotópica estable. En la notación de clases de morfismos, la identificación esperada es $\pi_1^S\cong[\Sigma^\infty S^1,\Sph]$. Sin embargo, los morfismos estrictos de espectros entre esos dos objetos no bastan para describirla.
+
+En efecto, si $f\colon\Sigma^\infty S^1\to\Sph$ es un morfismo de espectros, entonces $f_0\colon S^1\to S^0$ es constante porque $S^1$ es conexo. Como además es punteada, su valor es el punto base. La compatibilidad con los morfismos estructurales da
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+\Sigma S^1 \arrow[r,"\Sigma f_0"] \arrow[d,"\cong"']
+& \Sigma S^0 \arrow[d,"\cong"]\\
+S^2 \arrow[r,"f_1"'] & S^1.
+\end{tikzcd}
+\]
+La aplicación superior es constante y los morfismos verticales son homeomorfismos, de modo que $f_1$ también es constante. Repitiendo el argumento, todas las componentes $f_n$ son constantes. Por tanto, $f$ factoriza por el espectro cero:
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+\Sigma^\infty S^1 \arrow[rr,"f"] \arrow[dr]
+&& \Sph\\
+& \Sigma^\infty * \arrow[ur] &
+\end{tikzcd}
+\]
+Así, los morfismos estrictos solo proporcionan la clase cero, mientras que $\pi_1^S\cong\mathbb Z/2$ \parencite[Ejemplo~3.1.3.5]{malkiewich}. Este ejemplo muestra por qué debemos permitir representantes cuyo dominio sea un subespectro cofinal.
+
+Tomemos $A=(\Sigma^\infty S^1)^{\ge2}=(*,*,S^3,S^4,\ldots)$, que es cofinal en $\Sigma^\infty S^1$. Si $h\colon S^3\to S^2$ es la fibración de Hopf punteada, definimos $f\colon A\to\Sph$ mediante
+\[
+f_0=f_1=c,\qquad
+f_2=h,\qquad
+f_n=\Sigma^{n-2}h\colon S^{n+1}\longrightarrow S^n\quad(n\ge3).
+\]
+Estas componentes respetan los morfismos estructurales: a partir del nivel $2$ cada una es la suspensión de la anterior, y en los niveles iniciales las compatibilidades son las de las aplicaciones constantes. Obtenemos así un morfismo eventualmente definido de $\Sigma^\infty S^1$ a $\Sph$, representado por
+\[
+\begin{tikzcd}[cramped,column sep=large]
+\Sigma^\infty S^1
+& (\Sigma^\infty S^1)^{\ge2} \arrow[l,hook'] \arrow[r,"f"]
+& \Sph.
+\end{tikzcd}
+\]
+La clase de $h$, seguida de sus suspensiones, representa el elemento no nulo de $\pi_1^S=\varinjlim\nolimits_n\pi_{n+1}(S^n)$. El sistema se estabiliza a partir de $\pi_4(S^3)$: el paso $\pi_3(S^2)\to\pi_4(S^3)$ todavía no es un isomorfismo. Precisamente ese paso aparecerá en el siguiente ejemplo.
+
+\subsection{Homotopías eventualmente definidas}
+
+\Needspace{4\baselineskip}
+\begin{defi}\label{defi:homotopia-espectros}
+Sean $f,g\colon X\to Y$ morfismos de espectros. Una \emph{homotopía de $f$ a $g$} es un morfismo de espectros $H\colon I_+\wedge X\to Y$ tal que $H_n[0,x]=f_n(x)$ y $H_n[1,x]=g_n(x)$ para todo $n$ y todo $x\in X_n$.
+\end{defi}
+
+El cilindro $I_+\wedge X$ se forma nivel a nivel. Sus inclusiones de extremos son los morfismos $i_j\colon X\to I_+\wedge X$, para $j=0,1$. Sus evaluaciones y las de las composiciones con $H$ son
+\[
+\begin{aligned}
+(i_j)_n(x)&=[j,x],\qquad j=0,1,\\
+(H\circ i_0)_n(x)&=H_n[0,x]=f_n(x),\\
+(H\circ i_1)_n(x)&=H_n[1,x]=g_n(x).
+\end{aligned}
+\]
+Por tanto, la condición anterior equivale a $H\circ i_0=f$ y $H\circ i_1=g$. No basta con escoger homotopías arbitrarias entre las componentes: la familia $H_n$ debe respetar los morfismos estructurales, pues $H$ es un morfismo de espectros.
+
+\Needspace{4\baselineskip}
+\begin{defi}\label{defi:homotopia-eventual}
+Sean $f\colon A\to Y$ y $g\colon B\to Y$ morfismos eventualmente definidos de un CW-espectro $X$ a un espectro $Y$. Una \emph{homotopía eventualmente definida de $f$ a $g$} consiste en un subespectro $C\subseteq A\cap B$, cofinal en $X$, y una homotopía $H\colon I_+\wedge C\to Y$ tal que $H\circ i_0=f|_C$ y $H\circ i_1=g|_C$.
+\end{defi}
+
+La homotopía solo tiene que existir sobre algún subespectro cofinal común, que puede ser menor que $A\cap B$. Las intersecciones finitas de subespectros cofinales son cofinales: para cada celda estable basta tomar un representante suficientemente suspendido para que pertenezca a todos ellos. Esto permite comparar las aplicaciones sobre dominios comunes y, cuando sea necesario, restringir nuevamente esos dominios. En particular, la relación es transitiva, pues podemos concatenar dos homotopías sobre la intersección de sus dominios. La homotopía constante y la inversión del parámetro dan la reflexividad y la simetría.
+
+\anclaLibro{triple-hopf}\emph{Ejemplo: la fibración de Hopf y su triple.} Consideremos los morfismos estrictos
+\[
+f,g\colon\Sigma^\infty S^3\to\Sigma^\infty S^2
+\]
+ dados por $f_n=\Sigma^nh$ y $g_n=\Sigma^n(3h)$. Aquí $3h\colon S^3\to S^2$ es una aplicación que representa $[h]+[h]+[h]$ en $\pi_3(S^2)$; puede elegirse mediante la suma habitual de aplicaciones de una esfera, usando el pinzamiento $S^3\to S^3\vee S^3\vee S^3$. No se trata de una suma puntual de valores en $S^2$.
+
+Recordemos el comienzo del sistema de suspensión:
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+\pi_3(S^2) \arrow[r,"\cong"] \arrow[d,"\Sigma"']
+& \mathbb Z \arrow[d,"\text{reducción módulo }2"]\\
+\pi_4(S^3) \arrow[r,"\cong"] \arrow[d,"\Sigma","\cong"']
+& \mathbb Z/2\\
+\pi_5(S^4) \arrow[d,"\Sigma","\cong"'] &\\
+\vdots &
+\end{tikzcd}
+\]
+La clase $[h]$ corresponde a $1\in\mathbb Z$ y $[\Sigma h]$ corresponde a $\overline1\in\mathbb Z/2$. La suspensión satisface
+\[
+\Sigma_*([h])=[\Sigma h]=\overline1,\qquad
+\Sigma_*(3[h])=[\Sigma(3h)]=3\overline1=\overline1.
+\]
+En consecuencia, $[h]\ne[3h]$ en $\pi_3(S^2)$, pero $[\Sigma h]=[\Sigma(3h)]$ en $\pi_4(S^3)$. No existe una homotopía de espectros $f\simeq g$ en todo $\Sigma^\infty S^3$, pues su componente de nivel cero daría una homotopía entre $h$ y $3h$. Sí existe, en cambio, una homotopía eventualmente definida.
+
+Elijamos una homotopía punteada $F\colon I_+\wedge S^4\to S^3$ de $\Sigma h$ a $\Sigma(3h)$. Para $n\ge1$ definimos $H_n=\Sigma^{n-1}F$, entendida como homotopía sobre la esfera suspendida:
+\[
+H_n\colon I_+\wedge S^{n+3}\longrightarrow S^{n+2},\qquad
+H_n[0,x]=\Sigma^nh(x),\qquad
+H_n[1,x]=\Sigma^n(3h)(x).
+\]
+En particular, $H_1=F$. Las identificaciones usadas dejan la coordenada del intervalo en el primer factor; de ese modo, la compatibilidad de $H_{n+1}$ con $H_n$ es exactamente la obtenida al suspender la homotopía. En el nivel cero tomamos la única aplicación $H_0\colon I_+\wedge *\to S^2$. Esto define \mbox{un morfismo de espectros}
+\[
+H\colon I_+\wedge(\Sigma^\infty S^3)^{\ge1}
+\longrightarrow\Sigma^\infty S^2,
+\]
+que relaciona las restricciones de $f$ y $g$ al subespectro cofinal considerado. Así, $f$ y $g$ son eventualmente homótopos, aunque no sean homótopos como morfismos definidos en todo el espectro.
+
+\Needspace{4\baselineskip}
+\begin{defi}\label{defi:clases-eventuales}
+Para un CW-espectro $X$ y un espectro $Y$, denotamos por $[X,Y]_e$ el conjunto de morfismos eventualmente definidos de $X$ a $Y$, módulo homotopía eventualmente definida.
+\end{defi}
+
+La homotopía que relaciona dos representantes no tiene por qué ser única. Sin embargo, dos representantes eventualmente homótopos inducen el mismo homomorfismo en los grupos de homotopía estable. Para un representante $f\colon A\to Y$, el homomorfismo correspondiente es $f_*\circ(i_A)_*^{-1}\colon\pi_k(X)\to\pi_k(Y)$, donde $i_A\colon A\hookrightarrow X$. Si $f$ y $g$ son homótopos sobre un subespectro cofinal $C$, sus restricciones inducen lo mismo en $\pi_k(C)$; como las inclusiones cofinales inducen isomorfismos, también coinciden los homomorfismos definidos desde $\pi_k(X)$.
+
+\subsection{El problema de la composición}
+
+\anclaLibro{categoria-eventual}Consideremos la categoría $e\Sp^{\mathrm{CW}}$, cuyos objetos son los CW-espectros y cuyos conjuntos de morfismos son $\hom_{e\Sp^{\mathrm{CW}}}(X,Y)=[X,Y]_e$. La identidad está representada por $1_X\colon X\to X$. El punto que requiere trabajo es definir la composición
+\[
+[X,Y]_e\times[Z,X]_e\longrightarrow[Z,Y]_e.
+\]
+Supongamos que las clases están representadas por $f\colon A\to Y$, con $A$ cofinal en $X$, y $g\colon B\to X$, con $B$ cofinal en $Z$. No podemos componer directamente $f$ con $g$ sin asegurar que la imagen de $g$ quede en $A$. La idea es elegir otro representante $g'\colon B'\to X$ de la misma clase, con $B'$ cofinal en $Z$, tal que $g'_n(B'_n)\subseteq A_n$ para todo $n$. Considerándolo entonces como un morfismo a $A$, se define
+\[
+[g']=[g],\qquad ([f]\circ[g])=[f\circ g'].
+\]
+El dominio $B'$ puede ser un subespectro cofinal menor que el dominio original $B$. Necesitamos garantizar que tal restricción existe y que los cambios de dominio respetan las homotopías.
+
+\Needspace{7\baselineskip}
+\begin{ejer}\label{ejer:composicion-eventual}
+Probar que la regla de composición descrita está bien definida sobre las clases de homotopía eventualmente definida. En particular, probar que la clase $[f\circ g']$ no depende de los representantes de $[f]$ y $[g]$, ni de la elección de $g'$ con imagen contenida en el dominio de $f$.
+\end{ejer}
+\begin{sol}
+\emph{Una restricción cofinal auxiliar.} Sean $W$ y $X$ CW-espectros, $A\subseteq X$ cofinal y $K=S^0$ o $K=I_+$. Si $\Phi\colon K\wedge W\to X$ es un morfismo de espectros, existe un subespectro cofinal $E\subseteq W$ tal que $\Phi(K\wedge E)\subseteq A$. Esto permitirá restringir tanto aplicaciones como homotopías.
+
+Para probarlo, definimos $E_n$ como la unión de todos los subcomplejos $L\subseteq W_n$ que contienen el punto base y satisfacen $\Phi_n(K\wedge L)\subseteq A_n$. Esta unión es un subcomplejo. Además, la compatibilidad de $\Phi$ con los morfismos estructurales y la condición de subespectro de $A$ implican que $\xi^W_n(\Sigma E_n)\subseteq E_{n+1}$: si un subcomplejo $L$ cumple la condición en el nivel $n$, su suspensión también la cumple en el nivel siguiente. Así, $E$ es un subespectro de $W$.
+
+Veamos que es cofinal. Dada una celda de $W_n$, elegimos un subcomplejo finito $L\subseteq W_n$ que la contenga junto con el punto base. Como $K\wedge L$ es compacto, $\Phi_n(K\wedge L)$ está contenida en un subcomplejo finito $M\subseteq X_n$. Por cofinalidad de $A$, existe $m$ tal que $\xi^X_{n,m}(\Sigma^mM)\subseteq A_{n+m}$. La compatibilidad de $\Phi$ con las suspensiones muestra entonces que el subcomplejo $\xi^W_{n,m}(\Sigma^mL)$ satisface la condición que define $E_{n+m}$. En particular, la celda elegida tiene un representante suspendido en $E$. Esto prueba la afirmación auxiliar. Con $K=S^0$ y $W=B$ obtenemos el representante buscado restringiendo $g$ a $E$, que es cofinal también en $Z$ por transitividad.
+
+\emph{Independencia de todas las elecciones.} Consideremos dos elecciones admisibles $f_j\colon A_j\to Y$ y $\gamma_j\colon B_j\to A_j$, para $j=0,1$, donde $A_j$ es cofinal en $X$, $B_j$ es cofinal en $Z$, los $f_j$ representan la misma clase de $[X,Y]_e$ y los $\gamma_j$, considerados con codominio $X$, representan la misma clase de $[Z,X]_e$. Debemos demostrar que $f_0\circ\gamma_0$ y $f_1\circ\gamma_1$ son eventualmente homótopos.
+
+Por la igualdad de las clases de $f_0$ y $f_1$, existen $C\subseteq A_0\cap A_1$, cofinal en $X$, y una homotopía $F\colon I_+\wedge C\to Y$ entre $f_0|_C$ y $f_1|_C$. De igual manera, existen $D\subseteq B_0\cap B_1$, cofinal en $Z$, y una homotopía $G\colon I_+\wedge D\to X$ entre $\gamma_0|_D$ y $\gamma_1|_D$. Aplicando la afirmación auxiliar a $G$ y al subespectro cofinal $C\subseteq X$, encontramos $E\subseteq D$, cofinal en $D$ y, por tanto, en $Z$, tal que $G(I_+\wedge E)\subseteq C$.
+
+Ahora $f_0\circ G|_{I_+\wedge E}$ es una homotopía entre $f_0\circ\gamma_0|_E$ y $f_0\circ\gamma_1|_E$. Como $\gamma_1(E)\subseteq C$, también está definida la homotopía $F\circ(1_{I_+}\wedge\gamma_1|_E)$ entre $f_0\circ\gamma_1|_E$ y $f_1\circ\gamma_1|_E$. Concatenándolas obtenemos
+\[
+(f_0\circ\gamma_0)|_E\simeq(f_0\circ\gamma_1)|_E
+\simeq(f_1\circ\gamma_1)|_E.
+\]
+Todas las homotopías son morfismos de espectros y su concatenación también lo es, pues se realiza con la misma reparametrización del intervalo en cada nivel. Puesto que $E$ es cofinal en $Z$, las composiciones representan la misma clase en $[Z,Y]_e$. Esto incluye los cambios del representante $g'$, de los dominios cofinales y de los representantes originales de ambas clases. Por tanto, la composición está bien definida.
+\end{sol}
+
+\subsection{Restricción por inducción celular}
+
+En la categoría $e\Sp^{\mathrm{CW}}$, con la notación de \textcite[§3.1.3]{malkiewich}, restringir $f\colon A\to Y$ a un subespectro cofinal menor conserva su clase. Demos una segunda construcción de la restricción del otro factor. El control del borde en esta construcción será esencial para invertir equivalencias estables.
+
+\Needspace{4\baselineskip}
+\begin{lema}\label{lema:restriccion-cofinal}
+Sean $g\colon B\to X$ un morfismo entre CW-espectros y $A\subseteq X$ cofinal. Existe un subespectro cofinal $R\subseteq B$ tal que $g_n(R_n)\subseteq A_n$ para todo $n$.
+\end{lema}
+\begin{proof}
+Consideremos una celda de $B_k$, con función característica $\Phi\colon D^d\to B_k$. Su imagen por $g_k\circ\Phi$ es compacta y está contenida en un subcomplejo finito de $X_k$. Como $A$ es cofinal, después de un número suficiente $m$ de suspensiones todas las celdas de ese subcomplejo están en $A_{k+m}$. La compatibilidad de $g$ con los morfismos estructurales da
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+\Sigma^mD^d_+ \arrow[r,"\Sigma^m\Phi_+"]
+& \Sigma^mB_k \arrow[r,"\Sigma^mg_k"] \arrow[d,"\xi^B_{k,m}"']
+& \Sigma^mX_k \arrow[d,"\xi^X_{k,m}"]\\
+& B_{k+m} \arrow[r,"g_{k+m}"'] & X_{k+m}.
+\end{tikzcd}
+\]
+La aplicación hacia $X_{k+m}$ tiene imagen en $A_{k+m}$. Por tanto, cada celda estable de $B$ tiene un representante cuya imagen por $g$ está en $A$.
+
+Para reunir estos representantes, usamos una filtración celular $B=\varinjlim\nolimits_iB^{(i)}$, con $B^{(-1)}=\Sigma^\infty *$, como en la \cref{sub:filtraciones}. En la etapa $i\ge0$ se adjunta en el nivel $n_i$ una familia de celdas de dimensiones estables $k_j$, para $j\in J_i$, mediante aplicaciones
+\[
+\varphi_j\colon S^{n_i+k_j-1}\longrightarrow B^{(i-1)}_{n_i}.
+\]
+Al añadir el punto base y pasar a las celdas libres, la fórmula de adjunción es
+\[
+B^{(i)}=B^{(i-1)}
+\cup_{\bigvee_{j\in J_i}F_{n_i}(S^{n_i+k_j-1}_+)}
+\left(\bigvee_{j\in J_i}F_{n_i}(D^{n_i+k_j}_+)\right).
+\]
+Los mapas del borde hacia $B^{(i-1)}$ son los determinados por las $\varphi_j$.
+
+Construimos una nueva filtración adjuntando esas mismas celdas, pero con representantes suficientemente suspendidos. Comenzamos con
+\[
+R^{(-1)}=B^{(-1)}=\Sigma^\infty *.
+\]
+Si la celda $j$ se retrasa $r_j$ niveles, escribimos
+\[
+E_{i,j}=F_{n_i+r_j}(D^{n_i+k_j+r_j}_+),\qquad
+\partial E_{i,j}=F_{n_i+r_j}(S^{n_i+k_j+r_j-1}_+).
+\]
+Así se conserva la dimensión estable $k_j$. Escogemos $r_j$ de modo que la imagen de la celda esté en $A$ y que su borde esté en la parte de $R$ ya construida. Esto último es posible porque la aplicación de adjunción tiene imagen en un subcomplejo finito y cada una de sus celdas ya tiene un representante en $R$; basta suspender hasta alcanzar todos ellos. El mapa de pegadura de $\partial E_{i,j}$ es el obtenido de $\varphi_j$ por suspensión y por los morfismos estructurales, usando los discos parametrizadores de la \cref{sub:suspender-celda}. Los números $r_j$ pueden variar entre las celdas de una misma familia. Las etapas quedan descritas por
+\[
+\begin{aligned}
+R^{(0)}&=R^{(-1)}\cup_{\bigvee_{j\in J_0}\partial E_{0,j}}
+\left(\bigvee_{j\in J_0}E_{0,j}\right),\\
+R^{(i)}&=R^{(i-1)}\cup_{\bigvee_{j\in J_i}\partial E_{i,j}}
+\left(\bigvee_{j\in J_i}E_{i,j}\right).
+\end{aligned}
+\]
+
+El colímite $R=\varinjlim\nolimits_iR^{(i)}$ es un subespectro de $B$. Contiene un representante de cada celda estable de $B$, de modo que es cofinal, y por construcción $g_n(R_n)\subseteq A_n$.
+\end{proof}
+
+En la aplicación a la composición, $B$ es un subespectro cofinal de $Z$. Podemos entonces empezar con una celda estable de $Z$ y una función característica $\Phi\colon D^d\to Z_k$. La cofinalidad de $B$ dice que, para algún $m$, la aplicación que representa su suspensión factoriza como en el siguiente diagrama:
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=small]
+\Sigma^mD^d_+ \arrow[r,"\Sigma^m\Phi_+"] \arrow[dddd]
+& \Sigma^mZ_k \arrow[d,"\Sigma^{m-1}\xi^Z_k"]\\
+& \Sigma^{m-1}Z_{k+1} \arrow[d]\\
+& \vdots \arrow[d]\\
+& \Sigma Z_{k+m-1} \arrow[d,"\xi^Z_{k+m-1}"]\\
+B_{k+m} \arrow[r,hook] & Z_{k+m}.
+\end{tikzcd}
+\]
+Una vez elegido ese representante en $B$, el primer diagrama de la demostración permite suspenderlo más hasta que su imagen por $g$ esté en $A$. Las dos versiones del argumento describen, por tanto, la misma elección de representantes, primero en $B$ y después con imagen en $A$.
+
+\begin{nota}
+Escribir $\Sigma^mC\subseteq B$ para una celda estable $C$ es un abuso de notación: significa suspender su función característica y componer con los morfismos estructurales hasta obtener una aplicación cuya imagen está en $B$. Hay que añadir el punto base al disco y al borde para que la suspensión reducida tenga sentido. Del mismo modo, las celdas de la construcción de $R$ se escriben abreviadamente como $\Sigma^{r_j}C_j$, donde $C_j$ estaba representada en el nivel $n_i$ por $F_{n_i}(D^{n_i+k_j}_+)$. Esta escritura designa el representante retrasado $E_{i,j}$, nacido en el nivel $n_i+r_j$, junto con su mapa de pegadura suspendido.
+\end{nota}
+
+Sean $[f\colon A\to Y]\in[X,Y]_e$ y $[g\colon B\to X]\in[Z,X]_e$. Aplicamos el lema y restringimos $g$ a $R\subseteq B$, cofinal también en $Z$. Denotando por $\widehat g\colon R\to A$ la restricción de codominio, definimos
+\[
+[f]\circ[g]=[f\circ\widehat g\colon R\to Y].
+\]
+En efecto, $[g]=[g|_R]$ y ahora las aplicaciones se pueden componer. La identidad de $X$ está representada por $1_X\colon X\to X$.
+
+\Needspace{7\baselineskip}
+\begin{ejer}\label{ejer:restricciones-eventuales}
+Comprobar que esta composición no depende de las restricciones cofinales escogidas ni de los representantes de las clases de homotopía eventualmente definida. Después del \cref{ejer:composicion-eventual}, verifiquemos por separado el efecto de cambiar el retraso de las celdas y el de cambiar las aplicaciones.
+\end{ejer}
+\begin{sol}
+La solución del \cref{ejer:composicion-eventual} prueba la siguiente afirmación auxiliar: si $C\subseteq X$ es cofinal y $G\colon I_+\wedge D\to X$ es una homotopía con $D$ un CW-espectro, existe $E\subseteq D$ cofinal tal que $G(I_+\wedge E)\subseteq C$.
+
+Primero, si $R_0,R_1\subseteq B$ son dos restricciones cofinales con $g(R_j)\subseteq A$, entonces $R=R_0\cap R_1$ es cofinal y
+\[
+(f\circ g|_{R_0})|_R=f\circ g|_R=(f\circ g|_{R_1})|_R.
+\]
+Por tanto, la clase de la composición no depende de la restricción escogida.
+
+Para permitir también cambios de representantes, tomemos dos parejas admisibles $f_j\colon A_j\to Y$ y $g_j\colon B_j\to A_j$, para $j=0,1$, que representen las mismas clases de $[X,Y]_e$ y $[Z,X]_e$, respectivamente, considerando los $g_j$ con codominio $X$. Existen $C\subseteq A_0\cap A_1$ cofinal en $X$ y $D\subseteq B_0\cap B_1$ cofinal en $Z$, con homotopías
+\[
+F\colon I_+\wedge C\to Y,\qquad G\colon I_+\wedge D\to X
+\]
+entre las restricciones de $f_0,f_1$ y de $g_0,g_1$. La afirmación auxiliar da $E\subseteq D$ cofinal, también en $Z$, tal que $G(I_+\wedge E)\subseteq C$. Ahora $f_0\circ G|_{I_+\wedge E}$ y $F\circ(1_{I_+}\wedge g_1|_E)$ son homotopías bien definidas y se concatenan para dar
+\[
+(f_0\circ g_0)|_E\simeq(f_0\circ g_1)|_E\simeq(f_1\circ g_1)|_E.
+\]
+La concatenación respeta la estructura de espectro porque se usa la misma reparametrización del intervalo en todos los niveles. Como $E$ es cofinal, las dos composiciones representan la misma clase de $[Z,Y]_e$. Esto incluye tanto el cambio de los representantes originales como el de cualquier representante auxiliar con imagen en el dominio de $f$.
+\end{sol}
+
+Para tres factores, restrinjamos primero el segundo de modo que su imagen quede en el dominio del primero y luego el tercero para que tome valores en el dominio ya reducido del segundo. Ambos órdenes de composición admiten esas elecciones. Sobre restricciones cofinales comunes, la asociatividad se reduce a la de la composición de aplicaciones y las identidades a las identidades ordinarias. Queda así definida la categoría $e\Sp^{\mathrm{CW}}$.
+
+\subsection{Dos comparaciones de categorías}\label{sub:comparar-modelos}
+
+Comparemos esta categoría con la localización de la categoría de CW-espectros. Si $\Sp^{\mathrm{CW}}$ denota la subcategoría plena de $\Sp^{\mathbb N}$ formada por los CW-espectros y $\operatorname{Ho}(\Sp^{\mathrm{CW}})$ su localización en las equivalencias estables, el resultado anunciado es
+\[
+\begin{tikzcd}[cramped,column sep=large]
+e\Sp^{\mathrm{CW}} \arrow[r,"\cong"]
+& \operatorname{Ho}(\Sp^{\mathrm{CW}}) \arrow[r,"\simeq"]
+& \operatorname{Ho}(\Sp^{\mathbb N}).
+\end{tikzcd}
+\]
+La primera comparación será un isomorfismo de categorías, con los mismos objetos, y la segunda una equivalencia; el reemplazo $q_X\colon QX\to X$ proporciona la aproximación por CW-espectros necesaria para esta última. La comparación enviará el representante $f\colon A\to Y$ al zigzag $X\leftarrow A\to Y$ considerado anteriormente.
+
+Las definiciones de morfismo y homotopía eventualmente definidos permiten un codominio arbitrario. Para formar la categoría anterior, en cambio, se escogen CW-espectros como objetos, de modo que cualquiera de ellos pueda desempeñar también el papel de dominio. Veremos que toda equivalencia estable entre CW-espectros tiene una inversa hasta homotopía eventual. Esto explicará por qué las inclusiones cofinales bastan para describir todos los morfismos de la localización.

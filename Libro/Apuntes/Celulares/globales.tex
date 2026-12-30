@@ -1,0 +1,286 @@
+\section{Representantes globales y cálculo de la cohomología}\label{sec:globales}
+
+\subsection{La categoría de homotopía de CW \texorpdfstring{$\Omega$}{\unichar{"03A9}}-espectros}
+
+Denotemos por $\Sp^{\mathrm{CW},\Omega}$ la categoría de CW-$\Omega$-espectros. El \cref{teo:whitehead-celular} dice que una equivalencia estable entre sus objetos es precisamente una equivalencia homotópica global. Para cualesquiera espectros $X,Y$, escribiremos $[X,Y]_h$ para las clases de morfismos definidos sobre todo $X$ módulo homotopías también globales.
+
+\Needspace{4\baselineskip}
+\begin{defi}\label{defi:clases-globales}
+La categoría $h\Sp^{\mathrm{CW},\Omega}$ tiene los mismos objetos que $\Sp^{\mathrm{CW},\Omega}$ y conjuntos de morfismos
+\[
+\hom_{h\Sp^{\mathrm{CW},\Omega}}(X,Y)=[X,Y]_h.
+\]
+La composición se obtiene componiendo representantes: $[g]_h\circ[f]_h=[g\circ f]_h$. La regla está bien definida porque precomponer y poscomponer homotopías da homotopías, que podemos concatenar.
+\end{defi}
+
+\Needspace{4\baselineskip}
+\begin{teo}\label{teo:localizacion-global}
+El paso a clases de homotopía induce un isomorfismo de categorías
+\[
+\Ho(\Sp^{\mathrm{CW},\Omega})\cong h\Sp^{\mathrm{CW},\Omega}.
+\]
+\end{teo}
+\begin{proof}
+Sea $\rho\colon\Sp^{\mathrm{CW},\Omega}\to h\Sp^{\mathrm{CW},\Omega}$ el funtor cociente. Por Whitehead, envía las equivalencias estables a isomorfismos. Comprobaremos que satisface la propiedad universal de la localización.
+
+Sea $F\colon\Sp^{\mathrm{CW},\Omega}\to\mathcal D$ un funtor que invierte las equivalencias estables. Si $f,g\colon X\to Y$ son homotópicos mediante $H\colon I_+\wedge X\to Y$, consideramos
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+X \arrow[r,shift left=1.5,"i_0"] \arrow[r,shift right=1.5,"i_1"']
+& I_+\wedge X \arrow[r,"H"] \arrow[d,"p"'] & Y\\
+& X. &
+\end{tikzcd}
+\]
+La proyección $p$ es una equivalencia nivel a nivel y $pi_0=pi_1=1_X$. El cilindro es celular y también es un $\Omega$-espectro, pues sus niveles se retraen por deformación sobre los de $X$ de manera compatible con la estructura. Por tanto, $F(p)$ es invertible y
+\[
+\begin{aligned}
+F(f)&=F(H)F(i_0)=F(H)F(p)^{-1}\\
+&=F(H)F(i_1)=F(g).
+\end{aligned}
+\]
+Así, $F$ solo depende de las clases de homotopía. Definimos $\widetilde F(X)=F(X)$ y $\widetilde F([f]_h)=F(f)$; obtenemos el único funtor que hace conmutar
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+\Sp^{\mathrm{CW},\Omega} \arrow[r,"F"] \arrow[d,"\rho"'] & \mathcal D\\
+h\Sp^{\mathrm{CW},\Omega} \arrow[ur,dashed,"\widetilde F"'] &
+\end{tikzcd}
+\]
+La unicidad se debe a que $\rho$ es la identidad en objetos y todo morfismo de $h\Sp^{\mathrm{CW},\Omega}$ tiene un representante ordinario. Esta es exactamente la propiedad universal de $\Ho(\Sp^{\mathrm{CW},\Omega})$.
+\end{proof}
+
+\subsection{Un dominio celular y un codominio fibrante}
+
+La descripción anterior exige que ambos objetos sean celulares y $\Omega$-espectros. Para calcular un conjunto de morfismos bastará una condición sobre cada extremo.
+
+\Needspace{4\baselineskip}
+\begin{prop}\label{prop:comparacion-morfismos}
+Si $X$ es un CW-espectro y $Y$ es un $\Omega$-espectro, las aplicaciones naturales
+\[
+[X,Y]_h\xrightarrow{\ \varphi\ }[X,Y]_e
+\xrightarrow{\ a\ }[X,Y]_s
+\]
+son biyectivas. No es necesario que $Y$ sea celular.
+\end{prop}
+
+Aquí $[X,Y]_e$ se define mediante aplicaciones $X'\to Y$ sobre subespectros cofinales $X'\subseteq X$, con la misma relación de homotopía eventual de la \cref{defi:homotopia-eventual}. La primera aplicación considera un morfismo global como eventualmente definido; la segunda está dada por
+\[
+a([f\colon X'\to Y]_e)
+=\left[\begin{tikzcd}[cramped,column sep=large]
+X & X' \arrow[l,hook',"i"'] \arrow[r,"f"] & Y
+\end{tikzcd}\right]
+=[f]_s[i]_s^{-1}.
+\]
+Su buena definición usa que la inclusión cofinal es una equivalencia estable y que las homotopías dan la misma clase en la localización, como en la \cref{sub:funtor-eventual}; este argumento no requiere que $Y$ sea celular.
+
+Para comparar $a$ con el \cref{teo:comparacion-eventual}, tomamos el reemplazo celular $q_Y\colon QY\to Y$. Como $q_Y$ es una equivalencia nivel a nivel y $Y$ es un $\Omega$-espectro, $QY$ también lo es. Tenemos el cuadrado
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+{[X,Y]_e} \arrow[r,"a"] & {[X,Y]_s}\\
+{[X,QY]_e} \arrow[u,"\psi=(q_Y)_*"] \arrow[r,"\cong"']
+& {[X,QY]_s} \arrow[u,"(q_Y)_*"',"\cong"] .
+\end{tikzcd}
+\]
+La flecha inferior es la del \cref{teo:comparacion-eventual}, usando la equivalencia entre los modelos celulares y todos los espectros. La derecha es biyectiva porque $q_Y$ se invierte en la localización. Probaremos primero que $\varphi$ es biyectiva mediante celdas y después volveremos a $\psi$.
+
+\subsection{Representantes definidos en todo el espectro}\label{sub:levantar-representante}
+
+\begin{proof}[Demostración de la sobreyectividad de $\varphi$]
+Sea $f\colon X'\to Y$ un representante eventualmente definido. Queremos construir $g\colon X\to Y$ y una homotopía global $g|_{X'}\simeq f$.
+
+Escogemos el primer nivel $m$ con celdas de $X$ que no están en $X'$, y la mínima dimensión estable $k$ de esas celdas. Se trata simultáneamente toda la familia de esa dimensión. Para una de sus funciones características escribimos $\Phi\colon D^d\to X_m$, donde $d=k+m$; su borde cae en $X'_m$. Por cofinalidad, existe un mínimo $n\ge1$ tal que la suspensión de esta función característica tiene imagen en $X'_{m+n}$:
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+\Sigma^nD^d_+ \arrow[r,"\Sigma^n\Phi_+"] \arrow[d,"\widetilde\Phi"']
+& \Sigma^nX_m \arrow[d,"\xi^X_{m,n}"]\\
+X'_{m+n} \arrow[r,hook] \arrow[d,"f_{m+n}"'] & X_{m+n}\\
+Y_{m+n}. &
+\end{tikzcd}
+\]
+Al pasar al adjunto de $f_{m+n}\widetilde\Phi$, obtenemos $u\colon D^d_+\to\Omega^nY_{m+n}$. Si $b=f_m\Phi_+|_{S^{d-1}_+}$ y $a_{m,n}=(\xi^Y_{m,n})^\perp$, la compatibilidad estructural da
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+S^{d-1}_+ \arrow[r,"b"] \arrow[d,hook]
+& Y_m \arrow[d,"a_{m,n}","\simeq_w"']\\
+D^d_+ \arrow[r,"u"'] & \Omega^nY_{m+n}.
+\end{tikzcd}
+\]
+Como $Y$ es un $\Omega$-espectro, $a_{m,n}$ es una equivalencia débil. Para hablar de un par, sustituimos este mapa por la inclusión de $Y_m$ en su cilindro de aplicación. Los grupos relativos correspondientes son nulos; en particular, la obstrucción representada por este disco pertenece a
+\[
+\pi_d(\Omega^nY_{m+n},Y_m)=0\qquad(d\ge2).
+\]
+Aquí se entiende el grupo en el punto del borde elegido, en la componente correspondiente. En dimensión uno se usa que una equivalencia débil induce una biyección de clases de caminos entre extremos dados. En efecto, detecta si los extremos están en la misma componente y, fijado un camino, induce un isomorfismo de grupos fundamentales. En dimensión cero basta la sobreyectividad en componentes. En todos los casos obtenemos un disco en $Y_m$ que extiende $b$ y una homotopía, fija en el borde, desde su imagen por $a_{m,n}$ hasta $u$. Para $d\ge2$ se aplica al cilindro el argumento del collar de la \cref{sub:primera-familia}, proyectando después al codominio. Al deshacer la adjunción, obtenemos la homotopía que relaciona el disco original con los valores de $f$ en su primer representante en $X'$.
+
+Precisemos cómo pegar estas soluciones. En cada etapa de la filtración de $X$ construimos $g$ en la parte tratada y la homotopía sobre su intersección con $X'$. Una celda nacida ya en $X'$ se trata con $n=0$, para el cual $a_{m,0}=1$. Las demás se tratan con el primer $n$ en que entran en $X'$. El disco en $Y_m$ determina por suspensión y estructura todos los mapas de la celda. La homotopía adjunta determina del mismo modo las homotopías desde el nivel $m+n$. La minimalidad de $n$ garantiza que así cubrimos toda la intersección.
+
+En los pasos sucesivos puede estar prescrita en el borde una homotopía de $a_{m,n}b$ a $u|_{S^{d-1}_+}$, donde ahora $b$ es el valor ya construido de $g$ sobre el borde. Extendemos la homotopía inversa al disco partiendo de $u$, por la propiedad de extensión de homotopías. Resolvemos el problema de borde fijo para el disco resultante y concatenamos con la extensión recorrida en sentido inverso. En la pared queda la homotopía prescrita con una pausa inicial. Suprimimos la pausa por reparametrización continua y extendemos esa corrección al cilindro dejando fijos sus dos extremos, pues la inclusión de su frontera es una cofibración. Así se conservan exactamente los tiempos de pegado.
+
+Para ver el resultado en la primera familia, tomemos inicialmente $f$ y la homotopía constante sobre la parte anterior, contenida en $X'$. Sea $X^{(1)}$ el subespectro obtenido al adjuntar a $X'$ la familia de celdas originales de dimensión estable $k$ nacidas en el nivel $m$. Extendiendo la homotopía al resto de $X'$ obtenemos un mapa sobre el disco y el cilindro pegados:
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+\{0\}_+\wedge X^{(1)}
+\underset{\{0\}_+\wedge X'}{\cup}(I_+\wedge X')
+\arrow[r,"H^{(1)}"] & Y\\
+\{1\}_+\wedge X' \arrow[u,hook] \arrow[ur,"f"'] &
+\end{tikzcd}
+\]
+Su restricción a $\{0\}_+\wedge X^{(1)}$ es un morfismo definido en $X^{(1)}$, y sobre $X'$ es homotópico a $f$.\footnote{En la clase 13 se precisó oralmente que la homotopía se define sobre $X'$ y que se adjuntan las celdas originales.} En efecto, después de pasar al adjunto, el dominio del disco vuelve a ser $D^{k+m}_+$, aunque para alcanzar $X'$ hayamos usado $n$ suspensiones.
+
+La extensión auxiliar al resto de $X'$ se hace por celdas, a partir del extremo $f$ y de las paredes, usando la propiedad de extensión de homotopías en el nivel de nacimiento de cada celda de $X'$. Para continuar la inducción solo conservamos lo construido en las intersecciones con las etapas de $X$. Repetimos el procedimiento con la siguiente dimensión de celdas estables del mismo nivel que aún falte; agotado ese nivel, pasamos a la mínima dimensión que falte en el siguiente. Los bordes se encuentran en la parte ya construida, y las homotopías anteriores se incluyen entre los datos de pegado del paso siguiente, como en la \cref{sub:extension-eventual}. Cada familia se trata a la vez y en las etapas límite se toma el colímite. Obtenemos finalmente
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+\{0\}_+\wedge X
+\underset{\{0\}_+\wedge X'}{\cup}(I_+\wedge X')
+\arrow[r,"H"] & Y\\
+\{1\}_+\wedge X' \arrow[u,hook] \arrow[ur,"f"'] &
+\end{tikzcd}
+\]
+Definiendo $g=H|_{\{0\}_+\wedge X}$, la restricción de $H$ al cilindro de $X'$ da $g|_{X'}\simeq f$. Por tanto,
+\[
+[f]_e=[g|_{X'}]_e=[g]_e=\varphi([g]_h).
+\]
+\end{proof}
+
+\Needspace{8\baselineskip}
+\subsection{Extensión de las homotopías y comparación final}\label{sub:extender-homotopias}
+
+\begin{proof}[Demostración de la inyectividad de $\varphi$]
+Sean $f,g\colon X\to Y$ tales que $[f]_e=[g]_e$. Existe $X'\subseteq X$ cofinal y una homotopía $H\colon I_+\wedge X'\to Y$ desde $f|_{X'}$ hasta $g|_{X'}$. Ahora hay que extender la homotopía, manteniendo sus dos extremos.
+
+Tomamos una primera familia de celdas faltantes, como antes, y una función característica $\Phi\colon D^d\to X_m$. Escogemos el mínimo $n$ de modo que su representante suspendido $\widetilde\Phi$ tenga imagen en $X'_{m+n}$. Al suspender el borde del cilindro, las aplicaciones de los dos extremos se obtienen de $f$ y $g$, y la pared lateral se envía por $H$. Sea $B\subseteq X'_{m+n}$ la imagen de $\Sigma^n S^{d-1}_+$ por $\widetilde\Phi$. Podemos reunir estos datos en el diagrama
+\[
+\begin{tikzcd}[cramped,column sep=4em,row sep=large]
+\Sigma^n(\partial(I\times D^d))_+ \arrow[r,hook]\arrow[d,"1\wedge\widetilde\Phi"']&
+I_+\wedge\Sigma^n D^d_+\arrow[d,"1\wedge\widetilde\Phi"]\\
+(\partial I)_+\wedge X'_{m+n}\,\cup\, I_+\wedge B\arrow[r,hook]\arrow[dr,"f_{m+n}\cup g_{m+n}\cup H_{m+n}"']&
+I_+\wedge X'_{m+n}\arrow[d,"H_{m+n}"]\\
+&Y_{m+n}.
+\end{tikzcd}
+\]
+En la diagonal solo usamos la restricción de $H_{m+n}$ a los extremos y a la imagen de la pared. La composición
+\[
+I_+\wedge\Sigma^nD^d_+
+\xrightarrow{\ 1\wedge\widetilde\Phi\ }
+I_+\wedge X'_{m+n}
+\xrightarrow{\ H_{m+n}\ }Y_{m+n}
+\]
+produce, por adjunción, un mapa $v\colon(I\times D^d)_+\to\Omega^nY_{m+n}$. En el borde del cilindro ya tenemos el mapa hacia $Y_m$ dado por $f_m\Phi$ en $t=0$, por $g_m\Phi$ en $t=1$ y por $H_m$ sobre $I\times S^{d-1}$. El cuadrado correspondiente es
+\[
+\begin{tikzcd}[cramped,column sep=9em,row sep=large]
+\bigl((\partial I\times D^d)\cup(I\times S^{d-1})\bigr)_+
+\arrow[r,"{(f_m\Phi)\cup(g_m\Phi)\cup H_m}"] \arrow[d,hook]
+& Y_m \arrow[d,"a_{m,n}","\simeq_w"']\\
+(I\times D^d)_+ \arrow[r,"v"'] & \Omega^nY_{m+n}.
+\end{tikzcd}
+\]
+Usamos $(I\times D^d,\partial(I\times D^d))\cong(D^{d+1},S^d)$. La obstrucción está ahora en $\pi_{d+1}(\Omega^nY_{m+n},Y_m)=0$. Por ello podemos llevar este cilindro a $Y_m$ con el borde prescrito. Se obtiene una homotopía sobre la nueva celda, junto con una deformación de la homotopía anterior que fija $f$ y $g$.
+
+Para registrar ambos parámetros, escribimos $t$ para la homotopía entre $f$ y $g$ y $s$ para su deformación. Si $X^{(1)}$ es la primera ampliación de $X'$, el mapa que se construye es
+\[
+K^{(1)}\colon
+(I_t\times\{0\}_s)_+\wedge X^{(1)}
+\underset{(I_t\times\{0\}_s)_+\wedge X'}{\cup}
+(I_t\times I_s)_+\wedge X'
+\longrightarrow Y.
+\]
+En la parte ya prescrita cumple
+\[
+\begin{aligned}
+K^{(1)}(t,1,x)&=H(t,x),& x&\in X',\\
+K^{(1)}(0,s,x)&=f(x),&
+K^{(1)}(1,s,x)&=g(x),\qquad x\in X'.
+\end{aligned}
+\]
+\Needspace{10\baselineskip}
+El cuadrado de parámetros muestra cómo se reparten los datos. La arista superior y las dos laterales están prescritas sobre $X'$.
+\begin{center}
+\begin{tikzpicture}[x=3.8cm,y=1.45cm]
+\draw[very thick,rojoCIMATdiagramas] (0,0) -- node[left] {$f$} (0,1) -- node[above] {$H$} (1,1) -- node[right] {$g$} (1,0);
+\draw[thick] (0,0) -- node[below] {$K^{(1)}(t,0,-)$} (1,0);
+\node at (.5,.5) {$K^{(1)}(t,s,-)$};
+\draw[->] (-.32,0) -- node[left] {$s$} (-.32,1);
+\draw[->] (1.13,0) -- node[below] {$t$} (1.42,0);
+\end{tikzpicture}
+\end{center}
+En $s=0$, sus extremos sobre todo $X^{(1)}$ siguen siendo $f$ y $g$. Es el diagrama de pegado
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+(I_t\times\{0\}_s)_+\wedge X^{(1)}
+\underset{(I_t\times\{0\}_s)_+\wedge X'}{\cup}
+(I_t\times I_s)_+\wedge X'
+\arrow[r,"K^{(1)}"] & Y\\
+\bigl((I_t\times\{1\}_s)\cup(\partial I_t\times I_s)\bigr)_+\wedge X'
+\arrow[u,hook] \arrow[ur,"H\cup f\cup g"'] &
+\end{tikzcd}
+\]
+En cada nueva familia la deformación en la pared del disco se conserva exactamente mediante el argumento de extensión de la \cref{sub:levantar-representante}, aplicado ahora al disco $I\times D^d$ con toda su frontera. En las etapas intermedias puede extenderse la deformación al resto de $I_+\wedge X'$ relativamente a los extremos por el mismo procedimiento. Repitiendo por familias de celdas, con los mismos datos de borde, reemplazamos $X^{(1)}$ por $X$. La cara $s=0$ proporciona una homotopía global $f\simeq g$. Así, $[f]_h=[g]_h$ y $\varphi$ es inyectiva.
+\end{proof}
+
+\begin{proof}[Conclusión de la proposición~\ref{prop:comparacion-morfismos}]
+Queda comprobar que $\psi=(q_Y)_*\colon[X,QY]_e\to[X,Y]_e$ es biyectiva. Aplicamos el mismo argumento celular: como cada $(q_Y)_m\colon(QY)_m\to Y_m$ es una equivalencia débil, se anulan los grupos relativos $\pi_d(Y_m,(QY)_m)$, interpretados mediante el cilindro de aplicación. En el dominio efectivo $X'$ de un representante $f$ buscamos un levantamiento hasta homotopía:
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+& QY\arrow[d,"q_Y","\simeq_\ell"']\\
+X'\arrow[ur,dashed,"\widetilde f"]\arrow[r,"f"']& Y.
+\end{tikzcd}
+\]
+En cada celda de $X'$ levantamos el disco de $f$ por $(q_Y)_m$ con la homotopía ya prescrita en la pared. El argumento anterior se aplica directamente en el nivel de nacimiento $m$, sin retrasar la celda. Al pegar obtenemos $q_Y\widetilde f\simeq f$ sobre $X'$, lo que prueba la sobreyectividad. Para la inyectividad, restrinjamos dos levantamientos a un dominio cofinal común en que sus imágenes sean homótopas. Levantamos esa homotopía por el mismo procedimiento sobre $I\times D^d$, con los dos levantamientos dados en los extremos y el dato inductivo en las paredes. Resulta una homotopía entre sus restricciones.
+
+En el cuadrado anterior, las otras dos flechas son biyectivas. Explícitamente,
+\[
+a=(q_Y)_*\circ\bigl([X,QY]_e\xrightarrow{\cong}[X,QY]_s\bigr)\circ\psi^{-1},
+\]
+de modo que $a$ también es biyectiva. Junto con las dos partes ya probadas para $\varphi$, queda demostrado el resultado.
+\end{proof}
+
+\subsection{La cohomología como conjunto de morfismos estables}\label{sub:cohomologia-estable}
+
+Sea $E$ el $\Omega$-espectro asociado a una teoría de cohomología reducida $\widetilde E^{\,*}$, como en el \cref{ejem:espcoho}, y sea $A$ un CW-complejo punteado. Para $n\ge0$, la proposición permite calcular
+\[
+[\sh^n\Sigma^\infty A,E]_s\cong[\sh^n\Sigma^\infty A,E]_h.
+\]
+Un morfismo está dado por aplicaciones $f_j\colon\Sigma^{n+j}A\to E_j$ compatibles con los morfismos estructurales:
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+\Sigma(\Sigma^{n+j}A) \arrow[r,"\Sigma f_j"] \arrow[d,"\cong"']
+& \Sigma E_j \arrow[d,"\xi^E_j"]\\
+\Sigma^{n+j+1}A \arrow[r,"f_{j+1}"'] & E_{j+1}.
+\end{tikzcd}
+\]
+Por tanto, $f_0\colon\Sigma^nA\to E_0$ determina todas las componentes mediante $f_{j+1}=\xi^E_j\circ\Sigma f_j$. La misma afirmación se aplica a las homotopías, por lo que
+\[
+\begin{aligned}
+[\sh^n\Sigma^\infty A,E]_s
+&\cong[\Sigma^nA,E_0]_*\\
+&\cong[A,\Omega^nE_0]_*\cong\widetilde E^{-n}(A).
+\end{aligned}
+\]
+El signo corresponde a nuestra convención $(\sh^dX)_j=X_{j+d}$: el grado de cohomología es el opuesto al desplazamiento del dominio. Para $r\ge0$, el espectro $\sh^{-r}\Sigma^\infty A=F_rA$ empieza con $r$ niveles triviales, y un morfismo hacia $E$ queda determinado por $A\to E_r$. Esto da $[\sh^{-r}\Sigma^\infty A,E]_s\cong[A,E_r]_*\cong\widetilde E^r(A)$. Reuniendo ambos cálculos, para todo $r\in\mathbb Z$ obtenemos la formulación
+\[
+\boxed{\widetilde E^r(A)\cong[\sh^{-r}\Sigma^\infty A,E]_s
+=\hom_{\Ho(\Sp^{\mathbb N})}(\sh^{-r}\Sigma^\infty A,E).}
+\]
+
+También podemos desplazar el codominio. Como $\sh^1$ y $\sh^{-1}$ son inversos en la localización (\cref{sec:estabilidad-secuencial}), aplicar $\sh^n$ a ambos argumentos da, para todo CW-complejo punteado $Y$ y todo entero $n$,
+\[
+\widetilde E^{\,n}(Y)\cong[\sh^{-n}\Sigma^\infty Y,E]_s
+\cong[\Sigma^\infty Y,\sh^nE]_s.
+\]
+En efecto, para $n\ge0$, el espectro $F_nY=\sh^{-n}\Sigma^\infty Y$ empieza con $Y$ en el nivel $n$, y un mapa hacia el $\Omega$-espectro $E$ queda determinado por una aplicación $Y\to E_n$. El mismo mapa determina un morfismo de $\Sigma^\infty Y$ a $\sh^n E$, pues el primer cuadrado de compatibilidad es
+\[
+\begin{tikzcd}[cramped,column sep=4em,row sep=large]
+\Sigma Y\arrow[r,"\Sigma f_0"]\arrow[d,equal]&\Sigma E_n\arrow[d,"\xi^E_n"]\\
+\Sigma Y\arrow[r,"f_1"']&E_{n+1}.
+\end{tikzcd}
+\]
+En cambio, desplazar el dominio por $+n$ da
+\[
+[\sh^n\Sigma^\infty Y,E]_s
+\cong[\Sigma^nY,E_0]_*
+\cong[Y,\Omega^nE_0]_*
+\cong\widetilde E^{-n}(Y).
+\]
+La relación estructural es $E_j\simeq\Omega E_{j+1}$; en particular, $E_0\simeq\Omega^nE_n$, no $E_n\simeq\Omega^nE_0$. De aquí procede el cambio de signo.\footnote{En la clase 19 se corrigió el signo del desplazamiento del dominio en la fórmula presentada en la clase 13.}
+
+Hemos calculado los morfismos estables escogiendo un dominio celular y un codominio fibrante. Al estudiar funtores entre categorías de espectros tendremos que decidir de qué lado conviene efectuar cada reemplazo.
+
+

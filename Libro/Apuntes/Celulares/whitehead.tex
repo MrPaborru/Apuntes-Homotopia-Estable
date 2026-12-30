@@ -1,0 +1,174 @@
+\Needspace{11\baselineskip}
+\section{Reemplazos y teorema de Whitehead celular}\label{sec:whitehead-celular}
+
+\subsection{Los reemplazos celular y fibrante}\label{sub:reemplazos-celulares}
+
+La inclusión $J\colon\Sp^{\mathrm{CW}}\hookrightarrow\Sp^{\mathbb N}$ y el reemplazo celular funtorial $Q\colon\Sp^{\mathbb N}\to\Sp^{\mathrm{CW}}$ inducen funtores entre las localizaciones. En efecto, $J$ preserva las equivalencias estables y la naturalidad de $q_X\colon QX\to X$, junto con dos de tres, muestra que $Q$ también las preserva:
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+QX \arrow[r,"q_X","\simeq_s"'] \arrow[d,"Qf"',"\simeq_s"]
+& X \arrow[d,"f","\simeq_s"']\\
+QY \arrow[r,"q_Y"',"\simeq_s"] & Y.
+\end{tikzcd}
+\]
+Denotemos por $\overline J$ y $\overline Q$ los funtores inducidos.
+\[
+\begin{tikzcd}[cramped,column sep=6em,row sep=large]
+\Sp^{\mathrm{CW}}\arrow[r,shift left=2,"J"]\arrow[d,"\operatorname{loc}"']&
+\Sp^{\mathbb N}\arrow[l,shift left=2,"Q"]\arrow[d,"\operatorname{loc}"]\\
+\Ho(\Sp^{\mathrm{CW}})\arrow[r,shift left=2,"\overline J"]&
+\Ho(\Sp^{\mathbb N})\arrow[l,shift left=2,"\overline Q"].
+\end{tikzcd}
+\]
+Para un CW-espectro $X$, el compuesto se calcula como
+\[
+\overline Q\,\overline J(X)=\overline Q(X)=QX
+\xrightarrow{\ [q_X]_s\ }X
+\qquad\text{en }\Ho(\Sp^{\mathrm{CW}}).
+\]
+Como $X$ y $QX$ son celulares, $q_X$ es aquí un morfismo de $\Sp^{\mathrm{CW}}$ y una equivalencia estable, luego su imagen es un isomorfismo. Para un espectro arbitrario $X$, el otro compuesto da
+\[
+\overline J\,\overline Q(X)=\overline J(QX)=QX
+\xrightarrow{\ [q_X]_s\ }X
+\qquad\text{en }\Ho(\Sp^{\mathbb N}).
+\]
+La naturalidad de $q_X$ muestra que estos isomorfismos son naturales en $X$. Obtenemos así $\overline Q\,\overline J\cong1$ y $\overline J\,\overline Q\cong1$ en las respectivas localizaciones. Por tanto,
+\[
+\Ho(\Sp^{\mathbb N})\simeq\Ho(\Sp^{\mathrm{CW}})
+\cong e\Sp^{\mathrm{CW}}.
+\]
+La primera comparación es una equivalencia de categorías; la segunda es el isomorfismo ya construido. En particular, para CW-espectros $X,Y$ tenemos $[X,Y]_s\cong[X,Y]_e$, y para espectros arbitrarios,
+\[
+[X,Y]_s\cong[QX,QY]_s\cong[QX,QY]_e.
+\]
+En particular, estos morfismos forman un conjunto. En efecto, los posibles dominios cofinales de $QX$ forman un conjunto de sucesiones de subcomplejos, y para cada uno de ellos los morfismos a $QY$ forman un conjunto. Basta tomar la unión disjunta y pasar al cociente por homotopía eventual.
+
+En la práctica, si los niveles $X_n$ ya son CW-complejos, puede faltar que los mapas estructurales sean inclusiones de subcomplejos. Para obtener un modelo celular $X'$ nivel a nivel equivalente a $X$, partimos de $X'_0=X_0$ y $p_0=1$. Dado $p_n\colon X'_n\to X_n$, tomamos como $X'_{n+1}$ el cilindro reducido de una aproximación celular punteada de $\xi_n^X\circ\Sigma p_n$. La inclusión del extremo libre es el nuevo mapa estructural. Definimos $p_{n+1}$ por la identidad sobre $X_{n+1}$ y por la homotopía de aproximación sobre el cilindro, de modo que en el extremo libre coincida con $\xi_n^X\circ\Sigma p_n$. Es una equivalencia homotópica, pues es inversa por la izquierda de la inclusión de $X_{n+1}$, que es una equivalencia homotópica.
+
+\anclaLibro{categorias-omega}Sea $\Sp^\Omega$ la subcategoría plena de $\Omega$-espectros y $\Sp^{\mathrm{CW},\Omega}$ la de CW-$\Omega$-espectros. El mismo argumento con el reemplazo funtorial $R$ de la \cref{prop:reemplazo-omega} da $\Ho(\Sp^\Omega)\simeq\Ho(\Sp^{\mathbb N})$. Usando ambos reemplazos obtenemos
+\[
+\Ho(\Sp^{\mathbb N})\simeq\Ho(\Sp^{\mathrm{CW},\Omega}).
+\]
+Para este último modelo puede usarse $QRX$: es un CW-$\Omega$-espectro y el zigzag $X\to RX\leftarrow QRX$ es natural y está formado por equivalencias estables, como vimos en el corolario~\ref{coro:aproximacion-cw}. Al restringir a los CW-$\Omega$-espectros hay que efectuar la comparación dentro de la subcategoría. Si $\eta_X\colon X\to RX$ denota el reemplazo, usamos $X\xleftarrow{q_X}QX\xrightarrow{Q\eta_X}QRX$. Ahora los tres objetos son CW-$\Omega$-espectros y ambas flechas son equivalencias estables naturales.
+
+\subsection{Equivalencias homotópicas de espectros celulares}
+
+Una \emph{equivalencia homotópica de espectros} es un morfismo $f\colon X\to Y$ con un morfismo $g\colon Y\to X$ tal que $g\circ f\simeq1_X$ y $f\circ g\simeq1_Y$, con homotopías definidas en todo el espectro.
+
+\Needspace{4\baselineskip}
+\begin{teo}[Whitehead]\label{teo:whitehead-celular}
+Un morfismo entre $\Omega$-espectros celulares es una equivalencia estable si y solo si es una equivalencia homotópica de espectros.
+\end{teo}
+
+\noindent\emph{Demostración.} Una equivalencia homotópica es estable porque las aplicaciones homótopas inducen el mismo homomorfismo en homotopía. Para verlo nivel a nivel, si $a,b\colon Z\to B$ están relacionados por $H\colon I_+\wedge Z\to B$, entonces $H\circ i_0=a$ y $H\circ i_1=b$. Como $p\circ i_0=p\circ i_1=1_Z$ y $p$ es una equivalencia nivel a nivel, $(i_0)_*=(i_1)_*$, y por tanto $a_*=b_*$. Tenemos, en efecto, las dos factorizaciones
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+Z\arrow[r,"i_0"]\arrow[dr,"a"']& I_+\wedge Z\arrow[d,"H"]& Z\arrow[l,"i_1"']\arrow[dl,"b"]\\
+&B.&
+\end{tikzcd}
+\]
+Si $g$ es una inversa homotópica de $f$, obtenemos el diagrama
+\[
+\begin{tikzcd}[cramped,column sep=large]
+\pi_k(X) \arrow[r,shift left=1.5,"f_*"]
+& \pi_k(Y) \arrow[l,shift left=1.5,"g_*"]
+\end{tikzcd}
+\]
+con $f_*\circ g_*=(f\circ g)_*=(1_Y)_*=1$ y $g_*\circ f_*=(g\circ f)_*=(1_X)_*=1$. Así, $f_*$ es un isomorfismo para todo $k$.
+
+Aquí es esencial que las homotopías sean punteadas. En cada nivel, $H_n(t,*)=*$ para todo $t$, de modo que incluso en el grupo fundamental la comparación se hace sin cambiar de punto base.
+
+Para la otra implicación, sea $f\colon X\to Y$ una equivalencia estable entre $\Omega$-espectros celulares. Por la proposición~\ref{prop:omega-equivalencias}, es una equivalencia nivel a nivel.
+
+\begin{nota}
+\anclaLibro{contra-omega}La condición sobre el dominio tampoco se puede omitir en este paso.\footnote{En la clase 12 se afirmó que bastaba la condición de $\Omega$-espectro sobre el codominio para deducir la equivalencia nivel a nivel.} Consideremos el espectro $E$ con $E_0=S^0$ y $E_n=*$ para $n>0$. El mapa al espectro cero es una equivalencia estable, pues todos los grupos de homotopía de $E$ se anulan por cofinalidad. Sin embargo, en el nivel cero el mapa $S^0\to *$ ni siquiera induce una biyección en componentes. La proposición se aplica aquí porque tanto $X$ como $Y$ son $\Omega$-espectros.
+\end{nota}
+
+Cada $f_n$ es entonces una equivalencia homotópica por el teorema de Whitehead para complejos celulares \parencite[Teorema~1.4.4.1]{malkiewich}. Factorizamos nuevamente $f=p\circ i$ mediante el cilindro de aplicación:
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+X \arrow[r,hook,"i"] \arrow[dr,"f"']
+& M_f \arrow[d,"p","\simeq"']\\
+& Y.
+\end{tikzcd}
+\]
+El morfismo $p$ ya tiene una inversa homotópica global, por el aplastamiento del cilindro. Es suficiente ver que $i$ es una equivalencia homotópica. Escribiendo $M=M_f$, bastará construir una retracción $r\colon M\to X$ y una homotopía global $ir\simeq1_M$.
+
+En cada nivel, $i_n\colon X_n\hookrightarrow M_n$ es una cofibración y una equivalencia homotópica, luego $X_n$ es un retracto por deformación de $M_n$. Debemos escoger las retracciones de manera compatible entre niveles. Las inclusiones encajan en el cuadrado
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+\Sigma X_{n-1} \arrow[r,"\xi^X_{n-1}"] \arrow[d,hook,"\Sigma i_{n-1}"']
+& X_n \arrow[d,hook,"i_n"]\\
+\Sigma M_{n-1} \arrow[r,"\xi^M_{n-1}"'] & M_n.
+\end{tikzcd}
+\]
+Identificamos las suspensiones con sus imágenes por los morfismos estructurales. La descripción por los dos extremos y el interior del cilindro da
+\[
+X_n\cap\Sigma M_{n-1}=\Sigma X_{n-1}.
+\]
+Supongamos construido el retracto en el nivel $n-1$ y pongamos $L_n=X_n\cup_{\Sigma X_{n-1}}\Sigma M_{n-1}$. Al suspender la deformación anterior y pegarla con la identidad de $X_n$, $L_n$ se retrae por deformación sobre $X_n$. El triángulo
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+X_n \arrow[r,hook,"\simeq"] \arrow[dr,hook,"i_n"',"\simeq"]
+& L_n \arrow[d,hook]\\
+& M_n
+\end{tikzcd}
+\]
+muestra que $L_n\hookrightarrow M_n$ también es una equivalencia homotópica. Esta inclusión es una cofibración incluso si $f_n$ no es celular. En efecto, a $L_n$ le añadimos primero las celdas de $Y_n$ exteriores a $\Sigma Y_{n-1}$ y después los prismas de las celdas de $X_n$ exteriores a $\Sigma X_{n-1}$, en orden de adjunción. Los dos extremos de cada prisma ya están definidos por $f_n$ y la inclusión de $X_n$, y sus paredes por las adjunciones anteriores. Es, pues, una inclusión celular relativa y admite una retracción por deformación $M_n\to L_n$. Componiéndola con la de $L_n$ sobre $X_n$, obtenemos $r_n$. La primera retracción fija $\Sigma M_{n-1}$, de modo que la restricción de $r_n$ a ese subespacio es la suspensión de $r_{n-1}$. En consecuencia, para cada índice $n\ge1$ obtenemos el cuadrado conmutativo
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+\Sigma M_{n-1} \arrow[r,"\xi^M_{n-1}"] \arrow[d,"\Sigma r_{n-1}"']
+& M_n \arrow[d,"r_n"]\\
+\Sigma X_{n-1} \arrow[r,"\xi^X_{n-1}"'] & X_n.
+\end{tikzcd}
+\]
+Por inducción, los $r_n$ definen un morfismo de espectros $r\colon M\to X$ con $r\circ i=1_X$.
+
+\subsection{Una homotopía compatible en todos los niveles}\label{sub:homotopia-diadica}
+
+Falta escoger la homotopía de modo que también sea un morfismo de espectros. En el nivel $n$, las retracciones anteriores forman una cadena de $n+1$ pasos:
+\[
+\begin{tikzcd}[cramped,column sep=large]
+M_n \arrow[r,"s_{n,1}"]
+& X_n\cup_{\Sigma X_{n-1}}\Sigma M_{n-1} \arrow[r,"s_{n,2}"]
+& \cdots \arrow[r,"s_{n,n+1}"] & X_n.
+\end{tikzcd}
+\]
+Sus términos intermedios son $L_{n,j}=X_n\cup_{\Sigma^jX_{n-j}}\Sigma^jM_{n-j}$, para $1\le j\le n$, con $L_{n,0}=M_n$ y $L_{n,n+1}=X_n$. El primer paso es la retracción de $M_n$ sobre $L_n$, y los siguientes son los pasos del nivel anterior, suspendidos y pegados con la identidad sobre $X_n$. Escribimos $S_{n,0}=1_{M_n}$ y $S_{n,j}=s_{n,j}\circ\cdots\circ s_{n,1}$; entonces $S_{n,n+1}=r_n$.
+
+\Needspace{7\baselineskip}
+\begin{ejer}[Composición de retracciones por deformación]\label{ejer:retracciones}
+Comprobar que la composición $r_n=s_{n,n+1}\circ\cdots\circ s_{n,1}$ es una retracción por deformación de $M_n$ sobre $X_n$.
+\end{ejer}
+\begin{sol}
+Sea $D_{n,j}\colon I\times L_{n,j-1}\to L_{n,j-1}$ la deformación desde la identidad hasta $s_{n,j}$, incluyendo su imagen en $L_{n,j-1}$. Es relativa a $L_{n,j}$. Para $j\ge2$ la elegimos suspendiendo $D_{n-1,j-1}$ y pegándola con la homotopía constante de la identidad de $X_n$. Ambas coinciden en $\Sigma X_{n-1}$, que queda fijo durante toda la deformación.
+
+Definimos $H_n$ empezando con un intervalo constante y realizando después esos pasos en los intervalos
+\[
+[2^{-(n+1)},2^{-n}],\quad[2^{-n},2^{-(n-1)}],\quad\ldots,\quad[1/2,1].
+\]
+Más precisamente, para $1\le j\le n+1$ ponemos $a_{n,j}=2^{-(n+2-j)}$ y $b_{n,j}=2^{-(n+1-j)}$, y definimos
+\[
+H_n(t,z)=
+\begin{cases}
+z,&0\le t\le2^{-(n+1)},\\[2pt]
+D_{n,j}\!\left(\dfrac{t-a_{n,j}}{b_{n,j}-a_{n,j}},S_{n,j-1}(z)\right),
+&a_{n,j}\le t\le b_{n,j}.
+\end{cases}
+\]
+Cada paso empieza donde terminó el anterior, de modo que $H_n$ es continua por pegado. Se tiene $H_n(0,-)=1_{M_n}$ y $H_n(1,-)=i_nr_n$. Como $X_n\subseteq L_{n,j}$ para todo $j$, cada paso fija $X_n$ y, por tanto, también lo fija $H_n$.
+\end{sol}
+
+\begin{proof}[Conclusión de la prueba del teorema de Whitehead]
+La compatibilidad que debemos comprobar es
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+I_+\wedge\Sigma M_{n-1} \arrow[r,"\Sigma H_{n-1}"] \arrow[d,"1\wedge\xi^M_{n-1}"']
+& \Sigma M_{n-1} \arrow[d,"\xi^M_{n-1}"]\\
+I_+\wedge M_n \arrow[r,"H_n"'] & M_n.
+\end{tikzcd}
+\]
+Si $0\le t\le2^{-(n+1)}$, ambas composiciones son la inclusión de $\Sigma M_{n-1}$. En el intervalo $[2^{-(n+1)},2^{-n}]$, $H_n$ realiza su primer paso, que fija $L_n$ y en particular $\Sigma M_{n-1}$; mientras tanto, $H_{n-1}$ sigue siendo la identidad. Por tanto, también coinciden allí. Para $t\ge2^{-n}$, los pasos restantes de $H_n$ sobre $\Sigma M_{n-1}$ son precisamente los de $\Sigma H_{n-1}$, en los mismos intervalos y con la misma parametrización. El cuadrado conmuta.
+
+Obtenemos una homotopía de espectros $H\colon I_+\wedge M\to M$ desde $1_M$ hasta $ir$, definida globalmente. Así, $i$ es una equivalencia homotópica y también lo es $f=p\circ i$.
+\end{proof}

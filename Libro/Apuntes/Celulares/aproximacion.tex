@@ -1,0 +1,132 @@
+\section{Filtraciones y aproximación celular}\label{sec:aproximacion}
+
+\subsection{Filtraciones celulares}\label{sub:filtraciones}
+
+La construcción por adjunción de celdas admite la siguiente descripción. Un espectro celular se obtiene como el colímite de una sucesión
+\[
+\begin{tikzcd}[cramped,column sep=large]
+\Sigma^\infty *=X^{(-1)} \arrow[r]
+& X^{(0)} \arrow[r] & X^{(1)} \arrow[r] & \cdots,
+\end{tikzcd}
+\]
+en la que cada paso adjunta una familia de celdas estables. Podemos organizar las etapas de modo que las celdas adjuntadas en una misma etapa se generen en un mismo nivel $m_r$. El paso de $X^{(r-1)}$ a $X^{(r)}$ queda entonces descrito por
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+\bigvee_{i\in J_r}F_{m_r}((S^{m_r+k_i-1})_+)
+\arrow[r,"\bigvee_i\operatorname{adj}(\varphi_i)"] \arrow[d]
+& X^{(r-1)} \arrow[d]\\
+\bigvee_{i\in J_r}F_{m_r}((D^{m_r+k_i})_+) \arrow[r]
+& X^{(r)} \arrow[ul,phantom,"\ulcorner",very near start].
+\end{tikzcd}
+\]
+Aquí $m_r$ es el nivel en que se generan las nuevas celdas, $m_r+k_i$ es su dimensión como celdas de espacios y $k_i$ es su dimensión estable; se supone $m_r+k_i\ge0$. El índice $r$ cuenta las etapas de adjunción, no los niveles del espectro, y un mismo nivel puede aparecer en varias etapas. Además, que el proceso sea numerable no significa que cada conjunto $J_r$ deba ser numerable. El espectro final es $X\cong\varinjlim\nolimits_{r\ge-1}X^{(r)}$.
+
+Esta descripción traduce la construcción nivel a nivel usando el lema de adjunción y el cálculo de colímites de espectros. Para ordenar las adjunciones, elijamos para cada celda, en su nivel de nacimiento $m$, un subcomplejo finito de la etapa anterior que contenga la imagen de su borde. Existe por compacidad. Las celdas estables de las que depende así nacen a lo sumo en $m$. Asignemos altura cero a las que no dependen de ninguna otra y, en los demás casos, uno más que el máximo de las alturas de sus predecesoras. Esta inducción está bien fundada por el orden de construcción, primero por niveles y dentro de cada nivel por etapas. Cada altura $h$ es finita. Ordenando por $h+m$ y, en caso de empate, por $m$, obtenemos las familias requeridas. Todas las aplicaciones de pegado ya están definidas cuando se necesitan y la topología final coincide, pues se impone con los mismos discos.
+
+En el caso relativo contamos solo las dependencias exteriores a $A$ y usamos la misma propiedad de compacidad para complejos celulares relativos. La versión relativa se obtiene empezando con $X^{(-1)}=A$: el morfismo canónico $A\to\varinjlim\nolimits_rX^{(r)}$ es un espectro celular relativo. En la versión CW, las construcciones relativas en cada nivel se realizan como CW-complejos relativos.
+
+\Needspace{8\baselineskip}
+\subsection{Aproximación celular}
+
+\Needspace{4\baselineskip}
+\begin{prop}\label{prop:factorizacion-celular}
+Todo morfismo de espectros secuenciales $f\colon A\to X$ se factoriza como $f=g\circ h$, donde $h\colon A\to B$ es un CW-espectro relativo y $g\colon B\to X$ es una equivalencia nivel a nivel.
+\end{prop}
+\begin{proof}
+Usaremos la factorización de aplicaciones de espacios como un CW-complejo relativo seguido de una equivalencia débil \parencite[Corolario~1.4.2.7]{malkiewich}. Aplicándola a $f_0\colon A_0\to X_0$, obtenemos
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+A_0 \arrow[rr,"f_0"] \arrow[dr,"h_0"'] && X_0\\
+& B_0 \arrow[ur,"g_0"',"\simeq_w"] &
+\end{tikzcd}
+\]
+con $h_0$ un CW-complejo relativo. Para pasar al nivel $1$ de manera compatible con esta elección, formamos $P_1=A_1\cup_{\Sigma A_0}\Sigma B_0$. Las aplicaciones $f_1$ y $\xi^X_0\circ\Sigma g_0$ coinciden sobre $\Sigma A_0$, porque
+\[
+\xi^X_0\circ\Sigma g_0\circ\Sigma h_0
+=\xi^X_0\circ\Sigma f_0
+=f_1\circ\xi^A_0.
+\]
+La primera igualdad usa $g_0\circ h_0=f_0$ y la segunda que $f$ es un morfismo de espectros. La propiedad universal del pushout proporciona, por tanto, una aplicación $u_1\colon P_1\to X_1$:
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+\Sigma A_0 \arrow[r,"\Sigma h_0"] \arrow[d,"\xi^A_0"']
+& \Sigma B_0 \arrow[d,"j_B"]
+\arrow[ddr,bend left=15,"\xi^X_0\circ\Sigma g_0"] &\\
+A_1 \arrow[r,"j_A"'] \arrow[drr,bend right=15,"f_1"']
+& P_1 \arrow[ul,phantom,"\ulcorner",very near start]
+\arrow[dr,dashed,"u_1"] &\\
+&& X_1.
+\end{tikzcd}
+\]
+Factorizamos ahora $u_1$ de la misma manera:
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+P_1 \arrow[rr,"u_1"] \arrow[dr,"h'_1"'] && X_1\\
+& B_1 \arrow[ur,"g_1"',"\simeq_w" sloped] &
+\end{tikzcd}
+\]
+Definimos $h_1=h'_1\circ j_A$ y $\xi^B_0=h'_1\circ j_B$. La compatibilidad de $h_0$ y $h_1$ con los morfismos estructurales queda expresada en el diagrama
+\[
+\begin{tikzcd}[cramped,column sep=5em,row sep=4em,execute at end picture={
+\node[grisCIMAT] at ($(\tikzcdmatrixname-1-1)!.5!(\tikzcdmatrixname-2-2)$) {\small(i)};
+\node[grisCIMAT] at ($(\tikzcdmatrixname-1-2)+(.69cm,-.53cm)$) {\small(ii)};
+\node[grisCIMAT] at ($(\tikzcdmatrixname-1-2)+(0,.65cm)$) {\small(iii)};}]
+A_1 \arrow[r,"j_A"] \arrow[rr,bend left=38,"h_1"]
+& P_1 \arrow[r,"h'_1"] & B_1\\
+\Sigma A_0 \arrow[u,"\xi^A_0"] \arrow[r,"\Sigma h_0"']
+& \Sigma B_0 \arrow[u,"j_B"] \arrow[ur,"\xi^B_0"'] &
+\end{tikzcd}
+\]
+\begin{regiones}
+\item El cuadrado conmuta por la propiedad de las inclusiones del pushout.
+\item El triángulo de la derecha expresa la definición de $\xi^B_0$.
+\item El triángulo superior expresa la de $h_1$.
+\end{regiones}
+En consecuencia, el contorno da $h_1\circ\xi^A_0=\xi^B_0\circ\Sigma h_0$.
+
+La compatibilidad de $g_0$ y $g_1$ se comprueba en el segundo diagrama:
+\[
+\begin{tikzcd}[cramped,column sep=4.5em,row sep=2.9em,execute at end picture={
+\node[grisCIMAT] at ($(\tikzcdmatrixname-2-2)+(-1.6cm,0)$) {\small(i)};
+\node[grisCIMAT] at ($(\tikzcdmatrixname-2-2)+(0,-.84cm)$) {\small(ii)};
+\node[grisCIMAT] at ($(\tikzcdmatrixname-2-2)+(.95cm,.55cm)$) {\small(iii)};}]
+\Sigma B_0 \arrow[rr,"\Sigma g_0"] \arrow[dd,"\xi^B_0"']
+\arrow[dr,"j_B"] && \Sigma X_0 \arrow[dd,"\xi^X_0"]\\
+& P_1 \arrow[dl,"h'_1"] \arrow[dr,"u_1"'] &\\
+B_1 \arrow[rr,"g_1"'] && X_1.
+\end{tikzcd}
+\]
+\begin{regiones}
+\item El triángulo izquierdo expresa la definición de $\xi^B_0$.
+\item El inferior conmuta por la factorización $u_1=g_1\circ h'_1$.
+\item La región superior derecha conmuta por la definición de $u_1$.
+\end{regiones}
+Así, $g_1\circ\xi^B_0=\xi^X_0\circ\Sigma g_0$. También $g_1\circ h_1=u_1\circ j_A=f_1$.
+
+Repetimos el mismo procedimiento. Si ya construimos $B_n$, $h_n$ y $g_n$ con $g_n\circ h_n=f_n$, formamos $P_{n+1}=A_{n+1}\cup_{\Sigma A_n}\Sigma B_n$ y la aplicación $u_{n+1}\colon P_{n+1}\to X_{n+1}$ inducida por $f_{n+1}$ y $\xi^X_n\circ\Sigma g_n$. Factorizamos $u_{n+1}=g_{n+1}\circ h'_{n+1}$, con $h'_{n+1}$ un CW-complejo relativo y $g_{n+1}$ una equivalencia débil. Las dos aplicaciones canónicas a $P_{n+1}$, seguidas de $h'_{n+1}$, definen $h_{n+1}$ y $\xi^B_n$. Las mismas conmutatividades prueban que $h$ y $g$ son morfismos de espectros y que $g\circ h=f$. Los mapas relativos $P_{n+1}\to B_{n+1}$ muestran que $h$ es un CW-espectro relativo, y cada $g_n$ es una equivalencia débil por construcción. Obtenemos la factorización anunciada:
+\[
+\begin{tikzcd}[cramped,column sep=7em]
+A \arrow[r,"h"',"\text{\scriptsize CW relativo}"]
+\arrow[rr,bend right=20,"f"']
+& B \arrow[r,"g"',"\text{\scriptsize equiv. nivel a nivel}"] & X.
+\end{tikzcd}
+\]
+\end{proof}
+
+\Needspace{4\baselineskip}
+\begin{coro}\label{coro:aproximacion-cw}
+Todo espectro secuencial $X$ admite una equivalencia nivel a nivel $q_X\colon QX\to X$, donde $QX$ es un CW-espectro. La construcción puede hacerse funtorialmente en $X$. Además, todo espectro es establemente equivalente a un CW-$\Omega$-espectro $QRX$.
+\end{coro}
+\begin{proof}
+Aplicamos la proposición al morfismo del espectro cero a $X$. Indicamos la equivalencia nivel a nivel mediante $\simeq_\ell$.
+\[
+\begin{tikzcd}[cramped,column sep=large]
+\Sigma^\infty * \arrow[r] & QX \arrow[r,"q_X","\simeq_\ell"'] & X.
+\end{tikzcd}
+\]
+Un CW-espectro relativo que parte del espectro cero es un CW-espectro. Usando factorizaciones funtoriales de espacios, el proceso inductivo anterior produce un funtor $Q$ y una transformación natural $q\colon Q\Rightarrow\operatorname{Id}$. Utilizamos aquí la versión funtorial de la factorización, incluida la elección de la estructura CW cuando se parte de un CW-complejo \parencite[Teorema~2.6.2.4 y Observación~2.6.2.7]{malkiewich}.
+
+Para la segunda afirmación, tomamos primero el reemplazo $X\to RX$ de la \cref{prop:reemplazo-omega} y luego $q_{RX}\colon QRX\to RX$. Tenemos el zigzag de equivalencias estables $X\to RX\leftarrow QRX$. Como $q_{RX}$ es una equivalencia nivel a nivel y $RX$ es un $\Omega$-espectro, la compatibilidad de $q_{RX}$ con los morfismos estructurales adjuntos y la propiedad de dos de tres implican que $(QRX)_n\to\Omega(QRX)_{n+1}$ es una equivalencia débil para todo $n$. Aquí se usa que $\Omega$ preserva equivalencias débiles. Por tanto, $QRX$ es también un $\Omega$-espectro.
+\end{proof}
+
+En términos de estructuras de modelos, $QX$ desempeña el papel de un reemplazo cofibrante, mientras que $RX$ desempeña el de un reemplazo fibrante. La aproximación anterior se construye explícitamente, a partir de la factorización de aplicaciones de espacios.
