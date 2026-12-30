@@ -1,0 +1,445 @@
+\section{Hom interno, enriquecimiento y dual funcional}\label{sec:interno}
+
+\subsection{Categorías monoidales simétricas cerradas}
+
+En una categoría monoidal simétrica general no todo objeto tiene dual, y el dual de un morfismo solo está definido tras elegir duales. Hay un contexto en el que las elecciones desaparecen porque existe un candidato canónico.
+
+\begin{defi}\label{defi:cerrada}
+Una categoría monoidal simétrica $\mathcal C$ es \emph{cerrada} si para todo objeto $X$ el funtor
+\[
+X\otimes-\colon\mathcal C\longrightarrow\mathcal C
+\]
+admite un adjunto derecho, que se denota $\ihom(X,-)$ y se llama el \emph{hom interno}.
+\end{defi}
+
+Fijamos la siguiente convención: el objeto fijo $X$ está a la izquierda. Por simetría, esta adjunción también da una para $-\otimes X$. Para todos $X,Y,Z$,
+\[
+\hom_{\mathcal C}(X\otimes Y,\ Z)\cong\hom_{\mathcal C}\bigl(Y,\ \ihom(X,Z)\bigr).
+\]
+
+\begin{ejem}\label{ejem:top-cerrada}
+La categoría $\Top$ de espacios compactamente generados débilmente Hausdorff, con el producto en esa categoría, es monoidal simétrica cerrada. El hom interno es el espacio de mapeos con la topología compacto-abierta \emph{compactamente generada} (la $k$-ificación de la topología compacto-abierta):
+\[
+\ihom(X,Z)=\Map(X,Z),
+\]
+y la adjunción es la conocida
+\[
+\hom_{\Top}(Y\times X,\ Z)\cong\hom_{\Top}\bigl(Y,\ \Map(X,Z)\bigr),
+\]
+que dice que una aplicación de dos variables es lo mismo que una aplicación de una variable al espacio de mapeos. La topología de $\Map(X,Z)$ es la que hace cierta esa biyección, y es la razón por la que se trabaja con espacios compactamente generados.
+\end{ejem}
+
+\begin{nota}
+   El hom interno es un funtor en cada variable. Es covariante en la segunda por construcción, y contravariante en la primera, como se comprueba en el siguiente ejercicio. Al funtor de dos variables
+   \[
+   \ihom(-,-)\colon\mathcal C^{\mathrm{op}}\times\mathcal C\longrightarrow\mathcal C
+   \]
+   se le llama el \emph{hom interno de $\mathcal C$}. En las categorías de espectros que aparecerán más adelante el hom interno es una mejora del conjunto de morfismos, y su existencia es una de las cosas que se ganan al pasar a espectros.
+
+   No hay una receta general para calcular el dual de un objeto, ni tampoco para construir su hom interno: cada categoría exige su propio método y no se dispone de una descripción que sirva para todas a la vez. En el caso de los espectros, la existencia de un hom interno se prueba con relativa facilidad, pero construirlo explícitamente es otra cosa.
+\end{nota}
+
+\begin{ejer}\label{ejer:bifuntor-interno}
+Probar que $\ihom(-,-)$ es un bifuntor $\mathcal C^{\mathrm{op}}\times\mathcal C\to\mathcal C$.
+\end{ejer}
+\begin{sol}
+Sea $\mathrm{ev}_{X,Y}\colon X\otimes \ihom(X,Y)\to Y$ la counidad. Para $a\colon X'\to X$ y $b\colon Y\to Y'$, definimos $\ihom(a,b)\colon \ihom(X,Y)\to \ihom(X',Y')$ como el adjunto de $b\circ\mathrm{ev}_{X,Y}\circ(a\otimes1)$. Su ecuación caracterizadora es
+\[
+\mathrm{ev}_{X',Y'}\circ(1_{X'}\otimes \ihom(a,b))
+=b\circ\mathrm{ev}_{X,Y}\circ(a\otimes1).
+\]
+Para $a=1_X$ y $b=1_Y$, el adjunto es $\mathrm{ev}_{X,Y}$, de modo que $\ihom(1_X,1_Y)=1_{\ihom(X,Y)}$. Si además $a'\colon X''\to X'$ y $b'\colon Y'\to Y''$, aplicando dos veces la ecuación anterior, el adjunto de $\ihom(a',b')\circ \ihom(a,b)$ es $b'\circ b\circ\mathrm{ev}_{X,Y}\circ((a\circ a')\otimes1)$. Por unicidad del adjunto,
+\[
+\ihom(a',b')\circ \ihom(a,b)=\ihom(a\circ a',b'\circ b).
+\]
+Esto verifica simultáneamente las composiciones en ambas variables, con la contravarianza requerida en la primera.
+\end{sol}
+
+\subsection{El hom interno y el dual funcional}
+
+La noción de hom interno está relacionada con la de dual por la unicidad de los adjuntos.
+
+\begin{prop}\label{prop:hom-dual}
+En una categoría monoidal simétrica cerrada, si $X$ es dualizable con dual $X^\vee$, existe un isomorfismo natural
+\[
+\ihom(X,-)\cong-\otimes X^\vee .
+\]
+En particular,
+\[
+X^\vee\cong1\otimes X^\vee\cong\ihom(X,1).
+\]
+\end{prop}
+\begin{proof}
+Por la \cref{prop:adjuncion}, $-\otimes X^\vee$ es adjunto derecho de $-\otimes X$; por la \cref{defi:cerrada} y la simetría, $\ihom(X,-)$ también lo es. La unicidad de los adjuntos derechos da el isomorfismo natural. Evaluando en el objeto unidad y usando la unidad monoidal se obtiene la segunda afirmación.
+\end{proof}
+
+Lo interesante de la \cref{prop:hom-dual} es que la expresión $\ihom(X,1)$ tiene sentido aunque $X$ no sea dualizable, porque el hom interno existe para todo objeto en una categoría cerrada. Eso permite definir un candidato a dual en toda la categoría.
+
+\begin{defi}\label{defi:dual-funcional}
+Sea $\mathcal C$ una categoría monoidal simétrica cerrada. El funtor contravariante
+\[
+\ihom(-,1)\colon\mathcal C^{\mathrm{op}}\longrightarrow\mathcal C,
+\]
+y también cada uno de sus valores, se llama el \emph{dual funcional}. Se denota a veces
+\[
+DX\coloneqq\ihom(X,1).
+\]
+Su acción sobre morfismos invierte las flechas:
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+X \arrow[d,"{f}"'] \arrow[r,mapsto] &\ihom(X,1)\\
+Y \arrow[r,mapsto] &\ihom(Y,1) \arrow[u,"{f^*=\ihom(f,1)}"']
+\end{tikzcd}
+\]
+\end{defi}
+
+\begin{nota}
+   El dual funcional está definido sobre toda la categoría una vez fijado el hom interno: al ser el hom interno un funtor en cada variable, $\ihom(-,1)$ lo es. Sin embargo, \emph{no siempre es un dual}: la \cref{prop:hom-dual} dice que si $X$ es dualizable entonces $DX$ es un dual de $X$, pero la mera existencia de $DX$ no implica que $X$ sea dualizable. Si $DX$ es efectivamente un dual de $X$, entonces $X$ es dualizable por definición. El ejemplo siguiente lo muestra.
+\end{nota}
+
+\subsection{Los objetos dualizables de los espacios vectoriales}
+
+El ejemplo de los espacios vectoriales ilustra el fenómeno con toda claridad. Sea $k$ un cuerpo y consideremos la categoría $\Vect_k$ de \emph{todos} los espacios vectoriales sobre $k$, sin restricción de dimensión, con el producto tensorial $\otimes_k$.
+
+\begin{prop}\label{prop:vect}
+$(\Vect_k,\otimes_k,k)$ es una categoría monoidal simétrica cerrada, y sus objetos dualizables son exactamente los espacios vectoriales de dimensión finita.
+\end{prop}
+\begin{proof}
+Que es simétrica monoidal es inmediato. Que es cerrada se sigue de la adjunción
+\[
+\Hom_k(A\otimes_k B,\ C)\cong\Hom_k\bigl(A,\ \Hom_k(B,C)\bigr),
+\]
+donde el hom interno de dos espacios vectoriales es el espacio de aplicaciones lineales, que tiene estructura de espacio vectorial sobre $k$.
+
+Conviene precisar el estatus de los morfismos de la dualidad: una evaluación es un morfismo que interviene en los dos zigzags. Su definición no exige que sus argumentos sean funciones y vectores. Lo mismo vale para la coevaluación.
+
+Veamos que los dualizables son los de dimensión finita. Si $V$ es dualizable con dual $V^\vee$, los dos morfismos de dualidad son
+\[
+\mathrm{coev}\colon k\longrightarrow V\otimes_k V^\vee,
+\qquad \mathrm{ev}\colon V^\vee\otimes_k V\longrightarrow k,
+\]
+y la coevaluación está determinada por la imagen de $1$. Esa imagen es una suma finita
+\[
+1\longmapsto\sum_{i=1}^{m}v_i\otimes f_i
+\]
+con $v_i\in V$ y $f_i\in V^\vee$. Obsérvese que no se pide que los $v_i$ formen una base ni los $f_i$ una base dual: la suma finita es forzosa porque $\mathrm{coev}(1)$ es un elemento de $V\otimes_k V^\vee$, y todo elemento de un producto tensorial es suma finita de tensores elementales.
+
+En los cálculos que siguen se omiten los asociadores y las unidades, pues solo necesitamos distinguir los factores que se evalúan en cada paso.
+
+Consideremos el siguiente zigzag:
+\[
+\begin{tikzcd}[column sep=large]
+V^\vee \arrow[r,"{1\otimes\mathrm{coev}}"]
+ \arrow[rr,bend left=28,"{1_{V^\vee}}"]
+ &V^\vee\otimes_k V\otimes_k V^\vee
+ \arrow[r,"{\mathrm{ev}\otimes1}"] &V^\vee .
+\end{tikzcd}
+\]
+Sobre un elemento $f\in V^\vee$ actúa como
+\[
+f\longmapsto\sum_{i=1}^m f\otimes v_i\otimes f_i
+\longmapsto\sum_{i=1}^m\mathrm{ev}(f\otimes v_i)f_i.
+\]
+Aún no identificamos $V^\vee$ con el dual usual. Por eso escribimos $\mathrm{ev}(f\otimes v_i)$ en vez de $f(v_i)$. Como el compuesto es la identidad, $V^\vee$ está generado por $f_1,\ldots,f_m$.
+Para concluir también la finitud de $V$, se usa el otro zigzag:
+\[
+\begin{tikzcd}[column sep=large]
+V \arrow[r,"{\mathrm{coev}\otimes1}"]
+ \arrow[rr,bend left=28,"{1_V}"]
+ &V\otimes_k V^\vee\otimes_k V
+ \arrow[r,"{1\otimes\mathrm{ev}}"] &V .
+\end{tikzcd}
+\]
+En consecuencia,
+\[
+v=\sum_{i=1}^m v_i\,\mathrm{ev}(f_i\otimes v)
+\in\langle v_1,\ldots,v_m\rangle
+\qquad(v\in V).
+\]
+Así, $V$ tiene dimensión finita. Recíprocamente, en dimensión finita ya se construyó el dual usual $\Hom_k(V,k)$ en el \cref{ejem:vect}.
+\end{proof}
+
+
+\begin{nota}
+El dual funcional $DV=\Hom_k(V,k)$ existe también en dimensión infinita. Lo que no puede existir en ese caso es una coevaluación que satisfaga los zigzags: su imagen de $1$ sería una suma finita, y el argumento anterior obligaría a que $V$ fuera finito-dimensional.
+\end{nota}
+
+\subsection{El hom interno como mejora de los conjuntos de morfismos}
+
+El hom interno no es solo un candidato a dual: es también la manera de dar estructura a los conjuntos de morfismos.
+
+\begin{prop}\label{prop:hom-mor}
+En una categoría monoidal simétrica cerrada existe una biyección natural
+\[
+\hom_{\mathcal C}(1,\ \ihom(X,Y))\cong\hom_{\mathcal C}(X,Y).
+\]
+\end{prop}
+\begin{proof}
+Se usa la adjunción que define el hom interno con el objeto unidad en la variable libre:
+\[
+\hom_{\mathcal C}(1,\ \ihom(X,Y))\cong\hom_{\mathcal C}(X\otimes1,\ Y)\cong\hom_{\mathcal C}(X,Y),
+\]
+donde el último paso es la unidad monoidal.
+\end{proof}
+
+La \cref{prop:hom-mor} dice que el conjunto de morfismos $\hom_{\mathcal C}(X,Y)$ se recupera de $\ihom(X,Y)$ aplicando $\hom_{\mathcal C}(1,-)$, y que esa operación \emph{olvida} información. En este sentido el hom interno es una versión mejorada del conjunto de morfismos: contiene la misma información sobre los morfismos de $X$ a $Y$, pero además la estructura de objeto de $\mathcal C$.
+
+\begin{ejem}\label{ejem:top-hom}
+En $\Top$ el hom interno es $\Map(X,Y)$ \emph{como espacio}, mientras que $\hom_{\Top}(X,Y)$ es $\Map(X,Y)$ \emph{como conjunto}: al pasar de uno a otro se olvida la topología. La biyección de la \cref{prop:hom-mor} es aquí obvia, pues $\hom_{\Top}(*,\Map(X,Y))$ es el conjunto de puntos de $\Map(X,Y)$, es decir, el conjunto de aplicaciones de $X$ a $Y$.
+\end{ejem}
+
+\begin{ejem}\label{ejem:ch}
+Sea $\Ch(\Ab)$ la categoría de complejos de cadenas de grupos abelianos, con diferenciales que bajan el grado. Es monoidal simétrica cerrada para el producto tensorial de complejos. Su hom interno es
+\[
+\ihom(C_*,D_*)_n=\prod_{i\in\mathbb Z}\Hom_{\Ab}(C_i,D_{i+n}).
+\]
+Si $f=(f_i)$ tiene grado $n$, su diferencial es
+\[
+(\partial f)_i=\partial^D_{i+n}f_i-(-1)^n f_{i-1}\partial^C_i.
+\]
+En particular, una familia de grado cero es un morfismo de complejos precisamente cuando
+$\partial^D_i f_i=f_{i-1}\partial^C_i$, es decir, cuando es un ciclo de grado cero del hom interno. Por tanto, con unidad monoidal $\mathbb Z[0]$,
+\[
+\begin{aligned}
+\hom_{\Ch(\Ab)}(C_*,D_*)
+&\cong Z_0\bigl(\ihom(C_*,D_*)_*\bigr)\\
+&\cong\hom_{\Ch(\Ab)}
+ \bigl(\mathbb Z[0],\ihom(C_*,D_*)_*\bigr).
+\end{aligned}
+\]
+\end{ejem}
+
+\begin{nota}
+En la categoría de complejos, los morfismos son los ciclos de grado cero.\footnote{En la clase 6 se usó $H_0$ en lugar de $Z_0$.} Al pasar al cociente por los bordes se identifican los morfismos homotópicos. Así, $H_0(\ihom(C_*,D_*)_*)$ corresponde a las clases de homotopía de morfismos de complejos, no a los morfismos de $\Ch(\Ab)$.
+\end{nota}
+
+\begin{nota}
+   El \cref{ejem:ch} aclara una diferencia que puede pasar inadvertida. Para espacios y espacios vectoriales el hom interno y el conjunto de morfismos están dados por el mismo conjunto subyacente, lo que oculta la diferencia, mientras que aquí el hom interno es un complejo con mucha más estructura. Conviene volver a este ejemplo cuando la notación del hom interno resulte confusa.
+\end{nota}
+
+\subsection{Propiedades del hom interno}
+
+El hom interno satisface una lista de propiedades que son las análogas de las de los conjuntos de morfismos. Todas ellas se obtienen como adjuntos de morfismos evidentes.
+
+\begin{prop}\label{prop:hom-propiedades}
+En toda categoría monoidal simétrica cerrada $\mathcal C$ la adjunción del hom interno proporciona los siguientes morfismos.
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \emph{Evaluación.} El morfismo
+$\mathrm{ev}_{X,Y}\colon X\otimes \ihom(X,Y)\to Y$
+es el adjunto de $1_{\ihom(X,Y)}$:
+\[
+\begin{tikzcd}[column sep=large,row sep=large,cells={nodes={font=\small}}]
+\hom_{\mathcal C}(X\otimes \ihom(X,Y),Y)
+ \arrow[r,"{\cong}"]
+ &\hom_{\mathcal C}(\ihom(X,Y),\ihom(X,Y))\\
+\mathrm{ev}_{X,Y}
+ &1_{\ihom(X,Y)}\arrow[l,mapsto]
+\end{tikzcd}
+\]
+\item \emph{Composición.} Existe
+$c_{X,Y,Z}\colon \ihom(X,Y)\otimes \ihom(Y,Z)\to \ihom(X,Z)$,
+adjunto del compuesto del diagrama:
+\[
+\begin{tikzcd}[column sep=large,row sep=large,cells={nodes={font=\small}}]
+X\otimes \ihom(X,Y)\otimes \ihom(Y,Z)
+ \arrow[r,"{\mathrm{ev}_{X,Y}\otimes1}"]
+ \arrow[dr,"{\mathrm{ev}_{Y,Z}(\mathrm{ev}_{X,Y}\otimes1)}"']
+ &Y\otimes \ihom(Y,Z)\arrow[d,"{\mathrm{ev}_{Y,Z}}"]\\
+ &Z .
+\end{tikzcd}
+\]
+\item \emph{Identidad.} Existe
+$u_X\colon1\to \ihom(X,X)$, adjunto de
+$\rho_X\colon X\otimes1\to X$. Es una unidad para la composición; la identidad izquierda se expresa en
+\[
+\begin{tikzcd}[column sep=large,row sep=large,cells={nodes={font=\small}}]
+1\otimes \ihom(X,Y)\arrow[r,"{u_X\otimes1}"]
+ \arrow[dr,"{\lambda_{\ihom(X,Y)}}"']
+ &\ihom(X,X)\otimes \ihom(X,Y)\arrow[d,"{c_{X,X,Y}}"]\\
+ &\ihom(X,Y).
+\end{tikzcd}
+\]
+La conmutatividad se comprueba tomando adjuntos. Para la identidad derecha se aplica el mismo argumento al segundo factor.
+\item \emph{Ensamble.} Existe
+\[
+\ihom(X,Y)\otimes Z\xrightarrow{\ a_{X,Y,Z}\ }\ihom(X,Y\otimes Z),
+\]
+adjunto de
+$X\otimes \ihom(X,Y)\otimes Z
+\xrightarrow{\mathrm{ev}_{X,Y}\otimes1_Z}Y\otimes Z$.
+La letra $a_{X,Y,Z}$ denota aquí el ensamble; el asociador sigue denotándose $\alpha$.
+\item \emph{Tensor externo.} Existe
+\[
+\ihom(X,Y)\otimes \ihom(W,Z)\longrightarrow \ihom(X\otimes W,Y\otimes Z),
+\]
+adjunto del siguiente compuesto:
+\[
+\begin{tikzcd}[column sep=large,row sep=large,cells={nodes={font=\small}}]
+X\otimes W\otimes \ihom(X,Y)\otimes \ihom(W,Z)
+ \arrow[d,"{1_X\otimes B_{W,\ihom(X,Y)}\otimes1}"']
+ \arrow[dr]\\
+X\otimes \ihom(X,Y)\otimes W\otimes \ihom(W,Z)
+ \arrow[r,"{\mathrm{ev}_{X,Y}\otimes\mathrm{ev}_{W,Z}}"']
+ &Y\otimes Z .
+\end{tikzcd}
+\]
+\end{enumerate}
+En estos diagramas se omiten únicamente los asociadores que quedan determinados por el dominio y el codominio de cada flecha.
+\end{prop}
+
+Todas estas construcciones se obtienen tomando adjuntos de los morfismos indicados. La naturalidad de la adjunción permite comprobar las identidades; la coherencia justifica los reagrupamientos y las permutaciones especificadas. La asociatividad de $c$ compara las dos maneras de componer tres homs internos, sin cambiar su orden; es el análogo de la asociatividad de los conjuntos de morfismos ya considerada.
+
+\begin{prop}\label{prop:ensamble-iso}
+Si $Z$ es dualizable, el morfismo de ensamble
+\[
+\ihom(X,Y)\otimes Z\longrightarrow\ihom(X,Y\otimes Z)
+\]
+es un isomorfismo.
+\end{prop}
+\begin{proof}
+Construyamos el inverso por adjunciones.
+
+Como $Z$ es un dual de $Z^\vee$, la \cref{prop:hom-dual} da
+\[
+\ihom(X,Y)\otimes Z\cong\ihom(Z^\vee,\ihom(X,Y)).
+\]
+Por tanto, construir un morfismo en sentido inverso al ensamble equivale, sucesivamente, a dar uno de los siguientes:
+\[
+\begin{array}{c}
+\ihom(X,Y\otimes Z)\longrightarrow \ihom(X,Y)\otimes Z\\[2pt]
+\Updownarrow\\[2pt]
+\ihom(X,Y\otimes Z)\longrightarrow\ihom(Z^\vee,\ihom(X,Y))\\[2pt]
+\Updownarrow\\[2pt]
+Z^\vee\otimes \ihom(X,Y\otimes Z)\longrightarrow \ihom(X,Y)\\[2pt]
+\Updownarrow\\[2pt]
+X\otimes Z^\vee\otimes \ihom(X,Y\otimes Z)\longrightarrow Y .
+\end{array}
+\]
+Además,
+\[
+Y\otimes Z\cong\ihom(Z^\vee,Y),
+\qquad
+\ihom(X,Y\otimes Z)\cong\ihom\bigl(X,\ihom(Z^\vee,Y)\bigr).
+\]
+Con esta identificación, el último morfismo se construye así:
+\[
+\begin{tikzcd}[column sep=large,row sep=large,cells={nodes={font=\small}}]
+X\otimes Z^\vee\otimes \ihom(X,\ihom(Z^\vee,Y)) \arrow[r,"{\mu}"]
+ \arrow[d,"{B_{X,Z^\vee}\otimes1}"']
+ &Y\\
+Z^\vee\otimes X\otimes \ihom(X,\ihom(Z^\vee,Y))
+ \arrow[d,"{1_{Z^\vee}\otimes\mathrm{ev}_{X,\ihom(Z^\vee,Y)}}"'] &\\
+Z^\vee\otimes\ihom(Z^\vee,Y)
+ \arrow[uur,bend right=39,"{\mathrm{ev}_{Z^\vee,Y}}"'] &
+\end{tikzcd}
+\]
+Tomando los adjuntos en sentido inverso obtenemos
+$b\colon \ihom(X,Y\otimes Z)\to \ihom(X,Y)\otimes Z$.
+Para verificar ambas composiciones, tomemos cualquier objeto $T$. La correspondencia
+\[
+\begin{aligned}
+\hom(T,\ihom(X,Y)\otimes Z)
+ &\cong\hom(Z^\vee\otimes T,\ihom(X,Y))\\
+ &\cong\hom(X\otimes Z^\vee\otimes T,Y)\\
+ &\cong\hom(Z^\vee\otimes X\otimes T,Y)\\
+ &\cong\hom(X\otimes T,Y\otimes Z)\\
+ &\cong\hom(T,\ihom(X,Y\otimes Z))
+\end{aligned}
+\]
+usa en el centro la trenza. De derecha a izquierda es precisamente la construcción de $b$ aplicada después de un mapa con dominio $T$. En sentido directo, para $u\colon T\to\ihom(X,Y)\otimes Z$ la primera adjunción evalúa $Z^\vee$ contra el último factor de $u$. Al volver a introducir $Z$ en la cuarta línea, la coevaluación y esa evaluación se cancelan por el zigzag de $Z$. Queda el adjunto de
+\[
+ (\mathrm{ev}_{X,Y}\otimes1_Z)(1_X\otimes u),
+\]
+es decir, $a_{X,Y,Z}u$. Como cada paso es biyectivo, tomando las identidades en ambos extremos se obtiene $ba_{X,Y,Z}=1$ y $a_{X,Y,Z}b=1$.\footnote{La clase 6 dio la construcción del inverso. Aquí explicitamos la comprobación mediante las mismas adjunciones.}
+\end{proof}
+
+\begin{nota}
+En el primer paso vertical solo se intercambian $X$ y $Z^\vee$. La evaluación interviene después. Además, el dual de $Z^\vee$ es $Z$, de modo que $\ihom(Z^\vee,\ihom(X,Y))$ se identifica con $\ihom(X,Y)\otimes Z$.\footnote{En la clase 6 la trenza llevaba la etiqueta de una evaluación y en la identificación aparecía $Z^\vee$ en lugar de $Z$.}
+\end{nota}
+
+\begin{nota}
+Para módulos sobre un anillo \emph{conmutativo} $R$, el ensamble es
+\[
+\Hom_R(X,Y)\otimes_R Z\longrightarrow\Hom_R(X,Y\otimes_R Z).
+\]
+El caso libre finitamente generado es inmediato. En general los módulos dualizables son precisamente los proyectivos finitamente generados. En efecto, una coevaluación $1\mapsto\sum_i z_i\otimes f_i$ da por el zigzag una factorización de la identidad por $R^m$, con coordenadas $\mathrm{ev}(f_i\otimes-)$ y regreso por los $z_i$. Recíprocamente, una escisión así proporciona una familia dual finita. El primer zigzag es la escisión y el segundo se obtiene aplicando cada funcional a esa igualdad.
+\end{nota}
+
+Para más propiedades y demostraciones del hom interno, puede consultarse \parencite{malkiewich}.
+
+\subsection{Categorías enriquecidas sobre sí mismas}\label{sub:enriquecida}
+
+La \cref{prop:hom-mor} tiene una lectura estructural. Una categoría enriquecida sobre una categoría monoidal $\mathcal V$ es una categoría en la que los morfismos entre dos objetos son objetos de $\mathcal V$ y la composición es un morfismo de $\mathcal V$. En una categoría monoidal simétrica cerrada $\mathcal C$, los homs internos son objetos de $\mathcal C$ y las propiedades del hom interno dan precisamente eso. En todo el capítulo se trabaja con categorías localmente pequeñas, de modo que $\hom_{\mathcal C}(X,Y)$ es un conjunto.
+
+\begin{prop}\label{prop:enriquecida}
+Sea $\mathcal C$ una categoría monoidal simétrica cerrada. Entonces $\mathcal C$ es una categoría enriquecida sobre sí misma, con
+\[
+\mathcal C(X,Y)\coloneqq\ihom(X,Y)
+\]
+y con la composición dada por el morfismo del hom interno construido en la \cref{prop:hom-propiedades}.
+\end{prop}
+
+\begin{ejer}\label{ejer:composicion-interna}
+Verificar las leyes de unidad y asociatividad de la composición interna de la \cref{prop:enriquecida}.
+\end{ejer}
+\begin{sol}
+Usamos $\ihom(X,Y)$, $c_{X,Y,Z}$ y $u_X$ de la \cref{prop:hom-propiedades}, omitiendo los asociadores y las unidades canónicos al comparar adjuntos. Por definición, $\mathrm{ev}_{X,X}(1_X\otimes u_X)=\rho_X$ y
+\[
+\mathrm{ev}_{X,Z}(1_X\otimes c_{X,Y,Z})
+=\mathrm{ev}_{Y,Z}(\mathrm{ev}_{X,Y}\otimes1).
+\]
+El adjunto de $c_{X,X,Y}(u_X\otimes1)$ evalúa primero la identidad de $X$ y después $\ihom(X,Y)$; el de $c_{X,Y,Y}(1\otimes u_Y)$ evalúa primero $\ihom(X,Y)$ y después la identidad de $Y$. Ambos son $\mathrm{ev}_{X,Y}$, tras las identificaciones de unidad. Por unicidad de adjuntos se obtienen, respectivamente, $\lambda_{\ihom(X,Y)}$ y $\rho_{\ihom(X,Y)}$, que son las dos leyes de unidad.
+
+Para la asociatividad, los dos mapas desde $\ihom(X,Y)\otimes \ihom(Y,Z)\otimes \ihom(Z,W)$ a $\ihom(X,W)$ son
+\[
+\begin{aligned}
+&c_{X,Z,W}(c_{X,Y,Z}\otimes1),\\
+&c_{X,Y,W}(1\otimes c_{Y,Z,W}).
+\end{aligned}
+\]
+Aplicando dos veces la ecuación de evaluación de $c$, ambos tienen como adjunto el mismo compuesto
+\[
+\begin{tikzcd}[column sep=large,row sep=large,cells={nodes={font=\small}}]
+X\otimes \ihom(X,Y)\otimes \ihom(Y,Z)\otimes \ihom(Z,W)
+\arrow[d,"{\mathrm{ev}_{X,Y}\otimes1\otimes1}"']\\
+Y\otimes \ihom(Y,Z)\otimes \ihom(Z,W)
+\arrow[r,"{\mathrm{ev}_{Y,Z}\otimes1}"]
+& Z\otimes \ihom(Z,W)\arrow[r,"{\mathrm{ev}_{Z,W}}"] & W.
+\end{tikzcd}
+\]
+El orden de los tres homs internos no cambia. La unicidad del adjunto prueba la asociatividad, con los asociadores correspondientes restituidos.
+\end{sol}
+
+La categoría original se recupera de la enriquecida aplicando
+$\Gamma=\hom_{\mathcal C}(1,-)$ a los homs internos. Para recuperar la composición necesitamos la aplicación canónica $\gamma$ del lado izquierdo.
+\[
+\begin{tikzcd}[column sep=large,row sep=large,cells={nodes={font=\small}}]
+\Gamma(\ihom(X,Y)\otimes \ihom(Y,Z))
+ \arrow[r,"{\Gamma(c_{X,Y,Z})}"]
+ &\Gamma(\ihom(X,Z)) \arrow[d,"{\cong}"]\\
+\hom_{\mathcal C}(X,Y)\times\hom_{\mathcal C}(Y,Z)
+ \arrow[u,"{\gamma}"]
+ \arrow[r,"{(f,g)\mapsto g\circ f}"']
+ &\hom_{\mathcal C}(X,Z).
+\end{tikzcd}
+\]
+Si $\widehat f\colon1\to \ihom(X,Y)$ y $\widehat g\colon1\to \ihom(Y,Z)$ son los elementos correspondientes a $f$ y $g$, entonces
+\[
+\gamma(f,g)=
+\bigl(1\xrightarrow{\lambda_1^{-1}}1\otimes1
+\xrightarrow{\widehat f\otimes\widehat g}\ihom(X,Y)\otimes \ihom(Y,Z)\bigr).
+\]
+Al componer con $c_{X,Y,Z}$ se recupera $g\circ f$, como afirma el cuadrado.
+
+\begin{nota}
+La aplicación que acabamos de usar va de $\hom_{\mathcal C}(1,U)\times\hom_{\mathcal C}(1,V)$ a
+$\hom_{\mathcal C}(1,U\otimes V)$.\footnote{En la clase 6 se presentó como una identificación.}
+En general no es biyectiva. En espacios vectoriales envía $(u,v)$ a $u\otimes v$ y todos los pares de la forma $(0,v)$ tienen la misma imagen. Para recuperar la composición basta la conmutatividad del cuadrado.
+\end{nota}
+
+\begin{nota}
+En el ejemplo de complejos, la recuperación usa $Z_0$ de los complejos de homs; usar $H_0$ daría la categoría de complejos con morfismos módulo homotopía. El enriquecimiento conserva los mismos objetos y añade los objetos de morfismos y sus operaciones; su categoría ordinaria subyacente es la original.
+
+Hay que distinguir estos dos niveles de estructura, también cuando se habla de espectros. La estructura monoidal simétrica puede formularse en el sentido enriquecido; aquí la categoría sobre la que se enriquece es la propia $\mathcal C$, que ya es monoidal simétrica.
+\end{nota}

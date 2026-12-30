@@ -1,0 +1,235 @@
+\section{El smash estable y sus signos}\label{sec:smash}
+
+\subsection{La construcción del producto y sus signos}
+
+\begin{defi}\label{defi:smash}
+El \emph{producto smash} de dos objetos de $\SW$ se define por
+\[
+(X,m)\wedge(Y,n)=(X\wedge Y,m+n).
+\]
+
+\end{defi}
+Se quiere extender esta operación a un funtor $\wedge\colon\SW\times\SW\to\SW$, cuya acción sobre morfismos tenga la forma
+\[
+\begin{tikzcd}[column sep=large]
+\bigl((X,m),(Y,n)\bigr) \arrow[d,"{(f,g)}"'] \arrow[r,mapsto] & (X\wedge Y,m+n) \arrow[d,"f\wedge g"]\\
+\bigl((Z,l),(W,b)\bigr) \arrow[r,mapsto] & (Z\wedge W,l+b).
+\end{tikzcd}
+\]
+Tomemos representantes $f=[\varphi]$ y $g=[\psi]$, con
+\[
+\varphi\colon\Sigma^{m+k}X\longrightarrow\Sigma^{l+k}Z,
+\qquad
+\psi\colon\Sigma^{n+a}Y\longrightarrow\Sigma^{b+a}W.
+\]
+Los niveles $k,a$ se eligen suficientemente grandes para que las suspensiones estén definidas. Mediante las permutaciones usuales de factores se obtiene el candidato
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\Sigma^{m+k}X\wedge\Sigma^{n+a}Y \arrow[r,"\varphi\wedge\psi"] & \Sigma^{l+k}Z\wedge\Sigma^{b+a}W \arrow[d,"P_{\rm sal}","\cong"']\\
+\Sigma^{m+n+k+a}(X\wedge Y) \arrow[u,"P_{\rm ent}","\cong"'] \arrow[r,dashed,"u"'] & \Sigma^{l+b+k+a}(Z\wedge W).
+\end{tikzcd}
+\]
+Aquí $P_{\rm ent}$ separa las esferas para formar los dos espacios suspendidos y $P_{\rm sal}$ las reúne de nuevo a la izquierda. En el dominio de $u$, la permutación $P_{\rm ent}$ intercambia $S^{n+a}$ con $X$ mediante $S^{m+k}\wedge S^{n+a}\wedge X\wedge Y\cong S^{m+k}\wedge X\wedge S^{n+a}\wedge Y$. Debemos comprobar si al cambiar los representantes de cada factor obtenemos la misma clase estable de $u$.
+
+\subsection{El problema con el representante del segundo factor}\label{sub:signo}
+
+Sean $\varphi([t_1,x])=[s_1,z]$ y $\psi([t_2,y])=[s_2,w]$. El cálculo por coordenadas del candidato es
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+{[t_1,x,t_2,y]} \arrow[r,mapsto,"\varphi\wedge\psi"] & {[s_1,z,s_2,w]} \arrow[d,mapsto]\\
+{[t_1,t_2,x,y]} \arrow[u,mapsto] \arrow[r,mapsto,"u"'] & {[s_1,s_2,z,w]}.
+\end{tikzcd}
+\]
+Estas expresiones son coordenadas en los cocientes smash. Si sustituimos $\psi$ por $\Sigma^c\psi=1_{S^c}\wedge\psi$, que representa el mismo morfismo estable, aparece una coordenada $m_2\in S^c$.
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+{[t_1,x,m_2,t_2,y]} \arrow[r,mapsto,"\varphi\wedge(1\wedge\psi)"] & {[s_1,z,m_2,s_2,w]} \arrow[d,mapsto]\\
+{[t_1,m_2,t_2,x,y]} \arrow[u,mapsto] \arrow[r,mapsto,"u'"'] & {[s_1,m_2,s_2,z,w]}.
+\end{tikzcd}
+\]
+En cambio, la suspensión $\Sigma^cu$ envía $[m_2,t_1,t_2,x,y]$ a $[m_2,s_1,s_2,z,w]$. Para comparar ambos mapas hay que mover $S^c$ a través de $S^{m+k}$ en la fuente y de $S^{l+k}$ en el destino. Omitiendo de las etiquetas los factores $X\wedge Y$ y $Z\wedge W$, el esquema es
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+S^{m+k}\wedge S^c\wedge S^{n+a} \arrow[r,"u'"] \arrow[d,"\tau_{m+k,c}"'] & S^{l+k}\wedge S^c\wedge S^{b+a} \arrow[d,"\tau_{l+k,c}"]\\
+S^c\wedge S^{m+k}\wedge S^{n+a} \arrow[r,"\Sigma^cu"'] & S^c\wedge S^{l+k}\wedge S^{b+a}.
+\end{tikzcd}
+\]
+El cuadrado expresa la comparación mediante permutaciones. Sus mapas verticales tienen grados $(-1)^{(m+k)c}$ y $(-1)^{(l+k)c}$ en las respectivas esferas de suspensión. Por tanto, después de identificar las esferas, las clases estables satisfacen $[u']=(-1)^{(l-m)c}[\Sigma^cu]$. Este signo puede impedir que coincidan. No desaparece al suspender. No se afirma que siempre produzca clases distintas. Por ejemplo, una clase anulada por $2$ coincide con su opuesta.
+
+\begin{nota}
+El grado de un mapa $S^q\to S^q$, para $q\ge1$, determina su clase de homotopía punteada y no cambia al suspender. La permutación $S^p\wedge S^q\to S^q\wedge S^p$ tiene grado $(-1)^{pq}$. Al componer con estos mapas de grado $\pm1$ se multiplica la clase estable por el signo correspondiente, tanto en el dominio como en el codominio.
+\end{nota}
+
+\subsection{La definición corregida}\label{sub:correccion}
+
+Distingamos los índices de los objetos, $m,n,l,b$, de los niveles de estabilización, $k,a$. Para visualizarla, supongamos primero que los índices de los objetos son no negativos. La reordenación que coloca primero los factores de estabilización es
+\[
+\begin{tikzcd}[column sep=small,row sep=large]
+S^k\wedge S^m\wedge X\wedge S^a\wedge S^n\wedge Y \arrow[d,"\cong"'] & {[t_1,t_2,x,t_3,t_4,y]} \arrow[d,mapsto]\\
+S^k\wedge S^a\wedge S^m\wedge S^n\wedge X\wedge Y & {[t_1,t_3,t_2,t_4,x,y]}.
+\end{tikzcd}
+\]
+En las coordenadas esféricas se intercambian los bloques de dimensiones $m$ y $a$, produciendo el signo $(-1)^{am}$. En el destino aparece análogamente $(-1)^{al}$. Por ello definimos $f\wedge g=[w]$ mediante el diagrama
+\[
+\begin{tikzcd}[column sep=large,row sep=huge]
+\Sigma^{m+k}X\wedge\Sigma^{n+a}Y \arrow[r,"\varphi\wedge\psi"] & \Sigma^{l+k}Z\wedge\Sigma^{b+a}W \arrow[d,"(-1)^{al}\circ P_{\rm sal}"]\\
+\Sigma^{m+n+k+a}(X\wedge Y) \arrow[u,"P_{\rm ent}\circ(-1)^{am}"] \arrow[r,"w"'] & \Sigma^{l+b+k+a}(Z\wedge W).
+\end{tikzcd}
+\]
+La escritura $(-1)^{am}$ significa un mapa de ese grado en la esfera de suspensión, tensado con la identidad del espacio restante. La fórmula tiene sentido también para índices negativos: basta aumentar $k,a$ hasta disponer de esferas de suspensión de dimensión positiva. La descomposición en $S^m$ y $S^n$ es solo una explicación del signo cuando esos índices son no negativos, no una utilización de esferas de dimensión negativa.
+
+\subsection{Independencia de los representantes}\label{sub:independencia}
+
+Sean ${w,w'}$ los mapas corregidos obtenidos con $\psi$ y con $\Sigma^c\psi$, respectivamente. En la descripción por bloques escribimos $\varphi([t_1,t_3,x])=[s_1,s_3,z]$ y $\psi([t_2,t_4,y])=[s_2,s_4,w_0]$, donde $t_1,s_1$ tienen dimensión $k$, $t_2,s_2$ dimensión $a$, y los otros bloques tienen las dimensiones de los objetos. El cálculo queda
+\[
+\begin{tikzcd}[column sep=4em,row sep=large,cells={nodes={font=\small}}]
+{[t_1,t_3,x,m_2,t_2,t_4,y]} \arrow[r,mapsto,"\varphi\wedge(1\wedge\psi)"] & {[s_1,s_3,z,m_2,s_2,s_4,w_0]} \arrow[d,mapsto]\\
+{[t_1,m_2,t_2,t_3,t_4,x,y]} \arrow[u,mapsto] \arrow[r,mapsto,"w'"'] & {[s_1,m_2,s_2,s_3,s_4,z,w_0]} \arrow[d,mapsto,"(-1)^{kc}"]\\
+{[m_2,t_1,t_2,t_3,t_4,x,y]} \arrow[u,mapsto,"(-1)^{kc}"] \arrow[r,mapsto,"\Sigma^cw"'] & {[m_2,s_1,s_2,s_3,s_4,z,w_0]}.
+    \arrow[phantom,from=2-1,to=3-2,"\color{grisCIMAT}\mathrm{(ii)}"{description,pos=.5}]
+    \arrow[phantom,from=1-1,to=2-2,"\color{grisCIMAT}\mathrm{(i)}"{description,pos=.5}]
+\end{tikzcd}
+\]
+\begin{regiones}
+\item La fila intermedia se obtiene separando las esferas, aplicando los representantes y reuniendo las coordenadas de estabilización.
+\item Para pasar a la suspensión de $w$ hay que llevar $m_2$ al principio en ambos extremos, antes de todas las demás coordenadas.
+\end{regiones}
+Ahora los dos intercambios involucran bloques de dimensiones $k$ y $c$, de modo que tienen el mismo grado y sus signos se cancelan. En términos de la fórmula anterior, válida para todos los índices, el cambio de $a$ a $a+c$ introduce $(-1)^{c(m+l)}$, que cancela el factor $(-1)^{(l-m)c}$ del candidato sin corregir. Así $[w']=[\Sigma^cw]=[w]$ en $\SW$. La suspensión añade un factor esférico por la izquierda; las permutaciones son los mapas que se usan para compararla con el otro representante.
+
+\begin{ejer}[Independencia de $\varphi$]\label{ejer:primer-factor}
+Comprobar que la construcción tampoco depende de la elección del representante $\varphi$ de $f$.
+\end{ejer}
+\begin{sol}
+Al sustituir $\varphi$ por $\Sigma^c\varphi$, el factor $S^c$ ya aparece a la izquierda del primer factor, de modo que el candidato sin corregir se sustituye por su suspensión. Los signos $(-1)^{am}$ y $(-1)^{al}$ no cambian con $k$, y los mapas de grado usados para corregir pueden suspenderse. Por tanto, la clase corregida tampoco cambia. Además, el smash de una homotopía punteada con un mapa fijo es una homotopía punteada. Dos representantes cualesquiera de una misma clase estable se vuelven homótopos después de llevarlos a un nivel común, posiblemente mediante números distintos de suspensiones; los dos hechos anteriores concluyen la independencia.
+\end{sol}
+
+\begin{ejer}[El caso de las esferas]\label{ejer:signo-esferas}
+Comprobar el argumento con índices numéricos concretos, tomando $X=Y=Z=W=S^0$.
+\end{ejer}
+\begin{sol}
+Tomar los espacios subyacentes iguales a $S^0$ no obliga a que los índices sean cero. Por ejemplo, elijamos $m=3$, $l=n=b=0$, $k=5$, $a=0$ y $c=1$. Entonces $\varphi\colon S^8\to S^5$ y podemos tomar $\psi=1_{S^0}$. Al sustituir $\psi$ por $1_{S^1}$, los intercambios del candidato sin corregir tienen grados $(-1)^8=1$ en la fuente y $(-1)^5=-1$ en el destino. El nuevo candidato representa, por tanto, $-[\Sigma\varphi]$. La corrección introduce además $(-1)^{(a+c)m}=-1$ en la fuente y $(-1)^{(a+c)l}=1$ en el destino, recuperando $[\Sigma\varphi]$. La cuenta muestra cómo se compensan los signos, cualquiera que sea la clase elegida para $\varphi$.
+\end{sol}
+
+La construcción respeta identidades y composición. Para esta última comprobación se pueden elegir niveles comunes en cada variable: los signos correspondientes al objeto intermedio aparecen dos veces y se cancelan, mientras que el smash de mapas respeta la composición. Queda así definido el funtor $\wedge\colon\SW\times\SW\to\SW$.
+
+\subsection{El producto smash preserva triángulos distinguidos}
+
+\begin{ejer}[Compatibilidad del smash con los triángulos en $\SW$]\label{ejer:smash-exacto}
+En la categoría de Spanier--Whitehead $\SW$, probar que el producto smash con un objeto fijo preserva triángulos distinguidos, por la derecha y por la izquierda. En el primer caso queremos pasar de la primera fila a la segunda mediante la comparación de traslaciones.
+\[
+\begin{tikzcd}[column sep=large,row sep=2em]
+ X\arrow[r,"f"]&Y\arrow[r,"g",""{name=arriba,below}]&Z\arrow[r,"h"]&\Sigma X\\
+ X\wedge A\arrow[r,"f\wedge1"']&Y\wedge A\arrow[r,"g\wedge1"'," "{name=abajo,above}]&Z\wedge A\arrow[r,"h\wedge1"']&\Sigma X\wedge A
+ \arrow[from=arriba,to=abajo,decorate,decoration={zigzag,amplitude=.8pt,segment length=4pt,pre length=4pt,post length=4pt}]
+\end{tikzcd}
+\]
+\end{ejer}
+
+\begin{sol}
+Los triángulos distinguidos en $\SW$ se obtienen, salvo isomorfismo y desplazamiento, de sucesiones de cofibración inestables
+\[
+X\xrightarrow{f}Y\xrightarrow{i}C_f\xrightarrow{q}\Sigma X,
+\]
+donde $f\colon X\to Y$ es un mapa de CW-complejos finitos punteados,
+\[
+C_f=Y\cup_X CX,
+\]
+$i$ es la inclusión y $q$ es la proyección al cociente $C_f/Y\cong\Sigma X$. Por tanto, basta probar la afirmación para una sucesión de esta forma. Al final incorporaremos los índices de los objetos.
+
+\emph{Smash por la derecha.} Fijemos un espacio finito punteado $A$.
+Aplicando $(-)\wedge A$ obtenemos el diagrama
+\[
+X\wedge A \xrightarrow{f\wedge 1_A} Y\wedge A \xrightarrow{i\wedge 1_A} C_f\wedge A \xrightarrow{q\wedge 1_A} \Sigma X\wedge A.
+\]
+Veamos que es una sucesión de cofibración. En efecto, el cono $C_f$ es el pushout
+\[
+C_f=Y\cup_X CX,
+\]
+y el smash conmuta con pushouts en cada variable, pues $(-)\wedge A$ es un funtor cocontinuo (adjunto por la izquierda del funtor interno $\Map_*(A,-)$). Por tanto
+\[\begin{aligned}
+C_f\wedge A
+&=(Y\cup_X CX)\wedge A
+\cong (Y\wedge A)\cup_{X\wedge A}(CX\wedge A)
+\\&\cong (Y\wedge A)\cup_{X\wedge A}C(X\wedge A)
+=C_{f\wedge 1_A}.
+\end{aligned}\]
+Denotemos por
+\[
+\Phi_A\colon C_f\wedge A\xrightarrow{\ \cong\ }C_{f\wedge 1_A}
+\]
+este isomorfismo natural. Es compatible con la inclusión $Y\wedge A\hookrightarrow C_f\wedge A$ y con la proyección $C_f\wedge A\twoheadrightarrow \Sigma X\wedge A$, porque proviene de la propiedad universal del pushout.
+
+Por otro lado, la asociatividad del smash da un isomorfismo natural
+\[
+\sigma_A\colon (\Sigma X)\wedge A=(S^{1}\wedge X)\wedge A
+\xrightarrow{\ \cong\ }S^{1}\wedge(X\wedge A)=\Sigma(X\wedge A).
+\]
+Notemos que aquí el isomorfismo no introduce signos ya que solo se asocian productos smash.
+
+Con estos isomorfismos, el diagrama
+\[
+\begin{tikzcd}
+X\wedge A \arrow[r,"f\wedge1"] \arrow[d,equal] &
+Y\wedge A \arrow[r,"i\wedge1"] \arrow[d,equal] &
+C_f\wedge A \arrow[r,"q\wedge1"] \arrow[d,"\Phi_A"'] &
+(\Sigma X)\wedge A \arrow[d,"\sigma_A"] \\
+X\wedge A \arrow[r,"f\wedge1"] &
+Y\wedge A \arrow[r,"i'"] &
+C_{f\wedge1} \arrow[r,"q'"] &
+\Sigma(X\wedge A)
+    \arrow[phantom,from=1-3,to=2-4,"\color{grisCIMAT}\mathrm{(iii)}"{description,pos=.5}]
+    \arrow[phantom,from=1-2,to=2-3,"\color{grisCIMAT}\mathrm{(ii)}"{description,pos=.5}]
+    \arrow[phantom,from=1-1,to=2-2,"\color{grisCIMAT}\mathrm{(i)}"{description,pos=.5}]
+\end{tikzcd}
+\]
+conmuta por las siguientes razones.
+\begin{regiones}
+\item En ambos casos aplicamos $f$ en el primer factor.
+\item La identificación $\Phi_A$ respeta la inclusión en el pushout.
+\item Al colapsar $Y\wedge A$ solo se reasocian los factores de la suspensión.
+\end{regiones}
+En particular,
+\[
+q'\circ\Phi_A=\sigma_A\circ(q\wedge1_A),
+\]
+donde $q'\colon C_{f\wedge1_A}\to\Sigma(X\wedge A)$ es el mapa cociente canónico. En efecto,
+\[
+C_{f\wedge1_A}/(Y\wedge A)\cong\Sigma(X\wedge A),
+\]
+y, mediante $\Phi_A$, esta identificación corresponde al compuesto
+\[
+C_f\wedge A\longrightarrow (C_f/Y)\wedge A
+\cong(\Sigma X)\wedge A
+\xrightarrow{\sigma_A}\Sigma(X\wedge A).
+\]
+La fila inferior da, pues, un triángulo distinguido en índice cero. Para los objetos $X_n$ y $A_b$, tomemos la identidad de $A_b$ a nivel $a$ con $a+b\ge0$. En $[f]\wedge1$, $[i]\wedge1$ y $[q]\wedge1$ se cancelan las dos correcciones, pues el índice del primer objeto no cambia. En $\eta_{X_n}\wedge1$ cambia de $n$ a $n+1$. Las correcciones dan $(-1)^a$, y el círculo de $\Sigma X$ cruza $a+b$ círculos al reunir las suspensiones. Por tanto
+\[
+ \eta_{X_n}\wedge1_{A_b}
+ =(-1)^a(-1)^{a+b}\eta_{(X\wedge A)_{n+b}}[\sigma_A]
+ =(-1)^b\eta_{(X\wedge A)_{n+b}}[\sigma_A].
+\]
+El factor $(-1)^n$ de la \cref{defi:cono-estable} se convierte en $(-1)^{n+b}$, precisamente el del cono de $f\wedge1_A$ en índice $n+b$. Aquí identificamos $(\sh^1 X_n)\wedge A_b$ con $\sh^1(X_n\wedge A_b)$ por la identidad. Es natural, pues al aumentar en uno ambos índices del primer morfismo las dos correcciones adquieren el mismo factor y su producto se conserva.
+
+\emph{Smash por la izquierda.} Consideremos el intercambio de los espacios en cada término.
+\[
+\begin{tikzcd}
+X\wedge A \arrow[r,"f\wedge1"] \arrow[d,"\tau"',"\cong"] &
+Y\wedge A \arrow[r,"i\wedge1"] \arrow[d,"\tau"',"\cong"] &
+C_f\wedge A \arrow[r,"q\wedge1"] \arrow[d,"\tau"',"\cong"] &
+(\Sigma X)\wedge A \arrow[d,"\tau"',"\cong"] \\
+A\wedge X \arrow[r,"1\wedge f"] &
+A\wedge Y \arrow[r,"1\wedge i"] &
+A\wedge C_f \arrow[r,"1\wedge q"] &
+A\wedge(\Sigma X)
+    \arrow[phantom,from=1-3,to=2-4,"\color{grisCIMAT}\mathrm{(iii)}"{description,pos=.5}]
+    \arrow[phantom,from=1-2,to=2-3,"\color{grisCIMAT}\mathrm{(ii)}"{description,pos=.5}]
+    \arrow[phantom,from=1-1,to=2-2,"\color{grisCIMAT}\mathrm{(i)}"{description,pos=.5}]
+\end{tikzcd}
+\]
+\begin{regiones}
+\item La naturalidad de $\tau$ para $f$ intercambia $f\wedge1$ con $1\wedge f$.
+\item La misma naturalidad para $i$ identifica las inclusiones.
+\item Para $q$ se intercambian las proyecciones. A continuación se pasa de $A\wedge\Sigma X$ a $\Sigma(A\wedge X)$ moviendo el círculo a la izquierda.
+\end{regiones}
+En índice $b$, el intercambio de $A_b$ con $X_n$ lleva además el signo $(-1)^{bn}$. Para comprobar su naturalidad basta comparar un morfismo de índices $n,n'$ a nivel $k$ con la identidad de $A_b$ a nivel $a$. Intercambiar los bloques esféricos en ambos extremos da el exponente $(n+n')(a+b)$ módulo dos. Las correcciones del smash aportan $a(n+n')$, por lo que queda $b(n+n')$, justo la diferencia de los signos de intercambio. Transportamos así el resultado por la derecha. Al identificar $A_b\wedge\sh^1 X_n$ con $\sh^1(A_b\wedge X_n)$ aparece $(-1)^b$, cociente de los signos en $n+1$ y en $n$. Con esta comparación de traslaciones el triángulo vuelve a ser distinguido.
+\end{sol}

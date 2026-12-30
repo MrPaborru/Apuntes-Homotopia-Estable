@@ -1,0 +1,116 @@
+\section{El plano proyectivo, complementos y dualidad de Atiyah}\label{sec:geometria}
+\subsection{La fibra del morfismo de grado dos}
+
+\begin{ejem}\label{ejem:rp2-dual}
+El dual de $\mathbb{RP}^2=(\mathbb{RP}^2,0)$, con un punto base en el propio espacio, es $\Sigma^{-3}\mathbb{RP}^2$.
+\end{ejem}
+
+\begin{proof}
+La estructura celular da la sucesión cofibrada $S^1\xrightarrow{2}S^1\to\mathbb{RP}^2\to S^2$. Por la \cref{prop:cofibra-dual}, su dual es la fibra de $2^*\colon S^{-1}\to S^{-1}$. Verifiquemos que $2^*$ tiene grado $2$.
+
+El mapa dual se construye mediante el compuesto
+\[
+\begin{tikzcd}[row sep=large]
+S^{-1} \arrow[d,"1\wedge\mathrm{coev}"'] \arrow[ddd,bend left=65,"2^*"]\\
+S^{-1}\wedge S^1\wedge S^{-1} \arrow[d,"1\wedge2\wedge1"]\\
+S^{-1}\wedge S^1\wedge S^{-1} \arrow[d,"\mathrm{ev}\wedge1"]\\
+S^{-1}.
+\end{tikzcd}
+\]
+Tomamos $\mathrm{coev}\colon S^0\to S^1\wedge S^{-1}=S^0$ y $\mathrm{ev}\colon S^{-1}\wedge S^1=S^0\to S^0$ de grado $1$.
+
+Recordemos la regla del smash en $\SW$. Si $f\colon(X,m)\to(Z,\ell)$ y $g\colon(Y,n)\to(W,b)$ tienen representantes $\varphi$ y $\psi$ con $k$ y $a$ suspensiones auxiliares, respectivamente, se utiliza el cuadrado
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\Sigma^{m+k}X\wedge\Sigma^{n+a}Y \arrow[r,"\varphi\wedge\psi"] & \Sigma^{\ell+k}Z\wedge\Sigma^{b+a}W \arrow[d,"(-1)^{a\ell}\,\mathrm{perm.}"]\\
+\Sigma^{m+n+k+a}(X\wedge Y) \arrow[u,"\mathrm{perm.}\,(-1)^{am}"] \arrow[r,"f\wedge g"'] & \Sigma^{\ell+b+k+a}(Z\wedge W).
+\end{tikzcd}
+\]
+Aquí ``perm.'' mueve los factores de suspensión; todos los exponentes de esferas usadas como espacios se hacen no negativos escogiendo representantes suficientemente suspendidos.
+
+Para $1_{S^{-1}}\wedge\mathrm{coev}$ podemos usar $m=\ell=-1$, $a=0$. Para $\mathrm{ev}\wedge1_{S^{-1}}$ usamos $m=\ell=0$, $a=1$. Los signos de ambos cálculos son $+1$, y quedan los cuadrados
+\[
+\begin{tikzcd}[column sep=large]
+S^{-1}\wedge S^0 \arrow[r,"1\wedge\mathrm{coev}"] \arrow[d,"\cong"'] & S^{-1}\wedge(S^1\wedge S^{-1}) \arrow[d,"\cong"]\\
+S^{-1} \arrow[r,"1"'] & S^{-1},
+\end{tikzcd}
+\]
+\[
+\begin{tikzcd}[column sep=large]
+(S^{-1}\wedge S^1)\wedge S^{-1} \arrow[r,"\mathrm{ev}\wedge1"] \arrow[d,"\cong"'] & S^0\wedge S^{-1} \arrow[d,"\cong"]\\
+S^{-1} \arrow[r,"1"'] & S^{-1}.
+\end{tikzcd}
+\]
+Para $1_{S^{-1}}\wedge2_{S^1}$, $m=\ell=-1$ y $a=0$, por lo que
+\[
+1\wedge2\colon S^0\to S^0
+\quad\text{está representado por}\quad [2\colon S^1\to S^1].
+\]
+Al hacer smash de este mapa con $1_{S^{-1}}$, $m=\ell=0$ y $a=1$, de nuevo sin signo adicional. Así,
+\[
+\begin{tikzcd}[column sep=large]
+S^{-1}\wedge S^1\wedge S^{-1} \arrow[r,"1\wedge2\wedge1"] \arrow[d,"\cong"'] & S^{-1}\wedge S^1\wedge S^{-1} \arrow[d,"\cong"]\\
+S^{-1} \arrow[r,"2"'] & S^{-1}.
+\end{tikzcd}
+\]
+El compuesto que define $2^*$ se identifica, por tanto, con $1\circ2\circ1=2$.
+
+Para identificar la fibra, escribamos tres desplazamientos de la sucesión de cofibración en $\SW$.
+\[
+\begin{tikzcd}[column sep=large]
+\Sigma^{-3}\mathbb{RP}^2 \arrow[r] & S^{-1} \arrow[r,"2"] & S^{-1} \arrow[r] & \Sigma^{-2}\mathbb{RP}^2,
+\end{tikzcd}
+\]
+\[
+\begin{tikzcd}[column sep=large]
+\Sigma^{-2}\mathbb{RP}^2 \arrow[r] & S^0 \arrow[r,"2"] & S^0 \arrow[r] & \Sigma^{-1}\mathbb{RP}^2,
+\end{tikzcd}
+\]
+\[
+\begin{tikzcd}[column sep=large]
+\Sigma^{-1}\mathbb{RP}^2 \arrow[r] & S^1 \arrow[r,"2"] & S^1 \arrow[r] & \mathbb{RP}^2.
+\end{tikzcd}
+\]
+Se han escogido las identificaciones de los términos para escribir los mapas de grado $2$ con signo positivo. La cofibra de $2\colon S^{-1}\to S^{-1}$ es $\Sigma^{-2}\mathbb{RP}^2$; su fibra es su desuspensión, $\Sigma^{-3}\mathbb{RP}^2$, como queríamos.
+\end{proof}
+
+\subsection{Dual por inclusión en una esfera}\label{sub:complemento}
+
+La descripción mediante complementos proporciona otro método para obtener duales, que admitiremos aquí \parencite{spanier_whitehead1955}. Se escoge un modelo poliédrico finito de $X$, una inclusión poliédrica en una esfera de dimensión suficientemente grande y un CW-complejo finito $F$ con el tipo de homotopía del complemento, dotado de un punto base. Con dimensión ambiente $n+1$, la fórmula es
+\[
+X\subset S^{n+1}_r,\qquad F\simeq S^{n+1}_r\setminus X,
+\qquad X^*\simeq\Sigma^{-n}F.
+\]
+Volvemos así a la pregunta sobre los nudos del \S\ref{sub:alexander}. El subíndice $r$ indica el radio, que no afecta al tipo de homotopía. El complemento no tiene por qué ser él mismo un CW-complejo finito; se utiliza un modelo finito de su tipo de homotopía.
+
+\begin{nota}
+Si la esfera ambiente tiene dimensión $n$, se obtiene en cambio la siguiente fórmula.\footnote{En la clase 7 se combinaron la esfera de dimensión $n$ y el desplazamiento $-n$. Este último corresponde a dimensión ambiente $n+1$.}
+\[
+X^*\simeq\Sigma^{1-n}F,\qquad F\simeq S^n_r\setminus X.
+\]
+Por ejemplo, para la inclusión ecuatorial $S^q\subset S^n$, el complemento tiene tipo $S^{n-q-1}$, de modo que $\Sigma^{1-n}F\simeq S^{-q}$, como debe ser. Esta precisión de índice conserva la construcción por complementos; no identifica el complemento con un espacio de Thom.
+\end{nota}
+
+\subsection{El teorema de dualidad de Atiyah}
+
+\begin{teo}[Dualidad de Atiyah]\label{teo:atiyah}
+Sea $M$ una variedad suave cerrada y sea $M\hookrightarrow\mathbb R^k$ una inclusión suave. Si $N(M\hookrightarrow\mathbb R^k)$ es su fibrado normal, entonces
+\[
+(M_+)^*\simeq\Sigma^{-k}\operatorname{Th}\bigl(N(M\hookrightarrow\mathbb R^k)\bigr).
+\]
+Aquí $M_+$ es $M$ con un punto base disjunto y $k$ es la dimensión del espacio ambiente.
+\end{teo}
+
+Admitimos el resultado de \textcite[\S3, teorema~3.3]{atiyah1961}. Si $\nu=N(M\hookrightarrow\mathbb R^k)$, su espacio de Thom es $D(\nu)/S(\nu)$, el cociente del fibrado de discos por el fibrado de esferas. Equivalentemente, es el cociente de un vecindario tubular cerrado por su frontera.
+
+\begin{nota}
+El punto base disjunto importa: el ejemplo anterior calcula el dual de $\mathbb{RP}^2$ punteado, mientras que Atiyah se aplica a $(\mathbb{RP}^2)_+$. Escogiendo un punto de $M$, la inclusión $S^0\to M_+$ admite la retracción que envía todo $M$ al punto no base de $S^0$. Su cofibra es $M$ punteado, así que establemente $M_+\simeq S\vee M$. Por ello, en el caso del plano proyectivo,
+\[
+\bigl((\mathbb{RP}^2)_+\bigr)^*\simeq S\vee\Sigma^{-3}\mathbb{RP}^2.
+\]
+Esta es la comparación con el ejemplo anterior. No requiere atribuirle un fibrado normal trivial en $\mathbb R^3$.
+\end{nota}
+
+La diferencia puede verse ya en una variedad de un solo punto. Con el punto base en la propia variedad obtenemos el objeto cero. Al añadir un punto disjunto obtenemos $S^0$, que es autodual. El fibrado normal del punto en $\mathbb R^k$ tiene espacio de Thom $D^k/S^{k-1}\cong S^k$ para $k>0$. Después de desuspender $k$ veces recuperamos precisamente la unidad.
+
+En el ejemplo del plano proyectivo partimos de la cofibra de un mapa de grado dos. El paso decisivo consistió en leer su dual como una fibra. Para un complejo finito arbitrario la inducción celular repite ese paso, sin necesidad de encontrar una inclusión en una esfera. Una vez fijada esta convención, la adjunción permite convertir morfismos que salen de un complejo finito en morfismos que llegan a su dual. Esta propiedad nos permitirá comparar la homología de un complejo con la cohomología de su dual.

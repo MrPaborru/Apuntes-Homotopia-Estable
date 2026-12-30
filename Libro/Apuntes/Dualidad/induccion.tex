@@ -1,0 +1,303 @@
+\section{Conos, cofibras y dualidad por inducción celular}\label{sec:induccion}
+
+Una categoría monoidal simétrica es \emph{rígida} cuando todos sus objetos son dualizables. ¿Es rígida $\SW$? La unidad tiene dual y ya sabemos que suspender un objeto desuspende su dual. Para seguir la construcción de un complejo por celdas necesitamos que al dualizar una cofibra obtengamos una fibra. Afirmar que la sucesión cofibrada tiene dual daría por probado precisamente lo que buscamos.
+
+Recordemos el \cref{lema:criterio-dual}. Omitimos los asociadores y las unidades cuando las identificaciones son canónicas y escribimos $\Psi_r$ para la segunda aplicación $\widetilde\Phi_r$.
+
+Sean $X,X^*$ objetos de $\SW$. Un morfismo $\mathrm{ev}\colon X^*\wedge X\to S$ es una evaluación de dualidad si y solo si, para todo $r\in\mathbb Z$, induce las dos biyecciones
+\[
+\begin{aligned}
+\Phi_r\colon\set*{\Sigma^rS,X^*}&\longrightarrow\set*{\Sigma^rX,S},\\
+ f&\longmapsto\mathrm{ev}\circ(f\wedge1_X),\\
+\Psi_r\colon\set*{\Sigma^rS,X}&\longrightarrow\set*{\Sigma^rX^*,S},\\
+g&\longmapsto\mathrm{ev}\circ B_{X,X^*}\circ(g\wedge1_{X^*}).
+\end{aligned}
+\]
+Aquí $\Sigma^rX\cong\Sigma^rS\wedge X$ y análogamente para $X^*$.
+
+\subsection{Un lema sobre productos de conos}
+
+Trabajamos primero en espacios punteados compactamente generados. La notación $X^*,Y^*,f^*$ no presupone que los objetos sean duales ni que hayamos construido el dual del mapa.
+
+\begin{lema}\label{lema:producto-conos}
+Sean $f\colon X\to Y$ y $f^*\colon Y^*\to X^*$ mapas de CW-complejos punteados. Supongamos que existen $\mu\colon X^*\wedge X\to S^n$ y $\nu\colon Y^*\wedge Y\to S^n$ para los cuales conmuta salvo homotopía el cuadrado
+\[
+\begin{tikzcd}[column sep=large]
+Y^*\wedge X \arrow[r,"f^*\wedge1"] \arrow[d,"1\wedge f"'] & X^*\wedge X \arrow[d,"\mu"]\\
+Y^*\wedge Y \arrow[r,"\nu"'] & S^n.
+\end{tikzcd}
+\]
+Denotemos las sucesiones cofibradas por
+\[
+\begin{tikzcd}
+Y^* \arrow[r,"f^*"] & X^* \arrow[r,"r"] & C_{f^*} \arrow[r,"s"] & \Sigma Y^*\\
+X \arrow[r,"f"] & Y \arrow[r,"g"] & C_f \arrow[r,"h"] & \Sigma X
+\end{tikzcd}
+\]
+Existe $\pi\colon C_{f^*}\wedge C_f\to S^{n+1}$ que hace conmutar salvo homotopía los siguientes cuadrados:
+\[
+\begin{tikzcd}[column sep=1.5em,row sep=large,cells={nodes={font=\small}}]
+C_{f^*}\wedge Y \arrow[r,"s\wedge1"] \arrow[d,"1\wedge g"'] & \Sigma Y^*\wedge Y \arrow[d,"\Sigma\nu"] & X^*\wedge C_f \arrow[r,"r\wedge1"] \arrow[d,"1\wedge h"'] & C_{f^*}\wedge C_f \arrow[d,"\pi"]\\
+C_{f^*}\wedge C_f \arrow[r,"\pi"'] & S^{n+1} & X^*\wedge\Sigma X \arrow[r,"\Sigma\mu"'] & S^{n+1}
+\end{tikzcd}
+\]
+Las suspensiones de $\mu,\nu$ se escriben con las identificaciones de los factores de suspensión empleadas en estos diagramas.
+\end{lema}
+
+\begin{proof}
+Pongamos
+\[
+V=(\Sigma Y^*\wedge Y)\vee(X^*\wedge\Sigma X),\qquad U=\Sigma(Y^*\wedge X).
+\]
+La comultiplicación de la suspensión permite definir la diferencia $d=1\wedge f-f^*\wedge1\colon U\to V$. El signo menos se realiza invirtiendo el parámetro de suspensión en el segundo sumando. Con $v=\Sigma\nu\vee\Sigma\mu\colon V\to S^{n+1}$ tenemos
+\[
+\begin{tikzcd}[column sep=large]
+U \arrow[r,"d"] \arrow[dr,"K"'] & V \arrow[d,"v"]\\
+& S^{n+1}.
+\end{tikzcd}
+\]
+Por hipótesis $\nu(1\wedge f)\simeq\mu(f^*\wedge1)$; por tanto, $K=vd$ es nulhomotópico.
+
+Para utilizar esta nulhomotopía calculamos el cociente del producto de los conos. Escribamos $P=C_{f^*}\wedge C_f$ y $Q=P/(X^*\wedge Y)$. El espacio $P$ se obtiene pegando las cuatro piezas
+\[
+X^*\wedge Y,\quad CY^*\wedge Y,\quad X^*\wedge CX,\quad CY^*\wedge CX.
+\]
+Las dos piezas intermedias se pegan a la primera mediante $f^*\wedge1$ y $1\wedge f$; la última se pega a las intermedias mediante $1\wedge f$ y $f^*\wedge1$. Obtenemos así un pushout en el que se conservan los cuatro mapas de pegado.
+
+Al colapsar $X^*\wedge Y$, las dos piezas intermedias se convierten en los dos sumandos de $V$. La pieza restante aporta un cono sobre $U$, cuyo mapa de pegado es $d$. De este modo se obtiene, con las parametrizaciones de los conos, una equivalencia $Q\simeq V\cup_d CU=C_d$ compatible con la inclusión de $V$.
+
+La nulhomotopía de $vd$ extiende $v$ al cono de $d$. Se resume en el diagrama
+\[
+\begin{tikzcd}[column sep=large]
+U \arrow[r,"d"] \arrow[rr,bend left=43,"K\simeq *"] & V \arrow[r,"v"] \arrow[d] & S^{n+1}\\
+& C_d \arrow[ur,dashed,"\widetilde\rho"'] &\\
+& Q \arrow[u,"\simeq"] \arrow[uur,bend right=25,"\rho"'] &
+    \arrow[phantom,from=2-2,to=3-2,"\color{grisCIMAT}\mathrm{(iii)}"{description,pos=.5,xshift=1.8em}]
+    \arrow[phantom,from=1-3,to=2-2,"\color{grisCIMAT}\mathrm{(ii)}"{xshift=-1.7em,pos=.5}]
+    \arrow[phantom,from=1-1,to=1-3,"\color{grisCIMAT}\mathrm{(i)}"{description,yshift=1.45em,pos=.5}]
+\end{tikzcd}
+\]
+\begin{regiones}
+\item El arco superior es el compuesto $K=vd$ con la nulhomotopía elegida.
+\item La restricción de $\widetilde\rho$ a $V$ es $v$.
+\item Definimos $\rho$ componiendo con la equivalencia relativa a $V$.
+\end{regiones}
+Tomamos $\pi=\rho q$, donde $q\colon P\to Q$ es el cociente. El mapa que se extiende es $v\colon V\to S^{n+1}$.
+
+Finalmente, si $T=(C_{f^*}\wedge Y)\vee(X^*\wedge C_f)$, la construcción da el diagrama
+\[
+\begin{tikzcd}[column sep=huge]
+T \arrow[r,"(1\wedge g)\vee(r\wedge1)"] \arrow[d,"(s\wedge1)\vee(1\wedge h)"'] & P \arrow[d,"q"]\\
+V \arrow[r] \arrow[dr,"v"'] & Q \arrow[d,"\rho"]\\
+& S^{n+1}.
+    \arrow[phantom,from=2-1,to=3-2,"\color{grisCIMAT}\mathrm{(ii)}"{description,pos=.62,yshift=1.25em}]
+    \arrow[phantom,from=1-1,to=2-2,"\color{grisCIMAT}\mathrm{(i)}"{description,pos=.5}]
+\end{tikzcd}
+\]
+\begin{regiones}
+\item Al colapsar $X^*\wedge Y$ en cada sumando quedan las proyecciones $s\wedge1$ y $1\wedge h$.
+\item La restricción de $\rho$ a $V$ coincide salvo homotopía con $v$.
+\end{regiones}
+Restringiendo el contorno a cada sumando de $T$ se obtienen los dos cuadrados del enunciado.
+\end{proof}
+
+\begin{ejer}[El producto de los conos]\label{ejer:conos}
+Justificar formalmente la descomposición por pegados de $C_{f^*}\wedge C_f$ y precisar cómo se orienta el borde del cuadrado de parámetros.
+\end{ejer}
+
+\begin{sol}
+Tomemos el cono reducido $CZ=(Z\times I)/(Z\times\{1\}\cup\{*\}\times I)$, con base $Z\times\{0\}$. Los representantes de un punto de $C_{f^*}\wedge C_f$ pertenecen a una de las cuatro piezas anteriores. En la pieza de dos conos se representan por $(y^*,x,u,v)$; para $u=0$ se aplica $f^*$, para $v=0$ se aplica $f$, y para $u=1$ o $v=1$ se obtiene el punto base. Estas relaciones, junto con las de las otras tres piezas, son exactamente las relaciones del producto smash de los dos conos de mapeo. La aplicación inducida desde el espacio pegado y su inversa, dadas por estos representantes, son continuas por la propiedad universal de los cocientes.
+
+Después de colapsar $X^*\wedge Y$, los intervalos de las piezas intermedias tienen ambos extremos colapsados y producen $\Sigma Y^*\wedge Y$ y $X^*\wedge\Sigma X$. En el cuadrado de parámetros $(u,v)$, los dos lados que se pegan recorren el borde con orientaciones opuestas. Identificando este cuadrado con un disco y usando el pinzamiento de su borde, el mapa de pegado se identifica, salvo homotopía, con $1\wedge f-f^*\wedge1$. El interior aporta $C\Sigma(Y^*\wedge X)$, lo cual prueba la equivalencia con $C_d$. No se pueden eliminar las piezas de cono antes de efectuar los pegados: su contractibilidad no hace trivial el mapa de adjunción. Más explícitamente, el lado $v=0$ se recorre con $u$ creciente y el lado $u=0$ con $v$ decreciente. Los otros dos lados se envían al punto base. Al colapsar ese arco del borde queda un disco con un punto distinguido en su circunferencia. El radio que va de ese punto al centro puede contraerse relativamente al borde, lo que da el modelo de cono reducido empleado arriba.
+\end{sol}
+
+\subsection{El dual de una cofibra}
+
+\begin{prop}\label{prop:cofibra-dual}
+Sea $A\xrightarrow{f}B\to C\to\Sigma A$ un triángulo distinguido en $\SW$. Si $A$ y $B$ son dualizables, también lo es $C$, y un dual de $C$ es la fibra de $f^*\colon B^*\to A^*$.
+\end{prop}
+
+\begin{proof}
+Por el \cref{lema:suspension-dual} podemos desplazar los objetos. Desplacemos el triángulo con el signo de la \cref{defi:cono-estable} hasta representarlo en índice cero, identificando la última suspensión por $\eta$, en la forma
+\[
+(X,0)\xrightarrow{[f]}(Y,0)\xrightarrow{[g]}(C_f,0)\xrightarrow{[h]}(\Sigma X,0),
+\]
+con $f\colon X\to Y$ un mapa de CW-complejos finitos. Escribimos $A=(X,0)$, $B=(Y,0)$ y $Z=(C_f,0)$.
+
+\emph{Representantes de las evaluaciones.} El dual de $[f]$ se caracteriza por el cuadrado conmutativo
+\[
+\begin{tikzcd}[column sep=large]
+B^*\wedge A \arrow[r,"{[f]^*\wedge1}"] \arrow[d,"{1\wedge[f]}"'] & A^*\wedge A \arrow[d,"\mathrm{ev}_A"]\\
+B^*\wedge B \arrow[r,"\mathrm{ev}_B"'] & S.
+\end{tikzcd}
+\]
+Reemplazando los espacios por suspensiones podemos escribir $A^*=(X',m)$ y $B^*=(Y',m)$ con el mismo índice. El cuadrado anterior se escribe
+\[
+\begin{tikzcd}[column sep=large]
+(Y'\wedge X,m) \arrow[r,"{[t]\wedge1}"] \arrow[d,"{1\wedge[f]}"'] & (X'\wedge X,m) \arrow[d,"{[e]}"]\\
+(Y'\wedge Y,m) \arrow[r,"{[e']}"'] & (S^0,0).
+\end{tikzcd}
+\]
+Como se trata de una igualdad de clases estables, existe un mismo $k\ge0$, con $m+k\ge0$, para el cual tenemos representantes
+\[
+t\colon\Sigma^{m+k}Y'\to\Sigma^{m+k}X',\quad
+ e\colon\Sigma^{m+k}X'\wedge X\to S^k,\quad
+ e'\colon\Sigma^{m+k}Y'\wedge Y\to S^k
+\]
+y un cuadrado conmutativo salvo homotopía de espacios:
+\[
+\begin{tikzcd}[column sep=large]
+\Sigma^{m+k}Y'\wedge X \arrow[r,"t\wedge1"] \arrow[d,"1\wedge f"'] & \Sigma^{m+k}X'\wedge X \arrow[d,"e"]\\
+\Sigma^{m+k}Y'\wedge Y \arrow[r,"e'"'] & S^k.
+\end{tikzcd}
+\]
+Aplicando el lema obtenemos $\pi\colon C_t\wedge C_f\to S^{k+1}$ y los cuadrados
+\[
+\begin{tikzcd}[column sep=large]
+C_t\wedge Y \arrow[r,"s\wedge1"] \arrow[d,"1\wedge g"'] & \Sigma^{m+k+1}Y'\wedge Y \arrow[d,"\Sigma e'"]\\
+C_t\wedge C_f \arrow[r,"\pi"'] & S^{k+1},
+\end{tikzcd}
+\]
+\[
+\begin{tikzcd}[column sep=large]
+\Sigma^{m+k}X'\wedge C_f \arrow[r,"r\wedge1"] \arrow[d,"1\wedge h"'] & C_t\wedge C_f \arrow[d,"\pi"]\\
+\Sigma^{m+k}X'\wedge\Sigma X \arrow[r,"\Sigma e"'] & S^{k+1},
+\end{tikzcd}
+\]
+donde los mapas provienen de las sucesiones
+\[
+\begin{tikzcd}
+\Sigma^{m+k}Y' \arrow[r,"t"] & \Sigma^{m+k}X' \arrow[r,"r"] & C_t \arrow[r,"s"] & \Sigma^{m+k+1}Y',\\
+X \arrow[r,"f"] & Y \arrow[r,"g"] & C_f \arrow[r,"h"] & \Sigma X.
+\end{tikzcd}
+\]
+
+\emph{El índice del candidato a dual.} La primera sucesión da en $\SW$
+\[
+(C_t,-1)\longrightarrow(Y',m+k)\xrightarrow{[t]}(X',m+k)\longrightarrow(C_t,0).
+\]
+Al desuspender $k$ veces obtenemos
+\[
+W=(C_t,-k-1)\xrightarrow{a}B^*\xrightarrow{[f]^*}A^*\longrightarrow(C_t,-k).
+\]
+Así, $(C_t,-k)$ es la \emph{cofibra} de $[f]^*$ y $W$ es su \emph{fibra}. El mapa $\pi$ representa precisamente una evaluación candidata
+\[
+p=[\pi]\colon W\wedge Z=(C_t\wedge C_f,-k-1)\longrightarrow S.
+\]
+Fijemos los signos para las comparaciones. Denotemos por $a$ el mapa de $W$ a $B^*$ representado por $s$ tras identificar $(\Sigma^{m+k+1}Y',-k-1)$ con $B^*$ y por $b\colon\Sigma^{-1}A^*\to W$ el inducido por $r$. En efecto, en índice $-k$ la conexión del triángulo de $t$ es $(-1)^k P_{-k}$. La rotación inversa daría $(-1)^{k+1}a$ como primera flecha. Podemos escoger $k$ impar aumentando el nivel común antes de construir $\pi$. En las sucesiones exactas de grupos también podemos suprimir signos de las flechas verticales, pues no cambian núcleos ni imágenes. Usaremos las aplicaciones inducidas directamente por $r,s,g,h$.
+
+Para las filas desplazadas tomaremos la evaluación $e_{-1}$ representada por
+\[
+ \Sigma^{m+k}X'\wedge\Sigma X
+ \longrightarrow \Sigma(\Sigma^{m+k}X'\wedge X)
+ \xrightarrow{\Sigma e}S^{k+1},
+\]
+donde primero llevamos el círculo a la izquierda. Es una evaluación de $\Sigma^{-1}A^*$ contra $\Sigma X$. Para verlo, representemos $A^*$ por $(\Sigma^{m+k}X',-k)$ y la esfera positiva por el espacio $S^1$ en índice cero. Formemos el producto de la dualidad de $A$ con la del círculo, con el círculo a la derecha de $X$. La evaluación de $S^{-1}$ contra ese círculo está representada por la identidad en nivel uno. La de $A$ está representada por $e$ en nivel $k$. Por tanto, al contraer primero $A^*$ con $A$, y luego las esferas opuestas, resulta en nivel $k+1$ el mapa
+\[
+ \Sigma^{m+k}X'\wedge X\wedge S^1
+ \xrightarrow{e\wedge1}S^k\wedge S^1.
+\]
+Para comparar con la fórmula anterior, trasladamos el círculo a la izquierda de $X$ en el dominio. Por naturalidad, pasar después el círculo a la izquierda de todo el bloque equivale a intercambiar $S^k$ con $S^1$ en el codominio. El signo es $(-1)^k$. Multiplicar evaluación y coevaluación por el mismo signo conserva los zigzags. Usamos idéntica convención para $e'_{-1}$, con los mismos índices $m,k$.
+
+\emph{Las biyecciones.} Fijemos $r\in\mathbb Z$. Las dos sucesiones cofibradas anteriores dan las columnas exactas de la siguiente escalera de cinco términos:
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+\set*{\Sigma^rS,A^*} \arrow[r,"\cong"] & \set*{\Sigma^rX,S}\\
+\set*{\Sigma^rS,B^*} \arrow[u,"{([f]^*)_*}"] \arrow[r,"\cong"] & \set*{\Sigma^rY,S} \arrow[u,"(\Sigma^rf)^*"']\\
+\set*{\Sigma^rS,W} \arrow[u,"a_*"] \arrow[r,"\Phi_r"] & \set*{\Sigma^rC_f,S} \arrow[u,"(\Sigma^rg)^*"']\\
+\set*{\Sigma^rS,\Sigma^{-1}A^*} \arrow[u,"b_*"] \arrow[r,"\cong"] & \set*{\Sigma^{r+1}X,S} \arrow[u,"(\Sigma^rh)^*"']\\
+\set*{\Sigma^rS,\Sigma^{-1}B^*} \arrow[u] \arrow[r,"\cong"] & \set*{\Sigma^{r+1}Y,S} \arrow[u]
+    \arrow[phantom,from=4-1,to=5-2,"\color{grisCIMAT}\mathrm{(iv)}"{description,pos=.5}]
+    \arrow[phantom,from=3-1,to=4-2,"\color{grisCIMAT}\mathrm{(iii)}"{description,pos=.5}]
+    \arrow[phantom,from=2-1,to=3-2,"\color{grisCIMAT}\mathrm{(ii)}"{description,pos=.5}]
+    \arrow[phantom,from=1-1,to=2-2,"\color{grisCIMAT}\mathrm{(i)}"{description,pos=.5}]
+\end{tikzcd}
+\]
+Las flechas horizontales se obtienen haciendo smash con la identidad y componiendo con $[e]$, $[e']$ o $p$; las cuatro señaladas son isomorfismos por la dualidad de $A,B$ y sus suspensiones. En particular,
+\[
+\Phi_r(u)=p\circ(u\wedge1_Z).
+\]
+\begin{regiones}
+\item El cuadrado que define $[f]^*$ identifica las composiciones con las dos evaluaciones.
+\item La restricción de $\pi$ a $C_t\wedge Y$ da $\Sigma e'$ después de $s\wedge1$.
+\item Su restricción por $r\wedge1$ da $\Sigma e$ después de $1\wedge h$.
+\item Desplazamos el primer cuadrado. La permutación del círculo es natural respecto de $t$ y $f$.
+\end{regiones}
+
+Detallemos la región (iii). Para $\varphi\colon\Sigma^rS\to\Sigma^{-1}A^*=(X',m-1)$, sea $e_{-1}\colon\Sigma^{-1}A^*\wedge\Sigma X\to S$ la evaluación inducida por $e$. Los dos recorridos son
+\[
+\begin{tikzcd}[column sep=large]
+\Sigma^r C_f \arrow[r,"\varphi\wedge1"] \arrow[d,"\Sigma^rh"'] & \Sigma^{-1}A^*\wedge C_f \arrow[r,"b\wedge1"] \arrow[d,"1\wedge h"] & W\wedge C_f \arrow[d,"p"]\\
+\Sigma^{r+1}X \arrow[r,"\varphi\wedge1"'] & \Sigma^{-1}A^*\wedge\Sigma X \arrow[r,"e_{-1}"'] & S.
+    \arrow[phantom,from=1-2,to=2-3,"\color{grisCIMAT}\mathrm{(ii)}"{description,pos=.5}]
+    \arrow[phantom,from=1-1,to=2-2,"\color{grisCIMAT}\mathrm{(i)}"{description,pos=.5}]
+\end{tikzcd}
+\]
+\begin{regiones}
+\item El cuadrado izquierdo conmuta por funtorialidad del smash.
+\item El derecho es la versión estable del segundo cuadrado de $\pi$, con el representante de $e_{-1}$ que acabamos de fijar.
+\end{regiones}
+Por tanto
+\[
+p\bigl((b\varphi)\wedge1\bigr)
+=e_{-1}(\varphi\wedge1)(\Sigma^rh).
+\]
+En ambos compuestos se conserva el índice $-k-1$ de $W$. El otro cuadrado central se verifica del mismo modo. El lema de los cinco prueba que $\Phi_r$ es un isomorfismo.
+
+Para completar las \emph{dos} condiciones del criterio, usamos $p'=pB_{Z,W}\colon Z\wedge W\to S$. La misma compatibilidad, con los factores intercambiados, produce la segunda escalera exacta:
+\[
+\begin{tikzcd}[column sep=large]
+\set*{\Sigma^rS,X} \arrow[d,"f_*"] \arrow[r,"\cong"] & \set*{\Sigma^rA^*,S} \arrow[d]\\
+\set*{\Sigma^rS,Y} \arrow[d,"g_*"] \arrow[r,"\cong"] & \set*{\Sigma^rB^*,S} \arrow[d]\\
+\set*{\Sigma^rS,Z} \arrow[d,"h_*"] \arrow[r,"\Psi_r"] & \set*{\Sigma^rW,S} \arrow[d]\\
+\set*{\Sigma^rS,\Sigma X} \arrow[d] \arrow[r,"\cong"] & \set*{\Sigma^{r-1}A^*,S} \arrow[d]\\
+\set*{\Sigma^rS,\Sigma Y} \arrow[r,"\cong"] & \set*{\Sigma^{r-1}B^*,S}.
+    \arrow[phantom,from=4-1,to=5-2,"\color{grisCIMAT}\mathrm{(iv)}"{description,pos=.5}]
+    \arrow[phantom,from=3-1,to=4-2,"\color{grisCIMAT}\mathrm{(iii)}"{description,pos=.5}]
+    \arrow[phantom,from=2-1,to=3-2,"\color{grisCIMAT}\mathrm{(ii)}"{description,pos=.5}]
+    \arrow[phantom,from=1-1,to=2-2,"\color{grisCIMAT}\mathrm{(i)}"{description,pos=.5}]
+\end{tikzcd}
+\]
+Las flechas de la derecha son precomposiciones por los mapas de la sucesión de $W\to B^*\to A^*$ y sus desplazamientos. Las horizontales usan las evaluaciones con los factores intercambiados.
+\begin{regiones}
+\item La primera igualdad se obtiene del cuadrado de $[f]^*$ por naturalidad de la simetría.
+\item Al pasar $g$ por la trenza se usa $p(1\wedge g)=[e'](a\wedge1)$.
+\item Al pasar $h$ por la trenza se usa $p(b\wedge1)=e_{-1}(1\wedge h)$.
+\item El último cuadrado es el primero desplazado, con las mismas identificaciones que en la escalera anterior.
+\end{regiones}
+De nuevo, el lema de los cinco prueba que $\Psi_r$ es un isomorfismo. El \cref{lema:criterio-dual} demuestra que $W$ es dual de $Z$. Al deshacer el desplazamiento inicial se deshace el opuesto en los duales. Obtenemos así la fibra de la aplicación dual original. Por rotación, en todo triángulo distinguido basta que dos términos sean dualizables para que lo sea también el tercero.
+\end{proof}
+
+\subsection{El pegado de celdas}
+
+\begin{teo}\label{teo:todo-dualizable}
+Todo objeto de $\SW$ es dualizable.
+\end{teo}
+\begin{proof}
+Por el \cref{lema:suspension-dual} basta tratar $(X,0)$ con $X$ un CW-complejo finito punteado. Su $0$-esqueleto es una cuña finita de copias de $S^0$. Para ver por qué una suma finita de objetos dualizables es dualizable, tomemos como dual la suma de los duales. El smash distribuye sobre las cuñas finitas. Evaluamos en los sumandos correspondientes y ponemos cero en los cruzados. Para la coevaluación sumamos las coevaluaciones seguidas de las inclusiones diagonales. En cada zigzag solo sobrevive el término del propio sumando, que da su identidad. Esto incluye la suma vacía.
+
+Procedemos por inducción sobre los esqueletos. Si $X^{(q-1)}$ es dualizable, la estructura celular da un triángulo distinguido
+\[
+X^{(q-1)}\longrightarrow X^{(q)}
+\longrightarrow \bigvee\nolimits_{\!\!\alpha\in I_q}S^q
+\longrightarrow \Sigma X^{(q-1)},
+\]
+donde $I_q$ es el conjunto finito de $q$-celdas. Rotándolo hacia atrás una vez obtenemos
+\[
+\Sigma^{-1}\!\left(\bigvee\nolimits_{\!\!\alpha\in I_q}S^q\right)
+\longrightarrow X^{(q-1)}
+\longrightarrow X^{(q)}
+\longrightarrow \bigvee\nolimits_{\!\!\alpha\in I_q}S^q.
+\]
+Los dos primeros términos son dualizables: el primero por ser un desplazamiento de una suma finita de esferas y el segundo por hipótesis de inducción. La \cref{prop:cofibra-dual} implica entonces que $X^{(q)}$ también es dualizable. Como $X$ tiene dimensión finita, se obtiene el resultado.
+\end{proof}
+
+\begin{nota}
+La adjunción de la dualidad da, naturalmente en $A,B,C$,
+\[
+\set*{A\wedge B,C}\cong\set*{A,B^*\wedge C}.
+\]
+Por tanto $\SW$ tiene un hom interno, que podemos tomar como $\ihom(B,C)=B^*\wedge C$. El argumento se aplica a $\SW$, cuyos objetos proceden de complejos finitos.
+\end{nota}
+
+Esta discusión relaciona dualizabilidad y finitud en los ejemplos considerados, sin identificar ambas nociones en una categoría monoidal simétrica cualquiera. Puede no haber una noción previa de finitud ni una estructura triangulada; en tales situaciones, la dualizabilidad sirve como una condición que desempeña un papel análogo.

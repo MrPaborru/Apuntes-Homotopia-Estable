@@ -1,0 +1,248 @@
+\section{Esferas y criterio de dualidad}\label{sec:esferas-duales}
+
+\subsection{La dualidad sobre las esferas}
+
+Volvamos a $\SW$ con el smash de la \cref{prop:monoidal} y unidad $S=(S^0,0)$. Todavía no sabemos si es cerrada. No podemos recurrir a un hom interno para construir el dual. En cambio, podemos calcularlo para las esferas usando solo el desplazamiento.
+
+En el contexto estable se usa la notación $X^*$ para el dual, y a veces $DX$. Más adelante, en las categorías de espectros, el hom interno será a su vez un espectro y se denotará habitualmente $F(X,Y)$. Aquí seguimos trabajando con los objetos de $\SW$. Empecemos por la unidad.
+
+\begin{prop}\label{prop:s0-dual}
+La unidad monoidal $(S^0,0)$ es dualizable y es su propio dual: $(S^0,0)^*=(S^0,0)$.
+\end{prop}
+\begin{proof}
+Es el \cref{coro:unidad-autodual} aplicado a $\SW$.
+\end{proof}
+
+Escribiremos $\Sigma^r$ para la traslación $\sh^r$ y $S^r=(S^0,r)$ para la esfera estable, con $r\in\mathbb Z$. Por la izquierda, $S^r\wedge-$ realiza la traslación. Por la derecha hay que precisar la identificación natural en el cuadrado
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\set*{(A,m+r),(B,n)} \arrow[r,"{\cong}"] \arrow[d,"{\cong}"']
+ &\set*{(A,m),(B,n-r)} \arrow[d,"{\cong}"]\\
+\set*{(A,m)\wedge(S^0,r),(B,n)}
+ \arrow[r,"{\cong}"']
+ &\set*{(A,m),(B,n)\wedge (S^0,-r)} .
+\end{tikzcd}
+\]
+En efecto, si $f$ tiene índices de partida y llegada $m,l$, entonces $f\wedge1_{S^r}$ corresponde a $(-1)^{r(m+l)}\sh^r f$ bajo las identificaciones de espacios. Basta pasar la esfera de la derecha a la izquierda mediante la trenza en ambos extremos. Por tanto, para identificar naturalmente el producto por la derecha con la traslación usamos $(-1)^{rm}$ en el objeto de índice $m$. Tomando estos signos en ambas verticales, la flecha superior es el cambio de índices multiplicado por $(-1)^r$. En efecto, para un morfismo de índices $m+r,n$ la correspondencia inferior dada por tensorizar a la derecha con $S^{-r}$ aporta $(-1)^{r(m+r+n)}$. Se obtiene así la adjunción natural
+\[
+-\wedge(S^0,r)\ \dashv\ -\wedge(S^0,-r).
+\]
+La unidad y la counidad se obtienen insertando y suprimiendo esferas adyacentes de índices opuestos. Para aplicar el recíproco de la \cref{prop:adjuncion}, comprobemos que la adjunción es \hyperref[nota:compatibilidad-adjuncion-dual]{compatible con tensorizar por la izquierda}, como exige la nota del \S\ref{sub:recuperacion}. Esto probará que $(S^r)^*=S^{-r}$.
+
+\begin{ejer}[Evaluación y coevaluación de las esferas]\label{ejer:duales-esferas}
+Encontrar explícitamente los morfismos de evaluación y coevaluación que exhiben $S^{-r}$ como dual de $S^r$.
+\end{ejer}
+\begin{sol}
+Por la definición del producto smash,
+\[
+S^{-r}\wedge S^r=(S^0\wedge S^0,0),
+\qquad
+S^r\wedge S^{-r}=(S^0\wedge S^0,0).
+\]
+Sea $u\colon S^0\wedge S^0\to S^0$ el homeomorfismo punteado que envía el único punto no base al único punto no base. Se eligen
+\[
+\mathrm{ev}=[u]\colon S^{-r}\wedge S^r\longrightarrow S,
+\qquad
+\mathrm{coev}=[u^{-1}]\colon S\longrightarrow S^r\wedge S^{-r}.
+\]
+Son morfismos explícitos: en cualquier nivel $N\geq0$ están representados por $\Sigma^N u$ y $\Sigma^N(u^{-1})$, respectivamente. Identificando $\Sigma^N(S^0\wedge S^0)$ con $S^N$, ambos representantes son $\id_{S^N}$. Esto vale para cualquier entero $r$, pues los desplazamientos $-r+r$ y $r-r$ se anulan antes de escoger representantes.
+
+Verifiquemos los dos zigzags de la \cref{defi:dual}.
+\[
+\begin{aligned}
+&\rho_{S^r}\circ(1_{S^r}\wedge\mathrm{ev})\circ\alpha_{{S^r},{S^{-r}},{S^r}}
+\circ(\mathrm{coev}\wedge1_{S^r})\circ\lambda_{S^r}^{-1},\\
+&\lambda_{S^{-r}}\circ(\mathrm{ev}\wedge1_{S^{-r}})\circ\alpha^{-1}_{{S^{-r}},{S^r},{S^{-r}}}
+\circ(1_{S^{-r}}\wedge\mathrm{coev})\circ\rho_{S^{-r}}^{-1}.
+\end{aligned}
+\]
+Si $e$ denota el punto no base de $S^0$, el primer compuesto inserta dos factores $e$ a la izquierda y elimina los dos de la derecha; el segundo los inserta a la derecha y elimina los dos de la izquierda. En ambos casos el punto base permanece fijo y el punto no base recorre
+\[
+e\longmapsto[e,e,e]\longmapsto e.
+\]
+Los asociadores solo cambian los paréntesis y los unitores eliminan un factor $S^0$. No se intercambian factores. Además, $u$ y $u^{-1}$ tienen desplazamiento cero tanto en la fuente como en el codominio, de modo que los signos de la definición del smash se cancelan al tensarlos con una identidad. Por tanto, en un nivel suficientemente alto los dos compuestos son las identidades de $S^{N+r}$ y $S^{N-r}$, respectivamente. Sus clases son $1_{S^r}$ y $1_{S^{-r}}$, como se quería.
+\end{sol}
+
+El resultado siguiente permite trasladar la dualidad de un objeto a sus suspensiones.
+
+\Needspace{5\baselineskip}
+\begin{lema}\label{lema:suspension-dual}
+Si $(Y,m)$ es un dual de $(X,n)$, $(Y,m-k)$ es un dual de $(X,n+k)$ para todo $k\in\mathbb Z$.
+\end{lema}
+\begin{proof}
+Por la \cref{prop:s0-dual} y la definición del smash,
+\[
+(X,n+k)\cong(X,n)\wedge(S^0,k),
+\]
+y el \cref{ejer:duales-esferas} da $(S^0,k)^*=(S^0,-k)$. Ahora el \cref{coro:dual-tensor} invierte el orden de los factores y da
+\[
+(X,n+k)^*\cong(S^0,-k)\wedge(Y,m)\cong(Y,m-k). \qedhere
+\]
+\end{proof}
+
+\subsection{Un criterio para la dualidad en \texorpdfstring{$\SW$}{SW}}
+
+El objetivo de esta parte es demostrar que \emph{todo} objeto de $\SW$ es dualizable. Por el \cref{lema:suspension-dual} es suficiente probarlo para los objetos de la forma $(X,0)$, y el resultado siguiente reduce la comprobación a una condición sobre las esferas.
+
+\begin{lema}\label{lema:criterio-dual}
+Sean $X,X^*$ objetos de $\SW$ y $S=(S^0,0)$. El objeto $X^*$ es un dual de $X$ si y solo si existe un morfismo
+$\mathrm{ev}\colon X^*\wedge X\to S$
+para el cual las aplicaciones
+\[
+\begin{aligned}
+\Phi_r\colon\set*{\Sigma^rS,X^*}&\longrightarrow\set*{\Sigma^rX,S},\\
+\widetilde\Phi_r\colon\set*{\Sigma^rS,X}&\longrightarrow\set*{\Sigma^rX^*,S}
+\end{aligned}
+\]
+son biyecciones para todo $r\in\mathbb Z$. Sus valores son los compuestos de los siguientes diagramas, usando las identificaciones de suspensión:
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\Sigma^rX \arrow[r,"{\cong}"] \arrow[d,"{\Phi_r(f)}"']
+ &\Sigma^rS\wedge X \arrow[d,"{f\wedge1_X}"]\\
+S &X^*\wedge X \arrow[l,"{\mathrm{ev}}"']
+\end{tikzcd}
+\]
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\Sigma^rX^* \arrow[r,"{\cong}"]
+ \arrow[dd,"{\widetilde\Phi_r(f)}"']
+ &\Sigma^rS\wedge X^* \arrow[d,"{f\wedge1_{X^*}}"]\\
+ &X\wedge X^* \arrow[d,"{B_{X,X^*}}"]\\
+S &X^*\wedge X \arrow[l,"{\mathrm{ev}}"']
+\end{tikzcd}
+\]
+Los símbolos $f$ representan morfismos estables, no representantes a un nivel fijo.
+\end{lema}
+
+\begin{proof}
+\emph{Necesidad.} Si $X^*$ es un dual de $X$, la adjunción proporciona
+\[
+\set*{\Sigma^rS,S\wedge X^*}
+\xrightarrow{\ \cong\ }
+\set*{\Sigma^rS\wedge X,S}.
+\]
+El isomorfismo está dado por el diagrama:
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\Sigma^rS\wedge X \arrow[r,"{f\wedge1_X}"] \arrow[dr]
+ &(S\wedge X^*)\wedge X
+ \arrow[d,"{{\rho_S(1_S\wedge\mathrm{ev})\alpha}}"]\\
+ &S .
+\end{tikzcd}
+\]
+Identificando $S\wedge X^*$ con $X^*$ se obtiene $\Phi_r$.
+Para $\widetilde\Phi_r$ se usa la simetría de la dualidad y la evaluación
+$\mathrm{ev}'=\mathrm{ev}\circ B_{X,X^*}$.
+
+\emph{Suficiencia: primera entrada.}
+Supongamos las biyecciones del enunciado. Para cualquier objeto $A$ está definida la aplicación
+\[
+\theta_A\colon\set*{A,X^*}\longrightarrow\set*{A\wedge X,S},
+\qquad
+f\longmapsto\mathrm{ev}(f\wedge1_X),
+\]
+natural en $A$. Primero se prueba que es un isomorfismo para CW-complejos finitos punteados, por inducción sobre las celdas. La inducción se hace simultáneamente para sus suspensiones no negativas; estas desplazan las celdas no base y permiten aplicar la misma hipótesis a $\Sigma B$.
+
+Si
+\[
+D\xrightarrow{f}B\xrightarrow{g}C\xrightarrow{h}\Sigma D
+\]
+es una sucesión cofibrada, la naturalidad de $\theta$ da el siguiente diagrama. Las sucesiones exactas se leen de abajo hacia arriba:
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\set*{D,X^*}\arrow[r,"{\theta_D}"]
+ &\set*{D\wedge X,S}\\
+\set*{B,X^*}\arrow[u,"{f^*}"]\arrow[r,"{\theta_B}"]
+ &\set*{B\wedge X,S}\arrow[u,"{(f\wedge1_X)^*}"']\\
+\set*{C,X^*}\arrow[u,"{g^*}"]\arrow[r,"{\theta_C}"]
+ &\set*{C\wedge X,S}\arrow[u,"{(g\wedge1_X)^*}"']\\
+\set*{\Sigma D,X^*}\arrow[u,"{h^*}"]\arrow[r,"{\theta_{\Sigma D}}"]
+ &\set*{\Sigma D\wedge X,S}\arrow[u,"{(h\wedge1_X)^*}"']\\
+\set*{\Sigma B,X^*}\arrow[u,"{(-\Sigma f)^*}"]\arrow[r,"{\theta_{\Sigma B}}"]
+ &\set*{\Sigma B\wedge X,S}\arrow[u,"{((-\Sigma f)\wedge1_X)^*}"']
+    \arrow[phantom,from=4-1,to=5-2,"\color{grisCIMAT}\mathrm{(iv)}"{description,pos=.5}]
+    \arrow[phantom,from=3-1,to=4-2,"\color{grisCIMAT}\mathrm{(iii)}"{description,pos=.5}]
+    \arrow[phantom,from=2-1,to=3-2,"\color{grisCIMAT}\mathrm{(ii)}"{description,pos=.5}]
+    \arrow[phantom,from=1-1,to=2-2,"\color{grisCIMAT}\mathrm{(i)}"{description,pos=.5}]
+\end{tikzcd}
+\]
+\begin{regiones}
+\item Precomponer por $f$ antes de evaluar equivale a precomponer por $f\wedge1_X$ después.
+\item Se aplica la misma naturalidad a $g$.
+\item Para la conexión $h$ usamos la identificación de traslaciones del \cref{ejer:smash-exacto}.
+\item Aplicamos la naturalidad a $-\Sigma f$. Suprimir el signo simultáneamente en ambas columnas tampoco altera la exactitud.
+\end{regiones}
+Las columnas son exactas por la \cref{prop:exacta}, pues $-\wedge X$ preserva los triángulos distinguidos.
+
+Para pegar una celda se toma $D=S^m$ y $C$ su cono de adjunción a $B$. Las aplicaciones $\theta_D$ y $\theta_{\Sigma D}$ son isomorfismos por hipótesis, y las de $B$ y $\Sigma B$ por inducción. El lema de los cinco da que $\theta_C$ es un isomorfismo. El caso inicial de dimensión cero es una cuña finita de $S^0$, para la cual se usa la aditividad; el objeto cero tampoco presenta dificultad. Así se obtiene el resultado para todo CW-complejo finito. Si las aplicaciones de pegado no preservan un punto elegido, usamos directamente el par de esqueletos. Su cociente es una cuña finita de esferas y una rotación inversa da la sucesión requerida. Así tampoco se impone una condición de conexión a $B$.
+
+\emph{Desplazamientos.}
+Para cubrir todos los objetos de $\SW$, definimos el emparejamiento
+\[
+\mathrm{ev}_n\colon\Sigma^nX^*\wedge\Sigma^{-n}X\to S
+\]
+mediante la composición que muestra el siguiente diagrama:
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\Sigma^nX^*\wedge\Sigma^{-n}X
+ \arrow[d,"{\cong}"'] \arrow[r,"{\mathrm{ev}_n}"]&S\\
+S^n\wedge X^*\wedge S^{-n}\wedge X
+ \arrow[d,"{1\wedge B_{X^*,S^{-n}}\wedge1}"']&\\
+S^n\wedge S^{-n}\wedge X^*\wedge X
+ \arrow[uur,bend right=25,"{{\rho_S(\mathrm{ev}_{S^{-n}}\wedge\mathrm{ev})}}"']&
+\end{tikzcd}
+\]
+Aquí $\mathrm{ev}_{S^{-n}}\colon S^n\wedge S^{-n}\to S$ es la evaluación de las esferas ya construida. Todavía no se afirma que $\mathrm{ev}_n$ sea una dualidad. Por las biyecciones de desplazamiento, las condiciones sobre esferas para este emparejamiento se identifican con las de $\mathrm{ev}$, cambiando $r$ por $r-n$ en la primera y por $r+n$ en la segunda; las simetrías intermedias son isomorfismos. Por tanto, se le puede aplicar la inducción anterior. En detalle, a $u\colon S^r\to S^n\wedge X^*$ le corresponde $S^{-n}\wedge S^r\xrightarrow{1\wedge u}S^{-n}\wedge S^n\wedge X^*\to X^*$. Para comparar las evaluaciones llevamos $S^{-n}$ junto a $S^n$ por naturalidad de la trenza. Si cambia el orden de estas esferas, su intercambio aporta $(-1)^{n^2}$, una unidad. La otra comparación traslada $S^n$ en sentido inverso. En el cuadrado que sigue usamos en la vertical izquierda precisamente el orden de contracción de $\mathrm{ev}_n$.
+
+Para un CW-complejo finito $K$ resulta el siguiente cuadrado:
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\set*{K,\Sigma^nX^*} \arrow[r,"{\cong}"]\arrow[d,"{\cong}"']
+ &\set*{K\wedge\Sigma^{-n}X,S}\arrow[d,"{\cong}"]\\
+\set*{\Sigma^{-n}K,X^*}\arrow[r,"{\theta_{\Sigma^{-n}K}}"',"{\cong}"]
+ &\set*{\Sigma^{-n}K\wedge X,S}.
+\end{tikzcd}
+\]
+Los isomorfismos son naturales y se eligen con las mismas identificaciones de suspensión del diagrama anterior. Todo objeto de $\SW$ es isomorfo a $\Sigma^{-n}K$ para algún $n\geq0$ y algún CW-complejo finito $K$. Así, $\theta_A$ es un isomorfismo para todo $A$. El argumento intercambiando $X$ y $X^*$ se aplica a la segunda biyección.
+
+\emph{Segunda entrada.}
+Hagamos explícito el último paso. Para $A,B\in\SW$ se tiene la aplicación natural
+\[
+T_{A,B}\colon\set*{A,B\wedge X^*}
+\longrightarrow\set*{A\wedge X,B},
+\]
+\[
+T_{A,B}(f)=
+\rho_B(1_B\wedge\mathrm{ev})\alpha_{B,X^*,X}(f\wedge1_X).
+\]
+Para $B=S^r$ es un isomorfismo por el paso ya probado:
+\[
+\begin{aligned}
+\set*{A,S^r\wedge X^*}
+&\cong\set*{\Sigma^{-r}A,X^*}\\
+&\xrightarrow[\cong]{\theta_{\Sigma^{-r}A}}
+\set*{\Sigma^{-r}A\wedge X,S}
+\cong\set*{A\wedge X,S^r}.
+\end{aligned}
+\]
+Para $A$ fijo, ambos lados de $T_{A,B}$ son funtores covariantes exactos en $B$. Si $D\to B\to C\to\Sigma D$ es un triángulo, se comparan sus sucesiones exactas con $T_{A,-}$. En el tramo
+$D\to B\to C\to\Sigma D\to\Sigma B$,
+el lema de los cinco propaga el isomorfismo al término $C$ desde $D,B$ y sus suspensiones. Partiendo de las esferas y procediendo por la misma inducción celular, ahora simultáneamente para todos los desplazamientos enteros de $B$, se obtiene que $T_{A,B}$ es un isomorfismo para todo $B$.
+
+Se ha construido así una biyección natural en las dos variables,
+\[
+\set*{A,B\wedge X^*}\cong\set*{A\wedge X,B}.
+\]
+La counidad es la evaluación tensada por la izquierda. Para la unidad tomemos $\mathrm{coev}=T_{S,X}^{-1}(1_X)$, con los unitores implícitos. Entonces $1_A\wedge\mathrm{coev}$ tiene imagen $1_{A\wedge X}$ bajo $T_{A,A\wedge X}$, pues la fórmula de $T$ deja intacto el factor $A$. La inyectividad determina así todas las componentes de la unidad. La adjunción $-\wedge X\dashv-\wedge X^*$ satisface la \hyperref[nota:compatibilidad-adjuncion-dual]{compatibilidad requerida} y $X^*$ es dual de $X$ para la evaluación elegida.
+\end{proof}
+
+\begin{nota}
+   El lema reduce un problema sobre toda la categoría a un problema sobre las esferas, y la razón es estructural: todo objeto de $\SW$ se obtiene de $S^0$ mediante una cantidad finita de suspensiones, desuspensiones y de sucesiones cofibradas, y las sucesiones cofibradas dan lugar a sucesiones exactas en cualquiera de las dos entradas. Por eso basta con tener la adjunción para las esferas y propagarla con el lema de los cinco.
+
+Para concluir que todos los objetos tienen dual hay que tratar una sucesión cofibrada en la que solo conocemos duales de dos términos. La dificultad nueva consiste en construir la evaluación del tercero. Para construirla examinaremos el producto de dos conos de mapeo y el cociente que se obtiene al colapsar el producto de sus bases.
+\end{nota}
+
+\begin{nota}
+Conviene distinguir en qué sentido los objetos dualizables permiten recuperar una categoría más grande. Sin afirmar un teorema general, distinguimos entre pertenecer a la subcategoría de objetos finitos y generar otros objetos mediante operaciones, por ejemplo colímites. Los espacios vectoriales son colímites de sus subespacios de dimensión finita; análogamente, estudiar complejos perfectos no significa identificar la categoría derivada con su subcategoría de perfectos. El alcance de una afirmación de generación depende de la categoría y de las operaciones permitidas.
+
+\end{nota}

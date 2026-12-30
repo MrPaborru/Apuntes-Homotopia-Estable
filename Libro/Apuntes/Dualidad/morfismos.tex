@@ -1,0 +1,251 @@
+\section{Simetría, unicidad y dual de un morfismo}\label{sec:propiedades-dual}
+\subsection{La unidad y el producto tensorial}
+
+De la caracterización de la dualidad por adjunciones se obtienen dos consecuencias elementales que se usarán constantemente.
+
+\Needspace{5\baselineskip}
+\begin{coro}\label{coro:unidad-autodual}
+La unidad monoidal $1$ es un dual de sí misma.
+\end{coro}
+\begin{proof}
+Por el \hyperref[nota:compatibilidad-adjuncion-dual]{criterio de adjunción}, basta exhibir la adjunción $-\otimes1\dashv-\otimes1$. Pero
+\[
+\hom_{\mathcal C}(A\otimes1,\ B)\cong\hom_{\mathcal C}(A,\ B\otimes1)
+\]
+naturalmente en $A$ y en $B$: ambos miembros son naturalmente isomorfos a $\hom_{\mathcal C}(A,B)$, porque $A\otimes1\cong A$ y $B\otimes1\cong B$ mediante las unidades $\rho_A$ y $\rho_B$, que son naturales. Así, $-\otimes1$ es adjunto de sí mismo; mediante $\rho$ esta adjunción se identifica con la adjunción del funtor identidad consigo mismo. El \cref{lema:coherencia} garantiza la compatibilidad con el producto por la izquierda.
+\end{proof}
+
+\begin{coro}\label{coro:dual-tensor}
+Si $X^\vee$ e $Y^\vee$ son duales de $X$ e $Y$ respectivamente, $Y^\vee\otimes X^\vee$ es dual de $X\otimes Y$.
+\end{coro}
+\begin{proof}
+Se aplica la caracterización de la dualidad dos veces, omitiendo los paréntesis por comodidad ya que los asociadores son naturales:
+\[
+\hom_{\mathcal C}(A\otimes X\otimes Y,\ B)
+\cong\hom_{\mathcal C}(A\otimes X,\ B\otimes Y^\vee)
+\cong\hom_{\mathcal C}(A,\ B\otimes Y^\vee\otimes X^\vee),
+\]
+donde el primer isomorfismo usa que $Y^\vee$ es un dual de $Y$ y el segundo que $X^\vee$ lo es de $X$. La composición es un isomorfismo natural en $A$ y en $B$, de modo que $-\otimes(X\otimes Y)$ es adjunto izquierdo de $-\otimes(Y^\vee\otimes X^\vee)$, es decir, $Y^\vee\otimes X^\vee$ es un dual de $X\otimes Y$. En efecto, ambas adjunciones son compatibles con tensorizar a la izquierda y su composición conserva esa propiedad. Se insertan primero $X,X^\vee$ y después $Y,Y^\vee$ entre ambos. Al evaluar se eliminan las parejas interiores en orden inverso.
+\end{proof}
+
+Obsérvese el orden: el dual de $X\otimes Y$ es $Y^\vee\otimes X^\vee$ y no $X^\vee\otimes Y^\vee$. La inversión del orden proviene de aplicar sucesivamente las dos adjunciones. En una categoría simétrica ambos órdenes están relacionados por la trenza, que es un isomorfismo y no tiene por qué ser la identidad.
+
+\subsection{Simetría y unicidad del dual}
+
+\begin{prop}\label{prop:simetria-dual}
+Si $X^\vee$ es un dual de $X$, entonces $X$ es un dual de $X^\vee$.
+\end{prop}
+
+\begin{proof}
+Sean $\mathrm{ev}\colon X^\vee\otimes X\to1$ y
+$\mathrm{coev}\colon1\to X\otimes X^\vee$ los morfismos de la dualidad. Definimos $\mathrm{ev}'=\mathrm{ev}\circ B_{X,X^\vee}$ y $\mathrm{coev}'=B_{X,X^\vee}\circ\mathrm{coev}$
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+X\otimes X^\vee \arrow[r,"{B_{X,X^\vee}}"] \arrow[dr,"{\mathrm{ev}'}"']
+ & X^\vee\otimes X \arrow[d,"{\mathrm{ev}}"]\\
+ &1
+\end{tikzcd}
+\qquad
+\begin{tikzcd}[column sep=large,row sep=large]
+1 \arrow[r,"{\mathrm{coev}}"] \arrow[dr,"{\mathrm{coev}'}"']
+ & X\otimes X^\vee \arrow[d,"{B_{X,X^\vee}}"]\\
+ &X^\vee\otimes X
+\end{tikzcd}
+\]
+Comparemos los dos zigzags sobre $X^\vee$. Omitimos los subíndices de los asociadores, las unidades y las identidades cuando los extremos los determinan. El zigzag trazado en negro usa las nuevas aplicaciones y el rojo usa la dualidad de partida.
+\[
+\begin{tikzcd}[column sep=6em,row sep=1.8em]
+X^\vee \arrow[d,"{\lambda^{-1}}"'] \arrow[r,"{\rho^{-1}}",rojoCIMAT]
+ & X^\vee\otimes1 \arrow[d,"{1\otimes\mathrm{coev}}",rojoCIMAT]\\
+1\otimes X^\vee \arrow[d,"{\mathrm{coev}\otimes1}"']
+ \arrow[ur,"{B_{1,X^\vee}}" description,rojoCIMAT]
+ &X^\vee\otimes(X\otimes X^\vee)
+ \arrow[dddd,"{\alpha^{-1}}",rojoCIMAT]\\
+(X\otimes X^\vee)\otimes X^\vee \arrow[d,"{B_{X,X^\vee}\otimes1}"']
+ \arrow[ur,"{B_{X\otimes X^\vee,X^\vee}}" description,rojoCIMAT]&\\
+(X^\vee\otimes X)\otimes X^\vee \arrow[d,"{\alpha}"']&\\
+X^\vee\otimes(X\otimes X^\vee) \arrow[d,"{1\otimes B_{X,X^\vee}}"']&\\
+X^\vee\otimes(X^\vee\otimes X) \arrow[d,"{1\otimes\mathrm{ev}}"']
+ \arrow[r,"{B_{X^\vee,X^\vee\otimes X}}",rojoCIMAT]
+ &(X^\vee\otimes X)\otimes X^\vee \arrow[d,"{\mathrm{ev}\otimes1}",rojoCIMAT]\\
+X^\vee\otimes1 \arrow[d,"{\rho}"'] \arrow[r,"{B_{X^\vee,1}}",rojoCIMAT]
+ &1\otimes X^\vee \arrow[dl,"{\lambda}",rojoCIMAT]\\
+X^\vee&
+    \arrow[phantom,from=7-1,to=8-1,"\color{grisCIMAT}\mathrm{(v)}"{description,pos=.35,xshift=2.5em}]
+    \arrow[phantom,from=6-1,to=7-2,"\color{grisCIMAT}\mathrm{(iv)}"{description,pos=.5}]
+    \arrow[phantom,from=4-1,to=6-2,"\color{grisCIMAT}\mathrm{(iii)}"{description,pos=.5}]
+    \arrow[phantom,from=2-1,to=2-2,"\color{grisCIMAT}\mathrm{(ii)}"{description,pos=.5}]
+    \arrow[phantom,from=1-1,to=2-2,"\color{grisCIMAT}\mathrm{(i)}"{description,pos=.28}]
+\end{tikzcd}
+\]
+\begin{regiones}
+\item El intercambio con la unidad transforma $\lambda^{-1}$ en $\rho^{-1}$ por el \cref{ejer:trenza-unidad}.
+\item La trenza es natural respecto de $\mathrm{coev}$.
+\item Distingamos las apariciones de $X^\vee$ mediante $Y_1,Y_2$. Los dos caminos llevan
+\[
+(X\otimes Y_1)\otimes Y_2
+\quad\text{a}\quad
+(Y_2\otimes X)\otimes Y_1.
+\]
+Por el \cref{teo:coherencia} esos caminos coinciden.
+\item La evaluación se transporta por naturalidad de $B$.
+\item El último triángulo vuelve a usar la compatibilidad con la unidad.
+\end{regiones}
+Las dos copias de $X^\vee\otimes(X\otimes X^\vee)$ ocupan lugares distintos. Identificarlas sin atender a la permutación podría intercambiar las apariciones de $X^\vee$.\footnote{En la clase 6 ambas copias compartían un vértice. La primera flecha del nuevo zigzag se escribe $\lambda^{-1}$, pues parte de $X^\vee$.} El camino negro coincide así con el rojo y vale $1_{X^\vee}$. El ejercicio siguiente completa la prueba.
+\end{proof}
+
+\begin{ejer}[La otra identidad de zigzag]\label{ejer:zigzag}
+Completar la demostración de la \cref{prop:simetria-dual} comprobando la identidad restante.
+\end{ejer}
+\begin{sol}
+El compuesto que debemos estudiar es el siguiente.
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+X \arrow[r,"{\rho_X^{-1}}"] \arrow[ddd,equal]
+ &X\otimes1 \arrow[d,"{1_X\otimes\mathrm{coev}'}"]\\
+ &X\otimes(X^\vee\otimes X) \arrow[d,"{\alpha^{-1}_{X,X^\vee,X}}"]\\
+ &(X\otimes X^\vee)\otimes X \arrow[d,"{\mathrm{ev}'\otimes1_X}"]\\
+X &1\otimes X \arrow[l,"{\lambda_X}"']
+\end{tikzcd}
+\]
+Suprimiendo solo los asociadores y las unidades, el compuesto es
+\[
+\begin{aligned}
+&(\mathrm{ev}\otimes1_X)
+ (B_{X,X^\vee}\otimes1_X)(1_X\otimes B_{X,X^\vee})
+ (1_X\otimes\mathrm{coev})\\
+&\quad=(\mathrm{ev}\otimes1_X)
+ B_{X,X^\vee\otimes X}B_{X,X\otimes X^\vee}
+ (1_X\otimes\mathrm{coev})\\
+&\quad=(1_X\otimes\mathrm{ev})
+ B_{X,X\otimes X^\vee}(1_X\otimes\mathrm{coev})\\
+&\quad=(1_X\otimes\mathrm{ev})
+ (\mathrm{coev}\otimes1_X)
+=1_X.
+\end{aligned}
+\]
+En la primera igualdad se comparan dos permutaciones de los tres factores: ambas llevan $X_1\otimes X_2\otimes X^\vee$ a $X^\vee\otimes X_1\otimes X_2$. La segunda y la tercera usan la naturalidad de $B$ con $\mathrm{ev}$ y $\mathrm{coev}$, respectivamente. La última es el zigzag original de $X$. Al reinsertar los asociadores y las unidades se obtiene la igualdad del diagrama.
+
+\end{sol}
+
+
+\begin{coro}\label{coro:unicidad-dual}
+Si $X$ admite un dual, este es único salvo isomorfismo.
+\end{coro}
+\begin{proof}
+Sean $X^\vee$ y $X^*$ dos duales de $X$. Por la \cref{prop:adjuncion}, los funtores $-\otimes X^\vee$ y $-\otimes X^*$ son ambos adjuntos derechos de $-\otimes X$. Como los adjuntos derechos son únicos salvo isomorfismo natural, existe un isomorfismo natural $-\otimes X^\vee\cong-\otimes X^*$. Evaluándolo en el objeto unidad se obtiene
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+1\otimes X^\vee \arrow[r,"{\cong}"] \arrow[d,"{\lambda_{X^\vee}}"',"{\cong}"]
+ &1\otimes X^* \arrow[d,"{\lambda_{X^*}}","{\cong}"']\\
+X^\vee \arrow[r,"{\cong}"'] &X^*
+\end{tikzcd}
+\]
+donde los isomorfismos de los extremos son las unidades monoidales.
+\end{proof}
+
+\begin{nota}
+   La existencia de un dual para cada $X$ no especifica qué objeto ni qué morfismos de dualidad debemos elegir. Una vez fijadas dos dualidades de $X$, existe un único isomorfismo entre ellas compatible con sus evaluaciones y coevaluaciones. Al construir un funtor derivado como $\mathrm{Tor}$ nos encontramos con una elección análoga. Para calcularlo elegimos una resolución proyectiva de uno de los argumentos. Después comprobamos que distintas elecciones dan lugar a funtores naturalmente isomorfos. En las categorías que aparecen en la práctica —y en particular en las de espectros— suele haber una elección canónica y el problema desaparece.
+\end{nota}
+
+\subsection{El dual de un morfismo}\label{sub:morfismo-dual}
+
+El \cref{coro:unicidad-dual} permite comparar dos elecciones de dual, pero por sí solo no define un funtor. Fijemos una dualidad para cada objeto dualizable. Veremos que esta elección determina la imagen de cada morfismo y da así un funtor contravariante en la subcategoría plena de los objetos dualizables.
+
+Sean $X$ e $Y$ objetos dualizables con duales $X^\vee$ e $Y^\vee$, respectivamente. Con las evaluaciones y coevaluaciones que acabamos de fijar, la composición
+\[
+\hom_{\mathcal C}(X,Y)\cong\hom_{\mathcal C}(X\otimes Y^\vee,\ 1)\cong\hom_{\mathcal C}(Y^\vee\otimes X,\ 1)\cong\hom_{\mathcal C}(Y^\vee,\ X^\vee)
+\]
+es una biyección, donde el primer isomorfismo usa que $Y$ es un dual de $Y^\vee$ —por la \cref{prop:simetria-dual}— y el último que $X^\vee$ es un dual de $X$. La imagen de $f$ se denota $f^\vee$ y se llama el \emph{dual} de $f$.
+
+Explícitamente, las primeras dos biyecciones envían $f$ a la composición
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+Y^\vee\otimes X \arrow[r,"{1\otimes f}"] \arrow[dr,"{\mathrm{ev}_Y(1\otimes f)}"']
+ &Y^\vee\otimes Y \arrow[d,"{\mathrm{ev}_Y}"]\\
+ &1 .
+\end{tikzcd}
+\]
+La última adjunción produce el siguiente diagrama. Se omiten los asociadores y las unidades; en particular, la primera flecha incluye $\rho_{Y^\vee}^{-1}$ y la última incluye $\lambda_{X^\vee}$.
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+Y^\vee \arrow[r,"{1\otimes\mathrm{coev}_X}"]
+ \arrow[d,"{f^\vee}"']
+ &Y^\vee\otimes X\otimes X^\vee \arrow[d,"{1\otimes f\otimes1}"]\\
+X^\vee
+ &Y^\vee\otimes Y\otimes X^\vee \arrow[l,"{\mathrm{ev}_Y\otimes1}"']
+\end{tikzcd}
+\]
+
+En lugar de componer dos expresiones de esta longitud, caractericemos el dual mediante una igualdad entre evaluaciones.
+
+\Needspace{13\baselineskip}
+\begin{ejer}[El cuadrado que caracteriza a $f^\vee$]\label{ejer:cuadrado-dual}
+Probar que el diagrama
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+Y^\vee\otimes X
+    \arrow[r,"1_{Y^\vee}\otimes f"]
+    \arrow[d,"f^\vee\otimes1_X"']
+& Y^\vee\otimes Y \arrow[d,"\mathrm{ev}_Y"]\\
+X^\vee\otimes X \arrow[r,"\mathrm{ev}_X"']
+& 1
+\end{tikzcd}
+\]
+conmuta, y que la conmutatividad de este diagrama caracteriza a $f^\vee$.
+\end{ejer}
+\begin{sol}
+La biyección
+\[
+\hom_{\mathcal C}(Y^\vee,X^\vee)
+\longrightarrow\hom_{\mathcal C}(Y^\vee\otimes X,1),
+\qquad h\longmapsto\mathrm{ev}_X\circ(h\otimes1_X).
+\]
+tiene inversa que envía un morfismo $q\colon Y^\vee\otimes X\to1$ a $(q\otimes1_{X^\vee})\circ(1_{Y^\vee}\otimes\mathrm{coev}_X)$, omitiendo los asociadores y las unidades como en la definición. Al tomar $q=\mathrm{ev}_Y\circ(1_{Y^\vee}\otimes f)$ obtenemos exactamente la fórmula que define $f^\vee$. Por tanto, la imagen de $f^\vee$ bajo la biyección anterior es $\mathrm{ev}_Y\circ(1_{Y^\vee}\otimes f)$, lo que prueba la conmutatividad del cuadrado. La inyectividad de esa misma biyección prueba que $f^\vee$ es el único morfismo que lo hace conmutar.
+\end{sol}
+
+\begin{ejer}[Funtorialidad del dual]\label{ejer:funtor-dual}
+Comprobar que $1_X^\vee=1_{X^\vee}$ y que $(g\circ f)^\vee=f^\vee\circ g^\vee$, eligiendo en cada caso los duales de manera que las composiciones tengan sentido.
+\end{ejer}
+\begin{sol}
+Para la identidad, $1_{X^\vee}$ hace conmutar el cuadrado del ejercicio anterior con $f=1_X$, pues ambos caminos son $\mathrm{ev}_X$. Por la unicidad allí demostrada, $1_X^\vee=1_{X^\vee}$.
+
+Para la composición, sean $f\colon X\to Y$ y $g\colon Y\to Z$, con datos de dualidad fijados para $X$, $Y$ y $Z$. Consideremos el diagrama
+\[
+\begin{tikzcd}[column sep=large,row sep=large,cramped]
+Z^\vee\otimes X
+    \arrow[r,"g^\vee\otimes1_X"]
+    \arrow[d,"1_{Z^\vee}\otimes f"']
+& Y^\vee\otimes X
+    \arrow[r,"f^\vee\otimes1_X"]
+    \arrow[d,"1_{Y^\vee}\otimes f"]
+& X^\vee\otimes X
+    \arrow[dd,"\mathrm{ev}_X"]
+\\
+Z^\vee\otimes Y
+    \arrow[r,"g^\vee\otimes1_Y"]
+    \arrow[d,"1_{Z^\vee}\otimes g"']
+& Y^\vee\otimes Y
+    \arrow[dr,"\mathrm{ev}_Y"]
+&
+\\
+Z^\vee\otimes Z
+    \arrow[rr,"\mathrm{ev}_Z"']
+&& 1.
+    \arrow[phantom,from=2-1,to=3-3,"\color{grisCIMAT}\mathrm{(iii)}"{description,pos=.4}]
+    \arrow[phantom,from=1-2,to=3-3,"\color{grisCIMAT}\mathrm{(ii)}"{description,pos=.38}]
+    \arrow[phantom,from=1-1,to=2-2,"\color{grisCIMAT}\mathrm{(i)}"{description,pos=.5}]
+\end{tikzcd}
+\]
+\begin{regiones}
+\item Por funtorialidad de $\otimes$, los dos caminos son $g^\vee\otimes f$.
+\item Aplicamos el \cref{ejer:cuadrado-dual} a $f$.
+\item Aplicamos el mismo ejercicio a $g$.
+\end{regiones}
+El contorno expresa la igualdad
+\[
+\mathrm{ev}_X\circ\bigl((f^\vee\circ g^\vee)\otimes1_X\bigr)
+=\mathrm{ev}_Z\circ\bigl(1_{Z^\vee}\otimes(g\circ f)\bigr).
+\]
+Así, $f^\vee\circ g^\vee$ satisface el cuadrado que caracteriza a $(g\circ f)^\vee$. Por unicidad, $(g\circ f)^\vee=f^\vee\circ g^\vee$.
+\end{sol}

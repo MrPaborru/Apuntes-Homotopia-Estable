@@ -1,0 +1,178 @@
+\section{Evaluación, coevaluación y adjunciones}\label{sec:adjuncion}
+\subsection{Las identidades de zigzag}
+
+¿Qué hace posible pasar un factor de un lado de un conjunto de morfismos al otro? En dimensión finita se evalúa un funcional en un vector y, en sentido inverso, se inserta una base junto con su base dual. Aislemos las dos operaciones sin elegir bases.
+
+\Needspace{5\baselineskip}
+\begin{defi}\label{defi:dual}
+Sea $X$ un objeto de una categoría monoidal simétrica $\mathcal C$. Un \emph{dual} para $X$ es un objeto $X^\vee$ junto con dos morfismos
+\[
+1\xrightarrow{\ \mathrm{coev}\ }X\otimes X^\vee
+\qquad\text{(coevaluación)},
+\qquad
+X^\vee\otimes X\xrightarrow{\ \mathrm{ev}\ }1
+\qquad\text{(evaluación)},
+\]
+tales que los dos diagramas de zigzag
+\[
+\begin{tikzcd}
+X \arrow[r,"\lambda_X^{-1}"] \arrow[d,"1_X"'] & 1\otimes X \arrow[r,"\mathrm{coev}\otimes1_X"] & (X\otimes X^\vee)\otimes X \arrow[d,"\alpha_{X,X^\vee,X}"]\\
+X & X\otimes1 \arrow[l,"\rho_X"] & X\otimes(X^\vee\otimes X) \arrow[l,"1_X\otimes\mathrm{ev}"]
+\end{tikzcd}
+\]
+\[
+\begin{tikzcd}
+X^\vee \arrow[r,"\rho_{X^\vee}^{-1}"] \arrow[d,"1_{X^\vee}"'] & X^\vee\otimes1 \arrow[r,"1_{X^\vee}\otimes\mathrm{coev}"] & X^\vee\otimes(X\otimes X^\vee) \arrow[d,"\alpha^{-1}_{X^\vee,X,X^\vee}"]\\
+X^\vee & 1\otimes X^\vee \arrow[l,"\lambda_{X^\vee}"] & (X^\vee\otimes X)\otimes X^\vee \arrow[l,"\mathrm{ev}\otimes1_{X^\vee}"]
+\end{tikzcd}
+\]
+son conmutativos. Un objeto que admite un dual se llama \emph{dualizable}.
+\end{defi}
+
+\begin{ejem}\label{ejem:vect}
+La categoría $\Vect_k^{\mathrm{f.g.}}$ de espacios vectoriales de dimensión finita sobre un cuerpo $k$ es simétrica monoidal con respecto a $\otimes_k$, con unidad $k$, y todo objeto $V$ admite un dual: $V^\vee=\Hom_k(V,k)$. Los morfismos estructurales son
+\[
+\mathrm{ev}\colon V^\vee\otimes_k V\longrightarrow k,
+\qquad
+f\otimes v\longmapsto f(v),
+\]
+y, fijada una base $\{v_1,\dots,v_n\}$ de $V$ con base dual $\{f_1,\dots,f_n\}$,
+\[
+\mathrm{coev}\colon k\longrightarrow V\otimes_k V^\vee,
+\qquad
+\lambda\longmapsto\lambda\sum_{i=1}^{n}v_i\otimes f_i .
+\]
+El tensor $\sum_i v_i\otimes f_i$ corresponde a $1_V$ bajo el isomorfismo $V\otimes_k V^\vee\cong\operatorname{End}_k(V)$, de modo que no depende de la base elegida. Las dos identidades de zigzag son las igualdades $\sum_i f_i(v)v_i=v$ y $\sum_i f(v_i)f_i=f$.
+\end{ejem}
+
+\subsection{La biyección y la adjunción}\label{sub:biyeccion}
+
+Supongamos que $X^\vee$ es un dual de $X$. La evaluación permite trasladar el factor $X^\vee$ del destino a un factor $X$ en la fuente. Para objetos $A,B$, definimos $\Psi$ mediante el diagrama
+\[
+\begin{tikzcd}
+\hom_{\mathcal C}(A,B\otimes X^\vee) \arrow[r,"-\otimes X"] \arrow[ddd,"\Psi"'] & \hom_{\mathcal C}(A\otimes X,(B\otimes X^\vee)\otimes X) \arrow[d,"\alpha_*"]\\
+& \hom_{\mathcal C}(A\otimes X,B\otimes(X^\vee\otimes X)) \arrow[d,"(1_B\otimes\mathrm{ev})_*"]\\
+& \hom_{\mathcal C}(A\otimes X,B\otimes1) \arrow[d,"(\rho_B)_*"]\\
+\hom_{\mathcal C}(A\otimes X,B) \arrow[r,equal] & \hom_{\mathcal C}(A\otimes X,B).
+\end{tikzcd}
+\]
+En sentido contrario, la coevaluación define $\Phi$:
+\[
+\begin{tikzcd}
+\hom_{\mathcal C}(A\otimes X,B) \arrow[r,"-\otimes X^\vee"] \arrow[ddd,"\Phi"'] & \hom_{\mathcal C}((A\otimes X)\otimes X^\vee,B\otimes X^\vee) \arrow[d,"(\alpha^{-1})^*"]\\
+& \hom_{\mathcal C}(A\otimes(X\otimes X^\vee),B\otimes X^\vee) \arrow[d,"(1_A\otimes\mathrm{coev})^*"]\\
+& \hom_{\mathcal C}(A\otimes1,B\otimes X^\vee) \arrow[d,"(\rho_A^{-1})^*"]\\
+\hom_{\mathcal C}(A,B\otimes X^\vee) \arrow[r,equal] & \hom_{\mathcal C}(A,B\otimes X^\vee).
+\end{tikzcd}
+\]
+Las estrellas inferiores indican postcomposición y las superiores precomposición. Ambas aplicaciones son naturales en $A$ y en $B$.
+
+\begin{prop}\label{prop:adjuncion}
+Las aplicaciones $\Phi$ y $\Psi$ son inversas. En particular, determinan una biyección natural $\hom_{\mathcal C}(A\otimes X,B)\cong\hom_{\mathcal C}(A,B\otimes X^\vee)$.
+\end{prop}
+\begin{proof}
+Sea $f\colon A\to B\otimes X^\vee$. Por definición,
+\[
+\begin{aligned}
+\Psi(f)&=\rho_B\circ(1_B\otimes\mathrm{ev})\circ\alpha_{B,X^\vee,X}\circ(f\otimes1_X),\\
+\Phi\Psi(f)&=(\Psi(f)\otimes1_{X^\vee})\circ\alpha^{-1}_{A,X,X^\vee}
+\circ(1_A\otimes\mathrm{coev})\circ\rho_A^{-1}.
+\end{aligned}
+\]
+Veamos primero el camino que define $\Psi(f)$.
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+A\otimes X \arrow[r,"{f\otimes1_X}"]
+ & (B\otimes X^\vee)\otimes X \arrow[d,"{\alpha_{B,X^\vee,X}}"]\\
+ & B\otimes(X^\vee\otimes X) \arrow[d,"{1_B\otimes\mathrm{ev}}"]\\
+ & B\otimes1 \arrow[d,"{\rho_B}"]\\
+ & B .
+\end{tikzcd}
+\]
+Para calcular $\Phi\Psi(f)$ tensorizamos este camino con $X^\vee$ y anteponemos la unidad inversa, la coevaluación y el asociador inverso. La primera flecha ha de ser $\rho_A^{-1}$ porque va de $A$ a $A\otimes1$.\footnote{La clase 6 restituyó el cuadrado de naturalidad omitido en la clase 5. Sin este paso quedaba desplazada la esquina que contiene el tensor de $f$ con las dos identidades.}
+\[
+\begin{tikzcd}[column sep=3em,row sep=2em]
+ & A \arrow[d,"{\rho_A^{-1}}"]\\
+ & A\otimes1 \arrow[d,"{1_A\otimes\mathrm{coev}}"]\\
+(A\otimes X)\otimes X^\vee
+ \arrow[r,"{\alpha_{A,X,X^\vee}}"]
+ \arrow[d,"{(f\otimes1_X)\otimes1_{X^\vee}}"']
+ & A\otimes(X\otimes X^\vee)
+ \arrow[d,"{f\otimes1_{X\otimes X^\vee}}"]\\
+((B\otimes X^\vee)\otimes X)\otimes X^\vee
+ \arrow[r,"{\alpha_{B\otimes X^\vee,X,X^\vee}}"']
+ \arrow[d,"{\alpha_{B,X^\vee,X}\otimes1_{X^\vee}}"']
+ & (B\otimes X^\vee)\otimes(X\otimes X^\vee)\\
+(B\otimes(X^\vee\otimes X))\otimes X^\vee
+ \arrow[d,"{(1_B\otimes\mathrm{ev})\otimes1_{X^\vee}}"'] &\\
+(B\otimes1)\otimes X^\vee \arrow[d,"{\rho_B\otimes1_{X^\vee}}"'] &\\
+B\otimes X^\vee &
+\end{tikzcd}
+\]
+El cuadrado central permite cambiar de camino, pero por sí solo no demuestra la identidad. Aislémoslo para ver dónde interviene la naturalidad del asociador respecto de $(f,1_X,1_{X^\vee})$.
+\[
+\begin{tikzcd}[column sep=large,row sep=large,cramped]
+(A\otimes X)\otimes X^\vee
+    \arrow[r,"\alpha_{A,X,X^\vee}"]
+    \arrow[d,"(f\otimes1_X)\otimes1_{X^\vee}"']
+& A\otimes(X\otimes X^\vee)
+    \arrow[d,"f\otimes1_{X\otimes X^\vee}"]\\
+((B\otimes X^\vee)\otimes X)\otimes X^\vee
+    \arrow[r,"\alpha_{B\otimes X^\vee,X,X^\vee}"']
+& (B\otimes X^\vee)\otimes(X\otimes X^\vee).
+\end{tikzcd}
+\]
+Leyendo las flechas horizontales en sentido inverso, podemos expresar $\Phi\Psi(f)$ mediante el recorrido negro del diagrama. Avanzamos desde $A$ por la fila superior y descendemos por la derecha, invirtiendo el asociador que apunta hacia arriba. Las flechas rojas comparan el resultado con $f$. Los extremos determinan los subíndices omitidos.
+\input{Figuras/adjuncion}
+Examinemos las seis regiones numeradas.
+\begin{regiones}
+\item Conmuta por naturalidad de $\rho^{-1}$ respecto de $f$.
+\item Conmuta por la funtorialidad de $\otimes$: los dos caminos son $f\otimes\mathrm{coev}$.
+\item Conmuta por naturalidad de $\alpha$ respecto de la terna $(1_B,1_{X^\vee},\mathrm{coev})$. En efecto, sus flechas horizontales son $(1_B\otimes1_{X^\vee})\otimes\mathrm{coev}$ y $1_B\otimes(1_{X^\vee}\otimes\mathrm{coev})$, y las otras dos son los asociadores correspondientes.
+\item Conmuta por el axioma del pentágono aplicado a $(B,X^\vee,X,X^\vee)$. Los dos caminos desde $((B\otimes X^\vee)\otimes X)\otimes X^\vee$ hasta $B\otimes((X^\vee\otimes X)\otimes X^\vee)$ coinciden; en el camino que pasa por $B\otimes(X^\vee\otimes(X\otimes X^\vee))$ se utiliza $1_B\otimes\alpha^{-1}_{X^\vee,X,X^\vee}$.
+\item Conmuta por naturalidad de $\alpha$ respecto de $(1_B,\mathrm{ev},1_{X^\vee})$. Sus flechas verticales aplican la evaluación al factor $X^\vee\otimes X$, antes o después de reasociar.
+\item Conmuta por el axioma del triángulo para $B$ y $X^\vee$.
+\end{regiones}
+Queda el triángulo marcado con $(\ast)$. Su conmutatividad es precisamente la igualdad
+\[
+\alpha_{B,X^\vee,1}\circ\rho^{-1}_{B\otimes X^\vee}
+=1_B\otimes\rho^{-1}_{X^\vee},
+\]
+que se deduce del \cref{lema:coherencia}, demostrado en la sección anterior a partir de los axiomas monoidales. Con esta identidad, todas las regiones interiores son conmutativas.
+
+El recorrido rojo desde $B\otimes X^\vee$ hasta la copia inferior de este mismo objeto es $1_B$ tensado con el segundo zigzag de la definición de dual. Por tanto, su composición es $1_B\otimes1_{X^\vee}$, como indica la flecha exterior. Comparando los recorridos obtenemos $\Phi\Psi(f)=(1_B\otimes1_{X^\vee})\circ f=f$.
+
+La otra composición se verifica de la misma manera: para $g\colon A\otimes X\to B$, las mismas identidades permiten escribir $\Psi\Phi(g)=g\circ(1_A\otimes u_X)$, donde $u_X\colon X\to X$ es el primer zigzag
+y, por definición de dual, $u_X=1_X$. Así, $\Psi\Phi(g)=g$. Como $\Phi$ y $\Psi$ son naturales en $A$ y en $B$, obtenemos la biyección natural del enunciado.
+\end{proof}
+
+\subsection{La adjunción y la recuperación de evaluación y coevaluación}\label{sub:recuperacion}
+
+La biyección de la \cref{prop:adjuncion} expresa la adjunción
+\[
+F=-\otimes X\ \dashv\ G=-\otimes X^\vee.
+\]
+Su unidad $\eta\colon1_{\mathcal C}\Rightarrow GF$ y su counidad $\varepsilon\colon FG\Rightarrow1_{\mathcal C}$ se obtienen aplicando $\Phi$ y $\Psi$ a identidades. En particular,
+\[
+\begin{aligned}
+\eta_A&=\alpha^{-1}_{A,X,X^\vee}\circ(1_A\otimes\mathrm{coev})\circ\rho_A^{-1},\\
+\varepsilon_B&=\rho_B\circ(1_B\otimes\mathrm{ev})\circ\alpha_{B,X^\vee,X}.
+\end{aligned}
+\]
+Al evaluar en la unidad monoidal se recuperan los mapas de dualidad por los diagramas
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+1 \arrow[r,"\eta_1"] \arrow[dr,"\mathrm{coev}"'] & (1\otimes X)\otimes X^\vee \arrow[d,"\lambda_X\otimes1_{X^\vee}"]\\
+& X\otimes X^\vee,
+\end{tikzcd}
+\qquad
+\begin{tikzcd}[column sep=large,row sep=large]
+X^\vee\otimes X \arrow[r,"\mathrm{ev}"] \arrow[d,"\lambda_{X^\vee}^{-1}\otimes1_X"'] & 1\\
+(1\otimes X^\vee)\otimes X \arrow[ur,"\varepsilon_1"'] &
+\end{tikzcd}
+\]
+y las identidades triangulares son $\varepsilon F\circ F\eta=1_F$ y $G\varepsilon\circ\eta G=1_G$.
+
+\begin{nota}\label{nota:compatibilidad-adjuncion-dual}
+Consideremos también el recorrido inverso: partir de una adjunción entre estos funtores, tomar sus componentes en $1$ y obtener los dos zigzags de dualidad. Para este recorrido se entiende que la adjunción es compatible con tensorizar por un objeto a la izquierda: una vez extraídas $\mathrm{coev}$ y $\mathrm{ev}$ de $\eta_1$ y $\varepsilon_1$, sus demás componentes deben tener las dos formas anteriores. Con esta compatibilidad, las identidades triangulares evaluadas en $1$ dan, mediante los isomorfismos de unidad, exactamente los zigzags de $X$ y $X^\vee$. Una adjunción ordinaria arbitraria entre los funtores subyacentes no permite suponer automáticamente esa compatibilidad.\footnote{El recíproco se esbozó en la clase 5 sin explicitar la compatibilidad.} En suma, $X^\vee$ es dual de $X$ si y solo si existe una adjunción $-\otimes X\dashv-\otimes X^\vee$ compatible en este sentido.
+\end{nota}

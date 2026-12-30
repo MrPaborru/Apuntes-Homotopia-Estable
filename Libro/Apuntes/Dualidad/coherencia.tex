@@ -1,0 +1,335 @@
+\Needspace{10\baselineskip}
+\section{Coherencia y estructura monoidal simétrica}\label{sec:coherencia}
+
+\subsection{Categorías monoidales simétricas}
+
+¿Qué propiedades de los intercambios y de las reasociaciones necesitamos para calcular con el smash? Formulemos primero los axiomas que permiten hacerlo en cualquier categoría.
+
+La definición se guía por una analogía con el álgebra: el producto monoidal se comporta como el producto de un anillo asociativo, con la diferencia de que las igualdades se sustituyen por isomorfismos naturales; la simetría añade la conmutatividad, también salvo isomorfismos naturales. Los axiomas de coherencia que siguen son, en este sentido, las relaciones que en un anillo asociativo y conmutativo se cumplen sin más.
+
+\begin{defi}\label{defi:monoidal}
+Una \emph{categoría monoidal} es una categoría $\mathcal C$ junto con
+\begin{enumerate}[label = \textup{(\roman*)}]
+\item un funtor $\otimes\colon \mathcal C\times\mathcal C\to\mathcal C$, el \emph{producto monoidal};
+\item un objeto $1$, la \emph{unidad monoidal};
+\item isomorfismos naturales
+\[
+\alpha\colon(-\otimes-)\otimes-\longrightarrow-\otimes(-\otimes-),
+\qquad
+\lambda\colon1\otimes-\longrightarrow-,
+\qquad
+\rho\colon-\otimes1\longrightarrow-,
+\]
+llamados \emph{asociador}, \emph{unidad izquierda} y \emph{unidad derecha}, cuyas componentes son $\alpha_{x,y,z}$, $\lambda_x$ y $\rho_x$;
+\end{enumerate}
+sujetos a los axiomas de coherencia siguientes.
+\begin{enumerate}[label = \textup{(\arabic*)}]
+\item \emph{Triángulo.} Para todos $x,y$ el siguiente diagrama conmuta.
+\[
+\begin{tikzcd}[column sep=large, row sep=large]
+(x\otimes1)\otimes y \arrow[r,"\alpha_{x,1,y}"] \arrow[dr,"\rho_x\otimes1_y"'] & x\otimes(1\otimes y) \arrow[d,"1_x\otimes\lambda_y"]\\
+& x\otimes y
+\end{tikzcd}
+\]
+
+\item\emph{Pentágono.} Para todos $w,x,y,z$ el siguiente diagrama conmuta.
+\[
+\begin{tikzcd}[
+    column sep={7em,between origins},
+    row sep={4em,between origins}
+]
+& ((w\otimes x)\otimes y)\otimes z
+    \arrow[dl, "{\alpha_{w,x,y}\otimes1_z}"']
+    \arrow[dr, "{\alpha_{w\otimes x,y,z}}"]
+&
+\\
+(w\otimes(x\otimes y))\otimes z
+    \arrow[d, "{\alpha_{w,x\otimes y,z}}"']
+&&
+(w\otimes x)\otimes(y\otimes z)
+    \arrow[d, "{\alpha_{w,x,y\otimes z}}"]
+\\
+w\otimes((x\otimes y)\otimes z)
+    \arrow[rr, "{1_w\otimes\alpha_{x,y,z}}"']
+&&
+w\otimes(x\otimes(y\otimes z))
+\end{tikzcd}
+\]
+
+\end{enumerate}
+
+La categoría es \emph{simétrica} si además se tiene
+\begin{enumerate}[label = \textup{(\arabic*)}, start=3]
+\item una \emph{trenza}, es decir, un isomorfismo natural
+\[
+B_{x,y}\colon x\otimes y\longrightarrow y\otimes x,
+\]
+
+\item\emph{Hexágono.} Para todos $x,y,z$ los siguientes diagramas conmutan
+\[
+\begin{tikzcd}[column sep={6em,between origins},row sep=2.1em]
+& (x\otimes y)\otimes z
+    \arrow[dl, "{B_{x,y}\otimes1_z}"']
+    \arrow[dr, "{\alpha_{x,y,z}}"]
+& \\
+(y\otimes x)\otimes z
+    \arrow[d, "{\alpha_{y,x,z}}"']
+& &
+x\otimes(y\otimes z)
+    \arrow[d, "{B_{x,y\otimes z}}"]
+\\
+y\otimes(x\otimes z)
+    \arrow[dr, "{1_y\otimes B_{x,z}}"']
+& &
+(y\otimes z)\otimes x
+    \arrow[dl, "{\alpha_{y,z,x}}"]
+\\
+& y\otimes(z\otimes x) &
+\end{tikzcd}
+\]\[
+\begin{tikzcd}[column sep={6em,between origins},row sep=2.1em]
+& x\otimes(y\otimes z)
+    \arrow[dl, "{1_x\otimes B_{y,z}}"']
+    \arrow[dr, "{\alpha^{-1}_{x,y,z}}"]
+& \\
+x\otimes(z\otimes y)
+    \arrow[d, "{\alpha^{-1}_{x,z,y}}"']
+& &
+(x\otimes y)\otimes z
+    \arrow[d, "{B_{x\otimes y,z}}"]
+\\
+(x\otimes z)\otimes y
+    \arrow[dr, "{B_{x,z}\otimes1_y}"']
+& &
+z\otimes(x\otimes y)
+    \arrow[dl, "{\alpha^{-1}_{z,x,y}}"]
+\\
+& (z\otimes x)\otimes y &
+\end{tikzcd}
+\]
+
+\item $B_{y,x}\circ B_{x,y}=1_{x\otimes y}$ para todos $x,y$.%
+\footnote{Con este axioma, cualquiera de los dos hexágonos conmutativos implica al otro.}
+\end{enumerate}
+\end{defi}
+
+\subsection{La categoría monoidal simétrica \texorpdfstring{$\SW$}{SW}}
+
+\begin{prop}\label{prop:monoidal}
+$(\SW,\wedge)$ es una categoría monoidal simétrica con objeto unidad $(S^0,0)$. Los morfismos estructurales son los siguientes.
+\begin{enumerate}[label = \textup{(\roman*)}]
+\item \emph{Unidad.} Los isomorfismos naturales
+\[
+\lambda_{(X,m)}\colon(S^0,0)\wedge(X,m)\longrightarrow(X,m),
+\qquad
+\rho_{(X,m)}\colon(X,m)\wedge(S^0,0)\longrightarrow(X,m),
+\]
+inducidos por los homeomorfismos $S^0\wedge X\cong X\cong X\wedge S^0$ a nivel $k$.
+\[
+\Sigma^{m+k}(S^0\wedge X)\cong\Sigma^{m+k}X\cong\Sigma^{m+k}(X\wedge S^0).
+\]
+\item \emph{Asociatividad.} El isomorfismo natural
+\[
+\alpha_{(X,m),(Y,n),(Z,p)}\colon
+\begin{aligned}[t]&\bigl((X,m)\wedge(Y,n)\bigr)\wedge(Z,p)\\
+&\longrightarrow(X,m)\wedge\bigl((Y,n)\wedge(Z,p)\bigr),
+\end{aligned}
+\]
+inducido por el homeomorfismo $(X\wedge Y)\wedge Z\cong X\wedge(Y\wedge Z)$ a nivel $k$.
+\[
+\Sigma^{m+n+p+k}\bigl[(X\wedge Y)\wedge Z\bigr]\cong\Sigma^{m+n+p+k}\bigl[X\wedge(Y\wedge Z)\bigr],
+\]\[
+\bigl[[x,y],z\bigr]\longmapsto\bigl[x,[y,z]\bigr].
+\]
+\item \emph{Simetría.} El isomorfismo natural
+\[
+B_{(X,m),(Y,n)}\colon(X,m)\wedge(Y,n)\longrightarrow(Y,n)\wedge(X,m),
+\]
+inducido a nivel $k$ por
+\[
+\Sigma^{m+n+k}(X\wedge Y)
+\xrightarrow{\ (-1)^{mn}\ }\Sigma^{m+n+k}(X\wedge Y)
+\xrightarrow{\ \Sigma^{m+n+k}\tau\ }\Sigma^{m+n+k}(Y\wedge X),
+\]
+donde $\tau([x,y])=[y,x]$ y el primer mapa actúa con grado $(-1)^{mn}$ en la esfera de suspensión y por la identidad en $X\wedge Y$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+La naturalidad de las unidades se obtiene usando el representante de la identidad de $S^0$ en nivel cero. Para tres morfismos con índices de partida $m,n,p$ y niveles $k,a,c$, el exponente del signo en la entrada es
+\[
+ am+c(m+n)=(a+c)m+cn.
+\]
+A la izquierda hemos formado primero el smash de los dos primeros morfismos y a la derecha el de los dos últimos. La misma cuenta vale a la salida. Las permutaciones que separan los factores dejan las coordenadas en el mismo orden, lo que prueba la naturalidad de $\alpha$.
+
+Para comparar $B(f\wedge g)$ con $(g\wedge f)B$, usemos los índices de la \cref{defi:smash} y los representantes de la sección anterior. Al intercambiar las dos aplicaciones suspendidas, las esferas contribuyen
+\[
+ (m+k)(n+a)+(l+k)(b+a)
+ \equiv mn+lb+a(m+l)+k(n+b)\pmod 2.
+\]
+Los últimos dos sumandos son las correcciones de los dos productos. Quedan exactamente los signos de las trenzas de entrada y salida. El triángulo y el pentágono solo cambian paréntesis o suprimen $S^0$. Los hexágonos realizan las mismas permutaciones de espacios por ambos caminos y las igualdades $m(n+p)=mn+mp$ y $(m+n)p=mp+np$ dan los signos. Finalmente, dos intercambios aportan $(-1)^{2mn}=1$.
+\end{proof}
+
+El signo $(-1)^{mn}$ de la trenza es el punto fino de la proposición, y su presencia es obligatoria. Es exactamente el mismo fenómeno que apareció al definir el producto sobre morfismos. Al intercambiar dos factores suspendidos, las esferas de suspensión se permutan, y una permutación de esferas puede tener grado $-1$. La suspensión no cambia ese grado, de modo que el signo es una propiedad intrínseca del producto smash y no una elección de conveniencia. Obsérvese que el signo depende solo de los índices de suspensión $m$ y $n$, no de los espacios subyacentes.
+
+\subsection{El teorema de coherencia de Mac Lane y Kelly}
+En los cálculos de dualidad utilizaremos diagramas formados por asociadores, unidades y trenzas. El resultado siguiente dice que no hace falta verificarlos uno por uno.
+
+\Needspace{6\baselineskip}
+\begin{teo}[Mac Lane--Kelly]\label{teo:coherencia}
+Sea $\mathcal C$ una categoría monoidal simétrica. Dos composiciones de asociadores, unidades, simetrías, sus inversas y sus productos tensoriales con identidades son iguales si tienen los mismos extremos formales e inducen la misma permutación de las apariciones de los factores. En particular, todo diagrama de este tipo cuyos caminos paralelos inducen la misma permutación conmuta.
+\end{teo}
+Admitimos este resultado. Para los axiomas de la \cref{defi:monoidal} y la versión simétrica, véanse \textcite{kelly1964} y \textcite[cap.~XI, \S1]{maclane1998}.
+
+\begin{nota}
+Hay que distinguir las apariciones de un mismo objeto.\footnote{En la clase 6 se enunció la conmutatividad sin la condición sobre la permutación.} Por ejemplo, $B_{X,X}$ no tiene por qué ser la identidad. Para $X=(S^0,1)$ es el morfismo de grado $-1$. Sin trenzas basta conservar el orden. Una vez fijada la permutación podemos prescindir del camino que la realiza. Comprobaremos directamente las identidades de unidad que intervienen en la adjunción.
+\end{nota}
+
+\subsection{El asociador y la unidad derecha}
+
+En un producto de la forma $(x\otimes y)\otimes1$ podemos suprimir la unidad directamente o reasociar y suprimirla en el segundo factor. Veamos por qué ambos procedimientos coinciden.
+
+\begin{lema}\label{lema:coherencia}
+En una categoría monoidal, conmuta el diagrama
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+(x\otimes y)\otimes1 \arrow[r,"\rho_{x\otimes y}"] \arrow[d,"\alpha_{x,y,1}"'] & x\otimes y\\
+x\otimes(y\otimes1) \arrow[ur,"1_x\otimes\rho_y"'] &
+\end{tikzcd}
+\]
+\end{lema}
+\begin{proof}
+Ampliemos el pentágono de $(x,y,1,1)$ con las flechas rojas. Los dominios y codominios determinan los subíndices omitidos. En las flechas, $1$ indica una identidad.
+\input{Figuras/coherencia}
+El pentágono \textcolor{grisCIMAT}{(P)} conmuta por axioma. Verifiquemos las demás regiones.
+\begin{regiones}
+\item Conmuta por el axioma del triángulo aplicado a los objetos $x\otimes y$ y $1$. Sus dos caminos expresan la igualdad $(1_{x\otimes y}\otimes\lambda_1)\circ\alpha_{x\otimes y,1,1}=\rho_{x\otimes y}\otimes1_1$.
+\item Por naturalidad de $\alpha$ respecto de $(1_x,1_y,\lambda_1)$, la flecha roja $1_{x\otimes y}\otimes\lambda_1=(1_x\otimes1_y)\otimes\lambda_1$ se transforma al reasociar en $1_x\otimes(1_y\otimes\lambda_1)$.
+\item Apliquemos $x\otimes-$ a la identidad del triángulo $(1_y\otimes\lambda_1)\circ\alpha_{y,1,1}=\rho_y\otimes1_1$. El camino que pasa por $x\otimes(y\otimes(1\otimes1))$ coincide así con $1_x\otimes(\rho_y\otimes1_1)$.
+\item La naturalidad de $\alpha$ respecto de $(1_x,\rho_y,1_1)$ identifica el recorrido por la flecha superior $(1_x\otimes\rho_y)\otimes1_1$ con el que pasa por $1_x\otimes(\rho_y\otimes1_1)$.
+\end{regiones}
+Los dos caminos exteriores desde $((x\otimes y)\otimes1)\otimes1$ hasta $x\otimes(y\otimes1)$ pasan por los vértices inferior izquierdo y superior derecho, respectivamente, ambas copias de $(x\otimes y)\otimes1$. Cancelando el isomorfismo final $\alpha_{x,y,1}$ obtenemos
+\[
+\rho_{x\otimes y}\otimes1_1
+=\bigl((1_x\otimes\rho_y)\otimes1_1\bigr)
+\circ(\alpha_{x,y,1}\otimes1_1).
+\]
+Para eliminar el factor adicional de unidad usamos la naturalidad de la unidad derecha.
+\[
+\begin{tikzcd}[
+    row sep=large,
+    column sep= 7em,
+    cramped,
+    cells={nodes={font=\small}},
+    every label/.append style={font=\small}
+]
+    (x\otimes y)\otimes1
+        \arrow[r,"\rho_{x\otimes y}"]
+        \arrow[ddd,bend right=65,"\alpha_{x,y,1}"']
+    & x\otimes y
+        \arrow[ddd,bend left=65,"1_{x\otimes y}"]
+    \\
+    ((x\otimes y)\otimes1)\otimes1
+        \arrow[u,"\rho"]
+        \arrow[r,"\rho_{x\otimes y}\otimes1_1"]
+        \arrow[d,"\alpha_{x,y,1}\otimes1_1"]
+    & (x\otimes y)\otimes1
+        \arrow[u,"\rho"']
+        \arrow[d,equal]
+    \\
+    (x\otimes(y\otimes1))\otimes1
+        \arrow[r,"(1_x\otimes\rho_y)\otimes1_1"']
+        \arrow[d,"\rho"']
+    & (x\otimes y)\otimes1
+        \arrow[d,"\rho"]
+    \\
+    x\otimes(y\otimes1)
+        \arrow[r,"1_x\otimes\rho_y"']
+    & x\otimes y
+    \arrow[phantom,from=1-1,to=2-2,"\mathrm{\color{grisCIMAT}(v)}" description]
+    \arrow[phantom,from=2-1,to=3-2,"\mathrm{\color{grisCIMAT}(vi)}" description]
+    \arrow[phantom,from=3-1,to=4-2,"\mathrm{\color{grisCIMAT}(vii)}" description]
+\end{tikzcd}
+\]
+\begin{regiones}
+\setcounter{enumi}{4}
+\item Usamos la naturalidad de $\rho$ respecto de $\rho_{x\otimes y}$.
+\item El cuadrado central expresa la igualdad que acabamos de obtener.
+\item Aplicamos la naturalidad de $\rho$ a $1_x\otimes\rho_y$.
+\end{regiones}
+La región exterior izquierda conmuta por naturalidad de $\rho$ respecto de $\alpha_{x,y,1}$. Al invertir la primera flecha vertical de cada columna, el recorrido izquierdo se reduce a $\alpha_{x,y,1}$ y el derecho a $\rho_{x\otimes y}\circ1_{(x\otimes y)\otimes1}\circ\rho_{x\otimes y}^{-1}=1_{x\otimes y}$. El contorno da, por tanto, $\rho_{x\otimes y}=(1_x\otimes\rho_y)\circ\alpha_{x,y,1}$.
+\end{proof}
+
+\Needspace{13\baselineskip}
+\begin{ejer}[La trenza y la unidad]\label{ejer:trenza-unidad}
+En una categoría monoidal simétrica, demostrar que el diagrama
+\[
+\begin{tikzcd}[column sep=large, row sep=large]
+1\otimes x \arrow[r,"B_{1,x}"] \arrow[dr,"\lambda_x"'] & x\otimes1 \arrow[d,"\rho_x"]\\
+& x
+\end{tikzcd}
+\]
+conmuta para todo objeto $x$.
+\end{ejer}
+\begin{sol}
+Los funtores $-\otimes1$ y $1\otimes-$ son fieles por ser naturalmente isomorfos a la identidad. En efecto, para $f\colon u\to v$ tenemos
+\[
+ f=\rho_v\circ(f\otimes1_1)\circ\rho_u^{-1}
+  =\lambda_v\circ(1_1\otimes f)\circ\lambda_u^{-1}.
+\]
+
+\emph{Cálculo con el pentágono y el triángulo.} Repitamos la prueba del \cref{lema:coherencia} dejando libre el último factor.
+Afirmamos que
+\begin{equation}\label{eq:trenza-unidad-aux}
+\rho_{a\otimes b}\circ\alpha^{-1}_{a,b,1}
+=1_a\otimes\rho_b.
+\end{equation}
+Para demostrarlo, sean $a,b,c$ objetos cualesquiera. Por el triángulo, la naturalidad de $\alpha$ y el pentágono aplicado a $(a,b,1,c)$, tenemos
+\begin{align*}
+&\alpha_{a,b,c}\circ(\rho_{a\otimes b}\otimes1_c)\\
+&\quad=\alpha_{a,b,c}\circ(1_{a\otimes b}\otimes\lambda_c)
+       \circ\alpha_{a\otimes b,1,c}\\
+&\quad=\bigl(1_a\otimes(1_b\otimes\lambda_c)\bigr)
+       \circ\alpha_{a,b,1\otimes c}\circ\alpha_{a\otimes b,1,c}\\
+&\quad=\bigl(1_a\otimes((1_b\otimes\lambda_c)
+       \circ\alpha_{b,1,c})\bigr)
+       \circ\alpha_{a,b\otimes1,c}\circ(\alpha_{a,b,1}\otimes1_c)\\
+&\quad=\bigl(1_a\otimes(\rho_b\otimes1_c)\bigr)
+       \circ\alpha_{a,b\otimes1,c}\circ(\alpha_{a,b,1}\otimes1_c)\\
+&\quad=\alpha_{a,b,c}\circ
+       \bigl(((1_a\otimes\rho_b)\circ\alpha_{a,b,1})\otimes1_c\bigr),
+\end{align*}
+donde las dos últimas igualdades usan nuevamente el triángulo y la naturalidad de $\alpha$, respectivamente. Cancelando $\alpha_{a,b,c}$, tomando $c=1$ y usando la fidelidad de $-\otimes1$, obtenemos $\rho_{a\otimes b}=(1_a\otimes\rho_b)\circ\alpha_{a,b,1}$, que equivale a \eqref{eq:trenza-unidad-aux}.
+
+\emph{Aplicación del hexágono.}
+Para la terna $(1,1,x)$, este axioma da
+\[
+(B_{1,x}\otimes1_1)\circ\alpha^{-1}_{1,x,1}
+\circ(1_1\otimes B_{1,x})
+=
+\alpha^{-1}_{x,1,1}\circ B_{1\otimes1,x}
+\circ\alpha^{-1}_{1,1,x}.
+\]
+Componemos ambos miembros por la izquierda con $\rho_{x\otimes1}$. Por naturalidad de $\rho$ y por \eqref{eq:trenza-unidad-aux}, el miembro izquierdo se transforma en
+\begin{align*}
+&\rho_{x\otimes1}\circ(B_{1,x}\otimes1_1)
+ \circ\alpha^{-1}_{1,x,1}\circ(1_1\otimes B_{1,x})\\
+&\quad=B_{1,x}\circ\rho_{1\otimes x}
+       \circ\alpha^{-1}_{1,x,1}\circ(1_1\otimes B_{1,x})\\
+&\quad=B_{1,x}\circ
+       \bigl(1_1\otimes(\rho_x\circ B_{1,x})\bigr).
+\end{align*}
+Por otra parte, aplicando \eqref{eq:trenza-unidad-aux}, la naturalidad de $B$ respecto de $\rho_1\colon1\otimes1\to1$ y el axioma del triángulo, el miembro derecho se transforma en
+\begin{align*}
+&\rho_{x\otimes1}\circ\alpha^{-1}_{x,1,1}
+ \circ B_{1\otimes1,x}\circ\alpha^{-1}_{1,1,x}\\
+&\quad=(1_x\otimes\rho_1)\circ B_{1\otimes1,x}
+       \circ\alpha^{-1}_{1,1,x}\\
+&\quad=B_{1,x}\circ(\rho_1\otimes1_x)
+       \circ\alpha^{-1}_{1,1,x}\\
+&\quad=B_{1,x}\circ(1_1\otimes\lambda_x).
+\end{align*}
+Cancelando el isomorfismo $B_{1,x}$, resulta
+$1_1\otimes(\rho_x\circ B_{1,x})=1_1\otimes\lambda_x$.
+Finalmente, la fidelidad de $1\otimes-$ implica
+$\rho_x\circ B_{1,x}=\lambda_x$, como queríamos.
+\end{sol}
