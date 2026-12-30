@@ -1,0 +1,33 @@
+% Marca de capítulo con hipervínculo
+\makeatletter
+% Solo afecta a la cabecera del siguiente capítulo. El índice conserva el título completo.
+\newcommand{\tituloBreve}[1]{\gdef\marcaBreve{#1}}
+\let\marcaBreve\@empty
+\def\chaptermark#1{%
+  \ifx\marcaBreve\@empty\def\marcaBreve{#1}\fi
+  \markright{\protect\hyper@linkstart{link}{\@currentHref}{\thechapter.~\marcaBreve}\protect\hyper@linkend}%
+  \global\let\marcaBreve\@empty}
+\makeatother
+\renewcommand{\sectionmark}[1]{}
+
+% Estructura encabezado
+\setlength{\headheight}{30pt}
+% Compensa los 14 pt añadidos al encabezado para conservar la posición del texto.
+\addtolength{\topmargin}{-14pt}
+\newlength{\encabezadocapituloancho}
+\settowidth{\encabezadocapituloancho}{\scshape\abvMateria}
+\setlength{\encabezadocapituloancho}{\dimexpr.5\textwidth-.5\encabezadocapituloancho-1em\relax}
+\renewcommand{\headrulewidth}{0.6pt} % Línea de encabezado
+\pagestyle{fancy}
+\fancyhf{} % Limpia marcas de encabezado y pie
+\fancyhead[l]{\fontfamily{lmr}\selectfont\abvAlumno}
+\fancyhead[r]{\small\fontfamily{lmr}\selectfont\parbox[b]{\encabezadocapituloancho}{\raggedleft\rightmark}}
+\fancyhead[c]{\scshape\abvMateria}
+\fancyfoot[c]{\hyperlink{toc}{\thepage}}
+
+% Aplica estilo vacío solo a la página en blanco
+\let\origcleardoublepage\cleardoublepage
+\renewcommand{\cleardoublepage}{%
+    \clearpage
+    {\pagestyle{empty}\origcleardoublepage}
+}

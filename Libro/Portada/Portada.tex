@@ -1,0 +1,35 @@
+% Pie de portada: lugar, fecha de compilación y contacto.
+\fancypagestyle{firststyle}{%
+\renewcommand{\headrulewidth}{0pt}
+\fancyhf{}
+\fancyfoot[c]{\input{Portada/banner}}
+\fancyhfoffset[r]{0cm}
+\fancyfoot[r]{\small\raisebox{3ex}{%
+Guanajuato, Gto., \today. E-mail:
+\color{blue}\href{mailto:pablo_p1@live.com}{\texttt\Correo}}}
+}
+\begin{titlepage}
+\newgeometry{left=1.2cm,right=1.2cm,bottom=1cm,top=.9cm}
+\thispagestyle{firststyle}
+\noindent
+\begin{minipage}[c]{.18\textwidth}
+\begin{flushleft}\includegraphics[height=3.2cm]{Portada/logo_cimat.pdf}\end{flushleft}
+\end{minipage}
+\begin{minipage}[t]{.8\textwidth}\vspace{.63cm}\begin{flushright}
+{\Large\color{rojoCIMAT}\bfseries Centro de Investigación en Matemáticas, A.C.}
+\end{flushright}
+\end{minipage}
+\par\vspace{.1cm}{\color{rojoCIMAT}\hrule height1.3pt}
+\vspace{1.65cm}
+\begin{center}
+{\Huge\scshape\vphantom{Á}\Materia}\\[.45cm]
+{\Large Apuntes de clase}\\[.3cm]
+{\large\Periodo\enspace\textbullet\enspace\NombreCurso}\\[1.7cm]
+\resizebox{.60\linewidth}{!}{\input{Figuras/mapa-estable.tex}\unskip}\\[1.5cm]
+{\Large\bfseries Docente:}\\[.2cm]
+{\Large\Docente}\\[.5cm]
+{\Large\bfseries Alumno:}\\[.2cm]
+{\Large\Alumno}
+\end{center}
+\end{titlepage}
+\restoregeometry

@@ -1,0 +1,47 @@
+\Needspace{13\baselineskip}
+\section{El criterio homológico de Whitehead}\label{sec:criterio-homologico}
+
+Una $H\mathbb Z$-equivalencia es un morfismo que induce isomorfismos en todos los grupos de homología integral. El siguiente criterio complementa el \cref{teo:whitehead-celular}, que compara equivalencias estables y homotópicas entre espectros celulares que son $\Omega$-espectros. El \cref{teo:whitehead} aborda una cuestión distinta, la representabilidad de la homología.
+
+\Needspace{5\baselineskip}
+\begin{coro}[Whitehead homológico]\label{coro:whitehead}
+Si $X$ e $Y$ son espectros acotados por abajo, un morfismo $f\colon X\to Y$ es una equivalencia estable si y solo si es una $H\mathbb Z$-equivalencia.
+\end{coro}
+
+La implicación directa vale para todos los espectros, pues el smash derivado con $H\mathbb Z$ preserva isomorfismos en la categoría homotópica. Para la recíproca intentemos comparar los grupos de homotopía grado por grado. Supongamos que $X$ es $k$-conectivo e $Y$ es $\ell$-conectivo y pongamos $m=\min\{k,\ell\}$. En grados $i<m$ ambos grupos de homotopía son cero. En grado $m$ la naturalidad de Hurewicz proporciona el cuadrado conmutativo
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+H_m(X)\arrow[r,"H_m(f)","\simeq"']&H_m(Y)\\
+\pi_m(X)\arrow[u,"h","\simeq"']\arrow[r,"\pi_m(f)"']
+&\pi_m(Y)\arrow[u,"h","\simeq"'].
+\end{tikzcd}
+\]
+Hurewicz demuestra que $\pi_m(f)$ es un isomorfismo, pero no permite repetir directamente el mismo paso en todos los grados superiores.
+
+\begin{nota}
+Para volver a aplicar Hurewicz un grado más arriba necesitaríamos la anulación de los dos grupos en grado $m$. Lo que acabamos de probar es que son isomorfos. La cofibra permite aprovechar ese isomorfismo incluso cuando ambos grupos son no nulos.\footnote{En la clase 23 quedó pendiente la recíproca y se anunció que se retomaría con las torres. La prueba por la cofibra se completó al comienzo de la clase 24.}
+\end{nota}
+
+\begin{proof}[Demostración de la recíproca]
+Sea $C$ la cofibra homotópica de $f$. Por la \cref{prop:exactitud-cofibra} disponemos del siguiente tramo de la sucesión exacta de homotopía.
+\[
+\pi_j(X)\longrightarrow\pi_j(Y)\longrightarrow\pi_j(C)
+\longrightarrow\pi_{j-1}(X)\longrightarrow\pi_{j-1}(Y).
+\]
+Si $j<m$, los términos contiguos a $\pi_j(C)$ son cero. Así, $C$ está también acotado por abajo. La sucesión exacta de homología contiene el tramo
+\[
+H_j(X)\xrightarrow{\cong}H_j(Y)\longrightarrow H_j(C)
+\longrightarrow H_{j-1}(X)\xrightarrow{\cong}H_{j-1}(Y).
+\]
+La sobreyectividad de la primera flecha y la inyectividad de la última dan $H_j(C)=0$ en cada grado de la sucesión.
+
+Si algún grupo $\pi_j(C)$ fuera no nulo, la cota inferior garantizaría la existencia de un menor entero $r$ con $\pi_r(C)\ne0$. Entonces $C$ sería $(r-1)$-conexo.
+
+Al aplicar el \cref{teo:hurewicz-espectros} a $C$ obtendríamos
+\[
+0\ne\pi_r(C)\cong H_r(C)=0,
+\]
+una contradicción. Todos los grupos de homotopía de $C$ son, pues, cero y $C\simeq0$. La sucesión exacta de homotopía implica que $f$ es una equivalencia estable.
+\end{proof}
+
+La cota inferior es esencial en el \cref{coro:whitehead}. Sin ella podría faltar el primer grado en que aplicar Hurewicz. Al estudiar la periodicidad veremos un espectro no nulo con homología ordinaria nula. El mapa desde cero inducirá isomorfismos en homología y fallará en homotopía.

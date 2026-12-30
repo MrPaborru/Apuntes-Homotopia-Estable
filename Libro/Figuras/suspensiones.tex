@@ -1,0 +1,28 @@
+% Las tres primeras esferas y sus polos de suspensión.
+\begin{tikzpicture}[line cap=round,line join=round,
+  esfera/.style={black,line width=.55pt},guia/.style={black,thin},
+  polo/.style={fill=black,draw=white,line width=.45pt}]
+\path[use as bounding box] (-.5,-4.53) rectangle (15.85,3.55);
+\foreach \x/\radio/\grado in {0/1.4/0,4.6/2.2/1,12.3/3.5/2}{
+  \begin{scope}[shift={(\x,0)}]
+    \ifnum\grado=2
+      \fill[white] (0,0) circle (\radio);
+      \foreach \ancho in {1.12,2.3,3.18}{
+        \draw[guia,black!60] (0,0) ellipse (\ancho cm and \radio cm);}
+      \draw[guia] (0,-\radio)--(0,\radio);
+      \draw[esfera,densely dashed,thin] (\radio,0) arc (0:180:\radio cm and .96cm);
+      \draw[esfera] (-\radio,0) arc (180:360:\radio cm and .96cm);
+    \fi
+    \ifnum\grado>0
+      \draw[esfera] (0,0) circle (\radio);
+    \fi
+    \ifnum\grado=1
+      \foreach \t in {-1,1}{\draw[polo] (\t*\radio,0) circle (2.4pt);}
+    \fi
+    \foreach \t in {-1,1}{\draw[polo] (0,\t*\radio) circle (3.1pt);}
+    \node at (0,-4.1) {\Large $S^{\grado}$};
+  \end{scope}}
+\foreach \x in {1.2,7.8}{
+  \draw[->,>=to,black,thin,decorate,decoration={zigzag,amplitude=1pt,segment length=4.2pt,post length=4pt}]
+  (\x-.73,0)--node[above=4pt,black,font=\large] {$\Sigma$} (\x+.73,0);}
+\end{tikzpicture}

@@ -1,0 +1,8 @@
+@default_files = ('libro.tex');
+$out_dir = 'build/trabajo';
+$aux_dir = $out_dir;
+$pdf_mode = 1;
+$pdflatex = 'pdflatex -interaction=nonstopmode -file-line-error -halt-on-error %O %S';
+$max_repeat = 6;
+$pdf_previewer = '';
+

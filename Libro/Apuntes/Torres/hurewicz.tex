@@ -1,0 +1,121 @@
+\Needspace{13\baselineskip}
+\section{Conectividad y Hurewicz para espectros}\label{sec:hurewicz-espectros}
+
+La construcción anterior empezó en grado cero. Para aplicarla a un espectro arbitrario conviene distinguir dos maneras de expresar una cota inferior.
+
+\Needspace{8\baselineskip}
+\subsection{Conectividad y acotación inferior}\label{sub:cotas-inferiores}
+
+\Needspace{5\baselineskip}
+\begin{defi}\label{defi:conectividad-espectros}
+Un espectro $X$ es \emph{$n$-conectivo} si $\pi_i(X)=0$ para todo $i<n$. Es \emph{conectivo} si es $0$-conectivo y \emph{acotado por abajo} si es $n$-conectivo para algún entero $n$.
+\end{defi}
+Así, $n$-conectivo significa $(n-1)$-conexo. En particular, un espectro conectivo no tiene grupos de homotopía en grados negativos. La condición de estar acotado por abajo permite que la primera dimensión no nula sea negativa.
+
+\Needspace{8\baselineskip}
+\subsection{Compatibilidad de Hurewicz con la suspensión}\label{sub:hurewicz-suspension}
+
+En el \cref{teo:hurewicz} comparamos la homotopía estable de un espacio con su homología. Para realizar la comparación en un espectro $X$, partimos de las descripciones por niveles de la homotopía y de la homología ordinaria (\cref{prop:homologia-niveles}). Para cada $j\in\mathbb Z$ tenemos
+\[
+\pi_j(X)=\varinjlim\nolimits_n\pi_{j+n}(X_n),
+\qquad
+H_j(X)=\varinjlim\nolimits_n\widetilde H_{j+n}(X_n).
+\]
+Tomamos $n$ suficientemente grande para que $j+n>0$. El homomorfismo de Hurewicz de espacios envía la clase de $f\colon S^{j+n}\to X_n$ a $f_*[S^{j+n}]$. Elegimos las clases fundamentales de las esferas coherentemente, de modo que el isomorfismo de suspensión lleve $[S^m]$ a $[S^{m+1}]$.
+
+La naturalidad de la suspensión en homología da el cuadrado
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\widetilde H_{j+n}(S^{j+n})\arrow[r,"\sigma","\simeq"']\arrow[d,"f_*"']
+&\widetilde H_{j+n+1}(S^{j+n+1})\arrow[d,"(\Sigma f)_*"]\\
+\widetilde H_{j+n}(X_n)\arrow[r,"\sigma","\simeq"']
+&\widetilde H_{j+n+1}(\Sigma X_n).
+\end{tikzcd}
+\]
+Sigamos las clases fundamentales a lo largo de las dos filas. Obtenemos
+\[
+\color{rojoCIMAT}
+\begin{aligned}
+[S^{j+n}]&\longmapsto [S^{j+n+1}],\\
+f_*[S^{j+n}]&\longmapsto(\Sigma f)_*[S^{j+n+1}].
+\end{aligned}
+\]
+Falta componer con la aplicación estructural $\xi_n\colon\Sigma X_n\to X_{n+1}$. Consideremos ambos pasos juntos.
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+\pi_{j+n}(X_n)\arrow[r,"h"]\arrow[d,"\Sigma"']\arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(i)}"]
+&\widetilde H_{j+n}(X_n)\arrow[d,"\sigma"]\\
+\pi_{j+n+1}(\Sigma X_n)\arrow[r,"h"]\arrow[d,"(\xi_n)_*"']\arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(ii)}"]
+&\widetilde H_{j+n+1}(\Sigma X_n)\arrow[d,"(\xi_n)_*"]\\
+\pi_{j+n+1}(X_{n+1})\arrow[r,"h"]&\widetilde H_{j+n+1}(X_{n+1}).
+\end{tikzcd}
+\]
+\begin{regiones}
+\item Por el cálculo anterior, $h([\Sigma f])=\sigma h([f])$.
+\item La naturalidad de Hurewicz respecto de $\xi_n$ da
+\[
+h([\xi_n\circ\Sigma f])=(\xi_n)_*(\Sigma f)_*[S^{j+n+1}].
+\]
+\end{regiones}
+\anclaLibro{hurewicz-mapa}Los homomorfismos de Hurewicz de los niveles son, pues, compatibles con las transiciones y definen un homomorfismo natural
+\[
+h\colon\pi_j(X)\longrightarrow H_j(X),
+\]
+llamado \emph{homomorfismo de Hurewicz estable}.
+
+\Needspace{8\baselineskip}
+\subsection{Un modelo celular a partir del primer grupo de homotopía}\label{sub:modelo-conectivo}
+
+\Needspace{5\baselineskip}
+\begin{teo}[Hurewicz estable]\label{teo:hurewicz-espectros}
+Sea $k\in\mathbb Z$ y sea $X$ un espectro $k$-conexo, esto es, $\pi_i(X)=0$ para $i\leq k$. Se tiene
+\[
+H_j(X)=0\quad(j\leq k),
+\qquad
+h\colon\pi_{k+1}(X)\xrightarrow{\cong}H_{k+1}(X).
+\]
+\end{teo}
+
+Construiremos primero una equivalencia estable $Y\to X$ con $Y$ un CW-espectro sin celdas estables en dimensiones menores que $k+1$. Podemos reemplazar $X$ por un CW-espectro, componiendo al final con la equivalencia de reemplazo. Partimos del espectro cero. Elegimos generadores $g_\alpha$ de $\pi_{k+1}(X)$ y representantes
+\[
+g_\alpha\colon S^{n_\alpha+k+1}\longrightarrow X_{n_\alpha},
+\]
+con $n_\alpha$ tan grande que $n_\alpha+k+1\geq2$. Adjuntando al punto base las celdas estables de dimensión $k+1$ correspondientes, obtenemos
+\[
+\widehat Y^{(k+1)}
+=0\cup_{\bigvee_\alpha F_{n_\alpha}(S^{n_\alpha+k}_+)}
+\bigvee_\alpha F_{n_\alpha}(D^{n_\alpha+k+1}_+)
+\simeq\bigvee_\alpha\sh^{k+1}\Sph.
+\]
+Al colapsar el borde de cada disco obtenemos precisamente la esfera de la que parte el representante correspondiente. Los mapas $g_\alpha$ definen $\widehat Y^{(k+1)}\to X$, que induce la siguiente aplicación en el primer grado que puede tener homotopía no nula.
+\[
+\mathbb Z[\{g_\alpha\}]\longrightarrow\pi_{k+1}(X),
+\qquad [g_\alpha]\longmapsto g_\alpha.
+\]
+Este homomorfismo es sobreyectivo. Adjuntamos celdas estables de dimensión $k+2$ para anular su núcleo. Cada relación tiene imagen cero en $\pi_{k+1}(X)$. Por ello, después de pasar a un nivel suficientemente alto, su representante compuesto con el mapa a $X$ es nulhomotópico. La nulhomotopía extiende el mapa sobre el disco de la celda, como en la demostración de la \cref{prop:unicidad-em}. Se obtiene un mapa $Y^{(k+1)}\to X$ que induce isomorfismos en grados $j\leq k+1$.
+
+Supongamos ajustados los grupos en grados menores que $j$. Añadimos en cuña esferas estables de grado $j$ que representen generadores del conúcleo en ese grado, eligiendo para cada uno un levantamiento a $\pi_j(X)$. El mapa ampliado es sobreyectivo en grado $j$. Para cada elemento de su núcleo elegimos un representante esférico y lo suspendemos hasta que el compuesto hacia $X$ admita una extensión al disco. Adjuntamos entonces las correspondientes celdas de dimensión $j+1$. La sucesión exacta de la cofibra del mapa desde la cuña de esferas de relaciones identifica el nuevo grupo con el cociente por el núcleo. En grados menores que $j$ las dos operaciones preservan los isomorfismos ya obtenidos.
+
+Podemos escoger representantes celulares por aproximación celular y transportar las nulhomotopías a lo largo de las homotopías elegidas. Los retrasos se realizan sobre subespectros cofinales como en el \S\ref{sub:comparacion-em}. Para cada grado fijo las inclusiones inducen finalmente isomorfismos. Al pasar a la unión obtenemos una equivalencia estable $Y\to X$ y todas las celdas estables de $Y$ tienen dimensión al menos $k+1$.
+
+\begin{nota}
+Una celda estable de dimensión $k+1$ en el nivel $n$ utiliza un disco $D^{n+k+1}$. Para anular las relaciones hacen falta celdas estables de dimensión $k+2$.\footnote{Estos son los índices corregidos oralmente en la clase 23.} Incluso si $k$ es negativo empezamos en la dimensión estable $k+1$, eligiendo niveles no negativos suficientemente altos. Hay otra diferencia importante con la construcción de $HA$. Como los grupos superiores de $X$ pueden ser no nulos, en cada grado debemos incorporar los generadores que falten y anular solo el núcleo de la aplicación a $\pi_j(X)$. Anular todo el grupo del modelo destruiría también las clases que queremos representar.
+\end{nota}
+
+\Needspace{8\baselineskip}
+\subsection{Paso del teorema inestable al estable}\label{sub:hurewicz-paso}
+
+Como $Y$ no tiene celdas estables en grados $j\leq k$, su complejo celular tiene grupos cero en esos grados. Por la \cref{prop:homologia-celular}, $H_j(Y)=0$ para $j\leq k$. La equivalencia estable $Y\to X$ induce isomorfismos en homología, de modo que también $H_j(X)=0$ en ese rango.
+
+Por otra parte, cada $Y_n$ tiene, además del punto base, celdas ordinarias solo en dimensiones al menos $n+k+1$. Para $n$ tan grande que $n+k\geq1$, la aproximación celular implica que $Y_n$ es $(n+k)$-conexo. El teorema de Hurewicz inestable da entonces
+\[
+h\colon\pi_{n+k+1}(Y_n)\xrightarrow{\cong}\widetilde H_{n+k+1}(Y_n).
+\]
+Al tomar colímites obtenemos $h\colon\pi_{k+1}(Y)\xrightarrow{\cong}H_{k+1}(Y)$. La naturalidad produce el cuadrado
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\pi_{k+1}(Y)\arrow[r,"h","\simeq"']\arrow[d,"\simeq"']&H_{k+1}(Y)\arrow[d,"\simeq"]\\
+\pi_{k+1}(X)\arrow[r,"h"]&H_{k+1}(X).
+\end{tikzcd}
+\]
+Las otras tres flechas son isomorfismos. Por tanto, también lo es la inferior. Esto termina la demostración del \cref{teo:hurewicz-espectros}.

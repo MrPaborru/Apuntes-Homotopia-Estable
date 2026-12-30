@@ -1,0 +1,235 @@
+\Needspace{13\baselineskip}
+\section{Caracterización de los espectros de Eilenberg--Mac Lane}\label{sec:caracterizacion-em}
+
+\Needspace{8\baselineskip}
+\subsection{El problema de unicidad}\label{sub:problema-em}
+
+Para un grupo abeliano $A$, el espectro $HA$ satisface
+\[
+\pi_k(HA)=[\sh^k\Sph,HA]_s
+\cong\widetilde H^{-k}(S^0;A)
+\cong
+\begin{cases}
+A,&k=0,\\
+0,&k\ne0.
+\end{cases}
+\]
+También podemos calcular estos grupos como $\pi_k(\Sph\wedge^{\mathrm L}HA)=\widetilde H_k(S^0;A)$, utilizando que la esfera es la unidad del smash.
+
+\Needspace{5\baselineskip}
+\begin{prop}\label{prop:unicidad-em}
+Sea $A$ un grupo abeliano y $E$ un espectro tal que $\pi_0(E)\cong A$ y $\pi_k(E)=0$ para $k\ne0$. Entonces $E$ y $HA$ son isomorfos en $\Ho(\Sp^{\mathbb N})$.
+\end{prop}
+
+La demostración ocupará los siguientes apartados. Construiremos un CW-espectro $X$ con esos grupos de homotopía y lo compararemos con cualquier $E$ que satisfaga las mismas condiciones. Para aplicar el criterio de equivalencia estable a los isomorfismos abstractos de grupos hace falta construir morfismos que los induzcan.
+
+\Needspace{8\baselineskip}
+\subsection{Generadores y relaciones mediante celdas estables}\label{sub:presentacion-em}
+
+Fijemos una presentación de $A$ como grupo,
+\[
+A=\langle x_j\ (j\in J)\mid r_k\ (k\in K)\rangle.
+\]
+En particular, las relaciones incluyen las necesarias para que el cociente sea abeliano. Partimos de $X^{(0)}=\Sigma^\infty *$ y adjuntamos una $0$-celda estable por generador. Así obtenemos
+\[
+X^{(1)}=X^{(0)}
+\cup_{\bigvee_{j\in J}F_0(S^{-1}_+)}
+\bigvee_{j\in J}F_0(D^0_+).
+\]
+Aquí $S^{-1}=\varnothing$, de modo que $S^{-1}_+=*$. Esta convención describe el borde de un punto y no designa una esfera espectral en dimensión negativa. El siguiente triángulo muestra por qué solo hay un mapa de adjunción posible.
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\displaystyle\bigvee_{j\in J}F_0(S^{-1}_+)\arrow[r]\arrow[d,"\simeq"']
+&X^{(0)}\\
+\displaystyle\bigvee_{j\in J}\Sigma^\infty *\arrow[ur]&
+\end{tikzcd}
+\]
+Por tanto, $X^{(1)}\cong\bigvee_J\Sph$. Sus primeros niveles son
+\[
+X^{(1)}=\left(\{x_0\}\sqcup\{x_j:j\in J\},\
+\bigvee_JS^1,\ \bigvee_JS^2,\ldots\right),
+\]
+donde $x_0$ es el punto base y suponemos $0\notin J$. La suspensión reducida lleva el punto base al punto base y convierte cada punto adicional en el círculo correspondiente.
+
+Sea $F[J]$ el grupo libre sobre $J$ y sea $\mathbb Z[J]$ el grupo abeliano libre sobre el mismo conjunto. Cada palabra $r_k$ representa una clase de $\pi_1(X^{(1)}_1)\cong F[J]$. La primera suspensión induce la abelianización, como se ve siguiendo los generadores en
+\[
+\begin{tikzcd}[row sep=large,column sep=large]
+\pi_1(X^{(1)}_1)\cong F[J]\arrow[d,"\sigma"']\\
+\pi_2(X^{(1)}_2)\cong\mathbb Z[J]\arrow[d,"\sigma","\simeq"']\\
+\pi_3(X^{(1)}_3)\cong\mathbb Z[J].
+\end{tikzcd}
+\]
+Desde el nivel $2$, las suspensiones son isomorfismos en estos grados. Así, $r_k$ determina también un elemento de $\pi_0(X^{(1)})\cong\mathbb Z[J]$.
+
+En efecto, en cada dimensión $m\geq2$ la cuña de $m$-esferas es $(m-1)$-conexa. Hurewicz identifica su grupo en grado $m$ con la homología libre sobre las esferas, y la suspensión lleva cada clase fundamental a la siguiente. En dimensión uno el homomorfismo a la homología es la abelianización. Esto vale también para $J$ infinito, pues cada representante y cada homotopía se reducen a una subcuña finita.
+
+Elijamos una aplicación punteada $r_k\colon S^1\to X^{(1)}_1$ que represente la palabra. Por adjunción, extendiéndola al punto base disjunto, obtenemos $r_k^\perp\colon F_1(S^1_+)\to X^{(1)}$. Adjuntamos una $1$-celda estable por relación mediante el pushout
+\[
+X^{(2)}=X^{(1)}
+\cup_{\bigvee_{k\in K}F_1(S^1_+)}
+\bigvee_{k\in K}F_1(D^2_+),
+\qquad
+\begin{tikzcd}[column sep=large,row sep=large]
+\displaystyle\bigvee_{k\in K}F_1(S^1_+)\arrow[r]&X^{(1)}\\
+F_1(S^1_+)\arrow[u,hook,"k"']\arrow[ur,"r_k^\perp"']&
+\end{tikzcd}
+\]
+En los niveles $1,2,\ldots$ esta construcción tiene la forma
+\[
+\begin{aligned}
+X^{(2)}_1&=\Bigl(\bigvee_JS^1\Bigr)\cup_{(r_k)_k}\Bigl(\coprod_KD^2\Bigr),\\
+X^{(2)}_2&=\Bigl(\bigvee_JS^2\Bigr)\cup_{(\Sigma r_k)_k}\Bigl(\coprod_KD^3\Bigr),
+\end{aligned}
+\]
+y en los niveles siguientes se adjuntan las suspensiones de esas mismas celdas. Pegamos la unión disjunta de los bordes por las aplicaciones indicadas, conservando el punto base de la parte ya construida. En la segunda línea, $\Sigma r_k$ abrevia el mapa del borde del disco parametrizador de el \S\ref{sub:suspender-celda}. En $\partial(D^2\times I)$ se colapsan las dos tapas al punto base y se aplica la suspensión de la extensión de $r_k$ a $S^1_+$. Como $r_k$ es punteada, el mapa factoriza por la suspensión reducida de $S^1$. Usaremos el mismo convenio en los demás niveles.
+
+En el nivel $1$ obtenemos por van Kampen la presentación elegida de $A$. En el nivel $2$, las aplicaciones suspendidas imponen sus relaciones abelianizadas sobre $\mathbb Z[J]$. Como $A$ ya es abeliano, el cociente sigue siendo $A$. Para $m\geq2$ el cálculo en grado $m$ se reduce por Hurewicz al cociente celular por esas mismas relaciones. Sigamos ahora los generadores por medio de las inclusiones de las esferas en cada nivel.
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\pi_1(X^{(2)}_1)\cong A\arrow[d,"\sigma","\simeq"']&\\
+\pi_2(X^{(2)}_2)\cong A\arrow[r,"\sigma","\simeq"']
+&\pi_3(X^{(2)}_3)\cong A\arrow[r,"\simeq"]&\cdots.
+\end{tikzcd}
+\]
+En consecuencia, $\pi_0(X^{(2)})\cong A$. Los grupos estables negativos son cero, pues solo hemos adjuntado celdas estables de dimensiones $0$ y $1$.
+
+Podríamos empezar con una presentación de $A$ como grupo abeliano. En ese caso, las relaciones se representarían desde $\pi_2(\bigvee_JS^2)$, y las $1$-celdas estables se adjuntarían mediante $F_2(D^3_+)$. El grupo fundamental del nivel $1$ seguiría siendo libre y en general diferiría de $A$, pero al pasar al colímite volveríamos a obtener el mismo grupo estable $\pi_0\cong A$.
+
+\Needspace{8\baselineskip}
+\subsection{Anulación de los grupos de homotopía superiores}\label{sub:anulacion-em}
+
+Sea $0\ne\alpha\in\pi_1(X^{(2)})$. Por definición del colímite, podemos representarla mediante una clase $\beta\in\pi_{n+1}(X^{(2)}_n)$ y una aplicación punteada
+\[
+\gamma\colon S^{n+1}\longrightarrow X^{(2)}_n,
+\qquad[\gamma]=\beta.
+\]
+Adjuntamos una $2$-celda estable por el adjunto de $\gamma$, extendida al punto disjunto, y obtenemos
+\[
+\widehat X^{(2)}=X^{(2)}
+\cup_{F_n(S^{n+1}_+)}F_n(D^{n+2}_+).
+\]
+El mapa de adjunción es
+\[
+\begin{tikzcd}[column sep=large]
+F_n(S^{n+1}_+)\arrow[r,"\gamma^\perp"]&X^{(2)}.
+\end{tikzcd}
+\]
+Los niveles anteriores a $n$ permanecen iguales. En el nivel $n$ se adjunta un disco de dimensión $n+2$, en el nivel $n+1$ uno de dimensión $n+3$, y así sucesivamente. Los dos primeros cambios son
+\[
+\widehat X^{(2)}_n=X^{(2)}_n\cup_\gamma D^{n+2},
+\qquad
+\widehat X^{(2)}_{n+1}
+=X^{(2)}_{n+1}\cup_{\xi_n\Sigma\gamma}D^{n+3}.
+\]
+La extensión de $\gamma$ al disco anula $\beta$. La suspensión es compatible con las inclusiones por naturalidad, como expresa el cuadrado
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\pi_{n+1}(X^{(2)}_n)\arrow[r]\arrow[d,"\sigma"']
+&\pi_{n+1}(\widehat X^{(2)}_n)\arrow[d,"\sigma"]\\
+\pi_{n+2}(X^{(2)}_{n+1})\arrow[r]
+&\pi_{n+2}(\widehat X^{(2)}_{n+1}).
+\end{tikzcd}
+\]
+Así, la imagen suspendida de $\beta$ también se anula y, al pasar al colímite, $\alpha$ va a cero en $\pi_1(\widehat X^{(2)})$.
+
+Hacemos esta construcción simultáneamente para todos los elementos de $\pi_1(X^{(2)})$ y llamamos $X^{(3)}$ al resultado. Adjuntar $2$-celdas estables no cambia $\pi_0$ y hace sobreyectiva la aplicación en $\pi_1$. Como hemos anulado todos los elementos del dominio, obtenemos
+\[
+\pi_0(X^{(2)})\xrightarrow{\ \simeq\ }\pi_0(X^{(3)}),
+\qquad\pi_1(X^{(3)})=0.
+\]
+En efecto, en el nivel $m$ solo intervienen las celdas que ya han aparecido. Sus discos tienen dimensión $m+2$. Por aproximación celular la inclusión induce isomorfismos por debajo de $\pi_{m+1}$ y una sobreyección en $\pi_{m+1}$. El colímite conserva estas propiedades. Para una familia infinita no necesitamos un nivel común de aparición. Las aplicaciones de esferas y los cilindros de homotopías tienen imagen en subcomplejos finitos y cada clase se anula a partir del nivel elegido para ella.
+
+Inductivamente, a $X^{(r+1)}$ le adjuntamos $(r+1)$-celdas estables que anulan todos los elementos de $\pi_r$, para $r\ge1$. Las inclusiones preservan los grupos de grados menores que $r$, y el nuevo grupo en grado $r$ es cero. El resultado es el CW-espectro
+\[
+X=\varinjlim\nolimits_rX^{(r)}.
+\]
+La homotopía estable de este colímite es
+\[
+\pi_k(X)\cong
+\begin{cases}
+A,&k=0,\\
+0,&k\ne0.
+\end{cases}
+\]
+En efecto, para un grado fijo, el grupo ya no cambia una vez anulados los grupos hasta ese grado. La homotopía estable conmuta con esta unión celular porque cada representante de una clase y cada homotopía que la anula factoriza por una etapa finita.
+
+\Needspace{8\baselineskip}
+\subsection{Comparación con un espectro de homotopía concentrada}\label{sub:comparacion-em}
+
+Sea ahora $E$ como en la \cref{prop:unicidad-em}. Como $E\to RE$ es una equivalencia estable, podemos suponer que $E$ es un $\Omega$-espectro. Como la esfera es celular, la \cref{prop:comparacion-morfismos} da la identificación
+\[
+\pi_0(E)=[\Sph,E]_s=[\Sph,E]_h\cong A
+\]
+que permite representar cada generador $x_j$ mediante un morfismo de espectros $f_j\colon\Sph\to E$. Reuniendo esos morfismos definimos
+\[
+g^{(1)}\colon X^{(1)}=\bigvee_J\Sph\longrightarrow E.
+\]
+En el nivel $0$, $x_0$ va al punto base y $x_j$ va a $(f_j)_0(-1)$, si tomamos $1$ como punto base de $S^0$. En el nivel $1$ y en los siguientes usamos las componentes de los mismos morfismos. El primer caso viene dado por el triángulo
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\displaystyle\bigvee_JS^1\arrow[r,"g^{(1)}_1"]&E_1\\
+S^1\arrow[u,hook,"j"']\arrow[ur,"(f_j)_1"']&
+\end{tikzcd}
+\]
+La compatibilidad de cada $f_j$ con los mapas estructurales asegura que $g^{(1)}$ es un morfismo de espectros. En $\pi_0$ induce el cociente $\rho$ de la presentación, como expresa el triángulo
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\pi_0(X^{(1)})\arrow[r,"g^{(1)}_*"]&\pi_0(E)\cong A\\
+\mathbb Z[J]\arrow[u,"\simeq"]\arrow[ur,"\rho"']&
+\end{tikzcd}
+\]
+
+Para extenderlo sobre las celdas de relaciones, consideremos
+\[
+S^1\xrightarrow{\ r_k\ }\bigvee_JS^1
+\xrightarrow{\ g^{(1)}_1\ }E_1.
+\]
+Su clase tiene imagen cero en $\pi_0(E)$, porque $r_k$ es una relación de $A$. Por tanto, después de suspender un número suficiente $n_k$ de veces, el compuesto con los mapas estructurales es nulhomótopo. La nulhomotopía se representa en el diagrama
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+S^{n_k+1}\arrow[r,"\Sigma^{n_k}(g^{(1)}_1r_k)"]
+\arrow[dr,"\simeq0"']
+&\Sigma^{n_k}E_1\arrow[d,"\xi^E_{1,n_k}"]\\
+&E_{n_k+1}.
+\end{tikzcd}
+\]
+Elijamos una extensión $H_k\colon D^{n_k+2}\to E_{n_k+1}$ y retrasemos la celda hasta ese nivel. Así obtenemos
+\[
+\overline X^{(2)}=X^{(1)}
+\cup_{\bigvee_{k\in K}F_{n_k+1}(S^{n_k+1}_+)}
+\bigvee_{k\in K}F_{n_k+1}(D^{n_k+2}_+).
+\]
+Los mapas de adjunción representan las suspensiones de $r_k$. El morfismo $g^{(2)}\colon\overline X^{(2)}\to E$ restringe a $g^{(1)}$ sobre $X^{(1)}$ y al adjunto $H_k^\perp$ sobre cada disco libre. Al usar el disco parametrizador, precomponemos $H_k$ con una extensión al disco del cociente del borde sobre la esfera suspendida. Tal extensión se obtiene tomando el cono del cociente. Las restricciones a los bordes coinciden por construcción y la propiedad del pushout permite pegarlas.
+
+Con los discos parametrizadores de el \S\ref{sub:suspender-celda}, el retraso produce un subespectro cofinal $\overline X^{(2)}\subseteq X^{(2)}$. En efecto, cada celda aparece después de un número finito de suspensiones, que puede depender de $k$. La inclusión es una equivalencia estable por el \cref{lema:cofinal-equivalencia}. Se han impuesto las mismas relaciones al grupo libre, por lo que
+\[
+g^{(2)}_*\colon\pi_0(\overline X^{(2)})\xrightarrow{\ \simeq\ }\pi_0(E).
+\]
+
+\begin{nota}
+Lo que se anula es la imagen de cada relación en $\pi_0(E)\cong A$.\footnote{En la clase 22 se escribió $\pi_0(E)=0$ al evaluar una relación. La igualdad a cero corresponde al elemento representado por el compuesto.} Si $E$ es un $\Omega$-espectro, $\pi_1(E_1)\to\pi_0(E)$ es un isomorfismo y la relación ya es nulhomótopa en ese nivel. Podemos tomar $n_k=0$. El argumento por suspensión y retraso explica cómo extender el mapa aun para un codominio que carezca de esta propiedad.
+\end{nota}
+
+Para extender sobre una $2$-celda estable de $X$, primero suspendemos su aplicación de adjunción hasta que caiga en $\overline X^{(2)}$. La cofinalidad lo permite, pues el borde tiene imagen en un subcomplejo finito. Si el nuevo nivel es $m$, tenemos
+\[
+F_m(S^{m+1}_+)\longrightarrow\overline X^{(2)},
+\qquad
+S^{m+1}\longrightarrow\overline X^{(2)}_m
+\xrightarrow{\ g^{(2)}_m\ }E_m.
+\]
+La obstrucción a extender el último compuesto se anula al estabilizar, pues tenemos
+\[
+\pi_{m+1}(E_m)\longrightarrow\pi_1(E)=0.
+\]
+Después de suspender más, si es necesario, se extiende al disco y permite definir $g^{(3)}\colon\overline X^{(3)}\to E$. El subespectro $\overline X^{(3)}$ es cofinal en $X^{(3)}$, y $g^{(3)}$ induce isomorfismos en $\pi_0$ y $\pi_1$. En este último grado ambos grupos son cero.
+
+Repetimos con las celdas siguientes. Al extender sobre una $(r+1)$-celda, la obstrucción estable vive en $\pi_r(E)=0$, de modo que desaparece después de un retraso suficiente. Las extensiones coinciden con las ya elegidas y definen
+\[
+g\colon\overline X=\varinjlim\nolimits_r\overline X^{(r)}
+\longrightarrow E.
+\]
+El subespectro $\overline X$ es cofinal en $X$ y $g$ induce isomorfismos en todos los grupos de homotopía. Hemos construido el zigzag de equivalencias estables
+\[
+X\xleftarrow{\ \simeq\ }\overline X\xrightarrow[\simeq]{\ g\ }E.
+\]
+El mismo argumento se aplica a $HA$ con el mismo $X$, aunque los retrasos elegidos para los dos codominios pueden diferir. Así, $E\cong X\cong HA$ en la categoría estable, lo que termina la demostración de la \cref{prop:unicidad-em}.

@@ -1,0 +1,29 @@
+\newtheorem{teo}{Teorema}[chapter]
+% Contador compartido y tipos propios para que \cref distinga cada resultado.
+\newaliascnt{prop}{teo}
+\newtheorem{prop}[prop]{Proposición}
+\aliascntresetthe{prop}
+\newaliascnt{lema}{teo}
+\newtheorem{lema}[lema]{Lema}
+\aliascntresetthe{lema}
+\newaliascnt{coro}{teo}
+\newtheorem{coro}[coro]{Corolario}
+\aliascntresetthe{coro}
+\theoremstyle{definition}
+\newtheorem{defi}{Definición}[section]
+\newtheorem{ejem}{Ejemplo}[section]
+\newcounter{ejercicio}[chapter]
+\renewcommand{\theejercicio}{\thechapter.\arabic{ejercicio}}
+\newenvironment{ejer}[1][]{\refstepcounter{ejercicio}%
+  \begin{tcolorbox}[enhanced,breakable,lines before break=4,colback=rojoCIMAT!3,
+    colframe=rojoCIMAT,colbacktitle=rojoCIMAT,coltitle=white,
+    fonttitle=\bfseries,boxrule=.8pt,
+    title={\hyperlink{sol.\theejercicio}{Ejercicio \theejercicio}\if\relax\detokenize{#1}\relax\else\ (#1)\fi}]}{\end{tcolorbox}}
+\theoremstyle{remark}
+\newtheorem*{nota}{Nota}
+\newtheorem*{obs}{Observación}
+\newenvironment{sol}[1][Solución]{%
+  \begin{proof}[\protect\hyperlink{ejercicio.\theejercicio}{#1}]%
+  \hypertarget{sol.\theejercicio}{}%
+}{\end{proof}}
+\renewcommand{\qedsymbol}{\textcolor{rojoCIMAT}{\ensuremath{\square}}}

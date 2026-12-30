@@ -1,0 +1,202 @@
+\Needspace{13\baselineskip}
+\section{Truncaciones e invariantes de Postnikov}\label{sec:postnikov}
+
+\Needspace{8\baselineskip}
+\subsection{Anular la homotopía por encima de una dimensión}\label{sub:truncar-espectro}
+
+Sea $X$ un CW-espectro y $n\in\mathbb Z$. Podemos adjuntar celdas estables de dimensión $n+2$ para anular $\pi_{n+1}(X)$ sin modificar los grupos en grados $j\leq n$. Adjuntamos después celdas estables de dimensión $n+3$ para anular el siguiente grupo, y continuamos. La construcción celular y el paso al colímite producen un morfismo
+\[
+\begin{gathered}
+f_n\colon X\longrightarrow\tau_{\leq n}X,\\[4pt]
+(f_n)_*\colon\pi_j(X)\xrightarrow{\cong}\pi_j(\tau_{\leq n}X)
+\quad(j\leq n),
+\qquad
+\pi_j(\tau_{\leq n}X)=0\quad(j>n).
+\end{gathered}
+\]
+
+\Needspace{5\baselineskip}
+\begin{defi}\label{defi:truncacion}
+El espectro $\tau_{\leq n}X$ es la \emph{$n$-truncación} de $X$, o su \emph{$n$-ésima etapa de Postnikov}. También se denota por $P_nX$.
+\end{defi}
+La construcción se aplica a cualquier espectro después de elegir un reemplazo CW. Las dimensiones anteriores son dimensiones estables y pueden ser negativas. Para anular un elemento de grado $j$ elegimos un representante punteado en un nivel $a$ con $a+j\geq2$. El borde es entonces una esfera ordinaria $S^{a+j}$ y el disco tiene dimensión $a+j+1$. Por aproximación celular podemos tomar el representante en el esqueleto de dimensión $a+j$ del nivel correspondiente.
+
+Por ejemplo, $\tau_{\leq0}\Sph$ tiene $\pi_0\cong\mathbb Z$ y todos los demás grupos cero. Los negativos ya eran cero para la esfera y los positivos se han anulado. La \cref{prop:unicidad-em} da
+\[
+\tau_{\leq0}\Sph\simeq H\mathbb Z
+\quad\text{en }\Ho(\Sp^{\mathbb N}).
+\]
+
+\Needspace{8\baselineskip}
+\subsection{Mapas entre truncaciones consecutivas}\label{sub:comparar-truncaciones}
+
+Construimos $\tau_{\leq n+1}X$ adjuntando a $X$ celdas estables de dimensiones al menos $n+3$. Buscamos completar el triángulo
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+&\tau_{\leq n+1}X\arrow[d,dashed]\\
+X\arrow[ur,"f_{n+1}"]\arrow[r,"f_n"']&\tau_{\leq n}X.
+\end{tikzcd}
+\]
+Consideremos primero una celda estable de dimensión $n+3$, representada en el nivel $a$ por $F_a(D^{n+3+a}_+)$. Elijamos $a$ con $n+2+a\geq2$. Escribamos el mapa de adjunción y, a su derecha, el representante punteado que le corresponde por adjunción.
+\[
+F_a(S^{n+2+a}_+)\longrightarrow X,
+\qquad
+S^{n+2+a}\longrightarrow X_a.
+\]
+La clase correspondiente pertenece a $\pi_{n+2}(X)$ y su imagen en $\pi_{n+2}(\tau_{\leq n}X)$ es cero. Por la definición de colímite, después de suspender $r$ veces el compuesto se vuelve nulhomotópico. Por tanto, existe la extensión del diagrama
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+S^{n+2+a+r}\arrow[r]\arrow[d,hook]& (\tau_{\leq n}X)_{a+r}\\
+D^{n+3+a+r}\arrow[ur,dashed]&
+\end{tikzcd}
+\]
+Esto extiende el mapa sobre la celda retrasada, es decir, sobre la adjunción de $F_{a+r}(D^{n+3+a+r}_+)$. El mismo argumento funciona para todas las celdas nuevas porque sus mapas de adjunción representan clases de grados al menos $n+2$, donde la homotopía del destino es cero.
+
+Al proceder celda a celda y elegir los retrasos necesarios, obtenemos un subespectro cofinal $Y\subseteq\tau_{\leq n+1}X$ y una extensión hacia $\tau_{\leq n}X$. Como en el \S\ref{sub:comparacion-em}, pasar a un subespectro cofinal permite representar las extensiones eventuales sin exigir que todas las nulhomotopías existan en sus niveles originales. Mantenemos $X$ fijo. Si un borde toca celdas ya retrasadas, la compacidad de la esfera permite suspenderlo hasta que quede contenido en la parte construida. Obtenemos el diagrama
+\[
+\begin{tikzcd}[column sep=huge,row sep=huge]
+&Y\arrow[r,"\simeq"]\arrow[d,"\textcolor{grisCIMAT}{\scriptstyle(i)}" {left=10pt,pos=.72},"\textcolor{grisCIMAT}{\scriptstyle(ii)}" {right=12pt,pos=.3}]&\tau_{\leq n+1}X\arrow[dl,dashed]\\
+X\arrow[ur]\arrow[r,"f_n"']&\tau_{\leq n}X.&
+\end{tikzcd}
+\]
+\begin{regiones}
+\item La extensión sobre $Y$ se restringe a $f_n$ en $X$.
+\item Para definir la flecha punteada invertimos la equivalencia $Y\to\tau_{\leq n+1}X$ en la categoría homotópica estable y componemos con la extensión.
+\end{regiones}
+Como la inclusión de $X$ en $Y$ seguida de la inclusión de $Y$ en la truncación es $f_{n+1}$, obtenemos el triángulo conmutativo
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+&\tau_{\leq n+1}X\arrow[d,"q_n"]\\
+X\arrow[ur,"f_{n+1}"]\arrow[r,"f_n"']&\tau_{\leq n}X.
+\end{tikzcd}
+\]
+Para $j\leq n$, las dos flechas que salen de $\pi_j(X)$ son isomorfismos y obtenemos
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+&\pi_j(\tau_{\leq n+1}X)\arrow[d,"(q_n)_*","\simeq"']\\
+\pi_j(X)\arrow[ur,"\simeq"]\arrow[r,"\simeq"']&\pi_j(\tau_{\leq n}X).
+\end{tikzcd}
+\]
+Se sigue que $q_n$ induce isomorfismos en todos esos grados.
+
+\Needspace{8\baselineskip}
+\subsection{Las cofibras de la torre}\label{sub:cofibras-postnikov}
+
+\anclaLibro{torre-postnikov}Al reunir los mapas $q_n$ obtenemos la \emph{torre de Postnikov} de $X$.
+\[
+\begin{tikzcd}[column sep=huge,row sep=normal]
+&\vdots\arrow[d]\\
+&\tau_{\leq2}X\arrow[d]\\
+&\tau_{\leq1}X\arrow[d]\\
+X\arrow[uur]\arrow[ur]\arrow[r]\arrow[dr]\arrow[ddr]&\tau_{\leq0}X\arrow[d]\\
+&\tau_{\leq-1}X\arrow[d]\\
+&\tau_{\leq-2}X\arrow[d]\\
+&\vdots
+\end{tikzcd}
+\]
+Cada uno de los triángulos expresa la igualdad $q_nf_{n+1}=f_n$ que acabamos de demostrar. La torre se extiende en ambas direcciones, pues se permiten enteros negativos.
+
+Para la cofibra homotópica $C$ de $q_n$, las sucesiones cofibrada y de homotopía son
+\[
+\tau_{\leq n+1}X\xrightarrow{q_n}\tau_{\leq n}X\longrightarrow C,
+\]
+\[
+\begin{tikzcd}[column sep=small,row sep=normal]
+\pi_j(\tau_{\leq n+1}X)\arrow[r]&\pi_j(\tau_{\leq n}X)\arrow[r]&\pi_j(C)\arrow[d]\\
+&&\pi_{j-1}(\tau_{\leq n+1}X)\arrow[d]\\
+&&\pi_{j-1}(\tau_{\leq n}X).
+\end{tikzcd}
+\]
+Si $j\geq n+3$, los grupos a ambos lados de $\pi_j(C)$ son cero. Si $j\leq n$, los mapas de las truncaciones son isomorfismos tanto en grado $j$ como en grado $j-1$, de modo que $\pi_j(C)=0$ también en este segundo rango por exactitud.
+
+Solo quedan los grados $n+1$ y $n+2$. El tramo relevante es
+\[
+\begin{tikzcd}[column sep=small,row sep=normal]
+0\arrow[r]&\pi_{n+2}(C)\arrow[r,"\simeq"]&\pi_{n+1}(\tau_{\leq n+1}X)\arrow[d]\\
+&&0\arrow[d]\\
+\pi_n(\tau_{\leq n}X).&\pi_n(\tau_{\leq n+1}X)\arrow[l,"\simeq"']&\pi_{n+1}(C)\arrow[l]
+\end{tikzcd}
+\]
+Aquí el primer cero es $\pi_{n+2}(\tau_{\leq n}X)$ y el segundo es $\pi_{n+1}(\tau_{\leq n}X)$. La exactitud da $\pi_{n+1}(C)=0$ y
+\[
+\pi_{n+2}(C)\cong\pi_{n+1}(\tau_{\leq n+1}X)\cong\pi_{n+1}(X).
+\]
+En resumen,
+\[
+\pi_j(C)\cong
+\begin{cases}
+\pi_{n+1}(X),&j=n+2,\\
+0,&j\ne n+2.
+\end{cases}
+\]
+Por tanto, $\sh^{-n-2}C$ tiene homotopía concentrada en grado cero. Aplicando de nuevo la \cref{prop:unicidad-em}, obtenemos
+\[
+\sh^{-n-2}C\simeq H\pi_{n+1}(X),
+\qquad
+C\simeq\sh^{n+2}H\pi_{n+1}(X).
+\]
+La cofibra está concentrada en grado $n+2$. Al desuspender obtenemos la fibra de $q_n$, cuya homotopía se concentra en grado $n+1$.
+
+\Needspace{8\baselineskip}
+\subsection{Los invariantes de Postnikov}\label{sub:invariantes-postnikov}
+
+Por la \cref{prop:fibra-cofibra}, en la categoría homotópica estable una sucesión cofibrada es también una sucesión fibrada. La identificación anterior proporciona
+\[
+\tau_{\leq n+1}X\xrightarrow{q_n}\tau_{\leq n}X
+\xrightarrow{\kappa_n}\sh^{n+2}H\pi_{n+1}(X).
+\]
+En consecuencia, $\tau_{\leq n+1}X$ se recupera como la fibra homotópica de $\kappa_n$. Por ejemplo, las etapas centrales se organizan en el siguiente diagrama.
+\[
+\begin{tikzcd}[column sep=large,row sep=large,
+execute at end picture={
+\draw[rojoCIMAT,rounded corners=5pt]
+([xshift=-8pt,yshift=8pt]T1.north west)--
+([xshift=8pt,yshift=8pt]T1.north east)--
+([xshift=8pt,yshift=8pt]T1.north east |- K0.north west)--
+([xshift=8pt,yshift=8pt]K0.north east)--
+([xshift=8pt,yshift=-8pt]K0.south east)--
+([xshift=-8pt,yshift=-8pt]T0.south west)--cycle;
+}]
+&\tau_{\leq2}X\arrow[d]&\\
+&|[alias=T1]|\tau_{\leq1}X\arrow[d]&\\
+X\arrow[uur]\arrow[ur]\arrow[r]\arrow[dr]\arrow[ddr]
+&|[alias=T0]|\tau_{\leq0}X\arrow[d]\arrow[r,"\kappa_0" {description},rojoCIMATdiagramas]
+&|[alias=K0]|\sh^2H\pi_1(X)\\
+&\tau_{\leq-1}X\arrow[d]\arrow[r,"\kappa_{-1}" {description},rojoCIMATdiagramas]
+&\sh^1H\pi_0(X)\\
+&\tau_{\leq-2}X.&
+\end{tikzcd}
+\]
+Los triángulos de la izquierda vuelven a expresar la compatibilidad de las truncaciones. En el recuadro, la sucesión formada por $\tau_{\leq1}X$, $\tau_{\leq0}X$ y $\sh^2H\pi_1(X)$ es a la vez cofibrada y fibrada. Esto explica cómo avanzar de una etapa a la siguiente conociendo el mapa correspondiente.
+
+\Needspace{5\baselineskip}
+\begin{defi}\label{defi:invariante-postnikov}
+Los morfismos
+\[
+\kappa_n\colon\tau_{\leq n}X\longrightarrow\sh^{n+2}H\pi_{n+1}(X)
+\]
+son los \emph{invariantes de Postnikov}, o \emph{$k$-invariantes}, de $X$. Por la representabilidad de la cohomología (\cref{defi:cohomologia}), sus clases pertenecen a
+\[
+[\tau_{\leq n}X,\sh^{n+2}H\pi_{n+1}(X)]_s
+=H^{n+2}(\tau_{\leq n}X;\pi_{n+1}(X)).
+\]
+\end{defi}
+
+Si $X$ está acotado por abajo, existe $m$ tal que $\tau_{\leq m-1}X\simeq0$. Desde esa etapa se pueden construir las siguientes tomando sucesivamente las fibras de los invariantes. La primera es $\tau_{\leq m}X\simeq\sh^mH\pi_m(X)$. Esta reconstrucción etapa a etapa deja abierta la cuestión de la convergencia de la torre hacia $X$.
+
+\begin{nota}
+Para espacios, expresar cada etapa como fibra homotópica de un mapa a un espacio de Eilenberg--Mac Lane requiere una torre de fibraciones principales. Se utiliza aquí la condición de que el espacio conexo por caminos sea \emph{abeliano} o \emph{simple}, es decir, que la acción del grupo fundamental en los grupos de homotopía sea trivial, incluida la acción por conjugación sobre sí mismo. Dejamos esta comparación sin demostración. En espectros, la estabilidad permite siempre la descripción mediante los morfismos $\kappa_n$.
+\end{nota}
+
+\Needspace{14\baselineskip}Volvamos al cálculo de las cofibras, esta vez con el índice de la etapa superior.
+Recordemos que $X\to\tau_{\leq n}X$ conserva la homotopía en grados menores o iguales que $n$ y anula los restantes. Incluyamos también el invariante que sale de la primera truncación positiva.
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+&\vdots\arrow[d]&\\
+&\tau_{\leq1}X\arrow[d]\arrow[r,"\kappa_{1}"]&\sh^3H\pi_2(X)\\
+X\arrow[r]&\tau_{\leq0}X\arrow[d]\arrow[r,"\kappa_{0}"]&\sh^2H\pi_1(X)\\
+&\tau_{\leq-1}X\arrow[d]\arrow[r,"\kappa_{-1}"]&\sh^1H\pi_0(X)\\
+&\vdots&
+\end{tikzcd}
+\]
+En particular, la fibra de $\tau_{\leq n}X\to\tau_{\leq n-1}X$ es $\sh^nH\pi_n(X)$. Su cofibra es $\sh^{n+1}H\pi_n(X)$.

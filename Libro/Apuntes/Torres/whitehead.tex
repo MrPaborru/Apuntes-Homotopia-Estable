@@ -1,0 +1,82 @@
+\Needspace{13\baselineskip}
+\section{Cubiertas conexas y torre de Whitehead}\label{sec:whitehead-torre}
+
+Hasta ahora hemos eliminado los grupos altos. Para conservarlos y eliminar los bajos basta tomar la fibra del mapa a la truncación adecuada.
+
+\Needspace{8\baselineskip}
+\subsection{Cubiertas y capas de la torre de Whitehead}\label{sub:capas-whitehead}
+
+\Needspace{5\baselineskip}
+\begin{defi}\label{defi:cubierta-conectiva}
+La \emph{cubierta $n$-conectiva} de $X$ es el espectro
+\[
+\tau_{\geq n}X:=\operatorname{hofib}\bigl(X\longrightarrow\tau_{\leq n-1}X\bigr).
+\]
+También se denota por $X\langle n\rangle$. Aquí la expresión significa que los grupos en grados estrictamente menores que $n$ son cero.\footnote{En la clase 24 se usó «cubierta $n$-conexa» con esta convención. Según la \cref{defi:conectividad-espectros}, la cubierta es $n$-conectiva, es decir, $(n-1)$-conexa.}
+\end{defi}
+La sucesión exacta de la fibra proporciona
+\[
+\pi_j(\tau_{\geq n}X)\cong
+\begin{cases}
+0,&j<n,\\
+\pi_j(X),&j\geq n,
+\end{cases}
+\]
+con el isomorfismo inducido por el mapa a $X$. En efecto, para $j\geq n$ la truncación tiene grupos cero en grados $j+1$ y $j$. Para $j<n$ el mapa a la truncación es inyectivo en grado $j$ y sobreyectivo en grado $j+1$. Esto último vale incluso para $j=n-1$, pues en grado $n$ el codominio es cero.
+
+Comparemos las sucesiones fibradas correspondientes a dos truncaciones consecutivas.
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\tau_{\geq n+1}X\arrow[r]\arrow[d]\arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(i)}"]&X\arrow[r]\arrow[d,equal]\arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(ii)}"]&\tau_{\leq n}X\arrow[d,"q_{n-1}"]\\
+\tau_{\geq n}X\arrow[r]&X\arrow[r]&\tau_{\leq n-1}X.
+\end{tikzcd}
+\]
+\begin{regiones}
+\item Completamos el cuadrado de la derecha a un morfismo de triángulos, tras rotar las sucesiones para empezar en $X$. La flecha resultante entre las fibras hace conmutar el cuadrado de las proyecciones sobre $X$.
+\item El cuadrado de la derecha conmuta por la igualdad $q_{n-1}f_n=f_{n-1}$.
+\end{regiones}
+\anclaLibro{torre-whitehead}Para $j\geq n+1$ las proyecciones de ambas cubiertas inducen isomorfismos sobre $\pi_j(X)$, de modo que también la primera flecha vertical induce un isomorfismo en ese grado. Obtenemos la \emph{torre de Whitehead} con sus mapas compatibles a $X$.
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\vdots\arrow[d]&\\
+\tau_{\geq1}X\arrow[d,"\textcolor{grisCIMAT}{\scriptstyle(i)}" {right=10pt,pos=.75}]\arrow[dr]&\\
+\tau_{\geq0}X\arrow[d,"\textcolor{grisCIMAT}{\scriptstyle(ii)}" {right=10pt,pos=.25}]\arrow[r]&X\\
+\tau_{\geq-1}X\arrow[d]\arrow[ur]&\\
+\vdots&
+\end{tikzcd}
+\]
+\begin{regiones}
+\item El mapa de la cubierta $1$-conectiva a $X$ factoriza por la cubierta conectiva por el cuadrado izquierdo para $n=0$.
+\item Para $n=-1$ el mismo cuadrado muestra que la proyección de la cubierta conectiva se obtiene pasando por la cubierta $(-1)$-conectiva.
+\end{regiones}
+
+\Needspace{7\baselineskip}
+\begin{ejer}\label{ejer:capa-whitehead}
+Identificar la cofibra de $\tau_{\geq n+1}X\to\tau_{\geq n}X$.
+\end{ejer}
+\begin{sol}
+Sea $C$ esa cofibra. En grados mayores que $n+1$, los mapas entre los grupos de las dos cubiertas son isomorfismos, de modo que la sucesión exacta da $\pi_j(C)=0$. En el grado $n+1$, usamos además $\pi_n(\tau_{\geq n+1}X)=0$, y obtenemos también $\pi_{n+1}(C)=0$. En grado $n$ queda
+\[
+0\longrightarrow\pi_n(X)\longrightarrow\pi_n(C)\longrightarrow0.
+\]
+En grados menores que $n$, ambas cubiertas tienen homotopía nula y la sucesión exacta vuelve a dar cero. Así, $\sh^{-n}C$ tiene únicamente $\pi_0\cong\pi_n(X)$. La \cref{prop:unicidad-em} implica
+\[
+C\simeq\sh^nH\pi_n(X).
+\]
+\end{sol}
+
+\anclaLibro{ku-conectiva}Por ejemplo, al aplicar esta construcción a la teoría $K$ compleja periódica (\cref{ejem:pi-ha-ku}) obtenemos la teoría $K$ compleja conectiva, definida por
+\[
+ku:=\tau_{\geq0}KU,
+\qquad
+\pi_j(ku)=
+\begin{cases}
+\mathbb Z,&j\geq0\text{ y }j\text{ par},\\
+0,&\text{en otro caso}.
+\end{cases}
+\]
+El mapa $ku\to KU$ conserva todos los grupos de homotopía no negativos.
+
+Las dos torres aíslan el mismo grupo de homotopía en grado $n$. En la de Postnikov obtenemos $\sh^nH\pi_n(X)$ como fibra de $q_{n-1}$. En la de Whitehead lo obtenemos como cofibra del mapa entre las cubiertas de índices $n+1$ y $n$.
+
+Al estudiar otros espectros nos interesará también la estructura multiplicativa de las teorías que representan. Ello nos llevará a preguntar cómo se realiza un producto en cohomología mediante el smash de espectros y qué propiedades del smash cabe exigir en la propia categoría de espectros.

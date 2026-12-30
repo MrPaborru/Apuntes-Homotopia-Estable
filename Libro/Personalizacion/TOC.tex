@@ -1,0 +1,81 @@
+% Los marcadores conservan todos los niveles del .toc.
+\setcounter{tocdepth}{2}
+\makeatletter
+% Los contadores se cargan al leer el .toc al comienzo del documento.
+\newcount\totalCapitulos
+\newlength{\margenIndice}
+\newlength{\anchoNumero}
+\newlength{\aireFila}
+\newlength{\aireParte}
+\newlength{\altoBanda}
+\newif\iftrasParte
+\newif\ifenCapitulos
+\newcommand{\puntosIndice}{%
+  \nobreak\hspace{.7em}\leaders\hbox to .65em{\hss\textcolor{grisCIMAT!75}{.}\hss}\hfill
+  \nobreak\hspace{.7em}}
+\newcommand{\rotuloIndice}[1]{%
+  \begingroup\centering\normalfont
+    {\fontsize{26}{31}\selectfont\scshape\color{grisCIMAT!40!black}#1\par}%
+    \vspace{3pt}\textcolor{rojoCIMAT}{\rule{3.2cm}{.85pt}}\par
+  \endgroup}
+\newcommand{\cajaIndice}{%
+  \parindent=0pt\parskip=0pt
+  \leftskip=\margenIndice\rightskip=\margenIndice
+  \parfillskip=0pt}
+\renewcommand{\l@section}[2]{}
+\renewcommand{\l@subsection}[2]{}
+% El .toc conserva la rúbrica completa para los marcadores.
+\long\def\guardarParte#1Parte #2 · #3\@nil{%
+  \expandafter\gdef\csname banda@#1\endcsname{\bandaParte{#1}{#2}{#3}}}
+\long\def\contarCapitulo#1#2\@nil{\ifx#1\numberline\global\advance\totalCapitulos\@ne\fi}
+\newcount\parteIndice
+\renewcommand{\@cftmaketoctitle}{%
+  \global\parteIndice=0\enCapitulosfalse\trasPartefalse
+  \anchoNumero=47pt\margenIndice=0pt
+  \ifnum\totalCapitulos<7
+    \aireFila=11pt\aireParte=25pt\altoBanda=30pt
+    \vspace*{38pt}%
+  \else
+    \aireFila=4pt\aireParte=13pt\altoBanda=23pt
+  \fi
+  \rotuloIndice{\contentsname}\@cftpagestyle\cftmarktoc
+  \ifnum\totalCapitulos<7 \vspace{38pt}\else\vspace{14pt}\fi}
+\newcommand{\bandaParte}[4]{%
+  \begingroup\cajaIndice\setlength{\fboxsep}{0pt}%
+  \noindent\colorbox{rojoCIMAT!12}{%
+    \parbox[c][\altoBanda][c]{\dimexpr\anchoNumero-5pt}{%
+      \centering\Large\color{rojoCIMAT}\hyperlink{#1}{#2}}}%
+  \hspace{5pt}%
+  \colorbox{rojoCIMAT}{%
+    \parbox[c][\altoBanda][c]{\dimexpr\linewidth-\anchoNumero-2\margenIndice}{%
+      \color{white}\centering
+      \makebox[0pt][l]{\makebox[\linewidth][r]{#4\hspace{10pt}}}%
+      \makebox[\linewidth]{\large\scshape\hyperlink{#1}{#3}}}}\par
+  \endgroup}
+\renewcommand{\l@part}[2]{%
+  \par\Needspace{5\baselineskip}\addvspace{\aireParte}%
+  \global\advance\parteIndice\@ne
+  \csname banda@part.\number\parteIndice\endcsname{#2}%
+  \global\trasPartetrue\nobreak}
+\renewcommand{\l@chapter}[2]{%
+  \par\begingroup\cajaIndice
+  \global\let\hayNumero\empty
+  \def\numberline##1{\gdef\hayNumero{##1}}\setbox\z@\hbox{#1}%
+  \ifx\hayNumero\empty
+    \ifenCapitulos
+      \addvspace{\aireParte}\Needspace{4.5\baselineskip}\nointerlineskip
+      \noindent\textcolor{grisCIMAT!50}{\rule{\linewidth}{.5pt}}\par
+      \nobreak\vspace{10pt}\global\enCapitulosfalse
+    \else\addvspace{\aireFila}\fi
+    \hspace*{10pt}{\scshape\color{grisCIMAT!42!black}#1}%
+  \else
+    \global\enCapitulostrue
+    \iftrasParte\nobreak\vspace{\dimexpr\aireFila+4pt}\global\trasPartefalse\else\addvspace{\aireFila}\fi
+    \ifnum\totalCapitulos<7 \fontsize{13}{16}\selectfont\fi
+    \hangindent=\dimexpr\anchoNumero+10pt\relax
+    \def\numberline##1{\makebox[\dimexpr\anchoNumero-5pt][c]{\textcolor{rojoCIMAT}{##1}}\hspace{15pt}}%
+    #1%
+  \fi
+  \puntosIndice{\normalsize #2}\hspace*{10pt}\par
+  \endgroup}
+\makeatother

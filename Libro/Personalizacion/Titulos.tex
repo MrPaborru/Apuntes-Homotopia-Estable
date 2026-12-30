@@ -1,0 +1,147 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% CAPÍTULOS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Vaciamos encabezados y pies de pagina
+\makeatletter
+\patchcmd{\chapter}
+  {\thispagestyle{plain}}
+  {\thispagestyle{empty}}
+  {}{}
+\makeatother
+
+% Caja para el número del capítulo
+\newsavebox{\felinechapternumber}
+
+% Portadilla independiente. El título lleva al primer capítulo de la parte.
+\newlength{\dimenParte}
+\newcommand{\parteLibro}[1]{%
+  \clearpage\thispagestyle{empty}%
+  \refstepcounter{part}%
+  \addcontentsline{toc}{part}{Parte \thepart\space · #1}%
+  \begingroup
+    \centering\normalfont
+    \vspace*{\stretch{4}}%
+    {\color{rojoCIMAT}\fontsize{21}{25}\selectfont\scshape Parte \thepart\par}%
+    \vspace{13pt}%
+    {\color{rojoCIMAT}\rule{3.2cm}{.8pt}\par}%
+    \vspace{18pt}%
+    {\fontsize{32}{38}\selectfont\color{grisCIMAT!40!black}%
+     \hyphenpenalty=10000 \pretolerance=10000
+     \edef\destinoParte{chapter.\number\numexpr\value{chapter}+1\relax}%
+     \settowidth{\dimenParte}{#1}%
+     \ifdim\dimenParte>\linewidth
+       \parbox{.78\linewidth}{\centering\hyperlink{\destinoParte}{#1}}%
+     \else
+       \hyperlink{\destinoParte}{#1}%
+     \fi\par}%
+    \vspace*{\stretch{5}}%
+  \endgroup
+  \clearpage}
+
+% Marcador: "CAPÍTULO" vertical + número
+\newcommand{\felinechaptermarker}{%
+    \sbox{\felinechapternumber}{%
+        \begingroup
+        \setlength{\fboxsep}{4pt}%
+        \colorbox{rojoCIMAT}{%
+            \resizebox{!}{4.9cm}{%
+                \normalfont
+                \bfseries
+                \color{white}%
+                \thechapter
+            }%
+        }%
+        \endgroup
+    }%
+    \makebox[\textwidth][r]{%
+        {%
+            \normalfont
+            \rmfamily
+            \mdseries
+            \color{rojoCIMAT}%
+            \rotatebox{90}{%
+                \resizebox{%
+                    \heightof{\usebox{\felinechapternumber}}%
+                    +\depthof{\usebox{\felinechapternumber}}%
+                }{!}{%
+                    \scshape\so{CAPÍTULO}%
+                }%
+            }%
+        }%
+        \hspace{0.35em}%
+        \raisebox{\depthof{\usebox{\felinechapternumber}}}{%
+            \usebox{\felinechapternumber}%
+        }%
+    }%
+}
+
+
+% Espaciado de los capítulos
+\titlespacing*{\chapter}
+    {0pt}
+    {-5em}
+    {3em}
+
+\input{Personalizacion/IndiceCapitulo}
+\newsavebox{\materiaTituloCaja}
+\newsavebox{\indiceCapituloCaja}
+\newcommand{\tituloCapituloConIndice}[1]{%
+  \sbox{\materiaTituloCaja}{\abvMateria}%
+  \setlength{\indiceCapituloAncho}{\textwidth}%
+  \sbox{\indiceCapituloCaja}{\indiceCapitulo}%
+  % El título encabeza el miniíndice y comparte su margen izquierdo.
+  \parbox{\textwidth}{{\raggedright\normalfont#1\par}%
+    \noindent\makebox[\textwidth][r]{%
+      \phantom{\usebox{\materiaTituloCaja}}%
+      \llap{\raisebox{\dimexpr\ht\materiaTituloCaja-\ht\indiceCapituloCaja-8pt\relax}
+        [0pt][0pt]{\usebox{\indiceCapituloCaja}}}}}%
+}
+
+% Formato de los capítulos
+\titleformat{\chapter}[display]
+    {\Huge\bfseries\color{grisCIMAT!80!black}\raggedleft}
+    {
+    \begin{minipage}[t]{\textwidth}
+        \smash{\raisebox{-0.95cm}{\includegraphics[height=1.5cm]{Portada/escudo_cimat.pdf}}} %\hfill
+        {\Large\color{rojoCIMAT}\normalfont\bfseries{Centro de Investigación}}
+        \vspace{-0.95em}\\
+        {\color{rojoCIMAT}\hspace{1.4cm}\rule{\dimexpr\textwidth-10.45cm\relax}{1.3pt}}
+        \vspace{-0.55em}\\
+        {\Large\color{rojoCIMAT}\normalfont\bfseries\hspace{1.4cm}en Matemáticas, A.C.}
+    \end{minipage}\\
+    \vspace{3.9cm}
+    \felinechaptermarker
+    }
+    {\dimexpr1.5em+1.35cm\relax}
+    {\tituloCapituloConIndice{#1}}
+    [%
+    \input{Portada/banner}%
+    \clearpage%
+    ]
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% SECCIONES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\titleformat{\section}
+    {\normalfont\Large\bfseries\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000}
+    {\textcolor{rojoCIMAT}{\thesection.}}{1em}{#1}
+
+% Títulos de subsecciones
+\titleformat{\subsection}
+    {\normalfont\large\scshape\color{grisCIMAT}\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000}
+    {\begingroup\setlength{\fboxsep}{2pt}%
+      \colorbox{grisCIMAT}{\textcolor{white}{%
+        \raisebox{0pt}[\dimexpr\height+.4pt\relax][\dimexpr\depth+.4pt\relax]{\bfseries\thesubsection}}}%
+      \endgroup}{.7em}{#1}[]
+% Las páginas de consulta y los dos índices comparten la misma cabecera.
+\newcommand{\reglaLibro}{%
+  \noindent\hbox to \linewidth{%
+    \color{rojoCIMAT}\rule{2.5em}{1.6pt}%
+    \color{grisCIMAT!55}\leaders\hrule height .45pt\hfill}}
+\newcommand{\tituloConsulta}[1]{%
+  {\fontsize{26}{30}\selectfont\scshape\color{grisCIMAT!62!black}#1\par}%
+  \vspace{-3pt}\reglaLibro}
+\newcommand{\formatoTituloListado}{%
+  \titleformat{name=\chapter,numberless}[block]
+    {\normalfont\raggedright}{}{0pt}
+    {\tituloConsulta{##1}}%
+  \titlespacing*{\chapter}{0pt}{-3.2em}{1.05em}%
+}

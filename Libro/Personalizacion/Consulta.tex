@@ -1,0 +1,27 @@
+% Guía de lectura y tabla de símbolos.
+\newcommand{\epigrafeConsulta}[1]{%
+  \par\addvspace{14pt}\noindent
+  {\large\scshape\color{rojoCIMAT}#1}\par\nobreak\vspace{5pt}}
+\newcounter{rutaLectura}
+\newcommand{\rutaLibro}[2]{%
+  \par\addvspace{8pt}\stepcounter{rutaLectura}%
+  \noindent\makebox[2em][l]{\color{rojoCIMAT}\bfseries\arabic{rutaLectura}.}%
+  \hyperref[#1]{\bfseries #2}\par\nobreak\vspace{2pt}%
+  \noindent\hangindent=2em\hangafter=0\ignorespaces}
+\newcommand{\grupoSimbolos}[1]{%
+  \par\Needspace{5\baselineskip}\addvspace{17pt}%
+  \noindent{\large\scshape\color{rojoCIMAT}#1}%
+  \hspace{1em}{\color{grisCIMAT!45}\leaders\hrule height 4pt depth -3.55pt\hfill}\kern0pt\par
+  \nobreak\vspace{9pt}}
+\newcommand{\simboloLibro}[3]{%
+  \par\noindent
+  \makebox[.21\linewidth][l]{\hyperref[#1]{\ensuremath{#2}}}%
+  \parbox[t]{.72\linewidth}{\raggedright#3}\hfill
+  \hyperref[#1]{\textcolor{rojoCIMAT}{\pageref*{#1}}}\par\vspace{7pt}}
+\newcommand{\letraIndice}[1]{%
+  \par\addvspace{10pt}\noindent
+  {\large\bfseries\color{rojoCIMAT}#1}\enspace
+  {\color{grisCIMAT!50}\leaders\hrule height 3.5pt depth -3pt\hfill}\kern0pt\par\nobreak\vspace{5pt}}
+\newcommand{\vozIndice}[2]{\par\noindent\hyperref[#1]{#2}\guiasLibro
+  \makebox[1.45em][r]{\hyperref[#1]{\textcolor{rojoCIMAT}{\pageref*{#1}}}}\par}
+\newcommand{\subvozIndice}[2]{\vozIndice{#1}{\hspace*{1em}#2}}

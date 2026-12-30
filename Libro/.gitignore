@@ -1,0 +1,4 @@
+/Agentes/
+/build/*
+!/build/libro.pdf
+/libro.pdf
