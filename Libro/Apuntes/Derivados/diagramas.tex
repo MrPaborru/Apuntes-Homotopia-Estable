@@ -1,0 +1,356 @@
+\Needspace{13\baselineskip}
+\section{Colímites homotópicos y modelo proyectivo}\label{sec:diagramas}
+\Needspace{8\baselineskip}
+\subsection{Equivalencias objeto a objeto}
+\anclaLibro{diagramas}Sea $\mathcal M$ una categoría de modelos y $K$ una categoría pequeña. Escribimos $\mathcal M^K=\operatorname{Fun}(K,\mathcal M)$. Sus objetos son diagramas con la forma de $K$ y sus morfismos son transformaciones naturales. Una transformación $\eta\colon F\Rightarrow G$ es una \emph{equivalencia objeto a objeto} si $\eta_k\colon F(k)\to G(k)$ es una equivalencia débil para todo $k\in\ob K$.
+
+Tomemos como $K$ la categoría libre generada por el siguiente grafo. Destacan las dos flechas paralelas y el endomorfismo del vértice de la derecha.
+\[
+\begin{tikzcd}[column sep=8mm,row sep=6mm,cramped]
+& \bullet \arrow[dr] &\\
+\bullet \arrow[ur] \arrow[dr] & & \bullet \arrow[loop right,min distance=8mm]\\
+& \bullet \arrow[ur,shift left=1] \arrow[ur,shift right=1] &
+\end{tikzcd}
+\]
+Las cuatro componentes de una equivalencia objeto a objeto se disponen de la siguiente manera.
+\[
+\begin{tikzcd}[column sep=9mm,row sep=8mm,
+  cells={nodes={inner sep=2pt}},
+  every label/.append style={font=\small}]
+& W \arrow[loop above,looseness=10,min distance=10mm] & & & & & & W' \arrow[loop above,looseness=10,min distance=10mm] &\\
+Z \arrow[ur] & & & & & & Z' \arrow[ur] & &\\
+& & Y
+& & & & & & Y' \arrow[uul,shift left=1,crossing over]
+           \arrow[uul,shift right=1,crossing over]\\
+& X \arrow[uul] \arrow[ur] & & & & & & X' \arrow[uul] \arrow[ur] &
+% Las cuatro componentes tienen etiquetas centradas: nombre arriba, equivalencia abajo.
+\arrow[from=1-2,to=1-8,rojoDiagramaCIMAT,"\eta_W"{pos=.5},"\simeq"'{pos=.5}]
+\arrow[from=2-1,to=2-7,rojoDiagramaCIMAT,"\eta_Z"{pos=.5},"\simeq"'{pos=.5}]
+\arrow[from=3-3,to=3-9,rojoDiagramaCIMAT,crossing over,"\eta_Y"{pos=.5},"\simeq"'{pos=.5}]
+\arrow[from=4-2,to=4-8,rojoDiagramaCIMAT,"\eta_X"{pos=.5},"\simeq"'{pos=.5}]
+% Se trazan al final para pasar por delante de la componente eta_Z.
+\arrow[from=3-3,to=1-2,shift left=1,crossing over]
+\arrow[from=3-3,to=1-2,shift right=1,crossing over]
+\end{tikzcd}
+\]
+Para cada flecha $\alpha\colon k\to l$ de $K$, la condición es $G(\alpha)\eta_k=\eta_lF(\alpha)$. Esto incluye por separado las dos flechas paralelas y el endomorfismo. La equivalencia objeto a objeto exige además que todas las $\eta_X,\eta_Y,\eta_Z,\eta_W$ sean equivalencias débiles.
+
+\Needspace{5\baselineskip}
+\begin{ejem}\label{ejem:pushout-diagramas}
+El colímite ordinario no preserva estas equivalencias, ni siquiera en espacios. Consideremos el siguiente morfismo de spans. Las inclusiones identifican $S^n$ con el borde de cada disco. Escribimos $c$ para los colapsos y punteamos las aplicaciones canónicas a los pushouts.
+\[
+\begin{tikzcd}[column sep={16mm,between origins},
+  row sep={16mm,between origins},
+  cells={nodes={inner sep=2pt}}]
+S^n \arrow[dd,hook]
+& & D^{n+1} & & &\\
+& & & S^n \arrow[rr] \arrow[dd] & & *\\
+D^{n+1} & & S^{n+1} & & &\\
+& & & * & & *
+% Aplicaciones a los pushouts.
+\arrow[from=1-3,to=3-3,rojoDiagramaCIMAT,dotted]
+\arrow[from=3-1,to=3-3,rojoDiagramaCIMAT,dotted]
+\arrow[from=2-6,to=4-6,rojoDiagramaCIMAT,dotted]
+\arrow[from=4-4,to=4-6,rojoDiagramaCIMAT,dotted]
+% La misma traslacion de los tres vertices da equivalencias paralelas.
+\arrow[from=1-1,to=2-4,end anchor=155,rojoDiagramaCIMAT,crossing over,"1"{pos=.5},"\simeq"'{pos=.5}]
+\arrow[from=1-3,to=2-6,end anchor=150,rojoDiagramaCIMAT,"c"{pos=.5},"\simeq"'{pos=.5}]
+\arrow[from=3-1,to=4-4,end anchor=160,rojoDiagramaCIMAT,"c"{pos=.5},"\simeq"'{pos=.5}]
+\arrow[from=1-1,to=1-3,hook]
+\end{tikzcd}
+\]
+Los dos diagramas son débilmente equivalentes objeto a objeto, pero sus pushouts son $S^{n+1}$ y $*$, respectivamente. El mapa inducido $S^{n+1}\to *$ no es una equivalencia débil. Por ello necesitamos derivar el colímite.
+\end{ejem}
+
+\Needspace{8\baselineskip}
+\subsection{La estructura de modelos proyectiva}
+
+Supongamos que $\mathcal M$ es cofibrantemente generada por un conjunto $I$ de cofibraciones y un conjunto $J$ de cofibraciones acíclicas. ¿Cómo obtener a partir de $I$ y $J$ los generadores de $\mathcal M^K$? La clave es construir diagramas libres.
+
+\Needspace{5\baselineskip}
+\begin{defi}\label{defi:diagrama-libre}
+Dado $X\in\mathcal M$ y $\alpha\in\ob K$, el \emph{diagrama libre generado por $\alpha$ sobre $X$} es $F_X^\alpha\colon K\to\mathcal M$, con
+\[
+F_X^\alpha(\beta)=\coprod_{s\in\hom_K(\alpha,\beta)}X.
+\]
+Si $r\colon\beta\to\gamma$, la flecha $r_*=F_X^\alpha(r)$ envía la copia indexada por $s$ a la copia indexada por $rs$, mediante la identidad de $X$.
+\end{defi}
+Si $\iota_s$ denota la inclusión del sumando, esta regla dice $r_*\iota_s=\iota_{rs}$. Por ello $(tr)_*\iota_s=\iota_{trs}=t_*r_*\iota_s$ y $(1_\beta)_*\iota_s=\iota_s$, lo que verifica la funtorialidad. La regla de los índices queda recogida en
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+X \arrow[r,"\iota_s"] \arrow[d,equal]
+& \displaystyle\coprod_{\hom_K(\alpha,\beta)}X \arrow[d,"r_*"]\\
+X \arrow[r,"\iota_{rs}"'] & \displaystyle\coprod_{\hom_K(\alpha,\gamma)}X.
+\end{tikzcd}
+\]
+Un morfismo $f\colon X\to Y$ induce $F_f^\alpha\colon F_X^\alpha\Rightarrow F_Y^\alpha$ aplicando $f$ a cada copia con el mismo índice. La naturalidad se sigue de que ambas composiciones envían el sumando $s$ al sumando $rs$ mediante $f$.
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\displaystyle\coprod_{\hom_K(\alpha,\beta)}X \arrow[r,"(F_f^\alpha)_\beta"] \arrow[d,"r_*"]
+& \displaystyle\coprod_{\hom_K(\alpha,\beta)}Y \arrow[d,"r_*"]\\
+\displaystyle\coprod_{\hom_K(\alpha,\gamma)}X \arrow[r,"(F_f^\alpha)_\gamma"']
+& \displaystyle\coprod_{\hom_K(\alpha,\gamma)}Y.
+\end{tikzcd}
+\]
+
+\Needspace{8\baselineskip}
+\begin{ejer}\label{ejer:diagramas-libres}
+Ilustrar la construcción de los diagramas libres en un ejemplo sencillo de categoría pequeña.
+\end{ejer}
+\begin{sol}
+Tomemos $K=(0\to1)$, como ejemplo de un diagrama con una sola flecha, y sea $\varnothing_{\mathcal M}$ el objeto inicial. Hay un morfismo $0\to0$, uno $0\to1$, uno $1\to1$ y ninguno $1\to0$. Por tanto, los dos diagramas libres sobre $X$ son
+\[
+F_X^0=(X\xrightarrow{1_X}X),\qquad
+F_X^1=(\varnothing_{\mathcal M}\longrightarrow X).
+\]
+Para $f\colon X\to Y$, la transformación $F_f^0$ tiene componentes $(f,f)$ y $F_f^1$ tiene componentes $(1_{\varnothing_{\mathcal M}},f)$. Los cuadrados conmutan por la identidad y la propiedad del objeto inicial. En espacios punteados, $\varnothing_{\mathcal M}=*$ y los coproductos son uniones por el punto base.
+\end{sol}
+
+\Needspace{5\baselineskip}
+\begin{teo}[Estructura proyectiva]\label{teo:modelos-proyectivos}
+Si $\mathcal M$ es cofibrantemente generada por $I$ y $J$, entonces $\mathcal M^K$ tiene una estructura de modelos cofibrantemente generada por
+\[
+F_I^K=\{F_f^\alpha:f\in I,\ \alpha\in\ob K\},\qquad
+F_J^K=\{F_f^\alpha:f\in J,\ \alpha\in\ob K\}.
+\]
+Las equivalencias débiles y las fibraciones son las equivalencias débiles y fibraciones objeto a objeto. Las cofibraciones son los retractos de complejos $F_I^K$-celulares relativos.
+\end{teo}
+
+Admitimos el teorema para categorías de modelos cofibrantemente generadas \parencite[ejercicio~5.8.36]{malkiewich}. Para espacios, su construcción aparece en \textcite[teoremas~5.3.2.4 y 5.3.4.11]{malkiewich}. Un complejo celular relativo se obtiene formando pushouts de coproductos de los generadores y tomando composiciones transfinitas, con colímites en las etapas límite. Las cofibraciones proyectivas son cofibraciones objeto a objeto, porque sus generadores, pushouts, composiciones y retractos lo son. El recíproco falla. Un diagrama puede tener todos sus objetos cofibrantes y carecer de cofibrancia proyectiva.
+
+\Needspace{8\baselineskip}
+\subsection{El colímite como funtor de Quillen izquierdo}
+
+Sea $\underline X\colon K\to\mathcal M$ el diagrama constante en $X$, que envía todo morfismo a $1_X$. La propiedad universal del colímite da una biyección natural
+\[
+\hom_{\mathcal M}(\varinjlim\nolimits_KF,X)\cong
+\hom_{\mathcal M^K}(F,\underline X).
+\]
+Un mapa desde el colímite equivale a una familia compatible $F(k)\to X$; esa compatibilidad es exactamente la naturalidad de $F\Rightarrow\underline X$. Así, $\varinjlim\nolimits_K$ es adjunto izquierdo del funtor constante
+\[
+\operatorname{const}\colon\mathcal M\longrightarrow\mathcal M^K.
+\]
+Como las fibraciones y las equivalencias proyectivas se comprueban objeto a objeto, $\operatorname{const}$ preserva fibraciones y fibraciones acíclicas. Por la adjunción, $\varinjlim\nolimits_K$ preserva cofibraciones y cofibraciones acíclicas: es un \emph{funtor de Quillen izquierdo}.
+
+En particular, $\gamma\varinjlim\nolimits_K$ envía las cofibraciones acíclicas entre diagramas cofibrantes a isomorfismos. La \cref{prop:existencia-derivados} proporciona su derivado izquierdo.
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\mathcal M^K \arrow[r,"\varinjlim\nolimits_K"] \arrow[dr,"\gamma\varinjlim\nolimits_K"']
+& \mathcal M \arrow[d,"\gamma"]\\
+& \Ho(\mathcal M).
+\end{tikzcd}
+\]
+
+\Needspace{5\baselineskip}
+\begin{defi}\label{defi:colimite-homotopico}
+El \emph{colímite homotópico} es el funtor
+\[
+\operatorname{hocolim}_K:=\mathrm L(\gamma\varinjlim\nolimits_K)\colon
+\Ho(\mathcal M^K)\longrightarrow\Ho(\mathcal M).
+\]
+Si $q_F\colon QF\to F$ es un reemplazo cofibrante proyectivo del diagrama, el colímite homotópico queda representado por
+\[
+\operatorname{hocolim}_KF=\varinjlim\nolimits_KQF.
+\]
+\end{defi}
+La comparación con el colímite ordinario está inducida por $\varinjlim\nolimits_Kq_F$. En particular, como $\Sp^{\mathbb N}_s$ es cofibrantemente generada, existen los colímites homotópicos de diagramas de espectros secuenciales. Esta fórmula prueba su existencia, pero construir un reemplazo proyectivo mediante el argumento del objeto pequeño no suele ser el modo más práctico de visualizarlos.
+
+\Needspace{8\baselineskip}
+\subsection{El colímite homotópico explícito de espacios}
+
+\anclaLibro{colimite-manual}Para $F\colon K\to\Topstar$, la construcción explícita es
+\[
+\operatorname{hocolim}^{\mathrm{man}}_KF
+=\left(\bigvee_{p\ge0}\ \bigvee_{k_0\to\cdots\to k_p}
+F(k_0)\wedge\Delta^p_+\right)/{\sim}.
+\]
+El segundo coproducto corre sobre todas las cadenas de $p$ morfismos componibles, incluidas las identidades, y $\Delta^p_+$ es el simplex con un punto base disjunto. Para precisar las identificaciones, introducimos el reemplazo simplicial.
+
+\Needspace{5\baselineskip}
+\begin{defi}\label{defi:reemplazo-simplicial}
+El \emph{reemplazo simplicial} $\operatorname{srep}(F)_\bullet$ es el espacio punteado simplicial
+\[
+\operatorname{srep}(F)_p=\bigvee_{k_0\xrightarrow{\alpha_1}\cdots\xrightarrow{\alpha_p}k_p}F(k_0).
+\]
+En el sumando de una cadena, escribimos un punto como $(a;\alpha_1,\ldots,\alpha_p)$. La cara $d_0$ aplica $F(\alpha_1)$ a $a$ y elimina $k_0$. Para $0<j<p$, la cara $d_j$ deja $a$ intacto y sustituye $\alpha_j,\alpha_{j+1}$ por $\alpha_{j+1}\alpha_j$. La cara $d_p$ deja $a$ intacto y elimina la última flecha. La degeneración $s_j$ conserva $a$ e inserta $1_{k_j}$.
+\end{defi}
+Las identidades simpliciales se siguen de la asociatividad, las identidades de $K$ y la funtorialidad de $F$. Si $d^j\colon\Delta^{p-1}\to\Delta^p$ y $s^j\colon\Delta^{p+1}\to\Delta^p$ son las caras y degeneraciones de los símplices, las relaciones de realización son
+\[
+(d_jx,t)\sim(x,d^jt),\qquad
+(s_jx,t)\sim(x,s^jt).
+\]
+Por tanto,
+\[
+\operatorname{hocolim}^{\mathrm{man}}_KF=|\operatorname{srep}(F)_\bullet|.
+\]
+La realización punteada usa uniones por el punto base y $\Delta^p_+$, e identifica todos los puntos base. Obtenemos así un espacio concreto antes de pasar a la categoría homotópica.
+
+\Needspace{8\baselineskip}
+\subsection{El reemplazo del diagrama y la comparación}
+
+Para cada $k\in\ob K$, sea $K\downarrow k$ la categoría cuyos objetos son flechas $\alpha\colon j\to k$. Un morfismo de $(j,\alpha)$ a $(j',\alpha')$ es una flecha $r\colon j\to j'$ con $\alpha'r=\alpha$. El funtor de olvido es
+\[
+U_k\colon K\downarrow k\longrightarrow K,\qquad
+(j,\alpha)\longmapsto j,\quad r\longmapsto r.
+\]
+La condición que define los morfismos se representa por el triángulo
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+j \arrow[d,"r"'] \arrow[dr,"\alpha"] &\\
+j' \arrow[r,"\alpha'"'] & k.
+\end{tikzcd}
+\]
+Una flecha $k\to k'$ induce $K\downarrow k\to K\downarrow k'$ por postcomposición. Así, la fórmula siguiente depende funtorialmente de $k$.
+
+\Needspace{5\baselineskip}
+\begin{prop}\label{prop:reemplazo-simplicial}
+Si todos los $F(k)$ son cofibrantes en $\Topstar$, el diagrama
+\[
+QF(k)=|\operatorname{srep}(F\circ U_k)_\bullet|
+\]
+es un reemplazo cofibrante proyectivo de $F$. Su aumento $q_F(k)\colon QF(k)\to F(k)$ aplica, en una cadena que termina con una flecha a $k$, la composición de todas las flechas a su punto de $F(j_0)$.
+\end{prop}
+
+Este es el reemplazo explícito buscado. La categoría $K\downarrow k$ tiene objeto terminal $(k,1_k)$; añadirlo al final de una cadena da la contracción del aumento sobre $F(k)$. Para ver dónde interviene la cofibrancia, filtremos la realización por esqueletos. Una cadena $j_0\to\cdots\to j_p\to k$ es degenerada si alguna de sus primeras $p$ flechas es una identidad. Fijadas esas $p$ flechas, la última varía libremente con $k$. Por tanto, para cada cadena no degenerada de longitud $p$ en $K$ se adjunta el diagrama libre en $j_p$ sobre la inclusión
+\[
+ F(j_0)\wedge(\partial\Delta^p)_+\longrightarrow F(j_0)\wedge\Delta^p_+.
+\]
+Es una cofibración de espacios porque $F(j_0)$ es cofibrante. El funtor libre en $j_p$ es adjunto izquierdo de la evaluación en $j_p$ (una transformación desde el libre queda determinada por el sumando de la identidad). Como la evaluación preserva fibraciones y fibraciones acíclicas, cada adjunción celular es una cofibración proyectiva. Esto prueba la cofibrancia del diagrama. Es la versión punteada del reemplazo mediante la construcción barra; véase \textcite[secciones~\mbox{7.4.3--7.4.5}]{malkiewich}.
+
+Al tomar el colímite sobre $k$, las flechas finales a $k$ se identifican por postcomposición y queda el reemplazo simplicial de $F$. Como la realización preserva colímites, obtenemos
+\[
+\operatorname{hocolim}_KF
+=\varinjlim\nolimits_KQF
+\cong|\operatorname{srep}(F)_\bullet|
+=\operatorname{hocolim}^{\mathrm{man}}_KF.
+\]
+La igualdad con el derivado se entiende mediante este representante en $\Ho(\Topstar)$. Así queda justificada la fórmula manual para diagramas de espacios cofibrantes. Para un diagrama arbitrario se aplica primero un reemplazo celular funtorial objeto a objeto, y después la construcción simplicial al diagrama resultante; reemplazar solo los espacios no sustituye este segundo paso.
+
+\Needspace{8\baselineskip}
+\subsection{Comparación de las estructuras nivel a nivel y estable}\label{sub:comparacion-proyectiva}
+
+Para $F\colon K\to\Sp^{\mathbb N}_s$, enunciamos que un modelo del colímite homotópico puede construirse nivel a nivel. Si los espacios $F(k)_n$ son cofibrantes, el modelo propuesto es
+\[
+H_n=\operatorname{hocolim}^{\mathrm{man}}_K F(-)_n.
+\]
+Sus mapas estructurales se obtienen de
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\Sigma H_n \arrow[r,"\cong"]
+& \operatorname{hocolim}^{\mathrm{man}}_K\Sigma F(-)_n
+\arrow[d,"\operatorname{hocolim}^{\mathrm{man}}_K\xi_n"]\\
+& \operatorname{hocolim}^{\mathrm{man}}_KF(-)_{n+1}=H_{n+1}.
+\end{tikzcd}
+\]
+Para este modelo concreto, el primer isomorfismo se obtiene porque $\Sigma=S^1\wedge-$ preserva los coproductos, los cocientes y la realización. En la categoría homotópica, la razón correspondiente es que la suspensión es un funtor de Quillen izquierdo. Si los niveles no son cofibrantes, hay que usar reemplazos compatibles con la estructura del espectro, pues las elecciones independientes en cada nivel no proporcionan mapas estructurales.
+
+Para probar que $H$ calcula el colímite derivado estable, comparemos las dos estructuras de modelos. La estructura $\Sp^{\mathbb N}_{\ell}$ también es cofibrantemente generada, de modo que podemos tomar un reemplazo cofibrante
+\[
+q'_F\colon Q'F\longrightarrow F
+\quad\text{en }(\Sp^{\mathbb N}_{\ell})^K.
+\]
+Esto significa que $Q'F$ es proyectivamente cofibrante y, para todo $k\in\ob K$ y $n\ge0$, el mapa $Q'F(k)_n\to F(k)_n$ es una equivalencia débil de espacios.
+\[
+\begin{tikzcd}[column sep=large]
+Q'F(k) \arrow[r,"q'_F(k)","\simeq_\ell"'] & F(k).
+\end{tikzcd}
+\]
+
+Las estructuras nivel a nivel y estable tienen las mismas cofibraciones, por la \cref{sec:modelos}. Sus estructuras proyectivas sobre diagramas tienen también las mismas cofibraciones: se generan aplicando los mismos diagramas libres a las mismas cofibraciones generadoras. Por tanto, $Q'F$ es cofibrante en $(\Sp^{\mathbb N}_s)^K$. Además, una equivalencia nivel a nivel es una equivalencia estable, luego $q'_F$ es una equivalencia estable objeto a objeto. En consecuencia, también sirve como reemplazo cofibrante estable, y el mismo espectro representa ambos colímites derivados:
+\[
+\operatorname{hocolim}^{(\ell)}_KF=\varinjlim\nolimits_KQ'F,
+\qquad
+\operatorname{hocolim}^{(s)}_KF=\varinjlim\nolimits_KQ'F.
+\]
+El punto que falta es identificar los niveles de un reemplazo adecuado con los modelos explícitos de espacios. No basta con afirmar que un diagrama de espectros es cofibrante objeto a objeto: necesitamos su cofibrancia proyectiva.
+\[
+\begin{tikzcd}[column sep=large]
+Q'F \arrow[r,"q'_F","{\simeq_s\,,\ \simeq_\ell}"'] & F.
+\end{tikzcd}
+\]
+
+\begin{obs}
+La construcción manual permite visualizar los pushouts homotópicos y los telescopios, y filtrar un colímite homotópico por la longitud de las cadenas $k_0\to\cdots\to k_p$. Esta es la filtración por esqueletos de la realización, útil para construir sucesiones espectrales. En el caso secuencial, la compacidad de esferas y homotopías y la retracción de cada telescopio finito sobre su última etapa explican que los grupos de homotopía conmuten con el colímite homotópico. Este argumento no da una conmutación análoga para diagramas arbitrarios.
+\end{obs}
+
+\Needspace{8\baselineskip}
+\subsection{El colímite homotópico nivel a nivel}\label{sub:colimite-niveles}
+
+Sea $F\colon K\to\Sp^{\mathbb N}_s$. Partimos de la fórmula
+\[
+\operatorname{hocolim}_K F=\varinjlim\nolimits_K QF,
+\]
+donde $QF$ es un reemplazo cofibrante en la estructura proyectiva de diagramas. Para identificar sus niveles, elegimos primero un reemplazo proyectivo $Q'F$ usando la estructura nivel a nivel. Recordemos la comparación:
+\[
+\begin{tikzcd}[column sep=huge]
+Q'F \arrow[r,"q'_F","{\simeq_\ell\,,\ \simeq_s}"'] & F.
+\end{tikzcd}
+\]
+Una equivalencia nivel a nivel es estable. Además, las dos estructuras sobre espectros tienen las mismas cofibraciones y, por tanto, también las tienen sus estructuras proyectivas sobre diagramas. Así, $Q'F$ sirve como reemplazo cofibrante en ambos casos y podemos usar el mismo representante:
+\[
+\operatorname{hocolim}^{(s)}_K F
+=\varinjlim\nolimits_K Q'F
+=\operatorname{hocolim}^{(\ell)}_K F.
+\]
+Estas igualdades corresponden a la elección de modelo indicada; un reemplazo diferente produce un objeto equivalente en la categoría homotópica.
+
+Escribamos $C_Z$ para el diagrama constante de valor $Z$. La cofibrancia proyectiva de $Q'F$ significa que el morfismo desde el objeto inicial es una cofibración:
+\[
+\begin{tikzcd}[row sep=large]
+C_{\Sigma^\infty *}\arrow[d,hook]\\
+Q'F.
+\end{tikzcd}
+\]
+Este morfismo es un retracto de un complejo celular construido con los generadores libres $F_I^K$ del \cref{teo:modelos-proyectivos}. Al tomar el nivel $n$, obtenemos
+\[
+\begin{tikzcd}[row sep=large]
+C_*\arrow[d,hook]\\
+(Q'F)_n
+\end{tikzcd}
+\qquad\text{en }(\Topstar^q)^K.
+\]
+Veamos por qué sigue siendo una cofibración proyectiva. El nivel $n$ preserva los colímites y los retractos que intervienen en la construcción celular. Los generadores de espectros son libres sobre inclusiones de celdas; en cada nivel dan inclusiones celulares de espacios, posiblemente suspendidas. Al aplicar el funtor libre de diagramas obtenemos complejos celulares generados por
+\[
+I'=\{S^{r-1}_+\hookrightarrow D^r_+:r\ge0\},
+\qquad S^{-1}=\varnothing.
+\]
+Por tanto, el mapa anterior es un retracto de un complejo celular $F_{I'}^K$. Esto demuestra que $(Q'F)_n$ es proyectivamente cofibrante. Por otra parte,
+\[
+(Q'F)_n\xrightarrow{\ (q'_F)_n\ }F_n
+\]
+es una equivalencia débil objeto a objeto, pues $q'_F$ era una equivalencia nivel a nivel. Hemos obtenido un reemplazo cofibrante proyectivo de $F_n$.
+
+Los colímites de espectros se calculan nivel a nivel. En consecuencia,
+\[
+\left(\varinjlim\nolimits_K Q'F\right)_n
+\cong\varinjlim\nolimits_K (Q'F)_n
+=\operatorname{hocolim}_K F_n.
+\]
+La estructura de espectro no se elige por separado en cada nivel. Si $\xi_n$ denota la transformación formada por los mapas estructurales de $Q'F$, se obtiene del triángulo
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\Sigma\left(\varinjlim\nolimits_K Q'F\right)_n
+\arrow[rr]\arrow[dr,"\cong"']
+&&\left(\varinjlim\nolimits_K Q'F\right)_{n+1}\\
+&\varinjlim\nolimits_K\Sigma(Q'F)_n
+\arrow[ur,"\varinjlim\nolimits_K\xi_n"']&
+\end{tikzcd}
+\]
+El isomorfismo usa que la suspensión es un adjunto izquierdo y preserva colímites. La otra flecha se obtiene de los mapas estructurales del diagrama, que hacen compatibles las elecciones.
+
+Además, las cofibraciones proyectivas son cofibraciones objeto a objeto. El mapa $C_*\to(Q'F)_n$ implica entonces que cada espacio $Q'F(k)_n$ es cofibrante. Podemos aplicar el reemplazo simplicial de la \cref{defi:reemplazo-simplicial} y obtener otro modelo explícito:
+\[
+\operatorname{hocolim}_K F_n
+\simeq\bigl|\operatorname{srep}((Q'F)_n)_\bullet\bigr|.
+\]
+El aumento de esta realización hacia $\varinjlim\nolimits_K(Q'F)_n$ es una equivalencia débil porque $(Q'F)_n$ es proyectivamente cofibrante. En particular, el telescopio y la cofibra homotópica admiten los modelos nivel a nivel que usaremos habitualmente.
+
+Para concluir la comparación con $H$, supongamos de nuevo que todos los $F(k)_n$ son cofibrantes. Entonces, en cada nivel, tenemos
+\[
+ \varinjlim\nolimits_K (Q'F)_n
+ \ \xleftarrow{\ \simeq\ }\ 
+ |\operatorname{srep}((Q'F)_n)_\bullet|
+ \ \xrightarrow{\ \simeq\ }\ 
+ |\operatorname{srep}(F_n)_\bullet|=H_n.
+\]
+La flecha derecha está inducida por $(q'_F)_n$. En efecto, la \cref{prop:reemplazo-simplicial} transforma esta equivalencia objeto a objeto en una equivalencia entre diagramas proyectivamente cofibrantes, y el colímite la preserva por el lema de Brown. Ambas flechas son naturales y compatibles con los mapas estructurales por la conmutación de la suspensión con la realización y los colímites. Así obtenemos un zigzag de equivalencias nivel a nivel, en particular estables.

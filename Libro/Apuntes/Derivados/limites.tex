@@ -1,0 +1,70 @@
+\Needspace{13\baselineskip}
+\section{Límites homotópicos y cobarra}\label{sec:limites}
+
+\Needspace{8\baselineskip}
+\subsection{La estructura inyectiva y los límites homotópicos}
+
+Para construir límites homotópicos mediante una estructura inyectiva, el siguiente teorema requiere una hipótesis adicional:
+\[
+\begin{tikzcd}[column sep=small,row sep=large]
+&\mathcal M\text{ combinatoria}\arrow[dl,no head]\arrow[dr,no head]&\\
+\text{cofibrantemente generada}&&\text{localmente presentable}.
+\end{tikzcd}
+\]
+\anclaLibro{combinatoria}Una categoría es \emph{localmente presentable} si, para algún cardinal regular $\kappa$, es cocompleta y posee un conjunto de objetos $\kappa$-presentables que la generan mediante colímites $\kappa$-filtrados. Aquí $A$ es $\kappa$-presentable cuando $\hom(A,-)$ preserva esos colímites. También usaremos el término $\kappa$-compacto. Esta condición depende de la categoría subyacente y no solo de su categoría homotópica.
+
+\Needspace{5\baselineskip}
+\begin{teo}[Estructura inyectiva]\label{teo:modelos-inyectivos}
+Si $\mathcal M$ es una categoría de modelos combinatoria y $K$ es pequeña, la categoría $\mathcal M^K$ admite una estructura de modelos inyectiva. Sus equivalencias débiles y cofibraciones se determinan objeto a objeto. Sus fibraciones son, en particular, fibraciones objeto a objeto, aunque el recíproco no se afirma.
+\end{teo}
+Usamos aquí la estructura inyectiva de \textcite[proposición~A.2.8.2 y lema~A.3.3.3]{lurie2009}, sin demostrar su existencia.
+
+\anclaLibro{limite-homotopico}El funtor constante $C\colon\mathcal M\to\mathcal M^K$ preserva cofibraciones y cofibraciones acíclicas en esta estructura. Por la adjunción con el límite, este último es de Quillen derecho y admite el derivado
+\[
+\operatorname{holim}_K=\mathrm R\!\varprojlim\nolimits_K.
+\]
+Se calcula tomando primero un reemplazo fibrante \emph{inyectivo del diagrama} y después su límite. La fibrancia objeto a objeto, por sí sola, no garantiza que el diagrama sea inyectivamente fibrante.
+
+Las categorías de espacios que venimos usando, $\Top^q$ y $\Topstar^q$, no satisfacen la hipótesis de ser combinatorias. Esto no impide construir sus límites homotópicos: podemos pasar a conjuntos simpliciales mediante la equivalencia de Quillen
+\[
+\begin{tikzcd}[column sep=huge]
+\Top^q\arrow[r,bend left=22,"S_\bullet"]
+&\mathbf{sSet}\arrow[l,bend left=22,"|-|"] .
+\end{tikzcd}
+\]
+El funtor singular es el adjunto derecho y la realización es el izquierdo. Como $\mathbf{sSet}$ sí es combinatoria, un modelo para un diagrama de espacios es
+\[
+\operatorname{holim}_K F
+\simeq\left|\operatorname{holim}_K(S_\bullet\circ F)\right|.
+\]
+Se entiende que el límite homotópico interior se calcula en conjuntos simpliciales. La equivalencia de Quillen transporta el resultado a espacios; no estamos afirmando que la realización conmute con límites ordinarios. La misma construcción tiene su versión punteada.
+
+\Needspace{8\baselineskip}
+\subsection{El modelo cobarra y su aplicación a espectros}
+
+\Needspace{5\baselineskip}
+\begin{teo}[Modelo cobarra]\label{teo:modelo-cobarra}
+Sea $\mathcal C$ una categoría de modelos simplicial y cofibrantemente generada. Si $R$ es un reemplazo fibrante funtorial y $F\colon K\to\mathcal C$, un modelo cobarra es
+\[
+\operatorname{holim}_K F\simeq\Omega(*,K,R\circ F).
+\]
+\end{teo}
+
+Aquí $*$ representa el diagrama constante puntual que actúa como peso simplicial. El otro dato es el diagrama de objetos fibrantes
+\[
+\begin{tikzcd}[column sep=large]
+K\arrow[r,"F"]&\mathcal C\arrow[r,"R"]&\mathcal C_f.
+\end{tikzcd}
+\]
+Por tanto, $RF$ significa componer $F$ con un reemplazo fibrante en $\mathcal C$; no significa reemplazar el diagrama en una estructura inyectiva. La cobarra introduce los productos, espacios de aplicaciones y compatibilidades homotópicas que requiere el límite. Malkiewich la denota por $F(A,\mathcal J,B)$; usamos $\Omega$ para distinguirla del diagrama que estamos estudiando. Admitimos el teorema \parencite[corolario~8.5.5.2]{malkiewich}.
+
+La estructura estable de espectros secuenciales admite un enriquecimiento simplicial compatible con su estructura de modelos. Se obtiene a partir de los espacios de aplicaciones de espectros tomando sus conjuntos simpliciales singulares, junto con los tensores y cotensores correspondientes. Esta estructura añade información simplicial a los morfismos y permite aplicar el modelo anterior.
+
+Para espectros, tomamos un reemplazo \emph{estable} fibrante $R$, cuyos valores son $\Omega$-espectros. Un modelo compatible nivel a nivel satisface
+\[
+\bigl(\operatorname{holim}_K F\bigr)_n
+=\operatorname{holim}_K\bigl((R\circ F)_n\bigr).
+\]
+El miembro derecho es un límite homotópico de espacios punteados, con los mapas estructurales inducidos por el diagrama de espectros. La identificación proviene de que la cobarra de espectros se construye mediante las correspondientes operaciones en espacios. El reemplazo estable es esencial: tomar límites homotópicos de los niveles originales de un diagrama arbitrario no garantiza obtener su límite homotópico estable.
+
+En particular, esta descripción se aplica a las fibras homotópicas y a los límites homotópicos de torres. Para un diagrama discreto recuperamos el producto de reemplazos fibrantes de la \cref{sec:producto-derivado}. Para un diagrama $X\to Y\leftarrow *$ obtenemos la fibra homotópica del morfismo $X\to Y$. Su relación con la cofibra homotópica de ese mismo morfismo será nuestro siguiente problema.

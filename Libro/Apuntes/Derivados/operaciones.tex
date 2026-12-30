@@ -1,0 +1,243 @@
+\Needspace{13\baselineskip}
+\section{Evaluación, suspensión y operaciones derivadas}\label{sec:operaciones}
+
+\Needspace{8\baselineskip}
+\subsection{Operaciones que ya preservan equivalencias estables}
+
+Por definición, $\pi_k\colon\Sp^{\mathbb N}\to\Ab$ envía las equivalencias estables a isomorfismos, de modo que define un funtor sobre $\Ho(\Sp^{\mathbb N})$. Lo mismo ocurre con $\gamma\sh^d$, porque
+\[
+\pi_k(\sh^dX)\cong\pi_{k-d}(X).
+\]
+La suspensión y el espacio de lazos tampoco necesitan reemplazos para preservar equivalencias estables: los isomorfismos naturales $\pi_k(\Sigma X)\cong\pi_{k-1}(X)$ y $\pi_k(\Omega X)\cong\pi_{k+1}(X)$ reducen la afirmación a la definición. Para productos finitos se tiene
+\[
+\pi_k\left(\prod_{i=1}^rX^{(i)}\right)
+\cong\prod_{i=1}^r\pi_k(X^{(i)}),
+\]
+pues los grupos de homotopía de espacios preservan productos y un colímite filtrado conmuta con productos finitos de grupos. Por ello, estos productos también preservan equivalencias estables.
+
+\Needspace{8\baselineskip}
+\begin{ejer}\label{ejer:coproductos}
+Demostrar que el coproducto de una familia de equivalencias estables $f^{(j)}\colon X^{(j)}\to Y^{(j)}$, $j\in J$, es una equivalencia estable.
+\end{ejer}
+\begin{sol}
+Recordemos por qué un mapa de un compacto hacia $\bigvee_jK_j$ usa solo un número finito de sumandos. De otro modo, escogiendo un punto distinto del punto base en su imagen en infinitos sumandos distintos, obtendríamos un conjunto cerrado, discreto e infinito en una imagen compacta. El conjunto y todos sus subconjuntos son cerrados porque su intersección con cada sumando es vacía o un punto cerrado. Esto es imposible por compacidad. Para las homotopías basta aplicar el argumento al producto del dominio compacto con el intervalo.
+
+Usaremos aquí la exactitud de los grupos de homotopía estables para el cono de un morfismo \parencite[lema~2.4.2.5]{malkiewich}. Admitimos por ahora este resultado. Para dos espectros, la sucesión de cofibras $X\to X\vee Y\to Y$ es escindida: el cono de la primera inclusión es $CX\vee Y$ y se retrae por deformación sobre $Y$. La inclusión de $Y$ escinde la proyección, así que la sucesión exacta estable da $\pi_k(X\vee Y)\cong\pi_k(X)\oplus\pi_k(Y)$. Por inducción se obtiene la fórmula para cualquier familia finita; este es también el argumento de \textcite[proposición~2.4.4.3]{malkiewich}.
+
+La compacidad permite intercambiar los colímites sobre los niveles y las familias finitas. Los isomorfismos naturales siguientes identifican $(\bigvee_jf^{(j)})_*$ con $\bigoplus_jf^{(j)}_*$, que es invertible:
+\[
+\begin{aligned}
+\pi_k\left(\bigvee_{j\in J}X^{(j)}\right)
+&\cong\varinjlim_{\substack{F\subseteq J\\F\text{ finito}}}
+\pi_k\left(\bigvee_{j\in F}X^{(j)}\right)\\
+&\cong\varinjlim_{\substack{F\subseteq J\\F\text{ finito}}}
+\bigoplus_{j\in F}\pi_k(X^{(j)})
+\cong\bigoplus_{j\in J}\pi_k(X^{(j)})
+\end{aligned}
+\]
+\end{sol}
+
+\Needspace{8\baselineskip}
+\subsection{El derivado de la evaluación en el nivel cero}
+
+\anclaLibro{evaluacion-derivada}El funtor $(-)_0\colon\Sp^{\mathbb N}\to\Topstar$, compuesto con la localización, no preserva todas las equivalencias estables. En efecto, el subespectro cofinal
+\[
+T=F_1S^1=\sh^{-1}\Sigma^\infty S^1=(*,S^1,S^2,\ldots)
+\lhook\joinrel\longrightarrow\Sph
+\]
+es una equivalencia estable, pero en el nivel cero induce $*\to S^0$, que no es una equivalencia débil. Ambos espectros son celulares, así que el problema persiste incluso sobre objetos cofibrantes.
+
+En cambio, una equivalencia estable $f\colon X\to Y$ entre $\Omega$-espectros es una equivalencia nivel a nivel, como vimos en la \cref{prop:omega-equivalencias}. En el nivel cero, los isomorfismos naturales se organizan en el cuadrado
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+\pi_n(X_0) \arrow[r,"(f_0)_*"] \arrow[d,"\cong"']
+& \pi_n(Y_0) \arrow[d,"\cong"]\\
+\pi_n(X) \arrow[r,"f_*","\cong"'] & \pi_n(Y),
+\end{tikzcd}
+\qquad n\ge0.
+\]
+Para $n=0$ se trata de conjuntos de componentes; el argumento para los demás puntos base forma parte de la \cref{prop:omega-equivalencias}. Por tanto, $\gamma(-)_0$ invierte las equivalencias entre objetos fibrantes y admite un derivado derecho:
+\[
+\Omega^\infty:=\mathrm R(\gamma(-)_0)\colon
+\Ho(\Sp^{\mathbb N})\longrightarrow\Ho(\Topstar),\qquad
+\Omega^\infty X=(RX)_0.
+\]
+Su comparación está inducida por $(h_X)_0\colon X_0\to(RX)_0$. Esto explica por qué en la definición de $\Omega^\infty$ reemplazamos primero el espectro por un $\Omega$-espectro.
+
+\Needspace{8\baselineskip}
+\subsection{Por qué hay que derivar el espectro de suspensión}
+
+\anclaLibro{suspension-hawaiano}Consideremos $\mathbb N=\{0,1,2,\ldots\}$ con topología discreta y punto base $0$, y el espacio punteado
+\[
+X=\{0\}\cup\{1/n:n\ge1\}\subseteq\mathbb R.
+\]
+La aplicación $f\colon\mathbb N\to X$, dada por $f(0)=0$ y $f(n)=1/n$ para $n\ge1$, es continua y una equivalencia débil. En efecto, ambos espacios tienen componentes por caminos reducidas a un punto, $f$ las identifica biyectivamente y todos los grupos de homotopía superiores son triviales: la imagen de una esfera conexa en cualquiera de ellos es un punto.
+
+Sin embargo, $\Sigma^\infty f$ no es una equivalencia estable. Para verlo, comparamos las suspensiones reducidas. Se tiene
+\[
+\Sigma^k\mathbb N\cong\bigvee_{n\ge1}S^k_n,
+\]
+con la topología de CW-complejo. En cambio, $H_k:=\Sigma^kX$ es una unión de esferas $S^k_n$ que se encogen hacia el punto base: puede representarse por esferas de diámetro $1/n$ tangentes en el origen de $\mathbb R^{k+1}$. Para $k=1$ es el \emph{anillo hawaiano}. En efecto, $X\wedge S^k$ tiene una copia de $S^k$ por cada punto $1/n$, y sus vecindades del punto base contienen todas las esferas salvo finitas. Esta es la topología de la unión de esferas decrecientes; véase \textcite[ejercicio~3.6.24]{malkiewich}.
+
+Para $k\ge2$, la conectividad y el teorema de Hurewicz dan
+\[
+\pi_k(\Sigma^k\mathbb N)\cong\bigoplus_{n\ge1}\mathbb Z.
+\]
+Las suspensiones preservan los generadores, así que
+\[
+\pi_0(\Sigma^\infty\mathbb N)
+\cong\varinjlim\nolimits_{k\ge2}\pi_k(\Sigma^k\mathbb N)
+\cong\bigoplus_{n\ge1}\mathbb Z.
+\]
+En grado uno, $\pi_1(\Sigma\mathbb N)$ es el grupo libre en los círculos, no su abelianización; comenzamos el cálculo estable en $k=2$.
+
+\Needspace{8\baselineskip}
+\begin{ejer}\label{ejer:hawaiano}
+Sea $r_n^{(k)}\colon H_k\to S^k_n$ la retracción que es la identidad en la esfera $n$ y colapsa las demás al punto base. Demostrar que
+\[
+\rho_k=((r_n^{(k)})_*)_{n\ge1}\colon
+\pi_k(H_k)\longrightarrow\prod_{n\ge1}\mathbb Z
+\]
+es sobreyectiva para todo $k\ge1$, y que estas aplicaciones son compatibles con la suspensión. Deducir que $\pi_1(H_1)$ y $\pi_0(\Sigma^\infty X)$ no son numerables.
+\end{ejer}
+\begin{sol}
+Las retracciones son continuas porque las esferas restantes se colapsan al punto base y la esfera que se conserva está separada de ellas fuera de ese punto. Dada una sucesión de enteros $(a_n)$, escogemos en $S^k$ bolas cerradas orientadas $B_n$ que eviten el punto base, con interiores disjuntos, de diámetros que tienden a cero y que se acumulan solamente en el punto base. En cada cociente $B_n/\partial B_n\cong S^k$ usamos la orientación inducida y elegimos un mapa de grado $a_n$ hacia $S^k_n$. Definimos $u\colon S^k\to H_k$ por estos mapas sobre las bolas y por el punto base fuera de sus interiores.
+
+El pegado es continuo en los bordes. También lo es en el punto de acumulación: toda vecindad del punto base de $H_k$ contiene las esferas $S^k_n$ para $n$ suficientemente grande, mientras que las restantes bolas, en número finito, están alejadas de ese punto. Así, $u$ es continuo y $r_n^{(k)}u$ tiene grado $a_n$; por tanto, $\rho_k[u]=(a_n)$. Para $k=1$ la construcción concatena, en intervalos cada vez más cortos, lazos de $a_n$ vueltas en el círculo $n$.
+
+Las retracciones de dimensiones sucesivas son las suspensiones de las anteriores. Como la suspensión de un mapa de esferas conserva el grado, conmuta
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+\pi_k(H_k) \arrow[r,"\rho_k",two heads] \arrow[d,"\Sigma"']
+& \displaystyle\prod_{n\ge1}\mathbb Z \arrow[d,equal]\\
+\pi_{k+1}(H_{k+1}) \arrow[r,"\rho_{k+1}",two heads]
+& \displaystyle\prod_{n\ge1}\mathbb Z.
+\end{tikzcd}
+\]
+Tomando el colímite sobre $k\ge2$ obtenemos una sobreyección
+\[
+\pi_0(\Sigma^\infty X)\longrightarrow\prod_{n\ge1}\mathbb Z.
+\]
+El producto no es numerable, pues contiene $\{0,1\}^{\mathbb N_{>0}}$. Esto prueba la afirmación estable; $\rho_1$ prueba directamente la del grupo fundamental.
+\end{sol}
+
+El grupo $\pi_0(\Sigma^\infty\mathbb N)$ es numerable y $\pi_0(\Sigma^\infty X)$ no lo es. Por tanto, $\Sigma^\infty f$ no es una equivalencia estable, aunque $f$ sea una equivalencia débil de espacios.
+
+\Needspace{8\baselineskip}
+\subsection{El derivado izquierdo de la suspensión infinita}
+
+Usamos la aproximación celular funtorial $Q\colon\Topstar\to\CWstar$ y su equivalencia débil natural $q_X\colon QX\to X$. Veamos por qué $\Sigma^\infty$ preserva las equivalencias débiles entre objetos de $\CWstar$.
+
+Si $f\colon A\to B$ es una de ellas, Whitehead proporciona una inversa homotópica punteada $g\colon B\to A$. Cada $\Sigma^kg$ es una inversa de $\Sigma^kf$, y estas aplicaciones forman un único morfismo de espectros, porque
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+\Sigma\Sigma^kB \arrow[r,"\Sigma\Sigma^kg"] \arrow[d,equal]
+& \Sigma\Sigma^kA \arrow[d,equal]\\
+\Sigma^{k+1}B \arrow[r,"\Sigma^{k+1}g"'] & \Sigma^{k+1}A.
+\end{tikzcd}
+\]
+Las suspensiones de las homotopías $gf\simeq1_A$ y $fg\simeq1_B$ también son compatibles con la estructura, de modo que $\Sigma^\infty g$ es una inversa homotópica global de $\Sigma^\infty f$. En particular, este último es una equivalencia estable. La compatibilidad se debe a que en todos los niveles usamos suspensiones de una misma inversa $g$.
+
+\anclaLibro{suspension-derivada}Por el criterio de reemplazo obtenemos
+\[
+\mathrm L\Sigma^\infty\colon\Ho(\Topstar)\longrightarrow\Ho(\Sp^{\mathbb N}),\qquad
+\mathrm L\Sigma^\infty X=\Sigma^\infty QX,
+\]
+con comparación inducida por $\Sigma^\infty q_X$. Habitualmente se omite la $\mathrm L$ y se escribe también $\Sigma^\infty$ para este funtor derivado; el contexto distingue las dos construcciones.
+
+\begin{nota}
+La convención de \textcite[definición~3.4.2.3]{malkiewich} mantiene el derivado antes de localizar el dominio: allí se escribe $\mathrm LF=FQ$ y $\mathrm RF=FR$, como funtores que preservan equivalencias débiles. Cuando el destino ya es una categoría homotópica, corresponden a las composiciones $(\mathrm LF)\gamma$ y $(\mathrm RF)\gamma$ de la \cref{sec:construccion}. Es la misma diferencia de punto de vista que aparece al considerar $\operatorname{Ext}^n_R(A,B)$ como funtor de módulos y calcularlo mediante resoluciones en la categoría derivada de $R$-módulos.
+\end{nota}
+
+\Needspace{8\baselineskip}
+\subsection{Resumen de los funtores}
+
+Los siguientes funtores ya preservan equivalencias estables: $\pi_k$, $\Sigma$, $\Omega$, $\sh^d$, los coproductos y los productos finitos. También $K\wedge-$ las preserva si $K$ es un CW-complejo punteado, y $F(K,-)$ si $K$ es un CW-complejo punteado finito. Aquí $F(K,X)_n=\Map_*(K,X_n)$ es el espectro de funciones de un espacio en un espectro, de la \cref{defi:espectro-funciones}. Para estas dos últimas afirmaciones, que admitimos con las hipótesis indicadas, véanse el corolario~2.4.6.3 y el ejercicio~2.7.27 de \textcite{malkiewich}.
+
+Reunamos los modelos obtenidos y anticipemos los que motivan los próximos ejemplos. En particular, en la \cref{sec:producto-derivado} justificaremos la fila del producto para familias arbitrarias. En las dos últimas filas, el smash y el espectro de funciones entre espectros se interpretan en un modelo monoidal adecuado, como se precisa más abajo.
+\[
+\begin{array}{c|c|c}
+\text{Operación} & \text{Modelo del derivado} & \text{Tipo}\\ \hline
+(-)_0 & \Omega^\infty X=(RX)_0 & \text{derecho}\\
+\Sigma^\infty K & \Sigma^\infty QK & \text{izquierdo}\\
+\displaystyle\prod_jX^{(j)} & \displaystyle\prod_jRX^{(j)} & \text{derecho}\\
+K\wedge X & QK\wedge X & \text{izquierdo}\\
+\Map_*(X,Y) & \Map_*(QX,RY) & \text{derecho}\\
+X\wedge Y & QX\wedge QY & \text{izquierdo}\\
+F(X,Y) & F(QX,RY) & \text{derecho}
+\end{array}
+\]
+En la variable contravariante de los funtores de mapeos, el reemplazo cofibrante $QX$ actúa como reemplazo fibrante en la categoría opuesta. Por eso se habla de un derivado derecho, aunque aparezcan simultáneamente $Q$ y $R$.
+
+Para $K\wedge X$ basta reemplazar el espacio: la invariancia de $QK\wedge-$ respecto de equivalencias estables permite dejar $X$ intacto. Reemplazar también $X$ produce un modelo equivalente, $QK\wedge QX\simeq QK\wedge X$; véase \textcite[ejemplo~3.4.3.4]{malkiewich}. Es precisamente el \cref{ejem:smash-derivado}.
+
+\begin{nota}
+Habitualmente se omiten las letras $\mathrm L$ y $\mathrm R$ cuando ya se trabaja en la categoría homotópica. Por ejemplo, se escribe $\Sigma^\infty K$ o $\prod_jX^{(j)}$ para sus versiones derivadas. En el smash es más frecuente conservar $\wedge^{\mathrm L}$. Si una operación ya preserva equivalencias, derivarla da un funtor naturalmente isomorfo al original.
+\end{nota}
+
+\Needspace{8\baselineskip}
+\subsection{Espacios y espectros de mapeos}
+
+Recordemos el espacio de morfismos de la \cref{defi:espacio-morfismos}. Antes de derivar, $\Map_*(X,Y)$ es el subespacio de $\prod_{m\ge0}\Map_*(X_m,Y_m)$ formado por las familias $(f_m)$ que hacen conmutar
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+\Sigma X_m \arrow[r,"\Sigma f_m"] \arrow[d,"\xi^X_m"']
+& \Sigma Y_m \arrow[d,"\xi^Y_m"]\\
+X_{m+1} \arrow[r,"f_{m+1}"'] & Y_{m+1}.
+\end{tikzcd}
+\]
+\anclaLibro{map-derivado}Se toma el punto base constante y la topología de igualador en espacios compactamente generados. Su versión derivada es
+\[
+\mathrm R\Map_*(X,Y)=\Map_*(QX,RY).
+\]
+
+\anclaLibro{mapeos-desplazados}¿Podemos construir un espectro de mapeos permitiendo un desplazamiento fijo $n$ en el codominio? Consideremos en el nivel $n$ el espacio
+\[
+A_n(X,Y)=\left\{(f_m)\in\prod_{m\ge0}\Map_*(X_m,Y_{m+n})
+\ \middle|\ \xi^Y_{m+n}\Sigma f_m=f_{m+1}\xi^X_m\text{ para todo }m\right\},
+\]
+es decir, $A_n(X,Y)=\Map_*(X,\sh^nY)$. La condición se representa por
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+\Sigma X_m \arrow[r,"\Sigma f_m"] \arrow[d,"\xi^X_m"']
+& \Sigma Y_{m+n} \arrow[d,"\xi^Y_{m+n}"]\\
+X_{m+1} \arrow[r,"f_{m+1}"'] & Y_{m+n+1}.
+\end{tikzcd}
+\]
+En cada coordenada disponemos de un candidato para el adjunto estructural
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\Map_*(X_m,Y_{m+n}) \arrow[r,"(\widetilde\xi^Y_{m+n})_*"]
+& \Map_*(X_m,\Omega Y_{m+n+1}) \arrow[d,"\cong"]\\
+& \Omega\Map_*(X_m,Y_{m+n+1}).
+\end{tikzcd}
+\]
+
+\begin{nota}
+Para espectros secuenciales arbitrarios, estas flechas de espacios no inducen automáticamente una flecha $A_n(X,Y)\to\Omega A_{n+1}(X,Y)$.\footnote{La construcción por desplazamiento de la clase~15 requiere datos adicionales de simetría.} En efecto, fijemos $t\in S^1$ y pongamos
+\[
+ g_m(x)=\xi^Y_{m+n}(f_m(x)\wedge t).
+\]
+En el cuadrado de compatibilidad de $g$ evaluamos los dos recorridos en $x\wedge s$. Por la compatibilidad de $f$, el primero vale
+\[
+\begin{aligned}
+g_{m+1}\bigl(\xi^X_m(x\wedge s)\bigr)
+ &=\xi^Y_{m+n+1}\bigl(f_{m+1}(\xi^X_m(x\wedge s))\wedge t\bigr)\\
+ &=\xi^Y_{m+n+1}\bigl(\xi^Y_{m+n}(f_m(x)\wedge s)\wedge t\bigr).
+\end{aligned}
+\]
+En cambio, el segundo vale
+\[
+ \xi^Y_{m+n+1}(g_m(x)\wedge s)
+ =\xi^Y_{m+n+1}\bigl(\xi^Y_{m+n}(f_m(x)\wedge t)\wedge s\bigr).
+\]
+Las dos coordenadas de suspensión aparecen en órdenes opuestos. La definición de espectro secuencial no exige que estas expresiones coincidan.
+
+\anclaLibro{funciones-derivado}En espectros simétricos u ortogonales, las permutaciones de las coordenadas y las condiciones de equivariancia completan esta definición; véase \textcite[definición~6.2.2.4]{malkiewich}. Usaremos únicamente el resultado en la categoría homotópica: existe un espectro de funciones derivado $\mathrm RF(X,Y)$, representado en el modelo monoidal correspondiente por $F(QX,RY)$, que es el $\ihom$ interno para el smash derivado.
+\end{nota}
+
+Enunciamos sin demostración la siguiente propiedad:
+\[
+[Z\wedge^{\mathrm L}X,Y]_s\cong[Z,\mathrm RF(X,Y)]_s,
+\]
+natural en los tres espectros; véase \textcite[ejemplo~4.1.4.13]{malkiewich}. Este espectro de funciones difiere del espacio $\mathrm R\Map_*(X,Y)$ y de $F(K,Y)$ para un espacio punteado $K$.

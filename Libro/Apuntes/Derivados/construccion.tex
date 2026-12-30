@@ -1,0 +1,188 @@
+\Needspace{13\baselineskip}
+\section{Definición y construcción de los derivados}\label{sec:construccion}
+
+\Needspace{8\baselineskip}
+\subsection{El paso a la categoría localizada}
+
+Sea $\mathcal M$ una categoría con una clase de equivalencias débiles $W$, y sea $\gamma\colon\mathcal M\to\mathcal M[W^{-1}]$ su localización. Si $F\colon\mathcal M\to\mathcal C$ envía todos los elementos de $W$ a isomorfismos, la propiedad universal proporciona un único funtor $\overline F$ tal que
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+\mathcal M \arrow[r,"F"] \arrow[d,"\gamma"'] & \mathcal C\\
+\mathcal M[W^{-1}] \arrow[ur,dashed,"\overline F"'] &
+\end{tikzcd}
+\qquad\qquad \overline F\circ\gamma=F.
+\]
+Cuando $F$ no envía todas las equivalencias débiles a isomorfismos, buscamos una aproximación universal definida en la categoría homotópica. En lo que sigue, $\mathcal M$ será una categoría de modelos y escribiremos $\gamma\colon\mathcal M\to\Ho(\mathcal M)$. La categoría de llegada $\mathcal C$ es arbitraria.
+
+\Needspace{8\baselineskip}
+\subsection{El derivado izquierdo}
+
+\Needspace{5\baselineskip}
+\begin{defi}\label{defi:derivado-izquierdo}
+Un \emph{funtor derivado izquierdo} de $F\colon\mathcal M\to\mathcal C$ es un par $(\mathrm LF,\mu)$ formado por un funtor $\mathrm LF\colon\Ho(\mathcal M)\to\mathcal C$ y una transformación natural
+\[
+\mu\colon\mathrm LF\circ\gamma\Longrightarrow F
+\]
+que es final entre tales pares: para todo $K\colon\Ho(\mathcal M)\to\mathcal C$ y toda transformación natural $\xi\colon K\circ\gamma\Rightarrow F$, existe una única transformación natural $\sigma\colon K\Rightarrow\mathrm LF$ tal que
+\[
+\mu\circ(\sigma\gamma)=\xi.
+\]
+\end{defi}
+
+La transformación $\mu$ no tiene por qué ser invertible. Si lo fuera, la naturalidad de $\mu$ y el hecho de que $\mathrm LF\circ\gamma$ invierte las equivalencias débiles implicarían que $F$ también las invierte. El diagrama recoge los datos del par.
+\[
+\begin{tikzcd}[cramped,column sep=huge,row sep=huge]
+\mathcal M \arrow[r,"F",""{name=funF,below}] \arrow[d,"\gamma"'] & \mathcal C\\
+\Ho(\mathcal M) \arrow[ur,"\mathrm LF"',""{name=funLF,above}] &
+\arrow[Rightarrow,from=funLF,to=funF,"\mu",shorten <=-2pt,shorten >=-2pt]
+\end{tikzcd}
+\]
+La condición universal se expresa, para cada objeto $m\in\mathcal M$, por el triángulo conmutativo
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+K(\gamma m) \arrow[r,dashed,"\sigma_{\gamma m}"] \arrow[dr,"\xi_m"']
+& \mathrm LF(\gamma m) \arrow[d,"\mu_m"]\\
+& F(m).
+\end{tikzcd}
+\]
+Se exige una única $\sigma$ natural que satisfaga simultáneamente todos estos triángulos. Así, el par $(\mathrm LF,\mu)$ es un objeto final en la categoría de funtores desde $\Ho(\mathcal M)$ equipados con una transformación de su composición con $\gamma$ hacia $F$.
+
+\Needspace{8\baselineskip}
+\subsection{El derivado derecho}
+
+\Needspace{5\baselineskip}
+\begin{defi}\label{defi:derivado-derecho}
+Un \emph{funtor derivado derecho} de $F\colon\mathcal M\to\mathcal C$ es un par $(\mathrm RF,\mu)$ formado por un funtor $\mathrm RF\colon\Ho(\mathcal M)\to\mathcal C$ y una transformación natural
+\[
+\mu\colon F\Longrightarrow\mathrm RF\circ\gamma
+\]
+Este par es inicial: para todo $K\colon\Ho(\mathcal M)\to\mathcal C$ y toda transformación natural $\xi\colon F\Rightarrow K\circ\gamma$, existe una única transformación natural $\sigma\colon\mathrm RF\Rightarrow K$ tal que
+\[
+(\sigma\gamma)\circ\mu=\xi.
+\]
+\end{defi}
+
+La transformación natural tiene ahora la orientación opuesta:
+\[
+\begin{tikzcd}[cramped,column sep=huge,row sep=huge]
+\mathcal M \arrow[r,"F",""{name=funFr,below}] \arrow[d,"\gamma"'] & \mathcal C\\
+\Ho(\mathcal M) \arrow[ur,"\mathrm RF"',""{name=funRF,above}] &
+\arrow[Rightarrow,from=funFr,to=funRF,"\mu",shorten <=-2pt,shorten >=-2pt]
+\end{tikzcd}
+\]
+En componentes, la propiedad universal es
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+F(m) \arrow[r,"\mu_m"] \arrow[dr,"\xi_m"']
+& \mathrm RF(\gamma m) \arrow[d,dashed,"\sigma_{\gamma m}"]\\
+& K(\gamma m).
+\end{tikzcd}
+\]
+La orientación de la transformación natural distingue las dos propiedades universales: en el caso izquierdo se aproxima $F$ mediante un mapa hacia $F$, y en el derecho mediante un mapa desde $F$.
+
+Para recordar el sentido de las flechas, fijemos un $R$-módulo $M$ sobre un anillo conmutativo $R$. Para derivar $M\otimes_R-$ por la izquierda tomamos una resolución proyectiva $P_\bullet\to A$. Para derivar $\Hom_R(M,-)$ por la derecha tomamos una resolución inyectiva $A\to I^\bullet$. Al aplicar los funtores obtenemos las comparaciones
+\[
+M\otimes_R P_\bullet\longrightarrow M\otimes_R A,
+\qquad
+\Hom_R(M,A)\longrightarrow\Hom_R(M,I^\bullet),
+\]
+donde los módulos se consideran como complejos concentrados en grado cero. Los complejos obtenidos a partir de las resoluciones representan los derivados totales. Sus grupos de homología y cohomología son, para $n\ge0$,
+\[
+\operatorname{Tor}^R_n(M,A)=H_n(M\otimes_R P_\bullet),
+\qquad
+\operatorname{Ext}_R^n(M,A)=H^n(\Hom_R(M,I^\bullet)).
+\]
+
+\Needspace{8\baselineskip}
+\subsection{Los primeros ejemplos}
+
+Antes de construir los derivados en general, comparemos tres situaciones. En la primera podemos tomar como comparación la identidad. Las dos siguientes muestran qué se reemplaza al derivar por la izquierda.
+
+\Needspace{5\baselineskip}
+\begin{ejem}\label{ejem:descenso-directo}
+Si $F$ envía todas las equivalencias débiles a isomorfismos, la localización proporciona $\widehat F\colon\Ho(\mathcal M)\to\mathcal C$ con $\widehat F\gamma=F$. Entonces $\mathrm LF=\widehat F=\mathrm RF$, con transformación natural identidad. En efecto, una transformación natural entre funtores que invierten las equivalencias débiles desciende a la localización: la naturalidad para un morfismo invertido se obtiene invirtiendo su cuadrado de naturalidad. Así se obtiene también la propiedad universal de ambos derivados.
+\end{ejem}
+
+\Needspace{5\baselineskip}
+\begin{ejem}[Homología después de tensorizar]\label{ejem:tensor-homologia}
+Fijemos un grupo abeliano $M$ y consideremos
+\[
+F\colon\Ch_{\ge0}\longrightarrow\Ab^{\mathbb Z},\qquad
+C_*\longmapsto H_*(M\otimes C_*).
+\]
+Las equivalencias débiles de $\Ch_{\ge0}$ son los \emph{casi isomorfismos}: los morfismos que inducen isomorfismos en todos los grupos de homología. Tensorizar con $M$ no los preserva en general, pues $M$ puede no ser plano.
+
+Sea $q_C\colon QC_*\to C_*$ una resolución proyectiva funtorial del complejo, es decir, un casi isomorfismo desde un complejo no negativo de grupos proyectivos. El derivado izquierdo está dado por
+\[
+\mathrm LF\colon D_{\ge0}(\mathbb Z)\longrightarrow\Ab^{\mathbb Z},\qquad
+\mathrm LF(C_*)=H_*(M\otimes QC_*),
+\]
+donde $D_{\ge0}(\mathbb Z)=\Ho(\Ch_{\ge0})$ es la categoría derivada no negativa. La transformación de comparación es
+\[
+\mu_C=H_*(1_M\otimes q_C)\colon
+H_*(M\otimes QC_*)\longrightarrow H_*(M\otimes C_*).
+\]
+Si $C_*=A[0]$ está concentrado en grado cero, el dominio de $\mu_C$ tiene en grado $n$ el grupo $\operatorname{Tor}^{\mathbb Z}_n(M,A)$. Para $n>0$ el codominio en ese grado es cero.
+\end{ejem}
+
+\Needspace{5\baselineskip}
+\begin{ejem}[El colímite homotópico]\label{ejem:colimite-derivado}
+Sea $J$ una categoría pequeña. En $\Top^J=\operatorname{Fun}(J,\Top)$ consideramos equivalencias débiles objeto a objeto: una transformación $\eta\colon D\Rightarrow D'$ es una equivalencia si cada $\eta_j$ lo es. El funtor $\varinjlim\nolimits_J\colon\Top^J\to\Top$ no preserva todas estas equivalencias. El derivado izquierdo de su composición con la localización se llama \emph{colímite homotópico}:
+\[
+\operatorname{hocolim}_J
+=\mathrm L(\gamma\circ\varinjlim\nolimits_J)\colon
+\Ho(\Top^J)\longrightarrow\Ho(\Top).
+\]
+La idea es reemplazar el diagrama por uno adecuado antes de tomar su colímite. Se reemplaza el diagrama con sus aplicaciones, no solamente sus espacios por separado. Usaremos el caso secuencial, representado por un telescopio.
+\end{ejem}
+
+\Needspace{8\baselineskip}
+\subsection{Reemplazos y existencia}
+
+En general, un funtor no tiene por qué admitir un derivado izquierdo o derecho. La siguiente condición permite construirlos.
+
+\Needspace{5\baselineskip}
+\begin{prop}\label{prop:existencia-derivados}
+Sea $\mathcal M$ una categoría de modelos y $F\colon\mathcal M\to\mathcal C$ un funtor. Si $F$ envía las cofibraciones acíclicas entre objetos cofibrantes a isomorfismos, existe su derivado izquierdo y puede calcularse mediante
+\[
+\mathrm LF(X)=F(QX),\qquad \mu_X=F(q_X).
+\]
+Además, $\mu_X$ es un isomorfismo si $X$ es cofibrante. Dualmente, si $F$ envía las fibraciones acíclicas entre objetos fibrantes a isomorfismos, existe su derivado derecho, con
+\[
+\mathrm RF(X)=F(RX),\qquad \mu_X=F(h_X),
+\]
+y $\mu_X$ es un isomorfismo si $X$ es fibrante.
+\end{prop}
+\begin{proof}
+El lema de Ken Brown implica que $F$ envía todas las equivalencias débiles entre objetos cofibrantes a isomorfismos; véase \textcite[lema~1.1.12]{hovey1999}. Si $f\colon X\to Y$ es una equivalencia débil, la naturalidad de $q$ da
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+QX \arrow[r,"q_X","\simeq"'] \arrow[d,"Qf"'] & X \arrow[d,"f","\simeq"']\\
+QY \arrow[r,"q_Y","\simeq"'] & Y.
+\end{tikzcd}
+\]
+Por dos de tres, $Qf$ es una equivalencia entre objetos cofibrantes. Por tanto, $F(Qf)$ es invertible y $FQ$ factoriza por la localización:
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+\mathcal M \arrow[r,"FQ"] \arrow[d,"\gamma"'] & \mathcal C\\
+\Ho(\mathcal M) \arrow[ur,dashed,"\mathrm LF"'] &
+\end{tikzcd}
+\qquad \mathrm LF\gamma=FQ.
+\]
+Aplicar $F$ a $q\colon Q\Rightarrow1_{\mathcal M}$ produce $\mu\colon\mathrm LF\gamma\Rightarrow F$. Si $X$ es cofibrante, $q_X$ es una equivalencia entre objetos cofibrantes, luego $\mu_X$ es un isomorfismo.
+
+Verifiquemos la propiedad universal.\footnote{En la clase~14 quedó sin detallar este paso.} Sea $K\colon\Ho(\mathcal M)\to\mathcal C$ un funtor. Para cada transformación natural $\xi\colon K\gamma\Rightarrow F$ definimos
+\[
+\sigma_{\gamma X}
+=\xi_{QX}\circ K(\gamma q_X)^{-1}\colon
+K(\gamma X)\longrightarrow F(QX).
+\]
+La naturalidad de $\xi$ y $q$ hace natural esta familia, también respecto de los morfismos invertidos. Además,
+\[
+\mu_X\sigma_{\gamma X}
+=F(q_X)\xi_{QX}K(\gamma q_X)^{-1}=\xi_X.
+\]
+Sobre objetos cofibrantes esta igualdad determina $\sigma$, porque $\mu$ es invertible; la naturalidad respecto de $q_X$ la determina entonces sobre todo objeto. Esto prueba la unicidad. El argumento derecho es dual.
+\end{proof}
+
+En la práctica también podemos comprobar directamente que $F$ invierte las equivalencias entre objetos cofibrantes. Más generalmente, el argumento solo necesita un funtor $Q\colon\mathcal M\to\mathcal A\subseteq\mathcal M$, con $\mathcal A$ plena, una equivalencia débil natural $q\colon Q\Rightarrow1_{\mathcal M}$ y que $F$ invierta las equivalencias débiles entre objetos de $\mathcal A$. Así se obtiene $\mathrm LF(X)=F(QX)$, con comparación invertible para $X\in\mathcal A$. Existe la versión dual con $1_{\mathcal M}\Rightarrow R$.

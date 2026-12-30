@@ -1,0 +1,175 @@
+\Needspace{13\baselineskip}
+\section{El producto derivado y su dominio}\label{sec:producto-derivado}
+\Needspace{8\baselineskip}
+\subsection{Un nivel común para los factores}
+El problema desaparece si los factores son $\Omega$-espectros. En efecto, su producto también lo es, porque $\Omega$ preserva productos y un producto de equivalencias débiles de espacios es una equivalencia débil. Si todos los $Z^{(j)}$ son $\Omega$-espectros, para cada $k\in\mathbb Z$ escogemos $m$ con $m+k\ge1$ y obtenemos
+\[
+\begin{aligned}
+\pi_k\left(\prod_jZ^{(j)}\right)
+&\cong\pi_{m+k}\left(\prod_jZ^{(j)}_m\right)\\
+&\cong\prod_j\pi_{m+k}(Z^{(j)}_m)
+\cong\prod_j\pi_k(Z^{(j)}).
+\end{aligned}
+\]
+Como las estabilizaciones son isomorfismos, el mismo nivel $m$ sirve para toda la familia.
+
+\Needspace{21\baselineskip}
+En particular, para una familia de equivalencias estables $f^{(j)}\colon X^{(j)}\to Y^{(j)}$ entre $\Omega$-espectros, conmuta
+\[
+\begin{tikzcd}[column sep=huge,row sep=10mm]
+\pi_k\left(\prod_jX^{(j)}\right) \arrow[r,"(\prod_jf^{(j)})_*",rojoCIMATdiagramas]
+& \pi_k\left(\prod_jY^{(j)}\right)\\
+\pi_{m+k}\left(\prod_j X_m^{(j)}\right)
+  \arrow[u,"\cong"] \arrow[r,"(\prod_j f_m^{(j)})_*"] \arrow[d,"\cong"']
+& \pi_{m+k}\left(\prod_j Y_m^{(j)}\right)
+  \arrow[u,"\cong"'] \arrow[d,"\cong"]\\
+\displaystyle\prod_j\pi_{m+k}(X_m^{(j)})
+  \arrow[r,"\prod_j(f_m^{(j)})_*"] \arrow[d,"\cong"']
+& \displaystyle\prod_j\pi_{m+k}(Y_m^{(j)}) \arrow[d,"\cong"]\\
+\displaystyle\prod_j\pi_k(X^{(j)}) \arrow[r,"\prod_j(f^{(j)})_*","\cong"']
+& \displaystyle\prod_j\pi_k(Y^{(j)}).
+\arrow[phantom,from=1-1,to=2-2,start anchor=center,end anchor=center,"\color{grisCIMAT}\mathrm{(i)}"{description,fill=none,yshift=1mm}]
+\arrow[phantom,from=2-1,to=3-2,start anchor=center,end anchor=center,"\color{grisCIMAT}\mathrm{(ii)}"{description,fill=none,yshift=1mm}]
+\arrow[phantom,from=3-1,to=4-2,start anchor=center,end anchor=center,"\color{grisCIMAT}\mathrm{(iii)}"{description,fill=none,yshift=1mm}]
+\end{tikzcd}
+\]
+\begin{enumerate}[label=\textup{(\roman*)},font=\color{grisCIMAT},leftmargin=2.6em,itemsep=0pt]
+\item La estabilización en el nivel $m$ es natural respecto del morfismo $\prod_j f^{(j)}$.
+\item Proyectar sobre el factor $j$ tras aplicar $\prod_j f_m^{(j)}$ equivale a aplicar $f_m^{(j)}$ tras proyectar.
+\item En cada factor usamos la naturalidad de la estabilización respecto de $f^{(j)}$ y tomamos el producto de los cuadrados resultantes.
+\end{enumerate}
+La flecha inferior es un isomorfismo por hipótesis. Como todas las flechas verticales son isomorfismos, al recorrer los tres cuadrados de abajo hacia arriba se concluye que también lo es la flecha superior. Por tanto, el producto preserva las equivalencias estables entre $\Omega$-espectros.
+
+\anclaLibro{producto-derivado}Elegimos reemplazos fibrantes funtoriales $h_X\colon X\to RX$. Si $f$ es una equivalencia estable, también lo es $Rf$, por naturalidad de $h$ y la propiedad de dos de tres. El cálculo anterior permite aplicar el criterio de derivación por la derecha. Obtenemos el \emph{producto derivado} \parencite[ejemplo~3.4.2.8]{malkiewich},
+\[
+\mathrm R\!\prod_{j\in J}\colon
+\Ho\left(\prod_{j\in J}\Sp^{\mathbb N}\right)\longrightarrow\Ho(\Sp^{\mathbb N}),\qquad
+(X^{(j)})_j\longmapsto\prod_{j\in J}RX^{(j)}.
+\]
+La comparación natural $\gamma\circ\prod_j\Rightarrow(\mathrm R\!\prod_j)\circ\gamma_J$ está inducida por $\prod_jh_{X^{(j)}}$. En la categoría homotópica solemos escribir simplemente $\prod_j X^{(j)}$ para este producto.
+
+\Needspace{8\baselineskip}
+\subsection{Localización y productos de categorías}
+
+El dominio del funtor que acabamos de construir es la localización de una categoría de familias. Para hablar del producto de una familia de objetos de la categoría homotópica necesitamos identificar esa localización con el producto de las categorías homotópicas.
+
+En nuestro caso, ¿es invertible el funtor canónico
+\[
+\Ho\left(\prod_{j\in J}\Sp^{\mathbb N}\right)
+\longrightarrow\prod_{j\in J}\Ho(\Sp^{\mathbb N})
+\]
+inducido por las proyecciones? Aquí interviene el producto de categorías. Podemos plantear la pregunta sin mencionar los espectros.
+
+Sea $(\mathcal C_j,W_j)_{j\in J}$ una familia de categorías con equivalencias débiles, donde $W_j$ contiene los isomorfismos y cumple dos de tres. En $\mathcal C=\prod_j\mathcal C_j$ consideramos $W=\prod_jW_j$, es decir, equivalencias coordenada a coordenada. Las proyecciones inducen siempre un funtor canónico
+\[
+\Phi\colon\Ho\left(\prod_j\mathcal C_j\right)\longrightarrow\prod_j\Ho(\mathcal C_j).
+\]
+En efecto, $\mathcal C\to\prod_j\Ho(\mathcal C_j)$, $(C_j)_j\mapsto(C_j)_j$, envía $(f_j)_j\in W$ a la familia de isomorfismos $([f_j])_j$, y factoriza por la localización. El funtor $\Phi$ envía un zigzag a sus zigzags coordenados.
+
+La dificultad para construir una inversa está en los morfismos. Un zigzag en la categoría producto tiene longitud finita y la misma forma en todas las coordenadas, mientras que una familia infinita de zigzags puede tener longitudes sin cota común. Comparemos, por ejemplo,
+\[
+\begin{tikzcd}[column sep=large]
+C_1 \arrow[r,"f"] & D & A \arrow[l,"w","\simeq"'] &\\
+C_2 \arrow[r,"f'"] & D' & A' \arrow[l,"w'","\simeq"'] \arrow[r,"g'"] & B'.
+\end{tikzcd}
+\]
+En una familia finita, las identidades permiten igualar longitudes y direcciones. Los dos zigzags
+\[
+\begin{tikzcd}[cramped,column sep=large]
+C_1 \arrow[r,"f"] & D \arrow[r,leftarrow,"w","\simeq"'] & A \arrow[r,"1"] & A\\
+C_2 \arrow[r,"f'"] & D' \arrow[r,leftarrow,"w'","\simeq"'] & A' \arrow[r,"g'"] & B'
+\end{tikzcd}
+\]
+se reúnen en el zigzag
+\[
+\begin{tikzcd}[cramped,column sep=large]
+(C_1,C_2) \arrow[r,"{(f,f')}"]
+& (D,D') \arrow[r,leftarrow,"{(w,w')}","\simeq"']
+& (A,A') \arrow[r,"{(1,g')}"] & (A,B').
+\end{tikzcd}
+\]
+Las relaciones que identifican representantes se aplican también coordenada a coordenada, insertando identidades en las otras coordenadas. Así, $\Phi$ es un isomorfismo para productos finitos. Para productos infinitos, disponer de representantes de longitud uniformemente acotada permite reunirlos, pero también hay que controlar sus relaciones para obtener una inversa bien definida. En categorías con equivalencias débiles arbitrarias no se puede afirmar que $\Phi$ sea un isomorfismo.
+
+\Needspace{5\baselineskip}
+\begin{prop}\label{prop:localizacion-productos}
+Si todas las $\mathcal C_j$ son categorías de modelos, el funtor canónico es un isomorfismo
+\[
+\Ho\left(\prod_{j\in J}\mathcal C_j\right)\cong\prod_{j\in J}\Ho(\mathcal C_j).
+\]
+\end{prop}
+\begin{proof}
+Denotemos por $\mathcal C_c$ y $\mathcal C_{cf}$ las subcategorías plenas de objetos cofibrantes y de objetos a la vez cofibrantes y fibrantes. Recordemos la descripción de los morfismos en una categoría de modelos $\mathcal C$ \parencite[teorema~5.2.3.6]{malkiewich}. Los reemplazos y las inclusiones proporcionan
+\[
+\begin{tikzcd}[column sep=normal,row sep=large]
+\Ho(\mathcal C) \arrow[r,shift left,"Q"]
+& \Ho(\mathcal C_c) \arrow[l,shift left] \arrow[r,shift left,"R"]
+& \Ho(\mathcal C_{cf}) \arrow[l,shift left] \arrow[r,shift left,"{[f]\mapsto[f]}"]
+& \mathcal C_{cf}/{\simeq} \arrow[l,shift left,"\cong"]
+\end{tikzcd}
+\]
+El reemplazo cofibrante permite escribir primero una clase $X\to Y$ como
+\[
+\begin{tikzcd}[column sep=large]
+X & QX \arrow[l,"\simeq"'] \arrow[r,no head,decorate,decoration={zigzag,amplitude=.8pt,segment length=3.6pt},"\text{\scriptsize zigzag}"]
+& QY \arrow[r,"\simeq"] & Y.
+\end{tikzcd}
+\]
+Tomamos $R$ mediante una cofibración acíclica, de modo que $RQX$ sigue siendo cofibrante. Las biyecciones de morfismos permiten representar esa clase por
+\[
+\begin{tikzcd}[cramped,column sep=normal]
+X & QX \arrow[l,"\simeq"'] \arrow[r,"\simeq"] & RQX \arrow[r,"f"]
+& RQY & QY \arrow[l,"\simeq"'] \arrow[r,"\simeq"] & Y.
+\end{tikzcd}
+\]
+Componiendo $QX\to RQX$ con $f$ obtenemos un zigzag de cuatro flechas,
+\[
+\begin{tikzcd}[column sep=large]
+X & QX \arrow[l,"\simeq"'] \arrow[r]
+& RQY & QY \arrow[l,"\simeq"'] \arrow[r,"\simeq"] & Y.
+\end{tikzcd}
+\] La biyección $\hom_{\Ho(\mathcal C)}(X,Y)\cong\hom_{\mathcal C}(QX,RY)/{\simeq}$ reduce el zigzag a tres flechas,
+\[
+\begin{tikzcd}[cramped,column sep=large]
+X & QX \arrow[l,"q_X","\simeq"'] \arrow[r,"f"]
+& RY & Y \arrow[l,"h_Y","\simeq"'].
+\end{tikzcd}
+\]
+Esta forma sirve uniformemente para todas las coordenadas.
+
+La categoría $\prod_j\mathcal C_j$ tiene la estructura de modelos coordenada a coordenada, pues podemos factorizar y levantar en cada factor. Su reemplazo cofibrante de $(X_j)_j$ es $(Q_jX_j)_j$, y el fibrante de $(Y_j)_j$ es $(R_jY_j)_j$. Un mapa entre estas familias es una familia de mapas $Q_jX_j\to R_jY_j$. Del mismo modo, una homotopía es una familia de homotopías, usando cilindros coordenados. Por tanto,
+\[
+\begin{aligned}
+\hom_{\Ho(\prod_j\mathcal C_j)}((X_j)_j,(Y_j)_j)
+&\cong\hom_{\prod_j\mathcal C_j}((Q_jX_j)_j,(R_jY_j)_j)/{\simeq}\\
+&\cong\prod_j\bigl(\hom_{\mathcal C_j}(Q_jX_j,R_jY_j)/{\simeq}\bigr)\\
+&\cong\prod_j\hom_{\Ho(\mathcal C_j)}(X_j,Y_j).
+\end{aligned}
+\]
+La biyección es la inducida por $\Phi$, que además es la identidad sobre los objetos. Luego $\Phi$ es un isomorfismo de categorías.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\subsection{La propiedad universal del producto}
+
+Por la \cref{prop:localizacion-productos}, podemos considerar el producto derivado como un funtor definido en $\prod_j\Ho(\Sp^{\mathbb N})$. Veamos que sus valores satisfacen la propiedad universal esperada.
+
+\Needspace{8\baselineskip}
+\begin{ejer}\label{ejer:producto-derivado}
+Demostrar que $\prod_{j\in J}RX^{(j)}$, con las proyecciones y los isomorfismos $RX^{(j)}\cong X^{(j)}$ en la categoría homotópica, es el producto categórico de la familia $(X^{(j)})_{j\in J}$ en $\Ho(\Sp^{\mathbb N})$.
+\end{ejer}
+\begin{sol}
+Sea $Z$ un espectro y pongamos $P=\prod_jRX^{(j)}$. Tomemos un reemplazo celular $q_Z\colon QZ\to Z$. Por el \cref{teo:localizacion-global}, para un dominio celular y un codominio fibrante, los morfismos estables se calculan mediante clases de homotopía global, que denotamos por $[-,-]_h$. Como $P$ es un $\Omega$-espectro, obtenemos las biyecciones naturales
+\[
+\begin{aligned}
+[Z,P]_s&\cong[QZ,P]_h
+\cong\prod_j[QZ,RX^{(j)}]_h\\
+&\cong\prod_j[Z,RX^{(j)}]_s
+\cong\prod_j[Z,X^{(j)}]_s.
+\end{aligned}
+\]
+La propiedad universal del producto de espectros identifica un mapa hacia $P$ con una familia de mapas hacia los factores. Una homotopía global hacia $P$ equivale asimismo a una familia de homotopías globales, de modo que la biyección pasa a clases de homotopía.
+
+La biyección es natural en $Z$ y está inducida por las proyecciones $P\to RX^{(j)}$ seguidas de las inversas de $h_{X^{(j)}}$ en la localización. Así, cada familia de morfismos $Z\to X^{(j)}$ en la categoría homotópica determina un único morfismo $Z\to P$ con esas componentes.
+\end{sol}
+
+En $\Sp^{\mathbb N}$ el producto se calcula nivel a nivel. En $\Ho(\Sp^{\mathbb N})$ reemplazamos primero los factores por $\Omega$-espectros. La existencia de productos y coproductos en esta categoría no garantiza por sí sola la de otros límites y colímites, como los igualadores y coigualadores.

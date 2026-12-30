@@ -1,0 +1,185 @@
+\Needspace{13\baselineskip}
+\section{Productos infinitos y estabilización}\label{sec:productos-infinitos}
+
+Un elemento de un grupo de homotopía estable se representa en algún nivel del espectro. Si elegimos un representante para cada término de una familia finita, podemos suspenderlos hasta alcanzar el mayor de los niveles elegidos. ¿Qué ocurre si la familia es infinita?
+
+Trabajemos con espectros secuenciales. Para $k\in\mathbb Z$ y una familia $(X^{(j)})_{j\in J}$, las proyecciones inducen la comparación
+\[
+ \pi_k\left(\prod_j X^{(j)}\right)\longrightarrow\prod_j\pi_k(X^{(j)}).
+\]
+El producto de espectros se calcula nivel a nivel. Como los grupos de homotopía de espacios preservan productos, la comparación se escribe
+\[
+ \varinjlim\nolimits_n\prod_j\pi_{n+k}(X^{(j)}_n)
+ \longrightarrow
+ \prod_j\varinjlim\nolimits_n\pi_{n+k}(X^{(j)}_n).
+\]
+Podemos restringirnos a $n+k\ge 2$. En el dominio debemos representar simultáneamente todas las coordenadas en un mismo nivel. En el codominio podemos elegir el nivel de cada una por separado.
+
+\Needspace{8\baselineskip}
+\subsection{Dos maneras de invertir el número dos}
+
+Buscamos una familia en la que la elección de un nivel común obligue a tomar un denominador común. Comparemos dos construcciones que dan el mismo grupo $\pi_1$ al considerar un solo factor.\footnote{El telescopio propuesto en la clase~14 se retiró al advertir el problema con el intercambio de producto y colímite. El \cref{ejem:producto-denominadores} incorpora la corrección de la clase~15.}
+
+\Needspace{5\baselineskip}
+\begin{ejem}\label{ejem:telescopio-niveles}
+Formemos el telescopio de los mapas de grado dos dentro de cada nivel,
+\[
+\begin{aligned}
+T&=\operatorname{hocolim}\bigl(\Sigma^\infty S^1
+\xrightarrow{\,2\,}\Sigma^\infty S^1
+\xrightarrow{\,2\,}\cdots\bigr),\\
+T_n&=\operatorname{hocolim}\bigl(S^{n+1}\xrightarrow{\,2\,}S^{n+1}\xrightarrow{\,2\,}\cdots\bigr).
+\end{aligned}
+\]
+Para calcular $\pi_{n+1}(T_n)$ observemos que tanto un mapa desde una esfera como una homotopía entre dos de ellos tienen imagen en una parte finita del telescopio. Esta se retrae sobre su última etapa. Así, para cada $n\ge 0$,
+\[
+\pi_{n+1}(T_n)\cong
+\varinjlim\nolimits_r\bigl(\mathbb Z\xrightarrow{\,2\,}\mathbb Z\xrightarrow{\,2\,}\cdots\bigr)
+\cong\mathbb Z[1/2].
+\]
+El índice $r$ recorre las etapas del telescopio y $n$ los niveles del espectro. La suspensión y los mapas estructurales de $T$ conservan estas fracciones. Bajo las identificaciones anteriores, $\pi_{n+1}(T_n)\to\pi_{n+2}(T_{n+1})$ es la identidad. Si $P_T=\prod_{i\ge1}T$, obtenemos
+\[
+\begin{aligned}
+\pi_1(P_T)
+&=\varinjlim\nolimits_n\pi_{n+1}\left(\prod_{i\ge1}T_n\right)
+\cong\varinjlim\nolimits_n\prod_{i\ge1}\pi_{n+1}(T_n)\\
+&\cong\varinjlim\nolimits_n\prod_{i\ge1}\mathbb Z[1/2]
+\cong\prod_{i\ge1}\mathbb Z[1/2].
+\end{aligned}
+\]
+Cada coordenada de un mapa al producto puede alcanzar una etapa distinta del telescopio. La compacidad del dominio da una cota por coordenada, y estas cotas pueden crecer indefinidamente. Por ejemplo, en un solo nivel ya se realiza la sucesión $(1,1/2,1/4,\ldots)$. Imponer una cota uniforme equivaldría a sustituir $\prod_i\varinjlim\nolimits_r\mathbb Z$ por $\varinjlim\nolimits_r\prod_i\mathbb Z$. El segundo grupo sería $(\prod_i\mathbb Z)[1/2]$. Tampoco el examen de los mapas estructurales impone esa cota. Son sus adjuntos los que se calculan coordenada a coordenada y conservan las fracciones en cada factor. La comparación para $T$ es un isomorfismo.
+\end{ejem}
+
+\Needspace{5\baselineskip}
+\begin{ejem}\label{ejem:producto-denominadores}
+Para que el denominador dependa del nivel del espectro, definimos $E_n=S^{n+1}$ y elegimos como mapa estructural $\xi_n\colon\Sigma E_n=S^{n+2}\to E_{n+1}$ un mapa punteado de grado dos. La estabilización multiplica entonces por dos.
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+\pi_{n+1}(E_n) \arrow[r,"\Sigma","\cong"'] \arrow[dr,"2"']
+& \pi_{n+2}(\Sigma E_n) \arrow[d,"(\xi_n)_*"]\\
+& \pi_{n+2}(E_{n+1}),
+\end{tikzcd}
+\qquad
+\pi_1(E)\cong\varinjlim\nolimits_n\bigl(\mathbb Z\xrightarrow{\,2\,}\mathbb Z\xrightarrow{\,2\,}\cdots\bigr)
+\cong\mathbb Z[1/2].
+\]
+El entero $a$ del nivel $n$ representa $a/2^n$ en el colímite.
+
+Sea $P=\prod_{i\ge1}E$. Su nivel $n$ es $\prod_iS^{n+1}$. Para calcular su estabilización conviene usar los adjuntos estructurales $\widetilde\xi_n\colon E_n\to\Omega E_{n+1}$. El triángulo
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+\displaystyle\prod_i\pi_{n+1}(E_n)
+\arrow[rr,"(2)_i"] \arrow[dr,"((\widetilde\xi_n)_*)_i"']
+&& \displaystyle\prod_i\pi_{n+2}(E_{n+1})\\
+& \displaystyle\prod_i\pi_{n+1}(\Omega E_{n+1})
+\arrow[ur,"\cong"'] &
+\end{tikzcd}
+\]
+identifica el mapa de estabilización con la multiplicación por $2$ en todas las coordenadas. Si aún no identificamos los grupos con productos, la estabilización se descompone así.
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\pi_{n+1}\left(\prod_iE_n\right) \arrow[dr,"(\prod_i\widetilde\xi_n)_*"']
+&& \pi_{n+2}\left(\prod_iE_{n+1}\right)\\
+& \pi_{n+1}\left(\prod_i\Omega E_{n+1}\right)\cong\pi_{n+1}\left(\Omega\prod_iE_{n+1}\right)
+\arrow[ur,"\text{\scriptsize adjunción}"{sloped}] &
+\end{tikzcd}
+\]
+Aquí usamos que $\Omega$ y los grupos de homotopía de espacios preservan productos. Por tanto,
+\[
+\pi_1(P)\cong\varinjlim\nolimits_n\left(\prod_i\mathbb Z\xrightarrow{\,2\,}\prod_i\mathbb Z\xrightarrow{\,2\,}\cdots\right)
+\cong\left(\prod_i\mathbb Z\right)[1/2].
+\]
+Ahora los denominadores aparecen al estabilizar, con un mismo nivel $n$ para todos los factores. Las proyecciones $\operatorname{pr}_i\colon P\to E$ inducen
+\[
+\begin{aligned}
+\pi_1(P)&\longrightarrow\prod_i\pi_1(E),\\
+\left(\prod_i\mathbb Z\right)[1/2]&\longrightarrow\prod_i\mathbb Z[1/2],
+&\frac{(a_i)_i}{2^n}\longmapsto\left(\frac{a_i}{2^n}\right)_i.
+\end{aligned}
+\]
+La imagen consiste en las sucesiones $(b_i)$ con un exponente común $n$ tal que todos los $2^nb_i$ son enteros. La sucesión $(1,1/2,1/4,\ldots)$ queda fuera de la imagen. Por tanto, la comparación canónica es inyectiva pero no sobreyectiva.
+
+Sea $h_E\colon E\to RE$ un reemplazo fibrante. En un $\Omega$-espectro cada estabilización induce un isomorfismo en los grados considerados. Como $\Omega$ preserva productos, podemos calcular simultáneamente en el nivel cero y obtenemos
+\[
+ \pi_1\left(\prod_i RE\right)\cong\prod_i\pi_1(RE)
+ \cong\prod_i\mathbb Z[1/2].
+\]
+Por naturalidad respecto de las proyecciones, $\prod_i h_E$ induce la inclusión anterior. Cada $h_E$ es una equivalencia estable, pero su producto no lo es.
+\end{ejem}
+
+\begin{nota}
+Para el contraejemplo basta que la comparación canónica no sea sobreyectiva. Decidir si los grupos son abstractamente isomorfos es otra cuestión.\footnote{En la clase~15 se afirmó que no eran isomorfos abstractamente. La justificación sugerida no lo demuestra.} Un argumento por inyectividad pura tropieza con la siguiente dificultad. El módulo $\prod_i\mathbb Z[1/2]$ sobre $\mathbb Z[1/2]$ tiene como sumando directo a $\mathbb Z[1/2]$, que no es algebraicamente compacto. En efecto, el sistema $z_r=1+7z_{r+1}$, para $r\ge0$, tiene solución para cada subsistema finito. Una solución simultánea daría
+\[
+ 6z_0+1=7^r(6z_r+1)\in 7^r\mathbb Z[1/2]\qquad(r\ge 0).
+\]
+La intersección de estos submódulos es cero, luego $z_0=-1/6\notin\mathbb Z[1/2]$. Por tanto, tampoco el producto es puramente inyectivo.
+\end{nota}
+
+\Needspace{8\baselineskip}
+\subsection{Espectros que empiezan cada vez más tarde}
+
+\Needspace{5\baselineskip}
+\begin{ejem}\label{ejem:soporte-finito}
+Para $j\ge0$ consideremos
+\[
+X^{(j)}=F_jS^j=\sh^{-j}\Sigma^\infty S^j,\qquad
+X^{(j)}_n=\begin{cases}*,&n<j,\\S^n,&n\ge j.\end{cases}
+\]
+La inclusión $i_j\colon X^{(j)}\hookrightarrow\Sph$ es una equivalencia estable, pues es la identidad a partir del nivel $j$. En el nivel $n$ del producto solo hay $n+1$ factores no triviales, de modo que
+\[
+\left(\prod_{j\ge0}X^{(j)}\right)_n\cong\prod_{j=0}^nS^n.
+\]
+Para $n\ge1$, su grupo $\pi_n$ es $\mathbb Z^{n+1}$ y el mapa de estabilización es
+\[
+(a_0,\ldots,a_n)\longmapsto(a_0,\ldots,a_n,0).
+\]
+La nueva coordenada es cero porque el factor $j=n+1$ todavía era trivial en el nivel anterior. En consecuencia,
+\[
+\pi_0\left(\prod_{j\ge0}X^{(j)}\right)
+\cong\varinjlim\nolimits_n\mathbb Z^{n+1}\cong\bigoplus_{j\ge0}\mathbb Z.
+\]
+Por otra parte, para $\prod_{j\ge0}\Sph$ todos los factores están presentes en cada nivel, y los mapas
+\[
+\pi_n(S^n)\to\pi_{n+1}(S^{n+1})
+\]
+se identifican con la identidad de $\mathbb Z$ para $n\ge1$. Por tanto, el grupo estable resulta ser
+\[
+\pi_0\left(\prod_{j\ge0}\Sph\right)\cong\prod_{j\ge0}\mathbb Z.
+\]
+En el nivel $n$, el morfismo $\prod_ji_j$ conserva las primeras $n+1$ coordenadas y completa las demás con ceros. Al estabilizar obtenemos el cuadrado conmutativo
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+\pi_0\left(\prod_{j\ge0}X^{(j)}\right)
+  \arrow[r,"(\prod_ji_j)_*"] \arrow[d,"\cong"']
+& \pi_0\left(\prod_{j\ge0}\Sph\right) \arrow[d,"\cong"]\\
+\displaystyle\bigoplus_{j\ge0}\mathbb Z
+  \arrow[r,hook,rojoCIMATdiagramas]
+& \displaystyle\prod_{j\ge0}\mathbb Z .
+\end{tikzcd}
+\]
+La inclusión envía $(a_j)_j$ a la misma sucesión en el producto. Como $(1,1,1,\ldots)$ no tiene soporte finito, la inclusión no es sobreyectiva y $\prod_ji_j$ no es una equivalencia estable.
+Como $\pi_0(X^{(j)})\cong\mathbb Z$ por medio de $i_j$, esto también calcula la comparación
+\[
+ \pi_0\left(\prod_{j\ge0}X^{(j)}\right)\longrightarrow
+ \prod_{j\ge0}\pi_0(X^{(j)}).
+\]
+En este caso incluso podemos distinguir los grupos abstractos. La suma directa numerable de copias de $\mathbb Z$ es numerable, mientras que su producto contiene todas las sucesiones de ceros y unos.
+\end{ejem}
+
+Volvamos al \cref{ejer:coproductos}. En una cuña, un mapa desde una esfera y una homotopía entre dos de estos mapas tienen imagen en una subcuña finita. Para estabilizar en esos sumandos basta tomar el máximo de los niveles requeridos. En el producto, cada coordenada de $(1,1,1,\ldots)$ se alcanza por separado a partir del nivel correspondiente, pero ningún nivel permite alcanzarlas todas a la vez.
+
+\Needspace{8\baselineskip}
+\subsection{El obstáculo para pasar a la categoría homotópica}
+
+Escribamos $\gamma$ para la localización de $\Sp^{\mathbb N}$ respecto de las equivalencias estables.
+Sea $\gamma_J$ la localización de la categoría de familias respecto de las equivalencias estables coordenada a coordenada. ¿Existe un funtor que haga conmutar el triángulo siguiente?
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+\displaystyle\prod_{j\in J}\Sp^{\mathbb N}
+  \arrow[r,"\gamma\circ\prod_{j\in J}"] \arrow[d,"\gamma_J"']
+& \Ho(\Sp^{\mathbb N})\\
+\Ho\left(\prod_{j\in J}\Sp^{\mathbb N}\right)
+  \arrow[ur,dashed,"{?}"'] &
+\end{tikzcd}
+\]
+Para $J=\mathbb N$ la respuesta es negativa. La familia $(i_j)_j$ se vuelve invertible al aplicar $\gamma_J$, mientras que $\gamma(\prod_ji_j)$ ni siquiera induce un isomorfismo en $\pi_0$, por el \cref{ejem:soporte-finito}.

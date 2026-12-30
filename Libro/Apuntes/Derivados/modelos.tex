@@ -1,0 +1,216 @@
+\Needspace{13\baselineskip}
+\section{La estructura de modelos estable}\label{sec:modelos}
+
+\Needspace{8\baselineskip}
+\subsection{Equivalencias, cofibraciones y fibraciones}
+
+Las categorías de modelos permiten estudiar construcciones derivadas. Como en la literatura suelen denotarse igual que las originales, conviene distinguir si se trabaja con espectros o en la categoría homotópica.
+
+\Needspace{5\baselineskip}
+\begin{defi}\label{defi:fibracion-estable}
+Un morfismo $f\colon X\to Y$ es una \emph{fibración estable} si cada $f_n\colon X_n\to Y_n$ es una fibración de Serre y, para todo $n\ge0$, el cuadrado
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+X_n \arrow[r,"(\xi^X_n)^\perp"] \arrow[d,"f_n"']
+& \Omega X_{n+1} \arrow[d,"\Omega f_{n+1}"]\\
+Y_n \arrow[r,"(\xi^Y_n)^\perp"'] & \Omega Y_{n+1}
+\end{tikzcd}
+\]
+es homotópicamente cartesiano. Es decir, la aplicación canónica
+\[
+X_n\longrightarrow Y_n\mathop{\times}^{h}_{\Omega Y_{n+1}}\Omega X_{n+1}
+\]
+es una equivalencia débil.
+\end{defi}
+
+\Needspace{5\baselineskip}
+\begin{teo}\label{teo:modelos-estables}
+La categoría $\Sp^{\mathbb N}$ admite una estructura de categoría de modelos en la que:
+\begin{enumerate}
+\item Las equivalencias débiles son las equivalencias estables.
+\item Las cofibraciones son los retractos de inclusiones de espectros celulares relativos.
+\item Las fibraciones son las fibraciones estables de la definición anterior.
+\end{enumerate}
+\end{teo}
+Admitimos este teorema de Bousfield y Friedlander \parencite[teorema~5.2.1.12 y \S\,5.6]{malkiewich}. Los retractos de la segunda condición se toman en la categoría de morfismos: se parte de una inclusión construida adjuntando celdas estables y se toma un retracto de ese mapa.
+
+\anclaLibro{modelos-espectros}Denotaremos esta categoría de modelos por $\Sp^{\mathbb N}_s$. Existe también la estructura \emph{nivel a nivel}, $\Sp^{\mathbb N}_{\ell}$, donde las equivalencias débiles y las fibraciones se detectan en cada nivel. Los subíndices $s$ y $\ell$ corresponden a \emph{stable} y \emph{level}. La estructura estable se obtiene de la segunda por una localización de Bousfield por la izquierda. Ambas tienen la misma categoría subyacente y las mismas cofibraciones. Seguimos la terminología de \textcite{malkiewich}.
+
+\Needspace{8\baselineskip}
+\subsection{Reemplazos cofibrantes y fibrantes}
+
+El objeto cero, que es inicial y terminal, es $\Sigma^\infty *$. Un objeto $X$ es cofibrante si $\Sigma^\infty *\to X$ es una cofibración. Como un espectro celular relativo construido a partir del objeto cero es un espectro celular, los objetos cofibrantes son precisamente los retractos de espectros celulares. El reemplazo explícito $q_X\colon QX\to X$ del \cref{coro:aproximacion-cw} proporciona algo más. Obtenemos un CW-espectro $QX$ y una equivalencia nivel a nivel. Trabajamos con sus celdas sin pasar a un retracto.
+
+Para un objeto fibrante se exige que $X\to\Sigma^\infty *$ sea una fibración estable. La condición de fibración de Serre hacia el punto es automática; la otra condición es que sea homotópicamente cartesiano el cuadrado
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+X_n \arrow[r,"(\xi^X_n)^\perp"] \arrow[d]
+& \Omega X_{n+1} \arrow[d]\\
+* \arrow[r] & *.
+\end{tikzcd}
+\]
+El pullback homotópico de la fila inferior y la columna derecha tiene el tipo de homotopía de $\Omega X_{n+1}$. Por ello, la condición equivale a que $(\xi^X_n)^\perp$ sea una equivalencia débil para todo $n$.
+
+\Needspace{5\baselineskip}
+\begin{prop}\label{prop:objetos-fibrantes}
+Los objetos fibrantes de $\Sp^{\mathbb N}_s$ son exactamente los $\Omega$-espectros.
+\end{prop}
+Así se justifican los nombres empleados para los reemplazos construidos anteriormente: $QX$ es celular y, por tanto, cofibrante; $RX$ es un $\Omega$-espectro y, por tanto, fibrante. Sus equivalencias estables se orientan como
+\[
+QX\xrightarrow{\ q_X\ }X\xrightarrow{\ h_X\ }RX.
+\]
+
+La factorización funtorial del mapa de $X$ al objeto cero proporciona de inmediato un reemplazo fibrante funtorial. Para los telescopios basta la \cref{prop:reemplazo-omega}.\footnote{En la clase~13 se dejó sin comprobar la funtorialidad del modelo por telescopios.}
+
+\Needspace{8\baselineskip}
+\subsection{Cofibraciones generadoras y mapas entre espectros libres}
+
+\anclaLibro{generadoras-estables}La estructura de modelos estable es cofibrantemente generada. Un conjunto de cofibraciones generadoras es
+\[
+\mathcal I=\left\{
+F_n(S^{k-1}_+)\longrightarrow F_n(D^k_+)
+\ \middle|\ n,k\ge0
+\right\}.
+\]
+Usamos la convención de la \cref{defi:celda-libre}: $S^{-1}=\varnothing$ y $S^{-1}_+=*$. Estos son los mapas que adjuntan las celdas estables libres.
+
+Para describir las cofibraciones acíclicas generadoras, necesitamos ciertos mapas que expresan la estabilización. Recordemos que
+\[
+F_iS^0=(*,\ldots,*,S^0,S^1,S^2,\ldots)=\sh^{-i}\Sph,
+\]
+con $S^0$ en el nivel $i$. Por la adjunción del espectro libre,
+\[
+\begin{aligned}
+\hom_{\Sp^{\mathbb N}}(F_{i+j}S^j,F_iS^0)
+&\cong\hom_{\Topstar}(S^j,(F_iS^0)_{i+j})\\
+&\cong\hom_{\Topstar}(S^j,S^j).
+\end{aligned}
+\]
+La identidad de $S^j$ determina un morfismo $\lambda_{i,j}\colon F_{i+j}S^j\to F_iS^0$. Veamos sus componentes desde el nivel $i$. Dibujamos el caso $j\ge3$ para separar los primeros términos de los dos niveles en que cambia la descripción.
+\[
+\begin{tikzcd}[cramped,column sep=small,row sep=large]
+* \arrow[d] & * \arrow[d]
+& \cdots & * \arrow[d] & S^j \arrow[d,equal]
+& S^{j+1} \arrow[d,equal] & \cdots\\
+S^0 & S^1 & \cdots
+& S^{j-1} & S^j & S^{j+1} & \cdots.
+\end{tikzcd}
+\]
+Cada columna muestra una componente de $\lambda_{i,j}$. Antes del nivel $i+j$, son los mapas desde el punto; desde ese nivel son identidades. En particular, $\lambda_{i,j}$ es una equivalencia estable. Para $j=1,2$ se omiten las columnas sobrantes del tramo inicial. Si $j=0$, es la identidad de $F_iS^0$.
+
+Factorizamos este mapa mediante su cilindro de aplicación:
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+F_{i+j}S^j \arrow[r,hook,"k_{i,j}"] \arrow[dr,"\lambda_{i,j}"']
+& \operatorname{Cyl}_{i,j} \arrow[d,"p_{i,j}","\simeq_h"']\\
+& F_iS^0.
+\end{tikzcd}
+\]
+Aquí
+\[
+\operatorname{Cyl}_{i,j}
+=F_iS^0\underset{F_{i+j}S^j}{\cup}
+(I_+\wedge F_{i+j}S^j),
+\]
+donde la cara $t=0$ se pega mediante $\lambda_{i,j}$ y $k_{i,j}$ incluye la cara libre $t=1$. Sus niveles son
+\[
+(\operatorname{Cyl}_{i,j})_\ell\cong
+\begin{cases}
+*,&\ell<i,\\
+S^{\ell-i},&i\le\ell<i+j,\\
+I_+\wedge S^{\ell-i},&\ell\ge i+j.
+\end{cases}
+\]
+En particular, en el nivel $i+j$ se pega un cilindro a $S^j$ por uno de sus extremos. El aplastamiento $p_{i,j}$ es una equivalencia homotópica nivel a nivel, y $k_{i,j}$ es una cofibración. Como $p_{i,j}k_{i,j}=\lambda_{i,j}$, también $k_{i,j}$ es una equivalencia estable. Para completar la descripción de los generadores introduciremos el producto pushout.
+
+\Needspace{8\baselineskip}
+\subsection{El producto pushout}
+
+Sea $\otimes\colon\mathcal C\times\mathcal D\to\mathcal E$ un bifuntor que preserva colímites en cada variable, y supongamos que existen los pushouts necesarios. Dados $f\colon A\to X$ y $g\colon B\to Y$, la funtorialidad produce
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+A\otimes B \arrow[r,"1\otimes g"] \arrow[d,"f\otimes1"']
+& A\otimes Y \arrow[d,"f\otimes1"]\\
+X\otimes B \arrow[r,"1\otimes g"'] & X\otimes Y.
+\end{tikzcd}
+\]
+
+\Needspace{5\baselineskip}
+\begin{defi}\label{defi:producto-pushout}
+El \emph{producto pushout} de $f$ y $g$ es la aplicación inducida
+\[
+f\mathbin{\square}g\colon
+(X\otimes B)\underset{A\otimes B}{\cup}(A\otimes Y)
+\longrightarrow X\otimes Y.
+\]
+\end{defi}
+Si llamamos $P$ al dominio, su definición y el mapa universal quedan recogidos en
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+A\otimes B \arrow[r] \arrow[d] & A\otimes Y \arrow[d] \arrow[ddr,bend left=15,"f\otimes1"] &\\
+X\otimes B \arrow[r] \arrow[drr,bend right=15,"1\otimes g"']
+& P \arrow[ul,phantom,"\ulcorner",very near start] \arrow[dr,dashed,"f\square g"] &\\
+&& X\otimes Y.
+\end{tikzcd}
+\]
+En nuestro caso usaremos el bifuntor $\wedge\colon\Topstar\times\Sp^{\mathbb N}\to\Sp^{\mathbb N}$, formado nivel a nivel. Para un espacio $A$, el funtor $A\wedge-$ tiene como adjunto derecho el espectro de funciones $F(A,-)$ de la \cref{defi:espectro-funciones}, y por ello preserva colímites. Para comprobarlo en la otra variable necesitamos un espacio de morfismos de espectros.
+
+\Needspace{8\baselineskip}
+\subsection{El espacio de morfismos y la adjunción con el smash}
+
+\Needspace{5\baselineskip}
+\begin{defi}\label{defi:espacio-morfismos}
+Para dos espectros $X,Y$, el \emph{espacio de morfismos} $\Map_*(X,Y)$ es el subespacio de
+$\prod_{n\ge0}\Map_*(X_n,Y_n)$ formado por las familias $(f_n)$ que hacen conmutar
+\[
+\begin{tikzcd}[cramped,column sep=large,row sep=large]
+\Sigma X_n \arrow[r,"\Sigma f_n"] \arrow[d,"\xi^X_n"']
+& \Sigma Y_n \arrow[d,"\xi^Y_n"]\\
+X_{n+1} \arrow[r,"f_{n+1}"'] & Y_{n+1}.
+\end{tikzcd}
+\]
+Tomamos el subespacio en espacios compactamente generados y lo punteamos en el morfismo constante de $X$ a $Y$.
+\end{defi}
+
+Equivalentemente, es el igualador
+\[
+\Map_*(X,Y)=\operatorname{Eq}\left(
+\prod_{n\ge0}\Map_*(X_n,Y_n)
+\mathrel{\substack{\longrightarrow\\[-4pt]\longrightarrow}}
+\prod_{n\ge0}\Map_*(\Sigma X_n,Y_{n+1})
+\right),
+\]
+cuyas dos flechas envían $(f_n)$ respectivamente a $(\xi^Y_n\circ\Sigma f_n)_n$ y a $(f_{n+1}\circ\xi^X_n)_n$. Este es un espacio punteado; el objeto $F(A,Y)$ utilizado antes es un espectro.
+
+\Needspace{8\baselineskip}
+\begin{ejer}\label{ejer:adjuncion-smash}
+Comprobar que existe una biyección natural
+\[
+\hom_{\Sp^{\mathbb N}}(A\wedge X,Y)
+\cong\hom_{\Topstar}(A,\Map_*(X,Y)).
+\]
+\end{ejer}
+\begin{sol}
+Un morfismo $u\colon A\wedge X\to Y$ es una familia $u_n\colon A\wedge X_n\to Y_n$ compatible con la estructura. La adjunción de espacios punteados da aplicaciones $\widehat u_n\colon A\to\Map_*(X_n,Y_n)$, con $\widehat u_n(a)(x)=u_n[a,x]$. Reunidas, definen un mapa hacia el producto de los espacios de aplicaciones. Por compatibilidad de los $u_n$, este mapa toma valores en el igualador $\Map_*(X,Y)$.
+
+Recíprocamente, un mapa $A\to\Map_*(X,Y)$ produce por evaluación aplicaciones $A\wedge X_n\to Y_n$; la condición de igualador garantiza que forman un morfismo de espectros. Las dos construcciones son inversas y naturales.
+\end{sol}
+
+Por esta adjunción, $-\wedge X$ también preserva colímites. Queda justificado el uso del producto pushout para un mapa de espacios punteados y uno de espectros.
+
+Volviendo a la estructura de modelos estable, un conjunto de cofibraciones acíclicas generadoras es
+\[
+\begin{aligned}
+\mathcal J={}&\left\{
+F_i((D^n\times\{0\})_+)\longrightarrow F_i((D^n\times I)_+)
+\ \middle|\ i,n\ge0
+\right\}\\
+&\cup\left\{
+(S^{n-1}_+\to D^n_+)\mathbin{\square}k_{i,j}
+\ \middle|\ i,j,n\ge0
+\right\}.
+\end{aligned}
+\]
+El primer conjunto procede de las inclusiones de un extremo del cilindro en cada nivel libre. En el segundo se usa el producto pushout de la inclusión del borde de un disco con el mapa $k_{i,j}$ construido antes. Esta descripción de $\mathcal I$ y $\mathcal J$ forma parte del \cref{teo:modelos-estables}; no comprobamos aquí los axiomas de la estructura de modelos.
+
+¿En qué sentido generan estas familias la estructura de modelos? Un morfismo es una fibración acíclica si y solo si tiene la propiedad de levantamiento por la derecha respecto de todos los mapas de $\mathcal I$. La misma condición respecto de $\mathcal J$ caracteriza las fibraciones. A su vez, las cofibraciones se reconocen por la propiedad de levantamiento por la izquierda respecto de las fibraciones acíclicas, y las cofibraciones acíclicas por el levantamiento por la izquierda respecto de todas las fibraciones.
