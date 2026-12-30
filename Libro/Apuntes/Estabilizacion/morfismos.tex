@@ -1,0 +1,234 @@
+\section{Desuspensiones formales y morfismos estables}\label{sec:desuspensiones}
+
+\subsection{Representantes y composición}\label{sub:representantes}
+
+\begin{defi}\label{defi:extendida}
+Los objetos de la \emph{categoría extendida de Spanier--Whitehead} \(\ESW\) son parejas \(X_m=(X,m)\) formadas por un CW-complejo punteado y un entero. Sus morfismos son
+\[
+ \set*{X_m,Y_n}\coloneqq\Hom_{\ESW}(X_m,Y_n)
+ =\varinjlim\nolimits_k[\Sigma^{m+k}X,\Sigma^{n+k}Y]_*,
+\]
+donde \(k\ge0\), \(m+k,n+k\ge0\) y las transiciones son las suspensiones.
+\end{defi}
+
+Interpretamos \(X_m\) como \(\Sigma^mX\). Por ejemplo, \(X_{-1}\) es una desuspensión formal, incluso cuando \(X\) no es una suspensión. La notación varía en la literatura. Aquí reservamos \(\SW\) para la subcategoría de los complejos finitos.
+
+Explícitamente, tomamos el cociente
+\[
+ \left(\coprod_k[\Sigma^{m+k}X,\Sigma^{n+k}Y]_*\right)\big/{\sim},
+ \qquad [f]_k\sim[\Sigma f]_{k+1},
+\]
+por la relación generada por estas identificaciones. Dos clases coinciden en el colímite si sus representantes se vuelven homotópicos en algún nivel común. Para componer
+\[
+ f\colon\Sigma^{m+k}X\to\Sigma^{n+k}Y,\qquad
+ g\colon\Sigma^{n+\ell}Y\to\Sigma^{p+\ell}Z
+\]
+elegimos \(r\ge k,\ell\) y usamos
+\[
+ \Sigma^{m+r}X\xrightarrow{\Sigma^{r-k}f}\Sigma^{n+r}Y
+ \xrightarrow{\Sigma^{r-\ell}g}\Sigma^{p+r}Z.
+\]
+Ponemos \([g]_\ell\circ[f]_k=[(\Sigma^{r-\ell}g)\circ(\Sigma^{r-k}f)]_r\). Aumentar \(r\) suspende el compuesto. Si se cambia algún representante, basta alcanzar un nivel en que los dos representantes sean homotópicos. En un nivel común para tres funciones, la asociatividad se reduce a la de las funciones ordinarias. Las identidades de \(\Sigma^{m+k}X\) representan la identidad de \(X_m\).
+
+\subsection{Suma de clases y bilinealidad}\label{sub:suma}
+
+Para \(f,g\colon\Sigma A\to Z\) denotemos por \(\langle f,g\rangle\) la función de la cuña en \(Z\) que se restringe a \(f\) y \(g\). Es el compuesto de \(f\vee g\) con el plegamiento \(Z\vee Z\to Z\). Definimos \(f+g\) por el siguiente recorrido.
+\[
+\begin{tikzpicture}[>=to]
+\foreach \x/\y/\r in {0/0/.82,4/.59/.59,4/-.59/.59}{
+ \begin{scope}[shift={(\x,\y)},scale=\r]
+ \draw (0,1)--(.7,0)--(0,-1)--(-.7,0)--cycle;
+ \draw (-.7,0) arc(180:360:.7 and .15);
+ \draw[dashed] (-.7,0) arc(180:0:.7 and .15);
+ \end{scope}}
+\fill (4,0) circle(1.4pt);
+\draw[->] (.88,0)--node[above,font=\small]{$\operatorname{pinch}_A$}(3.18,0);
+\draw[->] (4.82,0)--node[above,font=\small]{$\langle f,g\rangle$}(7.05,0);
+\node at (7.45,0){$Z$};
+\node at (0,-1.52){$\Sigma A$};\node at (4,-1.52){$\Sigma A\vee\Sigma A$};
+\end{tikzpicture}
+\]
+La concatenación de lazos identifica esta operación en \([\Sigma A,Z]_*\) con una ley de grupo. La función constante es el neutro y la reflexión del intervalo da la inversa. Para una doble suspensión se puede pinchar en cualquiera de las dos coordenadas. Las operaciones tienen el mismo neutro y satisfacen la ley de intercambio, pues al subdividir el cuadrado en cuatro rectángulos se obtienen las mismas cuatro restricciones en ambos órdenes. Por Eckmann--Hilton, las dos leyes coinciden y son conmutativas.
+
+Hay que verificar que esta suma pasa al colímite. Bajo la identificación de la suspensión de una cuña con la cuña de las suspensiones,
+\[
+ \Sigma(f+g)=\langle\Sigma f,\Sigma g\rangle\circ\Sigma\operatorname{pinch}_A.
+\]
+Aunque \(\Sigma\operatorname{pinch}_A\) y \(\operatorname{pinch}_{\Sigma A}\) pinchan coordenadas distintas, la coincidencia de las dos leyes da \([\Sigma(f+g)]=[\Sigma f+\Sigma g]\). Por tanto,
+\[
+ [\Sigma^j A,Z]_*\xrightarrow{\ \Sigma\ }[\Sigma^{j+1}A,\Sigma Z]_*
+\]
+es un homomorfismo para \(j\ge1\). Tomando \(m+k\ge2\) vemos que cada conjunto \(\set{X_m,Y_n}\) es un grupo abeliano.
+
+\Needspace{7\baselineskip}
+\begin{ejer}[Bilinealidad de la composición]\label{ejer:bilinealidad}
+Probar que, para morfismos estables con los dominios y codominios adecuados,
+\[
+ h\circ(f+g)=h\circ f+h\circ g,\qquad
+ (f+g)\circ u=f\circ u+g\circ u.
+\]
+\end{ejer}
+\begin{sol}
+Elegimos representantes en un nivel común con \(f,g\colon\Sigma A\to Z\), \(h\colon Z\to W\) y \(u\colon\Sigma B\to\Sigma A\). La restricción a ambos sumandos da \(h\circ\langle f,g\rangle=\langle h\circ f,h\circ g\rangle\). Por tanto, la primera identidad se comprueba directamente
+\[
+ h\circ(f+g)=\langle h\circ f,h\circ g\rangle\circ\operatorname{pinch}_A
+ =h\circ f+h\circ g.
+\]
+En la otra variable necesitamos que la función con la que precomponemos respete el pinchamiento. Suspendamos una vez más. La naturalidad del pinchamiento da el cuadrado conmutativo
+\[
+\begin{tikzcd}[column sep=large, row sep=large]
+\Sigma^2 B \arrow[r,"{\operatorname{pinch}_{\Sigma B}}"] \arrow[d,"\Sigma u"'] &
+\Sigma^2B\vee\Sigma^2B \arrow[d,"\Sigma u\vee\Sigma u"]\\
+\Sigma^2 A \arrow[r,"{\operatorname{pinch}_{\Sigma A}}"'] &
+\Sigma^2A\vee\Sigma^2A.
+\end{tikzcd}
+\]
+Por tanto,
+\[
+(\Sigma f+\Sigma g)\circ\Sigma u
+\simeq
+(\Sigma f\circ\Sigma u)+(\Sigma g\circ\Sigma u).
+\]
+Como la suspensión preserva la suma de clases y la composición, resulta
+\[
+[\Sigma((f+g)\circ u)]
+=
+[\Sigma(f\circ u)+\Sigma(g\circ u)].
+\]
+Al pasar al colímite se obtiene la segunda igualdad
+\[
+(f+g)\circ u=f\circ u+g\circ u.\qedhere
+\]
+\end{sol}
+
+Una categoría es \emph{preaditiva} si sus conjuntos de morfismos son grupos abelianos y la composición es bilineal. Acabamos de probar que \(\ESW\) es preaditiva. En \(\Ho(\Topstar)\), en cambio, los conjuntos de morfismos no tienen en general una estructura natural de grupo abeliano.
+
+\subsection{El funtor de suspensión infinita}\label{sub:infinita}
+
+Para pasar de las clases ordinarias a las estables usamos el funtor
+\[
+ \Sigma^\infty\colon\Ho(\CWstar)\longrightarrow\ESW,\qquad
+ X\longmapsto X_0,\qquad [f]\longmapsto[f]_0.
+\]
+El codominio distingue este uso de \(\Sigma^\infty\) del funtor con valores en espectros. La suspensión infinita identifica clases distintas. Por ejemplo, el producto de Whitehead de las inclusiones en \(S^3\vee S^5\) adjunta la celda superior de \(S^3\times S^5\). Si fuese nulo, el producto sería homotópicamente equivalente a \(S^3\vee S^5\vee S^8\), lo que descartamos mediante el producto cup. Su suspensión es nula porque, después de suspender, la inclusión de la cuña admite la retracción del \cref{ejer:producto} y el compuesto de la aplicación de adjunción de la celda con la inclusión ya era nulo. Este argumento explica la anulación de los productos de Whitehead al suspender.
+
+El funtor tampoco es pleno porque una clase estable puede no desuspender hasta una función entre los espacios originales. Por ejemplo,
+\[
+\{(S^1,0),(S^0,0)\}\cong\pi_1^s\cong\mathbb Z/2,
+\]
+pero toda función continua \(S^1\to S^0\) es constante, porque \(S^1\) es conexo y \(S^0\) es discreto. El elemento estable no trivial no proviene de una función \(S^1\to S^0\).
+Por tanto, \(\Sigma^\infty\) no es fiel ni pleno y no identifica la categoría de partida con una subcategoría de \(\ESW\).
+
+\subsection{Desplazar el índice y suspender el espacio}\label{sub:desplazamiento}
+
+Por cofinalidad tenemos dos identificaciones
+\[
+\begin{aligned}
+ \set{(\Sigma X)_m,(\Sigma Y)_n}
+ &\cong\varinjlim\nolimits_k[\Sigma^{m+k+1}X,\Sigma^{n+k+1}Y]_*\\
+ &\cong\set{X_{m+1},Y_{n+1}}\cong\set{X_m,Y_n}.
+\end{aligned}
+\]
+Suspender ambos espacios o aumentar ambos índices en una unidad deja intacto el conjunto de morfismos estables. ¿Podemos identificar también \((\Sigma X)_m\) con \(X_{m+1}\) de manera natural en \(X_m\)? Para precisar la pregunta, describamos las dos operaciones como funtores.
+
+Para \(r\in\mathbb Z\) definimos \(\sh^r(X_m)=X_{m+r}\). Sobre los morfismos, \(\sh^r([f]_k)=[f]_{k-r}\), después de aumentar \(k\) si hace falta. Esta regla es compatible con las transiciones. Los desplazamientos \(\sh^1\) y \(\sh^{-1}\) son inversos estrictos y sus iteraciones dan todos los demás.
+
+La suspensión directa se define por \(\sigma(X_m)=(\Sigma X)_m\). Si \(k\ge1\) y \(m+k,n+k\ge1\), escribimos
+\[
+ f\colon\Sigma^{m+k-1}(\Sigma X)\longrightarrow\Sigma^{n+k-1}(\Sigma Y)
+\]
+y usamos esta función para representar \(\sigma([f]_k)\) en el nivel \(k-1\). En el nivel \(k\) usamos \(\Sigma f\). La relación del colímite identifica ambas clases y respeta homotopías y composiciones.
+
+\Needspace{6\baselineskip}
+\begin{prop}\label{prop:desplazamiento}
+Existe un isomorfismo natural \(\eta\colon\sigma\Rightarrow\sh^1\).
+\end{prop}
+\begin{proof}
+La componente \(\eta_{X_m}\colon(\Sigma X)_m\to X_{m+1}\) está representada por la identidad de \(\Sigma^{m+k+1}X\) en cualquier nivel admisible para ambos objetos. La misma identidad en sentido contrario representa su inversa. Para comprobar la naturalidad consideremos
+\[
+\begin{tikzcd}[column sep=large]
+(\Sigma X)_m \arrow[r,"{\eta_{X_m}}"] \arrow[d,"{\sigma([f]_k)}"'] & X_{m+1} \arrow[d,"{\sh^1([f]_k)}"]\\
+(\Sigma Y)_n \arrow[r,"{\eta_{Y_n}}"'] & Y_{n+1}
+\end{tikzcd}
+\]
+En el nivel \(k\) el primer recorrido y en el nivel \(k-1\) el segundo se escriben
+\[
+\begin{aligned}
+ \eta_{Y_n}\circ\sigma([f]_k)&=[\id_{\Sigma^{n+k+1}Y}\circ\Sigma f]_k,\\
+ \sh^1([f]_k)\circ\eta_{X_m}&=[f\circ\id_{\Sigma^{m+k}X}]_{k-1}.
+\end{aligned}
+\]
+En efecto, \(m+k=(m+1)+(k-1)\), y lo mismo vale para \(n\). Al suspender el segundo representante obtenemos exactamente el primero.
+\end{proof}
+
+Así, \(\sigma\) es una autoequivalencia con inversa, salvo isomorfismo natural, \(\sh^{-1}\). La relación con la suspensión de espacios está dada por el cuadrado
+\[
+\begin{tikzcd}[column sep=large, row sep=large]
+\Ho(\CWstar) \arrow[r,"{\Sigma^\infty}"] \arrow[d,"{\Sigma}"'] & \ESW \arrow[d,"{\sigma}"]\\
+\Ho(\CWstar) \arrow[r,"{\Sigma^\infty}"'] & \ESW
+\end{tikzcd}
+\]
+que conmuta estrictamente. En los objetos se tiene \(\Sigma^\infty(\Sigma X)=(\Sigma X)_0=\sigma(X_0)\) y en los morfismos ambos recorridos dan \([\Sigma f]_0\). Escribiremos también \(\Sigma\) para la suspensión estable cuando no haya ambigüedad. Todo objeto admite las descripciones
+\[
+ X_m\cong\Sigma(X_{m-1})\cong\Sigma^{-1}(X_{m+1}).
+\]
+En particular, \(X\mapsto X_n\) es \(\sh^n\Sigma^\infty\). Para \(r\ge0\) tenemos \((\Sigma^rX)_m\cong X_{m+r}\) y, para \(r<0\), la potencia de suspensión solo se interpreta en sentido formal.
+
+\subsection{Las esferas como representantes}\label{sub:representacion}
+
+La definición de los morfismos da
+\[
+\begin{aligned}
+\set{S^0_n,X_0}
+&=\varinjlim\nolimits_k[\Sigma^{n+k}S^0,\Sigma^kX]_*\\
+&=\varinjlim\nolimits_k[S^{n+k},\Sigma^kX]_*\\
+&=\varinjlim\nolimits_k\pi_{n+k}(\Sigma^kX)=\pi_n^s(X).
+\end{aligned}
+\]
+Así, el funtor covariante \(\pi_n^s\) queda representado por \(S^0_n\). Para un objeto estable \(T\) escribiremos \(\pi_n^s(T)=\set{S^0_n,T}\). Si \(n\ge0\), la identificación
+\[
+ \set{X_n,Y_m}\cong\set{(\Sigma^n X)_0,Y_m}
+\]
+da, en particular, las dos descripciones del mismo representante, \(S^0_n\cong S^n_0\).
+
+Esto no ocurre en la categoría homotópica ordinaria de CW-complejos punteados. Supongamos, por ejemplo, que existiera un CW-complejo punteado \(Z\) tal que
+\[
+\pi_0^s(X)\cong[Z,X]_*
+\]
+naturalmente en \(X\). Al evaluar en \(S^0\) se obtendría
+\[
+\mathbb Z\cong\pi_0^s(S^0)\cong[Z,S^0]_*.
+\]
+Como \(Z\) es un CW-complejo, sus componentes por caminos son abiertas y cerradas. Por tanto, una función punteada \(Z\to S^0\) queda determinada precisamente por la elección de un valor en cada componente por caminos distinta de la componente del punto base, y
+\[
+[Z,S^0]_*\cong\set{0,1}^{\pi_0(Z)\setminus\{[z_0]\}}.
+\]
+Si el conjunto de componentes no distinguidas tiene cardinalidad \(\kappa\), este conjunto tiene cardinalidad \(2^\kappa\). Si \(\kappa\) es finito, \(2^\kappa\) es finito. Si \(\kappa\) es infinito, \(2^\kappa\) es no numerable por el teorema de Cantor. En ningún caso puede tener la cardinalidad de \(\mathbb Z\).
+
+\subsection{Isomorfismos y objetos finitos}\label{sub:finitos}
+
+\begin{ejer}[Caracterización de los isomorfismos estables]\label{ejer:isomorfismo}
+Demostrar que en $\ESW$ se tiene $X_n\cong Y_m$ si y solo si existe un entero $r$ con $n+r,m+r\geq0$ y $\Sigma^{n+r}X\simeq\Sigma^{m+r}Y$ como espacios punteados.
+\end{ejer}
+
+\begin{sol}
+Si existe una equivalencia homotópica $f\colon\Sigma^{n+r}X\to\Sigma^{m+r}Y$, suspendiendo más si $r<0$, su clase define un morfismo $X_n\to Y_m$, y una inversa homotópica de $f$ define su inverso estable.
+
+Recíprocamente, supongamos que $[f]\colon X_n\to Y_m$ es un isomorfismo estable con inverso $[g]$. Elegimos representantes de ambas clases y los suspendemos hasta un nivel común. Las igualdades $[g][f]=[\id]$ y $[f][g]=[\id]$ en los colímites significan que, después de aplicar un número finito adicional de suspensiones, los dos compuestos son homotópicos a las identidades. En ese nivel, el representante de $[f]$ es una equivalencia homotópica entre $\Sigma^{n+r}X$ y $\Sigma^{m+r}Y$.
+\end{sol}
+
+\begin{defi}\label{defi:finita}
+La \emph{categoría de Spanier--Whitehead} \(\SW\) es la subcategoría plena de \(\ESW\) formada por los \(X_m\) para los que \(X\) tiene un número finito de celdas.
+\end{defi}
+
+Si \(\dim X=d\), para aplicar el argumento del \cref{ejer:estabilizacion} con índices distintos basta que
+\[
+ \dim\Sigma^{m+k}X\le d+m+k\le 2(n+k-1).
+\]
+En efecto, \(\Sigma^{n+k}Y\) es al menos \((n+k-1)\)-conexo. Con cada suspensión, la cota para la dimensión del dominio aumenta en uno, mientras que el rango de Freudenthal se amplía en dos. Así, una vez que se cumple la desigualdad, se sigue cumpliendo en todos los niveles posteriores. Para todo \(k\) admisible con \(n+k\ge1\) y \(k\ge d+m-2n+2\) obtenemos la identificación
+\[
+ \set{X_m,Y_n}\cong[\Sigma^{m+k}X,\Sigma^{n+k}Y]_*.
+\]
+Esta es la forma de Freudenthal para morfismos estables. La misma estimación de conectividad que usamos para funciones definidas en esferas permite ahora calcular los morfismos entre dos complejos finitos arbitrarios, con sus respectivos desplazamientos. La fórmula del colímite nos permite trabajar sin fijar un nivel de antemano.
+
+La categoría de Spanier--Whitehead recoge así la parte finita de la homotopía estable. Para entender por qué necesitamos una categoría más amplia, veremos en el \S\ref{sub:infinitos} qué ocurre al intentar formar una cuña numerable de esferas.

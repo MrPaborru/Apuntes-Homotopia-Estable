@@ -1,0 +1,311 @@
+\section{Puppe, escisión y exactitud estable}\label{sec:puppe}
+
+Una sucesión de cofibras da exactitud al tomar clases de funciones \emph{hacia} un espacio fijo. Para una sucesión de fibras tomamos clases \emph{desde} un espacio fijo. Veremos que, en \(\SW\), una misma sucesión de cofibras sirve para los dos cálculos.
+
+\subsection{El cono y la sucesión de Puppe}\label{sub:cono}
+
+Sea \(i\colon A\hookrightarrow X\) la inclusión de un subcomplejo punteado. Es una cofibración con cofibra \(X/A\). Escribimos \(CA\) para el cono reducido, con base en \(t=0\) y vértice en \(t=1\). El cono de mapeo \(C_i=X\cup_i CA\) se proyecta en \(X/A\) al colapsar el subcomplejo contráctil \(CA\). Esta proyección \(e\) es una equivalencia homotópica. Si \(s\) es una inversa homotópica y \(p\colon C_i\to C_i/X\cong\Sigma A\) es el cociente, la conexión es \(\delta=p\circ s\). Iterando la construcción obtenemos la sucesión de Puppe \parencite[cap.~8, \S4]{may1999}.
+\[
+\begin{tikzcd}[column sep=large,row sep=51pt]
+ A\arrow[r,"i"]&X\arrow[r,"q"]\arrow[dr,hook,"j"']&
+ X/A\arrow[r,"\delta"] &\Sigma A\arrow[r,"-\Sigma i"] &\Sigma X\arrow[r,"-\Sigma q"]&
+ \Sigma(X/A)\arrow[d,"-\Sigma\delta"]\\
+ &&X\cup_i CA\arrow[u,"e" description]\arrow[ur,"p"']&\cdots&
+ \Sigma^2 X\arrow[l]&\Sigma^2 A\arrow[l,"{\Sigma^2 i}"']
+ \arrow[phantom,from=1-2,to=2-3,"\color{grisCIMAT}\mathrm{(i)}"{description,xshift=14pt,yshift=7pt}]
+ \arrow[phantom,from=1-4,to=2-3,"\color{grisCIMAT}\mathrm{(ii)}"{description,xshift=-14pt,yshift=7pt}]
+\end{tikzcd}
+\]
+\begin{regiones}
+\item La restricción de \(e\) a \(X\) es precisamente \(q\), de modo que \(ej=q\).
+\item En clases de homotopía, \(\delta e=pse\simeq p\).
+\end{regiones}
+
+El signo procede de intercambiar los conos, es decir, \((-\Sigma f)([t,x])=[1-t,f(x)]\). Al rotar se suspende la primera flecha y se cambia su signo. Conviene conservar esta convención para los triángulos, aunque el signo no altere los núcleos ni las imágenes en grupos abelianos.
+
+\subsection{Funciones hacia un espacio fijo}\label{sub:contravariante}
+
+Aplicando \([-,Z]_*\) obtenemos una sucesión exacta
+\[
+ [A,Z]_*\xleftarrow{i^*}[X,Z]_*\xleftarrow{q^*}[X/A,Z]_*
+ \xleftarrow{\delta^*}[\Sigma A,Z]_*\xleftarrow{(-\Sigma i)^*}[\Sigma X,Z]_*
+ \xleftarrow{(-\Sigma q)^*}\cdots
+\]
+de conjuntos punteados en los primeros términos, de grupos a partir de las suspensiones y de grupos abelianos a partir de las dobles suspensiones. En efecto, \([f]\in\ker i^*\) si y solo si \(f|_A\) es nulhomotópica. Por extensión de homotopías podemos deformar \(f\) hasta una función constante en \(A\), que factoriza por \(q\). Recíprocamente, toda función \(\bar f\circ q\), con \(\bar f\colon X/A\to Z\), es constante en \(A\). Esto prueba \(\ker i^*=\im q^*\). Se repite el argumento para los conos sucesivos.
+
+
+\needspace{13\baselineskip}
+Suspendamos simultáneamente los dominios y el codominio. En la segunda fila usamos las suspensiones de las flechas de la primera, incluida la conexión. Así evitamos cambiar inadvertidamente el orden de las dos coordenadas de suspensión.
+{\small
+\[
+\begin{tikzcd}[column sep=26pt, row sep=38pt,cramped]
+{[A,Z]_*} \arrow[d,"\Sigma"'] &
+{[X,Z]_*} \arrow[l,"i^*"'] \arrow[d,"\Sigma"'] &
+{[X/A,Z]_*} \arrow[l,"q^*"'] \arrow[d,"\Sigma"'] &
+{[\Sigma A,Z]_*} \arrow[l,"\delta^*"'] \arrow[d,"\Sigma"'] &
+{[\Sigma X,Z]_*} \arrow[l,"{(-\Sigma i)^*}"'] \arrow[d,"\Sigma"'] &
+\cdots \arrow[l]\\
+{[\Sigma A,\Sigma Z]_*} \arrow[d,"\Sigma"'] &
+{[\Sigma X,\Sigma Z]_*} \arrow[l,"{(\Sigma i)^*}"'] \arrow[d,"\Sigma"'] &
+{[\Sigma(X/A),\Sigma Z]_*} \arrow[l,"{(\Sigma q)^*}"'] \arrow[d,"\Sigma"'] &
+{[\Sigma^2A,\Sigma Z]_*} \arrow[l,"{(\Sigma\delta)^*}"'] \arrow[d,"\Sigma"'] &
+{[\Sigma^2X,\Sigma Z]_*} \arrow[l,"{(-\Sigma^2i)^*}"'] \arrow[d,"\Sigma"'] &
+\cdots \arrow[l]\\
+\vdots & \vdots & \vdots & \vdots & \vdots & {}
+\arrow[phantom,from=1-1,to=2-2,"\color{grisCIMAT}\mathrm{(i)}"{description,yshift=0pt}]
+\arrow[phantom,from=1-2,to=2-3,"\color{grisCIMAT}\mathrm{(ii)}"{description,yshift=0pt}]
+\arrow[phantom,from=1-3,to=2-4,"\color{grisCIMAT}\mathrm{(iii)}"{description,yshift=0pt}]
+\arrow[phantom,from=1-4,to=2-5,"\color{grisCIMAT}\mathrm{(iv)}"{description,yshift=0pt}]
+\end{tikzcd}
+\]}
+\begin{regiones}
+\item Suspender \(f\circ i\) da \((\Sigma f)\circ\Sigma i\).
+\item La misma identidad para \(q\) usa \(\Sigma(X/A)\cong\Sigma X/\Sigma A\).
+\item En la tercera región precomponemos con \(\Sigma\delta\) tras suspender.
+\item La suspensión de la reflexión se puede trasladar a la otra coordenada por homotopía, pues ambas reflexiones tienen grado \(-1\) en \(S^2\).
+\end{regiones}
+
+Las filas siguen siendo exactas. El intercambio de coordenadas que compara \(\Sigma C_i\) con \(C_{\Sigma i}\) actúa en \(\Sigma^2 A\) por el intercambio de los círculos, homotópico a una reflexión \parencite[cap.~8, \S4]{may1999}. Al tomar el colímite en cada columna obtenemos
+\[
+\begin{tikzcd}[column sep=small, row sep=large]
+{\set{A_0,Z_0}} & {\set{X_0,Z_0}} \arrow[l] & {\set{(X/A)_0,Z_0}} \arrow[l] & {\set{(\Sigma A)_0,Z_0}} \arrow[l] & {\set{(\Sigma X)_0,Z_0}} \arrow[l] & \cdots \arrow[l]
+\end{tikzcd}
+\]
+Podemos descartar las dos primeras filas. En la cola cofinal todos los grupos son abelianos, las transiciones son homomorfismos y los colímites filtrados en \(\Ab\) son exactos. No intervienen funtores derivados de límite inverso.
+
+Si \(X\) tiene dimensión finita hay otra comprobación. Por la \cref{prop:suspender}, una vez fijados tres términos consecutivos podemos elegir un nivel común en el que los tres sistemas ya se hayan estabilizado. En ese nivel tenemos la exactitud buscada. El argumento por colímites vale también en \(\ESW\) sin restricción de dimensión.
+
+\subsection{Prolongación en ambas direcciones}\label{sub:prolongacion}
+
+Para obtener el término que falta a la izquierda de \(\set{A_0,Z_0}\), cambiamos el codominio de \(Z\) a \(\Sigma Z\). Por ejemplo,
+\[
+\set*{(X/A)_{-1},Z_0}\cong\set*{(X/A)_0,Z_1}\cong\set*{(X/A)_0,(\Sigma Z)_0}.
+\]
+\needspace{12\baselineskip}
+Las identificaciones verticales deshacen un desplazamiento simultáneo.
+{\small
+\[
+\begin{tikzcd}[column sep=18pt,row sep=38pt,cramped]
+ {\set{A_0,(\Sigma Z)_0}}\arrow[d,"\cong"']&
+ {\set{X_0,(\Sigma Z)_0}}\arrow[l,"i^*"']\arrow[d,"\cong"']&
+ {\set{(X/A)_0,(\Sigma Z)_0}}\arrow[l,"q^*"']\arrow[d,"\cong"']&
+ {\set{(\Sigma A)_0,(\Sigma Z)_0}}\arrow[l,"\delta^*"']\arrow[d,"\cong"]&
+ \cdots\arrow[l]\\
+ {\set{A_{-1},Z_0}}&{\set{X_{-1},Z_0}}\arrow[l]&
+ {\set{(X/A)_{-1},Z_0}}\arrow[l]&{\set{(\Sigma A)_{-1},Z_0}}\arrow[l]&\cdots\arrow[l]
+\arrow[phantom,from=1-1,to=2-2,"\color{grisCIMAT}\mathrm{(i)}"{description,yshift=0pt}]
+\arrow[phantom,from=1-2,to=2-3,"\color{grisCIMAT}\mathrm{(ii)}"{description,yshift=0pt}]
+\arrow[phantom,from=1-3,to=2-4,"\color{grisCIMAT}\mathrm{(iii)}"{description,yshift=0pt}]
+\end{tikzcd}
+\]}
+\begin{regiones}
+\item Desplazar la precomposición con \(i\) equivale a precomponer con su desplazamiento.
+\item La misma funtorialidad se aplica al cociente \(q\).
+\item Para \(\delta\) usamos además la identificación natural \((\Sigma A)_{-1}\cong A_0\).
+\end{regiones}
+
+La última identificación permite empalmar las filas. Repitiendo con \(\Sigma^2Z,\Sigma^3Z,\ldots\) añadimos tres términos en cada paso. Para \(m\ge0\) usamos \(Z_m\cong(\Sigma^mZ)_0\) y para \(m<0\) desplazamos ambos índices mediante \(\set{W_n,Z_m}\cong\set{W_{n-m},Z_0}\). Así, para cualquier \(Z_m\) obtenemos
+\[
+\begin{aligned}
+\cdots\longleftarrow\set*{(X/A)_{-1},Z_m}&\longleftarrow\set*{A_0,Z_m}\longleftarrow\set*{X_0,Z_m}\\
+&\longleftarrow\set*{(X/A)_0,Z_m}\longleftarrow\set*{A_1,Z_m}\longleftarrow\set*{X_1,Z_m}\longleftarrow\cdots .
+\end{aligned}
+\]
+
+\subsection{Escisión y homotopía relativa}\label{sub:escision}
+
+Para tomar funciones \emph{desde} un espacio fijo necesitamos comparar \(A\) con la fibra homotópica de \(q\). El primer paso es comparar la homotopía relativa de \((X,A)\) con la del cociente.
+
+Una pareja $(B,C)$ es $r$-conexa si sus grupos relativos de homotopía se anulan hasta el grado $r$, con la interpretación usual en los grados bajos. La escisión homotópica proporciona un rango en el cual una inclusión de parejas induce isomorfismos.
+
+\begin{teo}[Escisión homotópica]\label{teo:escision}
+Sea $Y=U\cup V$ un CW-complejo expresado como unión de dos subcomplejos, con $C=U\cap V$ no vacío y arcoconexo. Si $(U,C)$ es $r$-conexa y $(V,C)$ es $s$-conexa, con $r,s\geq0$, la inclusión induce un isomorfismo $\pi_i(U,C)\to\pi_i(Y,V)$ para $i<r+s$ y una sobreyección para $i=r+s$.
+\end{teo}
+
+Este es el teorema 4.23 de \textcite{hatcher2002}. Al descomponer una suspensión en dos conos y aplicar escisión se recupera el \cref{teo:freudenthal}. Así se explica la semejanza entre las dos estimaciones de conectividad.
+
+\begin{coro}\label{coro:cociente}
+Sea $A$ un subcomplejo punteado de un CW-complejo punteado $X$, y supongamos que $A$, $X$ y $X/A$ son simplemente conexos. Si $A$ es $a$-conexo y $X/A$ es $c$-conexo, con $a,c\geq1$, el cociente induce un isomorfismo $q_*\colon\pi_i(X,A)\to\pi_i(X/A,*)$ para $i\leq a+c$ y un epimorfismo para $i=a+c+1$.
+\end{coro}
+\begin{proof}
+Primero probamos que $(X,A)$ es $c$-conexa. Por Hurewicz \parencite[teoremas~4.32 y 4.37]{hatcher2002} y la identificación entre homología relativa y homología reducida del cociente, $H_i(X,A)\cong\widetilde H_i(X/A)=0$ para $i\leq c$. Además, como $A$ y $X$ son simplemente conexos, la sucesión exacta de la pareja da $\pi_1(X,A)=0$. Si hubiera un grupo relativo de homotopía no nulo en grados a lo sumo $c$, el primero de ellos sería isomorfo al grupo relativo de homología correspondiente por Hurewicz relativo. Esto contradice la anulación que acabamos de obtener. Aquí se utilizan las hipótesis de simple conexidad de $A$ y $X$, no solamente la de $X/A$.
+
+Consideremos \(Y=X\cup_A CA\). Como \(CA\) es contráctil, \((CA,A)\) es \((a+1)\)-conexa. Por el \cref{teo:escision}, la inclusión de parejas \((X,A)\to(Y,CA)\) induce isomorfismos en grados \(\ell<a+c+1\) y una sobreyección en el grado \(a+c+1\). Para identificar la comparación con el cociente consideremos
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+ \pi_\ell(X,A)\arrow[r]\arrow[rrd,"q_*"',out=-75,in=-155,looseness=1.15]&
+ \pi_\ell(Y,CA)\arrow[r,"\cong"]&\pi_\ell(Y/CA,*)\arrow[d,"\cong"]\\
+ &\pi_\ell(Y)\arrow[u,"\cong"]\arrow[ur,"\cong"']&\pi_\ell(X/A,*).
+ \arrow[phantom,from=1-2,to=2-3,"\color{grisCIMAT}\mathrm{(i)}"{description,xshift=-16pt,yshift=10pt}]
+ \arrow[phantom,from=1-1,to=2-2,"\color{grisCIMAT}\mathrm{(ii)}"{description,yshift=5pt}]
+\end{tikzcd}
+\]
+\begin{regiones}
+\item El paso de homotopía absoluta a relativa es natural y da un isomorfismo porque \(CA\) es contráctil. Colapsar este subcomplejo es una equivalencia homotópica. Por tanto, la flecha superior inducida por el colapso también es un isomorfismo.
+\item El compuesto exterior es \(q_*\), pues \(Y/CA\cong X/A\) y la restricción del colapso a \(X\) coincide con la proyección canónica de \(X\) sobre \(X/A\).
+\end{regiones}
+Así se conserva exactamente el rango obtenido por escisión.
+\end{proof}
+
+\subsection{El subcomplejo y la fibra del cociente}\label{sub:comparacion}
+
+La fibra ordinaria de $q\colon X\to X/A$ sobre el punto base es exactamente $A$. Sobre cualquier otro punto del cociente, la fibra es un solo punto. Sin embargo, $q$ no es en general una fibración y su fibra ordinaria no tiene por qué modelar su fibra homotópica. Para construir esta última, consideramos
+\[
+E_q=\{(x,\gamma)\in X\times(X/A)^I\mid\gamma(0)=q(x)\},
+\qquad p(x,\gamma)=\gamma(1).
+\]
+El mapeo $p\colon E_q\to X/A$ es una fibración y $g\colon X\to E_q$, dado por $g(x)=(x,c_{q(x)})$, es una equivalencia homotópica que satisface $p\circ g=q$. Aquí $c_y$ denota el camino constante en $y$. La fibra de $p$ sobre el punto base es $F_q=\{(x,\gamma)\in E_q\mid\gamma(1)=*\}$. Puesto que $q(a)=*$ para $a\in A$, tenemos el mapeo natural $h\colon A\to F_q$, $h(a)=(a,c_*)$.
+Si \(j\) es la inclusión de la fibra, las comparaciones se reúnen en el diagrama
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+ A\arrow[r,hook,"i"]\arrow[d,"h"']&X\arrow[d,"g","\simeq"']\arrow[dr,"q"]&\\
+ F_q\arrow[r,hook,"j"']&E_q\arrow[r,"p"']&X/A.
+\arrow[phantom,from=1-1,to=2-2,"\color{grisCIMAT}\mathrm{(i)}"{description,yshift=0pt}]
+\arrow[phantom,from=1-2,to=2-3,"\color{grisCIMAT}\mathrm{(ii)}"{description,xshift=-12pt,yshift=-8pt}]
+\end{tikzcd}
+\]
+\begin{regiones}
+\item Para \(a\in A\), tanto \(gi\) como \(jh\) dan \((a,c_*)\).
+\item Evaluar el camino constante \(c_{q(x)}\) en el extremo final da \(q(x)\).
+\end{regiones}
+
+\needspace{7\baselineskip}
+\begin{teo}\label{teo:fibra}
+Bajo las hipótesis del \cref{coro:cociente}, \(h_*\colon\pi_i(A)\to\pi_i(F_q)\) es un isomorfismo para \(i\le a+c-1\) y un epimorfismo para \(i=a+c\).
+\end{teo}
+\begin{proof}
+El primer cuadrado da un mapa de parejas. Al aplicar homotopía relativa a la factorización de \(q\) obtenemos el segundo triángulo.
+\[
+\begin{tikzcd}[column sep=large]
+ (X,A)\arrow[r,"q"]\arrow[d,"{(g,h)}"']&(X/A,*)\\
+ (E_q,F_q)\arrow[ur,"p"']&
+\end{tikzcd}
+\qquad
+\begin{tikzcd}[column sep=huge]
+ \pi_\ell(X,A)\arrow[r,"q_*"]\arrow[d,"{(g,h)_*}"']&\pi_\ell(X/A,*)\\
+ \pi_\ell(E_q,F_q)\arrow[ur,"p_*" near start,"\cong"']&
+\end{tikzcd}
+\]
+La fibración \(p\) induce isomorfismos en homotopía relativa. Por el \cref{coro:cociente}, \((g,h)_*\) es un isomorfismo para \(\ell\le a+c\) y un epimorfismo para \(\ell=a+c+1\). Comparemos las sucesiones exactas de las parejas.
+\[
+\begin{tikzcd}[column sep=22pt,row sep=46pt,cramped]
+\pi_{i+1}(X) \arrow[r] \arrow[d,"g_*"'] &
+\pi_{i+1}(X,A) \arrow[r] \arrow[d,"{(g,h)_*}"'] &
+\pi_i(A) \arrow[r] \arrow[d,"h_*"'] &
+\pi_i(X) \arrow[r] \arrow[d,"g_*"'] &
+\pi_i(X,A) \arrow[d,"{(g,h)_*}"]\\
+\pi_{i+1}(E_q) \arrow[r] & \pi_{i+1}(E_q,F_q) \arrow[r] &
+\pi_i(F_q) \arrow[r] & \pi_i(E_q) \arrow[r] & \pi_i(E_q,F_q).
+\arrow[phantom,from=1-1,to=2-2,"\color{grisCIMAT}\mathrm{(i)}"{description,yshift=0pt}]
+\arrow[phantom,from=1-2,to=2-3,"\color{grisCIMAT}\mathrm{(ii)}"{description,yshift=0pt}]
+\arrow[phantom,from=1-3,to=2-4,"\color{grisCIMAT}\mathrm{(iii)}"{description,yshift=0pt}]
+\arrow[phantom,from=1-4,to=2-5,"\color{grisCIMAT}\mathrm{(iv)}"{description,yshift=0pt}]
+\end{tikzcd}
+\]
+\begin{regiones}
+\item El paso al grupo relativo conmuta con \(g_*\) y \((g,h)_*\).
+\item La naturalidad del borde da \(h_*\partial=\partial(g,h)_*\).
+\item La igualdad \(jh=gi\) induce \(j_*h_*=g_*i_*\).
+\item La primera compatibilidad se aplica también en grado \(i\).
+\end{regiones}
+
+Para \(i\ge2\), las columnas primera y cuarta son isomorfismos porque \(g\) es una equivalencia homotópica. Si \(i<a+c\), también lo son la segunda y la quinta, y el lema de los cinco da el isomorfismo central. Para \(i=a+c\), la segunda es sobreyectiva y la quinta es un isomorfismo. La variante sobreyectiva del lema da la sobreyectividad de \(h_*\).
+
+La fibra \(F_q\) es arcoconexa porque \(E_q\simeq X\) es arcoconexo y \(X/A\) es simplemente conexo. Como \(\pi_1(A)=0\), la flecha \(\pi_2(X)\to\pi_2(X,A)\) es sobreyectiva. Para \(i=1\), los dos isomorfismos de la región (i) dan la sobreyectividad de \(\pi_2(E_q)\to\pi_2(E_q,F_q)\). Por exactitud, el borde \(\pi_2(E_q,F_q)\to\pi_1(F_q)\) es nulo y, como \(\pi_1(E_q)=0\), también es sobreyectivo. Luego \(\pi_1(F_q)=0\).
+\end{proof}
+
+\subsection{Funciones desde un complejo finito}\label{sub:covariante}
+
+Volvamos a una inclusión de CW-complejos punteados finitos $A\subseteq X$. Para $n\geq2$, los espacios $\Sigma^nA$, $\Sigma^nX$ y $\Sigma^n(X/A)$ son al menos $(n-1)$-conexos y, en particular, simplemente conexos. Además, existe una identificación natural $\Sigma^nX/\Sigma^nA\cong\Sigma^n(X/A)$. El cono de mapeo $\Sigma^nX\cup_{\Sigma^nA}C\Sigma^nA$ es homotópicamente equivalente a ese cociente, sin que se requiera un homeomorfismo entre ambos.
+
+Sea \(F_n\) la fibra homotópica de \(\Sigma^n q\). Tomemos \(a=c=n-1\) en el \cref{teo:fibra}. La comparación \(h_n\colon\Sigma^n A\to F_n\) induce isomorfismos hasta el grado \(2n-3\) y una sobreyección en grado \(2n-2\). Por el argumento celular de la \cref{prop:suspender}, si \(\dim W\le2n-3\), obtenemos una biyección
+\[
+ [W,\Sigma^n A]_*\xrightarrow{\ \cong\ }[W,F_n]_*.
+\]
+Equivalentemente, al reemplazar \(h_n\) por una fibración, la fibra es \((2n-3)\)-conexa. Las obstrucciones al levantamiento sobre una celda de dimensión \(j\) toman valores en el grupo de grado \(j-1\) de la fibra. Se anulan para \(W\) y para su cilindro relativo a los extremos y al punto base.
+
+Consideremos la sucesión de fibras y apliquemos el funtor \([W,-]_*\).
+\[
+\begin{tikzcd}[column sep=large]
+ \cdots\arrow[r]&\Omega\Sigma^n X\arrow[r]&\Omega\Sigma^n(X/A)\arrow[r]&
+ F_n\arrow[r]&\Sigma^n X\arrow[r,"\Sigma^nq"]&\Sigma^n(X/A)
+\end{tikzcd}
+\]
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+ {[W,F_n]_*}\arrow[r]&{[W,\Sigma^n X]_*}\arrow[r,"{(\Sigma^n q)_*}"]&{[W,\Sigma^n(X/A)]_*}\\
+ {[W,\Sigma^n A]_*}\arrow[u,"{(h_n)_*}","\cong"']\arrow[ur,"{(\Sigma^n i)_*}"']&&
+\end{tikzcd}
+\]
+El triángulo conmuta porque proyectar \(h_n\) en \(\Sigma^n X\) da la inclusión. Por exactitud de la fila superior obtenemos exactitud en el término central de
+\[
+[W,\Sigma^nA]_*\xrightarrow{(\Sigma^ni)_*}[W,\Sigma^nX]_*
+\xrightarrow{(\Sigma^nq)_*}[W,\Sigma^n(X/A)]_*.
+\]
+
+Fijemos \(Z_k\in\SW\), \(m\in\mathbb Z\) y \(d=\dim Z\). Elegimos \(r\) tan grande que
+\[
+ k+r\ge0,\qquad m+r\ge2,\qquad d+k+r\le 2(m+r)-3.
+\]
+En la última desigualdad, el miembro derecho crece el doble de rápido que el izquierdo. Para \(W=\Sigma^{k+r}Z\) y \(n=m+r\) obtenemos la fila superior del diagrama
+{\small
+\[
+\begin{tikzcd}[column sep=31pt,row sep=37pt,cramped]
+ {[\Sigma^{k+r}Z,\Sigma^{m+r}A]_*}\arrow[r]\arrow[d,"\cong"']&
+ {[\Sigma^{k+r}Z,\Sigma^{m+r}X]_*}\arrow[r]\arrow[d,"\cong"']&
+ {[\Sigma^{k+r}Z,\Sigma^{m+r}(X/A)]_*}\arrow[d,"\cong"]\\
+ {\set{(\Sigma^{k+r}Z)_0,(\Sigma^{m+r}A)_0}}\arrow[r]\arrow[d,"\cong"']&
+ {\set{(\Sigma^{k+r}Z)_0,(\Sigma^{m+r}X)_0}}\arrow[r]\arrow[d,"\cong"']&
+ {\set{(\Sigma^{k+r}Z)_0,(\Sigma^{m+r}(X/A))_0}}\arrow[d,"\cong"]\\
+ {\set{Z_k,A_m}}\arrow[r]&{\set{Z_k,X_m}}\arrow[r]&{\set{Z_k,(X/A)_m}.}
+\arrow[phantom,from=1-1,to=2-2,"\color{grisCIMAT}\mathrm{(i)}"{description,yshift=0pt}]
+\arrow[phantom,from=1-2,to=2-3,"\color{grisCIMAT}\mathrm{(ii)}"{description,yshift=0pt}]
+\arrow[phantom,from=2-1,to=3-2,"\color{grisCIMAT}\mathrm{(iii)}"{description,yshift=0pt}]
+\arrow[phantom,from=2-2,to=3-3,"\color{grisCIMAT}\mathrm{(iv)}"{description,yshift=0pt}]
+\end{tikzcd}
+\]}
+\begin{regiones}
+\item La estabilización conmuta con la composición con \(\Sigma^{m+r}i\).
+\item Para \(\Sigma^{m+r}q\) se aplica la misma funtorialidad. Las tres flechas verticales superiores son isomorfismos por la \cref{prop:suspender} y la cota elegida.
+\item Convertir suspensiones en índices y restar \(r\) a ambos índices es natural respecto de \(i\).
+\item Las mismas identificaciones son naturales respecto de \(q\).
+\end{regiones}
+
+La fila inferior es, por tanto, exacta en \(\set{Z_k,X_m}\).
+\needspace{9\baselineskip}
+\begin{ejer}[Prolongación de la sucesión exacta]\label{ejer:prolongar}
+Extender esta sucesión indefinidamente hacia la derecha y hacia la izquierda.
+\end{ejer}
+\begin{sol}
+Cada par de flechas consecutivas de Puppe es, salvo equivalencia y los signos de rotación, una sucesión de cofibra. Para aplicar el argumento anterior a una función entre complejos finitos basta tomar una aproximación celular y reemplazarla por la inclusión en su cilindro de mapeo. Su cociente es el cono de la función. Obtenemos exactitud a la derecha en
+\[
+\set{Z_k,A_m} \longrightarrow
+\set{Z_k,X_m} \longrightarrow
+\set{Z_k,(X/A)_m} \longrightarrow
+\set{Z_k,(\Sigma A)_m} \longrightarrow\cdots,
+\]
+donde \((\Sigma A)_m\cong A_{m+1}\) por la \cref{prop:desplazamiento}. Así podemos continuar con \(A_{m+1}\), \(X_{m+1}\) y \((X/A)_{m+1}\). Como el argumento vale para todo \(m\), al aplicarlo sucesivamente a \(m-1,m-2,\ldots\) obtenemos también la extensión a la izquierda
+\[
+\begin{aligned}
+\cdots\longrightarrow\set*{Z_k,(X/A)_{m-1}}
+&\longrightarrow\set*{Z_k,A_m}\longrightarrow\set*{Z_k,X_m}\\
+&\longrightarrow\set*{Z_k,(X/A)_m}\longrightarrow\set*{Z_k,A_{m+1}}
+\longrightarrow\cdots .
+\end{aligned}\qedhere
+\]
+\end{sol}
+
+Los morfismos son los inducidos por la sucesión de Puppe y sus desplazamientos, con los signos correspondientes. Tomando $Z_k=S^0_n$ y $m=0$, las identificaciones $\set*{S^0_n,A_0}=\pi_n^s(A)$ y $\set*{S^0_n,A_1}\cong\set*{S^0_{n-1},A_0}=\pi_{n-1}^s(A)$ dan
+\[
+\begin{aligned}
+\cdots\longrightarrow\pi_n^s(A)&\longrightarrow\pi_n^s(X)
+\longrightarrow\pi_n^s(X/A)\\
+&\xrightarrow{\ \partial\ }\pi_{n-1}^s(A)
+\longrightarrow\pi_{n-1}^s(X)\longrightarrow\cdots .
+\end{aligned}
+\]
+El homomorfismo \(\partial\) es el inducido por \(\delta\colon X/A\to\Sigma A\), seguido de la identificación por suspensión.
+
+Hemos probado que la misma sucesión de cofibra produce sucesiones exactas largas en ambas variables en \(\SW\). Este es el sentido de la coincidencia estable entre fibras y cofibras que necesitamos. El argumento no afirma que \(q\) sea una fibración ni que \(h_n\) sea una equivalencia para algún \(n\) fijo. Basta que su conectividad aumente lo suficiente para el dominio elegido.
+
+Del triángulo \(A_0\to X_0\to (X/A)_0\to A_1\) y de sus desplazamientos obtenemos una sucesión exacta larga al tomar morfismos desde un objeto fijo y otra al tomar morfismos hacia él. Esta doble exactitud motiva la estructura triangulada de \(\SW\).

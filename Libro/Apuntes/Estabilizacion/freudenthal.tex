@@ -1,0 +1,162 @@
+\section{Freudenthal y los grupos estables}\label{sec:freudenthal}
+
+\subsection{Qué se pierde al suspender un producto}\label{sub:producto}
+
+Al recorrer la sucesión \(X,\Sigma X,\Sigma^2X,\ldots\) podemos perder información ya en el primer paso. El producto de dos espacios proporciona un ejemplo.
+
+\begin{ejer}[Suspensión de un producto]\label{ejer:producto}
+Para CW-complejos punteados \(X\) y \(Y\), probar que
+\begin{equation}\label{eq:producto}
+ \Sigma(X\times Y)\simeq\Sigma X\vee\Sigma Y\vee\Sigma(X\wedge Y).
+\end{equation}
+\end{ejer}
+\begin{sol}
+Consideremos la sucesión de cofibración
+\[
+ X\vee Y\xrightarrow{i}X\times Y\xrightarrow{q}X\wedge Y.
+\]
+El pinchamiento del círculo colapsa su punto medio en el modelo \(I/\partial I\) y recorre una copia del círculo en cada mitad. Aplicamos este pinchamiento a la coordenada de suspensión y después usamos las proyecciones. Obtenemos
+\[
+ r\colon\Sigma(X\times Y)\xrightarrow{\operatorname{pinch}}
+ \Sigma(X\times Y)\vee\Sigma(X\times Y)
+ \xrightarrow{\Sigma p_X\vee\Sigma p_Y}\Sigma X\vee\Sigma Y.
+\]
+Sobre cada sumando de \(\Sigma(X\vee Y)\), el compuesto \(r\circ\Sigma i\) recorre la identidad durante medio intervalo y es constante durante el resto. Una reparametrización da \(r\circ\Sigma i\simeq\id\).
+
+Precisemos por qué esta retracción da la descomposición. Usamos la exactitud de la sucesión de cofibras en clases punteadas \parencite[cap.~8, \S4]{may1999}. Para todo \(Z\) tenemos
+\[
+ [\Sigma(X\wedge Y),Z]_*\xrightarrow{(\Sigma q)^*}
+ [\Sigma(X\times Y),Z]_*\xrightarrow{(\Sigma i)^*}
+ [\Sigma(X\vee Y),Z]_*.
+\]
+Son grupos con suma dada por el pinchamiento, que corresponde a concatenar lazos. La segunda flecha tiene sección \(r^*\) como función de conjuntos. La primera es inyectiva, pues la flecha que la precede se induce por la suspensión de la conexión \(\delta\colon X\wedge Y\to\Sigma(X\vee Y)\), y \(\delta\simeq r(\Sigma i)\delta\simeq *\) por la nulidad de dos flechas consecutivas.
+
+Por tanto, cada clase del centro se escribe de manera única como \(a r+b\,\Sigma q\). En efecto, la restricción determina \(a\) y, al restar \(a r\) por la izquierda, queda una clase del núcleo. Así, el pinchamiento seguido de \(r\vee\Sigma q\) induce por precomposición una biyección para todo \(Z\). Al tomar como \(Z\) el dominio obtenemos una inversa por la izquierda y al tomar el codominio comprobamos que también es inversa por la derecha. Esto prueba \eqref{eq:producto}.
+\end{sol}
+
+Como\anclaLibro{cup} la suspensión preserva cuñas, el miembro derecho de \eqref{eq:producto} también es la suspensión de \(X\vee Y\vee(X\wedge Y)\). Para \(X=S^3\) y \(Y=S^5\) obtenemos
+\[
+ \Sigma(S^3\times S^5)\simeq S^4\vee S^6\vee S^9,\qquad
+ S^3\times S^5\not\simeq S^3\vee S^5\vee S^8.
+\]
+En efecto, los generadores \(a\) y \(b\) de grados \(3\) y \(5\) procedentes de los factores tienen producto cup no nulo en \(H^8(S^3\times S^5;\mathbb Z)\). En la cuña los productos entre clases de sumandos distintos se anulan. En una suspensión todo producto de clases de grado positivo es nulo. Tenemos, pues, dos espacios de distinto tipo de homotopía cuyas suspensiones son homotópicamente equivalentes.
+
+\subsection{El rango de suspensión}\label{sub:rango}
+
+Un espacio es \((-1)\)-conexo si es no vacío, \(0\)-conexo si es arcoconexo y \(1\)-conexo si es simplemente conexo. Para \(r\ge0\), ser \(r\)-conexo significa ser arcoconexo y tener \(\pi_i=0\) para \(1\le i\le r\). La suspensión de un CW-complejo punteado \(r\)-conexo es \((r+1)\)-conexa.
+
+Al suspender \(f\colon S^i\to X\) obtenemos \(\Sigma f\colon S^{i+1}\to\Sigma X\). El siguiente teorema da un rango en que podemos recuperar la clase de \(f\). Usaremos la versión para CW-complejos de \textcite[corolario~4.24]{hatcher2002}. Para el caso original de las esferas véase \textcite{freudenthal1938}.
+
+\begin{teo}[Freudenthal]\label{teo:freudenthal}
+Sea \(X\) un CW-complejo punteado \(r\)-conexo, con \(r\ge0\). Para \(i\ge1\), el homomorfismo de suspensión
+\[
+E\colon\pi_i(X)\longrightarrow\pi_{i+1}(\Sigma X)
+\]
+es un isomorfismo para \(i<2r+1\) y es sobreyectivo para \(i=2r+1\).
+\end{teo}
+
+Equivalentemente, si \(X\) es \((n-1)\)-conexo, entonces \(E\) es un isomorfismo para \(i<2n-1\) y es sobreyectivo para \(i=2n-1\).
+\begin{nota}
+No\anclaLibro{cota} podemos combinar la hipótesis «\((n-1)\)-conexo» con la cota \(i<2n+1\).\footnote{En la clase 1 se mezclaron las dos convenciones de conectividad.} Para \(n=1\) esta cota incluiría \(i=2\), pero \(S^1\) es arcoconexo y
+\[
+ \pi_2(S^1)=0,\qquad \pi_3(\Sigma S^1)\cong\pi_3(S^2)\cong\mathbb Z.
+\]
+El mismo error daría \(k>i-2n-1\) para el número de suspensiones. Veamos cómo cambia esta segunda desigualdad.
+\end{nota}
+
+Si \(X\) es \(r\)-conexo, incluso para \(r=-1\), entonces \(\Sigma^kX\) es \((r+k)\)-conexo. En cuanto \(r+k\ge0\) e \(i+k\ge1\), el \cref{teo:freudenthal} garantiza un isomorfismo
+\[
+\pi_{i+k}(\Sigma^kX)\xrightarrow{\;\cong\;}\pi_{i+k+1}(\Sigma^{k+1}X)
+\]
+si \(i+k<2(r+k)+1\), es decir, si \(k>i-2r-1\). Al sustituir \(r=n-1\) resulta \(k>i-2n+1\). La tabla ilustra el caso \(i=1\) cuando solo sabemos que \(X\) es no vacío. La marca indica cuándo la cota garantiza el isomorfismo.
+\begin{center}
+\begin{tabular}{cclc}
+\(n\)&Conectividad mínima&Morfismo&¿Se cumple la cota?\\ \hline
+\(0\)&\(-1\)&\(\pi_1(X)\to\pi_2(\Sigma X)\)&\(1<-1\quad\times\)\\
+\(1\)&\(0\)&\(\pi_2(\Sigma X)\to\pi_3(\Sigma^2X)\)&\(2<1\quad\times\)\\
+\(2\)&\(1\)&\(\pi_3(\Sigma^2X)\to\pi_4(\Sigma^3X)\)&\(3<3\quad\times\)\\
+\(3\)&\(2\)&\(\pi_4(\Sigma^3X)\to\pi_5(\Sigma^4X)\)&\(4<5\quad\checkmark\)
+\end{tabular}
+\end{center}
+
+\subsection{Grupos estables y desplazamientos de grado}\label{sub:tallos}
+
+Para \(i\ge1\) fijo, las flechas de la sucesión
+\[
+\pi_i(X)\longrightarrow\pi_{i+1}(\Sigma X)\longrightarrow\pi_{i+2}(\Sigma^2X)\longrightarrow\cdots
+\]
+son isomorfismos a partir de cierto término. Definimos, para cada \(i\in\mathbb Z\),
+\[
+ \pi_i^s(X)\coloneqq\varinjlim\nolimits_k\pi_{i+k}(\Sigma^kX).
+\]
+Los mapas de transición son los homomorfismos de suspensión. Podemos comenzar con \(i+k\ge1\) y, si queremos trabajar en \(\Ab\), tomar la cola con \(i+k\ge2\). Para un CW-complejo punteado tenemos \(\pi_i^s(X)\cong\pi_{i+k}(\Sigma^kX)\) si \(k\) es suficientemente grande. El colímite conserva su sentido aun en situaciones más generales donde no se dispone de esta estabilización.
+
+En homología y cohomología contamos con herramientas de cálculo como Mayer--Vietoris y la sucesión exacta del par. En homotopía cuesta más calcular los grupos. Para cada diferencia fija \(i\) entre el grado y el número de suspensiones, basta calcular los términos anteriores al rango estable y un representante de la sucesión ya estabilizada.
+
+Para\anclaLibro{tallo} la esfera de dimensión cero escribimos
+\[
+\pi_i^s\coloneqq \pi_i^s(S^0)=\varinjlim\nolimits_k\pi_{i+k}(S^k).
+\]
+Estos son los tallos estables de las esferas. Los primeros son
+\[
+\pi_0^s\cong\mathbb Z,\qquad \pi_1^s\cong\mathbb Z/2\mathbb Z.
+\]
+El primer isomorfismo proviene del grado de las funciones \(S^k\to S^k\). El generador de \(\pi_1^s\) es la clase estable de la aplicación de Hopf
+\[
+\eta\colon S^3\longrightarrow S^2.
+\]
+Este último cálculo se encuentra en \textcite[corolario~4J.4]{hatcher2002}. Aunque se conocen muchos tallos, no se dispone de una descripción completa de todos ellos.
+
+La cofinalidad permite absorber una suspensión en el índice. Para \(d\ge1\) se obtiene la relación recursiva \(\pi_i^s(S^d)\cong\pi_{i-1}^s(S^{d-1})\) y, en general,
+\[
+ \pi_i^s(S^d)=\varinjlim\nolimits_k\pi_{i+k}(S^{d+k})\cong\pi_{i-d}^s
+ \qquad(d\ge0).
+\]
+Cambiar la dimensión de la esfera solo desplaza la graduación. Por ejemplo, la clase de Hopf que genera \(\pi_1^s\) aparece en el grado \(d+1\) de la homotopía estable de \(S^d\).
+
+Si \(i<0\), se tiene \(i+k\le k-1\). Como \(\Sigma^kX\) es al menos \((k-1)\)-conexo, todos los términos admisibles se anulan. Por ejemplo,
+\[
+ \pi_{-1}^s(X)=\varinjlim\nolimits_{k\ge2}\pi_{k-1}(\Sigma^kX)=0.
+\]
+Así, \(\pi_i^s(X)=0\) en grados negativos para los espacios que consideramos. Cuando dispongamos de desuspensiones formales, encontraremos objetos con grupos no nulos en esos grados.
+
+\subsection{Estabilización de clases de homotopía}\label{sub:clases}
+
+¿Qué ocurre si sustituimos la esfera del dominio por un CW-complejo? La dimensión del dominio desempeña el papel del grado en el teorema de suspensión.
+
+\begin{prop}\label{prop:suspender}
+Sean \(X,Y\) CW-complejos punteados. Si \(Y\) es \(n\)-conexo con \(n\ge0\) y \(\dim X\le2n\), la suspensión induce una biyección
+\[
+ [X,Y]_*\longrightarrow[\Sigma X,\Sigma Y]_*.
+\]
+\end{prop}
+\begin{proof}
+Por adjunción, esta aplicación es la inducida por la unidad \(Y\to\Omega\Sigma Y\). En grupos de homotopía la unidad induce la suspensión, de modo que es \((2n+1)\)-conexa por el \cref{teo:freudenthal}.
+
+Usamos el argumento de compresión de \textcite[lema~4.6 y prueba de la proposición~4.22]{hatcher2002}. Una aplicación \(s\)-conexa entre espacios arcoconexos se reemplaza por la inclusión en su cilindro de mapeo. Los grupos relativos se anulan hasta el grado \(s\), de modo que se puede deformar una función del complejo al subespacio, celda a celda, si la dimensión es a lo sumo \(s\). Para deformar también una homotopía dejando fijos los extremos y el punto base, necesitamos una dimensión más. Así obtenemos una biyección si \(\dim X+1\le s\), como ocurre aquí con \(s=2n+1\).
+\end{proof}
+
+\begin{ejer}[Estabilización de clases de homotopía]\label{ejer:estabilizacion}
+Sean $X$ y $Y$ CW-complejos punteados, con $X$ de dimensión finita. Probar que existe $j_0$ tal que
+\[
+[\Sigma^jX,\Sigma^jY]_*\cong[\Sigma^{j+1}X,\Sigma^{j+1}Y]_*\qquad\text{para todo }j\ge j_0.
+\]
+\end{ejer}
+
+\begin{sol}
+Sea $r$ la dimensión de $X$. Para cada $j\ge1$ consideramos los espacios $\Sigma^jX$ y $\Sigma^jY$. El primero es un CW-complejo punteado de dimensión a lo sumo $j+r$, y el segundo es $(j-1)$-conexo, pues la suspensión de un CW-complejo punteado eleva en uno su conectividad. Aplicando la \cref{prop:suspender} con $n=j-1$, basta exigir
+\[
+\dim\Sigma^jX\le j+r\le 2(j-1),
+\]
+es decir, $j\ge r+2$. Por tanto, para todo $j\ge j_0\coloneqq r+2$ la función de suspensión
+\[
+[\Sigma^jX,\Sigma^jY]_*\longrightarrow[\Sigma^{j+1}X,\Sigma^{j+1}Y]_*
+\]
+es una biyección entre los dos conjuntos de clases.
+\end{sol}
+
+Definimos\anclaLibro{clases} el conjunto de \emph{clases estables} por
+\[
+ \set{X,Y}=\varinjlim\nolimits_k[\Sigma^kX,\Sigma^kY]_*.
+\]
+Dos representantes determinan la misma clase si se vuelven homotópicos en algún nivel común. El \cref{ejer:estabilizacion} solo usa una cota para la dimensión de \(X\), incluso si tiene infinitas celdas. Si la dimensión es infinita, no podemos contar con que un único nivel calcule el colímite.

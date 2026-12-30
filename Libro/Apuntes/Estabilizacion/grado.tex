@@ -1,0 +1,159 @@
+\section{El morfismo de grado dos y su conúcleo}\label{sec:grado}
+
+\subsection{Objeto cero y biproductos}\label{sub:biproductos}
+
+\begin{defi}\label{defi:aditiva}
+Una categoría \emph{aditiva} es una categoría preaditiva con objeto cero y coproductos finitos. En una categoría preaditiva, todo coproducto finito que exista es también un producto mediante las proyecciones canónicas. Se llama \emph{biproducto} a este objeto con sus inclusiones y proyecciones.
+\end{defi}
+
+Ya sabemos que los morfismos de $\SW$ forman grupos abelianos y que la composición es bilineal. El objeto $*_0$ es un objeto cero, pues $\set*{*_0,Z_m}=0=\set*{Z_m,*_0}$ para cualquier $Z_m$. En efecto, la suspensión reducida del punto vuelve a ser el punto y en ambos sentidos solo aparece la clase del mapeo constante. Así, el morfismo cero $X_m\to Y_n$ es el compuesto $X_m\to *_0\to Y_n$, es decir, la clase estable del mapeo constante.
+
+Su factorización se expresa en el diagrama
+\[
+ \begin{tikzcd}[row sep=large,column sep=huge]
+ X_m\arrow[rr,"0"]\arrow[dr]&&Y_n\\
+ &{*_{0}}\arrow[ur]&
+ \end{tikzcd}
+\]
+Para construir el coproducto de dos objetos podemos intercambiarlos hasta que sus índices satisfagan \(n\ge m\). Entonces \(W_n\cong(\Sigma^{n-m}W)_m\), incluso si ambos índices son negativos. Así llegamos a una cuña con índice común.
+
+\begin{ejer}[Coproductos finitos]\label{ejer:coproducto}
+Sean $Z_m,W_n\in\SW$ con $n\geq m$. Verificar que $(Z\vee\Sigma^{n-m}W)_m$ es un coproducto de $Z_m$ y $W_n$.
+\end{ejer}
+\begin{sol}
+Las inclusiones de la cuña y la identificación anterior dan los morfismos
+\[
+ j_Z\colon Z_m\to(Z\vee\Sigma^{n-m}W)_m,\qquad
+ j_W\colon W_n\to(Z\vee\Sigma^{n-m}W)_m.
+\]
+Para todo \(T_t\in\SW\) y todo \(r\) suficientemente grande, suspender la cuña y restringir a los sumandos da una biyección
+\[
+ \begin{gathered}
+ [\Sigma^{m+r}(Z\vee\Sigma^{n-m}W),\Sigma^{t+r}T]_*\\
+ \cong [\Sigma^{m+r}Z,\Sigma^{t+r}T]_*\times[\Sigma^{n+r}W,\Sigma^{t+r}T]_*.
+ \end{gathered}
+\]
+Estas biyecciones son compatibles con los mapeos de suspensión. Tomando colímites y usando que los colímites filtrados conmutan con productos finitos, obtenemos la biyección
+\[
+\set*{(Z\vee\Sigma^{n-m}W)_m,T_t}\longrightarrow
+\set*{Z_m,T_t}\times\set*{W_n,T_t},
+\]
+que envía $u$ a $(u\circ j_Z,u\circ j_W)$. Por tanto, dados $f\colon Z_m\to T_t$ y $g\colon W_n\to T_t$, existe un único $u\colon (Z\vee\Sigma^{n-m}W)_m\to T_t$ tal que $u\circ j_Z=f$ y $u\circ j_W=g$. La unicidad se sigue de la inyectividad del mapa de restricción.
+\end{sol}
+
+Para ver que el coproducto también es producto, tomemos las proyecciones \(p_Z,p_W\) dadas por la identidad en un sumando y cero en el otro. Por unicidad en el coproducto, \(j_Zp_Z+j_Wp_W=\id\). En consecuencia, la única flecha con componentes \(a,b\) es \(j_Za+j_Wb\). Así, \(\SW\) es aditiva. También lo es \(\ESW\), pues el argumento solo requiere que haya un número finito de sumandos.
+
+\subsection{La cofibra de la aplicación de grado dos}\label{sub:dos}
+
+No existe una función punteada $S^0\to S^0$ de grado dos. Una función punteada entre dos copias de $S^0$ es necesariamente la función constante o la identidad, y por tanto tiene grado $0$ o $1$. En la categoría estable, en cambio, tenemos
+\[
+\set*{S^0_0,S^0_0}=\varinjlim\nolimits_d[S^d,S^d]_*\cong\mathbb Z,
+\]
+ya que, para $d\geq1$, el grado identifica $[S^d,S^d]_*$ con $\mathbb Z$, y la suspensión preserva el grado. El morfismo $2\colon S^0_0\to S^0_0$ es la clase correspondiente al entero $2$, representada por $z\mapsto z^2\colon S^1\to S^1$. Por la aditividad, también es $2\id_{S^0_0}$.
+
+\begin{nota}
+   La notación es la habitual para morfismos entre esferas. Se escribe $n$ para la clase de grado $n$. También tiene sentido hablar del grado de funciones entre variedades cerradas orientadas, pero esa noción no se usará aquí.
+\end{nota}
+
+La aplicación \(z\mapsto z^2\) adjunta la celda de dimensión dos del plano proyectivo real a \(\mathbb{RP}^1\cong S^1\). Su cono de mapeo tiene por tanto el tipo de homotopía de \(\mathbb{RP}^2\). Al desuspender una vez la sucesión de Puppe obtenemos el segmento
+\[
+\begin{tikzcd}
+\cdots \arrow[r] &
+S^0_0 \arrow[r,"2"] &
+S^0_0 \arrow[r] &
+\mathbb{RP}^2_{-1} \arrow[r] &
+S^1_0 \arrow[r,"2"] &
+S^1_0 \arrow[r] &
+\mathbb{RP}^2_0 \arrow[r] &
+\cdots
+\end{tikzcd}
+\]
+Hemos omitido los signos de rotación que no afectan a la exactitud de los grupos inducidos. En particular, la cofibra estable de \(2\colon S^0_0\to S^0_0\) es \(\mathbb{RP}^2_{-1}\).
+
+En una categoría abeliana todo morfismo tiene núcleo y conúcleo, y la comparación canónica de su coimagen con su imagen es un isomorfismo. Cabe preguntar si la cofibra del morfismo de grado dos satisface la propiedad universal de un conúcleo.
+
+\begin{defi}\label{defi:conucleo}
+Sea $f\colon X\to Y$ un morfismo en una categoría con objeto cero. Un \emph{conúcleo} de $f$ es un objeto $C$ junto con un morfismo $q\colon Y\to C$ tales que $q\circ f=0$ y que satisfacen la propiedad universal siguiente. Para todo morfismo $r\colon Y\to Z$ con $r\circ f=0$ existe un único $\overline r\colon C\to Z$ tal que $\overline r\circ q=r$.
+\end{defi}
+
+La exactitud contravariante asegura que toda flecha que anula al morfismo inicial factoriza por la cofibra. La definición exige además la unicidad de esa factorización.
+
+\subsection{Dos cálculos incompatibles}\label{sub:contradiccion}
+
+\begin{teo}\label{teo:grado-dos}
+La categoría de Spanier--Whitehead $\SW$ no es abeliana. Más precisamente, el morfismo de grado dos $2\colon S^0_0\to S^0_0$ no posee conúcleo.
+\end{teo}
+\begin{proof}
+Supongamos que existe un conúcleo \(q\colon S^0_0\to C\). Su propiedad universal se expresa en el diagrama
+\[
+\begin{tikzcd}[column sep=huge,row sep=huge]
+ S^0_0\arrow[r,"2"]\arrow[rr,bend left=39,"0"]\arrow[dr,"0"']&
+ S^0_0\arrow[r,"q"]\arrow[d,"r" description]&C\arrow[dl,dashed,"\exists!\,\overline r"]\\
+ &X&
+ \arrow[phantom,from=1-1,to=1-3,"\color{grisCIMAT}\mathrm{(i)}"{description,yshift=16pt}]
+ \arrow[phantom,from=1-1,to=2-2,"\color{grisCIMAT}\mathrm{(ii)}"{description,xshift=17pt,yshift=10pt}]
+ \arrow[phantom,from=1-3,to=2-2,"\color{grisCIMAT}\mathrm{(iii)}"{description,xshift=-17pt,yshift=10pt}]
+\end{tikzcd}
+\]
+\begin{regiones}
+\item Por definición del conúcleo, \(q\circ 2=0\).
+\item Consideramos las flechas \(r\) que satisfacen \(r\circ 2=0\).
+\item Para cada una de ellas existe una única \(\overline r\) tal que \(\overline r q=r\).
+\end{regiones}
+Para cualquier objeto $X$, componer con $q$ establece una biyección
+\[
+\set*{C,X}\;\cong\;\set*{r\in\set*{S^0_0,X}\given\ r\circ 2=0}.
+\]
+Ahora bien, $\set*{S^0_0,X}\cong\pi_0^s(X)$, y la condición $r\circ 2=0$ significa que $r$ es anulado por la multiplicación por dos. Por bilinealidad, obtenemos
+\[
+\set*{C,X}\;\cong\;\set*{r\in\pi_0^s(X)\given\ 2r=0}
+\ =:\ {}_2\pi_0^s(X),
+\]
+donde el subíndice izquierdo indica el subgrupo de elementos anulados por $2$.
+
+\emph{Primer cálculo.} Apliquemos \(\set{C,-}\) al segmento de Puppe. Por la exactitud covariante del \cref{ejer:prolongar} tenemos la sucesión exacta
+\[
+\begin{tikzcd}[column sep=small]
+\set*{C,S^0_0} \arrow[r,"2_*"] & \set*{C,S^0_0} \arrow[r] &
+\set*{C,\mathbb{RP}^2_{-1}} \arrow[r] & \set*{C,S^1_0}.
+\end{tikzcd}
+\]
+Por la propiedad universal supuesta, $\set*{C,S^0_0}\cong{}_2\mathbb Z=0$ y $\set*{C,S^1_0}\cong{}_2\pi_0^s(S^1)=0$. La última igualdad se sigue de que $\pi_0^s(S^1)=\varinjlim\nolimits_r\pi_r(S^{r+1})=0$. Por exactitud, $\set*{C,\mathbb{RP}^2_{-1}}=0$.
+
+\emph{Segundo cálculo.} La suspensión es una autoequivalencia y preserva los conúcleos. Por tanto, \(\Sigma C\) sería un conúcleo de \(2\colon S^1_0\to S^1_0\). Al evaluar su propiedad universal en el plano proyectivo obtenemos los isomorfismos
+\[
+\set*{C,\mathbb{RP}^2_{-1}}
+\cong\set*{\Sigma C,\mathbb{RP}^2_0}
+\cong{}_2\pi_1^s(\mathbb{RP}^2).
+\]
+Calculemos este último grupo. Como $\mathbb{RP}^2$ es arcoconexo, $\Sigma^r\mathbb{RP}^2$ es $r$-conexo. Para $r\geq1$, Hurewicz y el isomorfismo de suspensión en homología dan
+\[
+\pi_{r+1}(\Sigma^r\mathbb{RP}^2)
+\cong\widetilde H_{r+1}(\Sigma^r\mathbb{RP}^2)
+\cong H_1(\mathbb{RP}^2)\cong\mathbb Z/2.
+\]
+Estos isomorfismos son compatibles con los mapas de suspensión. El homomorfismo de Hurewicz conmuta con la suspensión y los mapeos correspondientes en homología son isomorfismos. Por tanto, el colímite da $\pi_1^s(\mathbb{RP}^2)\cong\mathbb Z/2$. Así, $\set*{C,\mathbb{RP}^2_{-1}}\cong{}_2(\mathbb Z/2)=\mathbb Z/2$, contradiciendo la anulación obtenida antes.
+\end{proof}
+
+\subsection{Productos y coproductos infinitos}\label{sub:infinitos}
+
+La finitud impone otra restricción, independiente del problema de los conúcleos. Entre dos objetos de \(\SW\) hay a lo sumo una cantidad numerable de morfismos. Para comprobarlo basta considerar los niveles en que ambos espacios se hayan suspendido al menos dos veces, de modo que los espacios sean simplemente conexos y olvidar el punto base induzca una biyección entre las clases de homotopía punteadas y las no punteadas. Reemplazamos entonces los complejos por modelos simpliciales finitos. Por aproximación simplicial, cada clase tiene un representante simplicial después de alguna subdivisión del dominio. Hay una cantidad finita de posibilidades por subdivisión y bastan las subdivisiones baricéntricas iteradas \parencite[teoremas~2C.1 y 2C.5]{hatcher2002}. Finalmente, el colímite de los niveles considerados sigue siendo a lo sumo numerable.
+
+Si existieran el coproducto \(C\) o el producto \(P\) de una familia numerable infinita de copias de la esfera, sus respectivas propiedades universales exigirían
+\[
+ \set{C,S^0_0}\cong\prod_{j\ge1}\mathbb Z,\qquad
+ \set{S^0_0,P}\cong\prod_{j\ge1}\mathbb Z.
+\]
+El producto de la derecha contiene todas las sucesiones binarias y no es numerable. Ninguno de estos objetos existe en \(\SW\), que por tanto no es completa ni cocompleta.
+
+En \(\ESW\) podemos formar el espacio \(\bigvee_\alpha X_\alpha\), pero para que la cuña con índice cero sea un coproducto estable necesitamos, en particular, que sea biyectiva la comparación
+\[
+ \varinjlim\nolimits_r\prod_\alpha[\Sigma^rX_\alpha,\Sigma^rY]_*
+ \longrightarrow
+ \prod_\alpha\varinjlim\nolimits_r[\Sigma^rX_\alpha,\Sigma^rY]_*.
+\]
+En el primer miembro hay que representar toda la familia en un mismo nivel. En el segundo se puede elegir un nivel por componente. La conmutación de los colímites filtrados con productos finitos no resuelve el caso infinito. Al estudiar la aditividad de las teorías reducidas volveremos al \hyperref[ejem:cuna]{ejemplo de la cuña de las esferas} \(S^r\), con \(r\ge0\).
+
+También la construcción de \(\Omega^\infty\) requiere salir del marco finito. Los espacios de lazos iterados y los colímites homotópicos necesarios pueden carecer de tipo de homotopía finito. Una vez incluida \(\SW\) en la categoría homotópica de espectros podremos restringir a ella el funtor derivado \(\Omega^\infty\) con valores en la categoría homotópica de espacios.
+
+Los modelos de espectros permitirán formar límites y colímites y, mediante reemplazos adecuados, sus versiones homotópicas y otros funtores derivados. Para estudiar espectros anillo necesitaremos además la compatibilidad con el producto monoidal. Estas construcciones en los modelos no garantizan todos los límites y colímites ordinarios en su categoría homotópica. El ejemplo del grado dos señala qué estructura conviene estudiar primero. Los triángulos distinguidos organizarán las sucesiones de cofibra y su exactitud sin exigir la unicidad propia del conúcleo.

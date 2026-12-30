@@ -1,0 +1,140 @@
+\section{Espacios punteados, smash y adjunción}\label{sec:espacios}
+
+\subsection{Espacios compactamente generados}\label{sub:cgwh}
+
+Una función de dos variables puede interpretarse como una familia de funciones de una variable. Para hacer continua esta correspondencia necesitamos la \emph{ley exponencial}
+\[
+ \Map(X\times Y,Z)\cong\Map\bigl(X,\Map(Y,Z)\bigr).
+\]
+En la categoría de todos los espacios topológicos, la topología compacto-abierta no garantiza este homeomorfismo. Trabajaremos en la categoría \(\Top\) de los espacios compactamente generados débilmente Hausdorff, que abreviaremos CGWH.
+
+Un espacio \(X\) es \emph{compactamente generado} si un subconjunto \(A\subseteq X\) es cerrado siempre que \(f^{-1}(A)\) sea cerrado para toda función continua \(f\colon K\to X\) con \(K\) compacto Hausdorff. Es \emph{débilmente Hausdorff} si para toda función de esta forma la imagen \(f(K)\) es cerrada. Los espacios métricos, las variedades topológicas y diferenciables y los CW-complejos pertenecen a \(\Top\). Para el origen de esta elección de categoría véase \textcite{steenrod1967}.
+
+En \(\Top\) formamos los productos y los espacios de funciones aplicando, cuando haga falta, la \(k\)-ificación a las topologías producto y compacto-abierta, respectivamente. La \(k\)-ificación declara cerrados precisamente los conjuntos que pasan la prueba anterior con compactos Hausdorff. El homeomorfismo de la ley exponencial es natural en las tres variables \parencite[\S\S1--2 y 4]{strickland_cgwh}.
+
+Al formar un límite puede cambiar la topología, aunque se conserve el conjunto subyacente. Al formar un colímite puede cambiar incluso el conjunto. Basta identificar la propiedad universal que se necesita y efectuar la construcción en \(\Top\), donde queda determinada salvo homeomorfismo único compatible con los mapas estructurales. Por ejemplo, para colapsar \(A\subseteq X\) o unir dos espacios por sus puntos base usamos
+\[
+ X/A=\varinjlim\left(
+ \begin{tikzcd}[cramped,sep=small] A\arrow[r,hook]\arrow[d]&X\\ *&\end{tikzcd}
+ \right),\qquad
+ X\vee Y=\varinjlim\left(
+ \begin{tikzcd}[cramped,sep=small] *\arrow[r]\arrow[d]&X\\ Y&\end{tikzcd}
+ \right).
+\]
+Para productos finitos de compactos Hausdorff y cocientes por subespacios cerrados de estos espacios se obtiene la topología usual. Esto incluye los productos y cocientes por subcomplejos que utilizaremos con CW-complejos finitos.
+
+En\anclaLibro{punteados} la categoría \(\Topstar\) los objetos son espacios \(X\) con un punto distinguido \(x_0\) y las funciones preservan el punto base. Escribiremos \(\Map_*(X,Y)\) para el espacio de estas funciones, punteado en la función constante, y \([X,Y]_*\) para el conjunto de sus clases de homotopía punteada. En la categoría \(\CWstar\) de CW-complejos punteados tomaremos como punto base una \(0\)-celda.
+
+\subsection{La cuña y el producto smash}\label{sub:smash}
+
+La \emph{cuña} o suma \emph{wedge} \(X\vee Y=X\amalg_*Y\) se obtiene identificando los puntos base en la unión disjunta \(X\amalg Y\). Restringir una función punteada a los sumandos da un homeomorfismo
+\[
+ \Map_*(X\vee Y,Z)\cong\Map_*(X,Z)\times\Map_*(Y,Z).
+\]
+En el producto identificamos la cuña con \((X\times\{y_0\})\cup(\{x_0\}\times Y)\). El \emph{producto smash} colapsa ambos ejes a un mismo punto. Su descripción como cociente y el cuadrado de pushout que lo define son
+\[
+ X\wedge Y\coloneqq\frac{X\times Y}{X\vee Y}
+   =\varinjlim\bigl(X\times Y\leftarrow X\vee Y\to *\bigr),
+ \qquad
+ \begin{tikzcd}[sep=small]
+ X\vee Y\arrow[r,hook]\arrow[d]&X\times Y\arrow[d]\\
+ *\arrow[r]&X\wedge Y.
+ \end{tikzcd}
+\]
+Una función sobre el producto que lleva los dos ejes al punto base corresponde, por la ley exponencial, a una función punteada de \(X\) en \(\Map_*(Y,Z)\). De hecho, por la proposición~5.7 de \textcite{strickland_cgwh} tenemos un homeomorfismo natural
+\[
+ \Map_*(X\wedge Y,Z)\cong\Map_*\bigl(X,\Map_*(Y,Z)\bigr).
+\]
+Así, \(\Topstar\) es monoidal cerrada con producto \(\wedge\), unidad \(S^0=\{1,-1\}\) punteada en \(1\) y objeto interno de morfismos \(\Map_*(Y,Z)\).
+
+\subsection{Dos construcciones de la suspensión}\label{sub:suspension}
+
+Sea \(I=[0,1]\). Al reunir dos conos por su base obtenemos la suspensión no reducida
+\[
+ SX=\frac{X\times I}{X\times\{0\}\sim N,\ X\times\{1\}\sim S}.
+\]
+Los polos son distintos y no se necesita elegir un punto de \(X\). Si \(X\) es punteado, colapsamos además el arco recorrido por \(x_0\), incluidos los polos, y obtenemos la suspensión reducida
+\[
+ \Sigma X\coloneqq S^1\wedge X
+ \cong \frac{X\times I}{(X\times\partial I)\cup(\{x_0\}\times I)}.
+\]
+En efecto, \(t\mapsto e^{2\pi it}\) identifica \(I/\partial I\) con el círculo punteado en \(1\in\mathbb C\). Al formar el smash se colapsan precisamente los subconjuntos indicados en el denominador.
+\[
+\begin{tikzpicture}[>=to,scale=.95]
+% Esquema para X=S^1. El ecuador pasa al cociente como un círculo por el punto base.
+\draw (0,1.1)--(-1.12,0)--(0,-1.1)--(1.12,0)--cycle;
+\draw (-1.12,0) arc (180:360:1.12 and .24);
+\draw[dashed] (-1.12,0) arc (180:0:1.12 and .24);
+\draw[rojoCIMATdiagramas,thick] (0,1.1)--(.45,-.22)--(0,-1.1);
+\foreach \p in {(0,1.1),(.45,-.22),(0,-1.1)}
+  \fill[rojoCIMATdiagramas] \p circle (1.65pt);
+\node[above] at (0,1.1){$N$}; \node[below] at (0,-1.1){$S$};
+\node[left] at (-1.12,0){$X=S^1$};
+\node[font=\small] at (1.04,-.65){$x_0$};
+\node[left] at (-1.12,.85){$SX$};
+\draw[->] (1.58,0)--node[above,font=\small] {cociente} (4.53,0);
+\draw (6,0) circle (1.1);
+\draw (4.9,0) arc (180:360:1.1 and .24);
+\draw[dashed] (4.9,0) arc (180:0:1.1 and .24);
+\fill[rojoCIMATdiagramas] (6,-.24) circle (2.1pt);
+\node[below=2pt,rojoCIMATdiagramas] at (6,-.24) {$*$};
+\node[right] at (7.18,0){$\Sigma X\cong S^2$};
+\end{tikzpicture}
+\]
+Si la inclusión del punto base es una cofibración, el colapso del arco contráctil es una equivalencia homotópica. Esto ocurre, por ejemplo, en un CW-complejo punteado en un vértice. Por simetría también podemos escribir \(X\wedge S^1\) para la suspensión. Mantendremos el círculo a la izquierda y explicitaremos cualquier cambio de orden que intervenga en los cálculos.
+
+\begin{ejem}[Suspensión de las esferas]\label{ejem:esferas}
+El homeomorfismo \(S(S^n)\cong S^{n+1}\) viene dado por
+\[
+ [x,t]\longmapsto(\sin(\pi t)x,\cos(\pi t)).
+\]
+Es una biyección continua de un compacto en un Hausdorff. El arco del punto base es un meridiano. Elijamos la estructura hemisférica de \(S^{n+1}\) con dos celdas en cada dimensión, los polos como vértices y ese meridiano como una de las dos \(1\)-celdas con sus extremos.
+
+En la estructura cociente queda un vértice y el otro meridiano forma un círculo. En cada dimensión \(j\ge2\) se pegan dos discos por la misma aplicación de su borde al esqueleto anterior, que colapsa el meridiano. Para ver directamente qué espacio resulta, quitemos el punto colapsado. En cada esqueleto de dimensión \(j\ge1\) queda
+\[
+ (S^{j-1}\setminus\{x_0\})\times(0,1)\cong\mathbb R^j.
+\]
+El cociente compacto Hausdorff es su compactificación por un punto. Así recuperamos los esqueletos \(*,S^1,S^2,\ldots,S^{n+1}\). En particular, \(\Sigma S^n\cong S^{n+1}\), en concordancia con la fórmula \(S^m\wedge S^n\cong S^{m+n}\).
+\end{ejem}
+
+\subsection{Lazos y homotopías punteadas}\label{sub:lazos}
+
+El espacio de lazos \(\Omega Z=\Map_*(S^1,Z)\) consta de los lazos basados en \(z_0\). La simetría del smash y la ley exponencial dan la adjunción \(\Sigma\dashv\Omega\)
+\[
+ \Map_*(S^1\wedge X,Z)\cong\Map_*\bigl(X,\Map_*(S^1,Z)\bigr)
+ =\Map_*(X,\Omega Z).
+\]
+A \(f\colon\Sigma X\to Z\) le corresponde \(\widehat f(x)(t)=f([t,x])\). Recíprocamente, el adjunto de \(g\colon X\to\Omega Z\) viene dado por \(\widetilde g([t,x])=g(x)(t)\).
+
+Una homotopía punteada es una función \(X\wedge I_+\to Y\), donde \(I_+=I\amalg\{*\}\) tiene como punto base el punto añadido. Las funciones \(i_0,i_1\) envían \(-1\) a los respectivos extremos del intervalo. Al restringir a esos extremos obtenemos
+\[
+\begin{tikzcd}[column sep=small]
+ S^0\arrow[r,"i_0"]&I_+ & S^0\arrow[l,"i_1"']
+\end{tikzcd}
+\qquad
+\begin{tikzcd}[column sep=small,cramped]
+\Map_*(X\wedge Y\wedge I_+,Z)
+\arrow[r, shift left=.6ex, "i_0^*"]
+\arrow[r, shift right=.6ex, swap, "i_1^*"]
+&
+\Map_*(X\wedge Y\wedge S^0,Z)
+\arrow[r, "\cong"]
+&
+\Map_*(X\wedge Y,Z),
+\end{tikzcd}
+\]
+y, al pasar al otro lado de la adjunción,
+\[
+\begin{tikzcd}[column sep=large]
+\Map_*\bigl(Y\wedge I_+,\Map_*(X,Z)\bigr)
+\arrow[r, shift left=.6ex, "i_0^*"]
+\arrow[r, shift right=.6ex, swap, "i_1^*"]
+&
+\Map_*\bigl(Y,\Map_*(X,Z)\bigr).
+\end{tikzcd}
+\]
+
+Por naturalidad, tomar adjuntos conmuta con ambas restricciones. En particular, una homotopía entre dos funciones corresponde a una homotopía entre sus adjuntas. Resulta la biyección natural
+\[
+ [\Sigma X,Z]_*\cong [X,\Omega Z]_*.
+\]

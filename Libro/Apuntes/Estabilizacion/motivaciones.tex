@@ -1,0 +1,135 @@
+\section{Cohomología, complementos y el problema de estabilizar}\label{sec:programa}
+
+Para la homología y la cohomología reducidas, los isomorfismos de suspensión
+\[
+ \widetilde H_i(X)\cong\widetilde H_{i+1}(\Sigma X),\qquad
+ \widetilde H^i(X)\cong\widetilde H^{i+1}(\Sigma X)
+\]
+muestran que, como grupos, solo cambian de grado. Las teorías generalizadas conservan esta propiedad, aunque pueden prescindir del axioma de dimensión de la teoría ordinaria. Buscaremos objetos que representen esas teorías y permitan construir otras a partir de ellas.
+
+\subsection{La dualidad de Alexander y los nudos}\label{sub:alexander}
+
+Si \(X\subsetneq S^n\) es compacto, no vacío y localmente contráctil, la dualidad de Alexander \parencite[\S3.3, corolario~3.45]{hatcher2002} da
+\[
+ \widetilde H_i(S^n\setminus X)\cong\widetilde H^{n-i-1}(X).
+\]
+La semejanza con la dualidad de Poincaré es sugestiva. Aquí podemos recuperar la cohomología de un espacio a partir de la homología de otro, su complemento. Cuando los primeros cálculos de grupos estables aún podían parecer una curiosidad, la búsqueda de una explicación homotópica de esta dualidad fue una de las grandes motivaciones para estudiar la estabilización.
+
+¿Determina \(X\) el tipo de homotopía de su complemento? Todos los nudos \(K\subset S^3\) son homeomorfos a \(S^1\). Sus complementos tienen la misma homología, pero pueden tener grupos fundamentales distintos. El grupo fundamental todavía detecta algo de la manera en que se encajó el círculo.
+
+La dualidad de Spanier--Whitehead da una respuesta en homotopía estable \parencite{spanier_whitehead1955}. Para un poliedro finito encajado como subpoliedro en una esfera de dimensión suficientemente grande, elegimos un modelo finito punteado \(F\) del complemento. En dimensión ambiente \(n\), el dual estable de \(X\) se describe como \(\Sigma^{1-n}F\). Por ejemplo, el complemento de una esfera ecuatorial \(S^q\) tiene el tipo de \(S^{n-q-1}\), y el desplazamiento da \(S^{-q}\). En estas condiciones, fijada la dimensión ambiente, el tipo estable de \(X\) determina el tipo estable del complemento. Para interpretar la fórmula necesitamos dar sentido a las suspensiones negativas.
+
+\subsection{Por qué introducir espectros}\label{sub:espectros}
+
+El ejemplo del producto muestra que una desuspensión, cuando existe, puede no ser única. También da una obstrucción a su existencia. Si un producto cup de clases de grado positivo es no nulo, el espacio no tiene el tipo de una suspensión. Hay otra condición necesaria. Si \(X\simeq\Sigma A\), entonces \([X,Z]_*\cong[A,\Omega Z]_*\) admite una ley de grupo natural en \(Z\). La obstrucción consiste en que no exista tal estructura natural, con la clase constante como neutro. Dotar de un grupo abstracto a cada conjunto por separado no basta. Estos criterios no dan una caracterización de las suspensiones.
+
+Para invertir la suspensión ampliaremos la categoría. Un primer modelo, el de los \emph{espectros secuenciales}, tiene su origen en el trabajo de \textcite{lima1959}. Un espectro \(E\) consta de espacios punteados \(E_0,E_1,\ldots\) y funciones estructurales
+\[
+ \sigma_n\colon\Sigma E_n\longrightarrow E_{n+1},
+ \qquad\text{o, por adjunción,}\qquad
+ E_n\longrightarrow\Omega E_{n+1}.
+\]
+A todo espacio punteado le corresponde su espectro de suspensión
+\[
+ \Sigma^\infty X=(X,\Sigma X,\Sigma^2X,\ldots),
+\]
+con las identificaciones canónicas como funciones estructurales. En la categoría \(\Sp\) de espectros secuenciales este funtor tiene por adjunto derecho la evaluación en el nivel cero. Para obtener el espacio de lazos infinitos \(\Omega^\infty E\) en homotopía se hará antes un reemplazo adecuado de \(E\).
+
+Hay más espectros que los obtenidos por suspensión infinita. El interés de disponer de estos objetos se aprecia al compararlos con las teorías que representan. Una teoría asigna grupos abelianos a los espacios. Con los espectros podemos además efectuar construcciones geométricas, como pegar o formar productos, y así producir nuevas teorías.
+\[
+\begin{tikzpicture}[>=to,every node/.style={font=\small,align=center},
+ esquema/.style={decorate,decoration={zigzag,amplitude=.8pt,segment length=4pt,pre length=4pt,post length=4pt}}]
+\node (x) at (0,0) {Espacios};
+\node (e) at (4.6,.9) {Espectros};
+\node (l) at (4.6,-1) {Espacios de\\lazos infinitos};
+\node (h) at (10,.9) {Teorías de homología};
+\node (c) at (10,-1) {Teorías de cohomología};
+\draw[->,esquema] (x)--node[above,sloped]{$\Sigma^\infty$}(e);
+\draw[<->,esquema] (e)--(h);
+\draw[<->,esquema] (e)--(c);
+\draw[->,esquema] (e)--node[left]{$\Omega^\infty$}(l);
+\draw[->,esquema] (l)--(x);
+\end{tikzpicture}
+\]
+Las correspondencias del esquema anticipan las fórmulas para un espectro \(E\)
+\[
+ \widetilde E^q(X)=[\Sigma^\infty X,\Sigma^qE],\qquad
+ \widetilde E_q(X)=\pi_q(E\wedge\Sigma^\infty X),
+\]
+donde los corchetes y el smash se interpretan en la categoría homotópica estable. La posibilidad de trabajar directamente con los objetos que representan las teorías abre varias vías de estudio.
+\begin{enumerate}
+\item Invertir formalmente la suspensión y estudiar cómo se puede invertir un funtor en otros contextos, incluso fuera de la homotopía.
+\item Construir teorías de homología y de cohomología a partir de otras conocidas.
+\item Formular dualidades nuevas y reforzar las que se conocen en homotopía inestable.
+\item Explicar la estructura de anillo de las teorías multiplicativas y definir anillos y módulos en el contexto estable.
+\item Interpretar la orientabilidad como una propiedad estable.
+\item Adaptar la localización, los funtores derivados, las torres y las sucesiones espectrales a la construcción de teorías.
+\item Dar fundamentos a las generalizaciones equivariantes y parametrizadas.
+\end{enumerate}
+
+\subsection{La elección de un modelo}\label{sub:modelos}
+
+En homotopía inestable se parte de espacios y funciones, se consideran homotopías y luego se organiza la teoría mediante categorías de modelos, categorías de cofibraciones u otros formalismos homotópicos, como las \(\infty\)-categorías. Los conjuntos simpliciales ofrecen otro modelo de \(\Ho(\Top)\), preferible para ciertas construcciones, aunque los espacios sean el punto de partida más familiar.
+
+La historia de la homotopía estable siguió en parte el camino inverso. Primero se entendieron las clases estables de funciones y las propiedades que debía tener su categoría. Realizar las operaciones deseadas antes de pasar a homotopía resultó más difícil.
+\[
+\begin{tikzpicture}[>=to,every node/.style={font=\small,align=center},
+ paso/.style={->,decorate,decoration={zigzag,amplitude=.7pt,segment length=3.5pt,post length=3pt}}]
+\foreach \x/\titulo in {0/inestable,7.2/estable}{
+ \node[font=\small\bfseries] at (\x,.9){Homotopía \titulo};
+ \draw[->] (\x-3.32,.35)--node[below,sloped,font=\footnotesize\itshape]{tiempo}(\x-3.32,-5.95);}
+\node (a) at (0,0){Espacios topológicos};
+\node (b) at (0,-1.28){Homotopía};
+\node (c) at (0,-2.55){Categoría homotópica \(\Ho(\Top)\)};
+\node (d) at (0,-3.95){Homotopía formal\\(categorías de modelos)};
+\node (e) at (0,-5.55){Otros modelos de \(\Ho(\Top)\)\\como los conjuntos simpliciales};
+\node (f) at (7.2,0){Categoría de Spanier--Whitehead\\(parte finita)};
+\node (g) at (7.2,-1.28){Categoría homotópica estable\\¿Qué propiedades debe tener?};
+\node (h) at (7.2,-2.65){Espectros secuenciales de Lima\\y paso a homotopía};
+\node (i) at (7.2,-4.08){Dificultades con el producto\\y obstrucción de Lewis};
+\node (j) at (7.2,-5.55){Espectros simétricos\\y ortogonales};
+\foreach \u/\v in {a/b,b/c,c/d,d/e,f/g,g/h,h/i,i/j}\draw[paso] (\u)--(\v);
+\end{tikzpicture}
+\]
+Los espectros secuenciales permiten modelar la homotopía estable. La dificultad está en darles un smash simétrico monoidal con las compatibilidades deseadas antes de pasar a homotopía. El teorema de imposibilidad de \textcite{lewis1991} impide satisfacer simultáneamente ciertas exigencias. Al debilitar algunas de ellas se obtienen modelos monoidales adecuados.
+
+Los espectros simétricos, surgidos en los años noventa, incorporan simetrías que resuelven el problema del producto, aunque exigen cuidado al reconocer equivalencias. Los ortogonales tienen mejor comportamiento en este último aspecto a costa de una construcción más técnica. Los tres modelos presentan la misma \(\infty\)-categoría estable de espectros. Empezaremos por las clases estables y los espectros secuenciales para reconocer qué dificultad resuelve cada estructura adicional.
+
+\subsection{Propiedades de la categoría buscada}\label{sub:propiedades}
+
+Siguiendo la perspectiva axiomática de \textcite{margolis1983}, reunamos las propiedades que esperamos de \(\Ho(\Sp)\). Queremos conservar los triángulos y el producto con unidad de la categoría de Spanier--Whitehead (\cref{defi:finita}) y disponer, además, de cuñas arbitrarias.
+
+\begin{enumerate}
+\item\emph{Coproductos.} Debe admitir coproductos arbitrarios, representados por cuñas $\bigvee_{\alpha}E_\alpha$.
+
+\item\emph{Estructura triangulada.} Todo morfismo \(f\colon X\to Y\) debe producir un triángulo distinguido
+\[
+X\longrightarrow Y\longrightarrow C_f\longrightarrow\Sigma X
+\]
+donde \(C_f\) es su cofibra homotópica. La suspensión debe ser una autoequivalencia. Esto permite desuspender triángulos y obtener sucesiones exactas en ambas direcciones.
+
+\item\emph{Estructura simétrica monoidal.} Debe existir un producto smash
+\[
+-\wedge-\colon\Ho(\Sp)\times\Ho(\Sp)\longrightarrow\Ho(\Sp)
+\]
+que haga de la categoría estable una categoría simétrica monoidal con unidad $\Sph=\Sigma^\infty S^0$. En cada variable debe ser aditivo y preservar coproductos y triángulos distinguidos. La compatibilidad de la unidad con la suspensión se expresa en el siguiente diagrama conmutativo.
+\[
+\begin{tikzcd}[column sep=large, row sep=large]
+\Sigma X\wedge\Sph \arrow[rr,"\cong"] \arrow[dr,"\cong"'] & & \Sigma(X\wedge\Sph) \arrow[dl,"\cong"]\\
+& \Sigma X &
+\end{tikzcd}
+\]
+
+\item\emph{Generación y compacidad.} La esfera debe ser un generador débil graduado, es decir,
+\[
+ [\Sigma^n\Sph,X]=0\text{ para todo }n\in\mathbb Z\quad\Longrightarrow\quad X\cong0.
+\]
+Por la sucesión exacta de la cofibra, esto equivale a que \(f\colon X\to Y\) sea un isomorfismo si y solo si induce isomorfismos \(\pi_n(X)\to\pi_n(Y)\) en todos los grados. Aquí \(\pi_n(X)=[\Sigma^n\Sph,X]\). La compacidad de la esfera significa que
+\[
+ \bigoplus_\alpha[\Sph,X_\alpha]\xrightarrow{\ \cong\ }
+ [\Sph,\bigvee_\alpha X_\alpha].
+\]
+\item\emph{Objetos finitos.} La subcategoría plena generada por los desplazamientos de la esfera mediante un número finito de sumas, desplazamientos y cofibras debe ser equivalente a la categoría de Spanier--Whitehead por una equivalencia triangulada que preserve el producto simétrico monoidal y la esfera unidad.
+\end{enumerate}
+
+Para construir la parte finita podemos prescindir por ahora de los niveles de un espectro. Bastará registrar, junto con cada espacio, el número de veces que queremos suspenderlo o desuspenderlo.
