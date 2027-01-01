@@ -1,0 +1,131 @@
+\Needspace{15\baselineskip}
+\section{El cuadrado aritmético y las alturas cromáticas}\label{sec:alturas}
+
+Una sola localización olvida parte de la información de $X$. Para recuperarla necesitamos comparar las imágenes de $X$ en varias localizaciones y especificar cómo se relacionan.
+
+\Needspace{8\baselineskip}
+\subsection{El cuadrado aritmético}\label{sub:aritmetico}
+Denotemos por $X_{\mathbb Q}=L_{H\mathbb Q}X$ la localización racional y por $X_{(p)}=L_{\Sph_{(p)}}X$ la localización en $p$. Si $\mathcal P$ es el conjunto de todos los primos, el cuadrado aritmético es
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+X\arrow[r]\arrow[d]
+&\displaystyle\prod_{p\in\mathcal P}X_{(p)}\arrow[d]\\
+X_{\mathbb Q}\arrow[r]
+&\displaystyle\left(\prod_{p\in\mathcal P}X_{(p)}\right)_{\mathbb Q}
+\arrow[ul,phantom,"\lrcorner",pos=.77].
+\end{tikzcd}
+\]
+Es un pullback homotópico: recupera el espectro $X$ a partir de todas sus localizaciones en primos y de la compatibilidad racional indicada. La racionalización de la esquina inferior derecha se toma \emph{después} del producto; no se intercambia aquí con un producto infinito.
+
+Comprobemos esta afirmación.\footnote{En la clase 21 se enunció la propiedad del cuadrado. Añadimos la verificación en grupos de homotopía.} Escribamos $A=\pi_k(X)$ y $B=\prod_p A_{(p)}$. La sucesión que necesitamos en cada grado es
+\[
+0\longrightarrow A\longrightarrow A_{\mathbb Q}\oplus B
+ \xrightarrow{\ (x,b)\mapsto x-b\ } B_{\mathbb Q}\longrightarrow0,
+\]
+donde $x$ se envía por la racionalización de la diagonal y $b$ por el mapa canónico. En efecto, para $m>0$ la diagonal induce isomorfismos
+\[
+ A/mA\cong B/mB,\qquad A[m]\cong B[m],
+ \qquad A[m]=\ker(m\colon A\to A).
+\]
+Solo contribuyen los primos que dividen a $m$. Para ellos las localizaciones recuperan las componentes primarias de los dos grupos anulados por $m$, por el teorema chino del resto.
+
+Así, dado $b/m\in B_{\mathbb Q}$ podemos escribir $b=a+mc$ en $B$, con $a$ procedente de $A$, y entonces $b/m=a/m+c$. Esto prueba la sobreyectividad. Si $a/m$ y $b$ tienen la misma imagen racional, algún entero $t>0$ satisface $ta=tm b$ en $B$. Por el isomorfismo de cocientes para $tm$, se tiene $ta=tm a'$ en $A$. Así, $a/m=a'$ racionalmente, y $b-a'$ pertenece a $B[tm]$. Levantando esta diferencia a $A[tm]$ obtenemos un elemento de $A$ con las dos imágenes prescritas. Por último, si un elemento de $A$ se anula racionalmente, es de torsión, y el isomorfismo en la torsión muestra que solo puede anularse también en $B$ si es cero.
+
+La fibra homotópica de la diferencia de los mapas al vértice inferior derecho es el pullback homotópico. La sobreyectividad en grado $k+1$ y el cálculo del núcleo en grado $k$ muestran que la comparación desde $X$ induce un isomorfismo en $\pi_k$ para todo $k$.
+
+La localización permite comparar los grupos estables $[X,Y]_s$ con los grupos localizados $[X,Y]_E$. Las sucesiones espectrales son una herramienta para estos cálculos. La categoría racional se conoce bien, mientras que la categoría $p$-local sigue siendo difícil de estudiar. Las localizaciones intermedias conducen al esquema
+\[
+\begin{tikzcd}[column sep=large]
+\Ho(\Sp_{\mathbb Q}^{\mathbb N})\arrow[r,rightsquigarrow]
+&\Ho(\Sp_{E(1)}^{\mathbb N})\arrow[r,rightsquigarrow]
+&\Ho(\Sp_{E(2)}^{\mathbb N})\arrow[r,rightsquigarrow]&\cdots
+\end{tikzcd}
+\]
+La \emph{homotopía cromática} estudia estas aproximaciones intermedias. Los trazos indican una sucesión de alturas. Para precisar qué información detecta cada una, describiremos las teorías que intervienen. Admitimos las descomposiciones de espectros que siguen.
+
+\Needspace{8\baselineskip}
+\subsection{Teoría K, cobordismo y el espectro de Brown--Peterson}\label{sub:espectro-bp}
+Para un primo impar $p$, la localización de la teoría K se descompone mediante el sumando de Adams $E(1)$:
+\[
+KU_{(p)}\simeq\bigvee_{i=0}^{p-2}\sh^{2i}E(1),
+\qquad
+KO_{(p)}\simeq\bigvee_{i=0}^{(p-3)/2}\sh^{4i}E(1).
+\]
+En particular,
+\[
+KU_{(p)}\simeq KO_{(p)}\vee\sh^2KO_{(p)},
+\qquad
+\pi_*E(1)\cong\mathbb Z_{(p)}[v_1,v_1^{-1}],
+\quad |v_1|=2(p-1).
+\]
+La primera descomposición separa los grados pares según su residuo módulo $2(p-1)$. Los desplazamientos de $KO_{(p)}$ recogen por separado los índices pares e impares de esa descomposición. La coincidencia de los coeficientes es necesaria, pero no basta para construir esas equivalencias de espectros a partir de los grupos graduados.
+
+El espectro de cobordismo complejo $MU$ tiene anillo de coeficientes
+\[
+\pi_*MU\cong\mathbb Z[x_1,x_2,\ldots],
+\qquad |x_i|=2i.
+\]
+Los generadores son clases de cobordismo de variedades establemente complejas. La dimensión real de $\mathbb{CP}^i$ es $2i$, pero el grado correcto no garantiza que una clase sea un generador polinómico integral. En particular, no se pueden tomar simultáneamente todas las clases $[\mathbb{CP}^i]$ como generadores.\footnote{En la clase 24 se asociaron $x_1,x_2,\ldots$ con $\mathbb{CP}^2,\mathbb{CP}^4,\ldots$, cuyos grados no corresponden a esos índices.}
+
+\anclaLibro{brown-peterson}Tras localizar en $p$, aparece el espectro de Brown--Peterson $BP$:
+\[
+\pi_*BP\cong\mathbb Z_{(p)}[v_1,v_2,\ldots],
+\qquad |v_j|=2(p^j-1).
+\]
+La descomposición correspondiente es
+\[
+MU_{(p)}\simeq\bigvee_{r\geq0}\ \bigvee_{a_r}\sh^{2r}BP.
+\]
+Aquí $a_r$ es el número de monomios de grado $2r$ en los $x_i$ cuyos índices no son de la forma $p^j-1$, con $j\geq1$. Esta descripción incluye el monomio unidad en grado cero.
+
+\Needspace{8\baselineskip}
+\subsection{Espectros de Johnson--Wilson y teorías K de Morava}\label{sub:morava}
+\anclaLibro{johnson-wilson}La notación $BP\langle n\rangle$ designa espectros con coeficientes
+\[
+\pi_*BP\langle n\rangle\cong\mathbb Z_{(p)}[v_1,\ldots,v_n].
+\]
+Los corchetes no indican aquí la cubierta $n$-conexa de $BP$: esta es otra construcción. Invirtiendo $v_n$ se obtienen los espectros de Johnson--Wilson
+\[
+E(n)=BP\langle n\rangle[v_n^{-1}],
+\qquad
+\pi_*E(n)\cong\mathbb Z_{(p)}[v_1,\ldots,v_{n-1},v_n^{\pm1}].
+\]
+\anclaLibro{k-morava}Para $n\geq1$, la teoría K de Morava de altura $n$ tiene coeficientes
+\[
+\pi_*K(n)\cong\mathbb F_p[v_n^{\pm1}],
+\qquad |v_n|=2(p^n-1).
+\]
+Usaremos también las convenciones $E(0)=K(0)=H\mathbb Q$ y $K(\infty)=H\mathbb F_p$; la última es una notación, no la afirmación de que se haya construido un límite de los $K(n)$.
+
+Los coeficientes de $E(n)$ corresponden a Johnson--Wilson. Los espectros $E$ de Morava, también llamados de Lubin--Tate, requieren datos adicionales y tienen otros anillos de coeficientes, completos.\footnote{En la clase 24 se mencionaron juntos los tres nombres al introducir $E(n)$.} Para comparar los periodos, recordemos que $\pi_*KU=\mathbb Z[\beta^{\pm1}]$ con $|\beta|=2$.
+
+Un isomorfismo abstracto entre grupos o anillos de homotopía no produce una equivalencia de espectros. Para aplicar Whitehead estable se necesita un morfismo que induzca esos isomorfismos, o una cadena de equivalencias.
+
+\Needspace{8\baselineskip}
+\subsection{Cuadrados de fractura y convergencia cromática}\label{sub:fractura}
+Volvamos al cuadrado aritmético, ahora para compararlo con la reconstrucción a partir de dos alturas consecutivas. En el primer caso combinamos todas las localizaciones en primos mediante la racionalización.
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+X\arrow[r]\arrow[d]&\displaystyle\prod_pX_{(p)}\arrow[d]\\
+X_{\mathbb Q}\arrow[r]&\displaystyle\left(\prod_pX_{(p)}\right)_{\mathbb Q}.
+\end{tikzcd}
+\]
+En la esquina inferior derecha se racionaliza el producto completo. No se ha intercambiado la racionalización con un producto infinito.
+
+Fijado $p$, las localizaciones cromáticas se relacionan por
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+L_{E(n)}X\arrow[r]\arrow[d]&L_{K(n)}X\arrow[d]\\
+L_{E(n-1)}X\arrow[r]&L_{E(n-1)}L_{K(n)}X.
+\end{tikzcd}
+\]
+Este cuadrado permite pasar de la información de altura $n-1$ a la de altura $n$ utilizando la localización en $K(n)$. Para $n\geq1$ admitimos que es un pullback homotópico. El mapa de la derecha localiza de nuevo el espectro $K(n)$-local, esta vez respecto de $E(n-1)$.
+
+\Needspace{7\baselineskip}
+\begin{teo}[Convergencia cromática]\label{teo:convergencia}
+Si $X$ es un espectro CW finito, el mapa natural induce una equivalencia
+\[
+X_{(p)}\simeq\operatorname*{holim}_{n}L_{E(n)}X.
+\]
+\end{teo}
+Admitimos el teorema de convergencia cromática. Su conclusión es la localización en $p$, y la hipótesis de finitud forma parte del enunciado. No afirma que cualquier espectro sea el límite de su torre cromática ni identifica este límite con la completación en $p$.

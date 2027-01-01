@@ -6,7 +6,7 @@ Apuntes de Pablo Jair Aranda Pérez para Temas Selectos de Topología II, curso 
 
 ## Organización de la edición
 
-La edición crece por capítulos. El PDF actual reúne los tres capítulos de la **Parte I · La categoría de Spanier–Whitehead**, los cuatro capítulos de la **Parte II · Teoría de espectros** y los tres primeros de la **Parte III · Homología y cohomología generalizadas**. Los [créditos y la guía de lectura](Apuntes/Guia.tex) ocupan el folio i. El índice general comienza en el folio 1 y permite abrir cada parte o capítulo. Tras las referencias se encuentran la [tabla de símbolos](Apuntes/Notacion.tex) y el [índice analítico](Apuntes/IndiceAnalitico.tex). Ambos enlazan con los pasajes correspondientes.
+La edición crece por capítulos. El PDF actual reúne los tres capítulos de la **Parte I · La categoría de Spanier–Whitehead**, los cuatro capítulos de la **Parte II · Teoría de espectros** y los cuatro de la **Parte III · Homología y cohomología generalizadas**. Los [créditos y la guía de lectura](Apuntes/Guia.tex) ocupan el folio i. El índice general comienza en el folio 1 y permite abrir cada parte o capítulo. Tras las referencias se encuentran la [tabla de símbolos](Apuntes/Notacion.tex) y el [índice analítico](Apuntes/IndiceAnalitico.tex). Ambos enlazan con los pasajes correspondientes.
 
 | Parte prevista | Capítulos |
 |---|---|
@@ -184,9 +184,27 @@ El capítulo contiene tres resultados numerados, cuatro definiciones, un ejercic
 
 El capítulo contiene tres resultados numerados, una definición numerada, seis ejercicios resueltos y 38 diagramas. La última sección plantea la condición de balance que debe satisfacer el producto relativo.
 
+### Capítulo 11 · Localización de espectros
+
+¿Qué información conserva una teoría de homología? El [capítulo 11](Apuntes/Localizacion/capitulo.tex) parte de la propiedad universal de la localización. La clasificación racional permite calcular la teoría K racional de un complejo finito. Los espectros de Moore permiten distinguir la localización en un primo de la completación. El capítulo concluye con un telescopio no trivial de homología ordinaria nula que explica la hipótesis de acotación inferior en el criterio de Whitehead.
+
+| Sección | Contenido | Folio inicial |
+|---|---|---|
+| [11.1](Apuntes/Localizacion/locales.tex) | Equivalencias y objetos locales | 355 |
+| [11.2](Apuntes/Localizacion/esferas.tex) | Esferas racionales y locales en un primo | 359 |
+| [11.3](Apuntes/Localizacion/racionales.tex) | Clasificación racional y racionalización | 361 |
+| [11.4](Apuntes/Localizacion/chern.tex) | Teoría K racional y carácter de Chern | 369 |
+| [11.5](Apuntes/Localizacion/moore.tex) | Espectros de Moore y comparación de equivalencias | 370 |
+| [11.6](Apuntes/Localizacion/completacion.tex) | Completación y grupo de Prüfer | 374 |
+| [11.7](Apuntes/Localizacion/alturas.tex) | El cuadrado aritmético y las alturas cromáticas | 376 |
+| [11.8](Apuntes/Localizacion/periodicidad.tex) | Periodicidad y límites del criterio homológico | 379 |
+| [Lecturas](Apuntes/Localizacion/bibliografia.tex) | Orientaciones bibliográficas | 381 |
+
+El capítulo cierra la Parte III con siete resultados numerados, cinco definiciones numeradas, dos ejercicios resueltos y 31 diagramas.
+
 ### Navegación
 
-El PDF tiene 367 páginas. El índice general y los marcadores agrupan los capítulos por partes. La entrada de cada parte lleva a una portadilla propia. Su título enlaza con la apertura del primer capítulo de esa parte. Cada apertura permite consultar las secciones y las orientaciones bibliográficas. Los marcadores del PDF permiten consultar también las subsecciones.
+El PDF tiene 397 páginas. El índice general y los marcadores agrupan los capítulos por partes. La entrada de cada parte lleva a una portadilla propia. Su título enlaza con la apertura del primer capítulo de esa parte. Cada apertura permite consultar las secciones y las orientaciones bibliográficas. Los marcadores del PDF permiten consultar también las subsecciones.
 
 El número de página del cuerpo enlaza al índice. El encabezado derecho vuelve a la apertura de capítulo. El título del ejercicio lleva a su solución y el título de la solución vuelve al enunciado.
 

@@ -1,0 +1,181 @@
+\Needspace{15\baselineskip}
+\section{Espectros de Moore y comparación de equivalencias}\label{sec:moore}
+
+Fijemos un primo $p$. En lugar de invertir enteros, formemos la cofibra de la multiplicación por $p$. ¿Qué detecta esta operación y cómo se compara con la homología módulo $p$?
+
+\Needspace{8\baselineskip}
+\subsection{La esfera módulo \texorpdfstring{$p$}{p}}\label{sub:esfera-modulo}
+\anclaLibro{moore-modulo}El espacio de Moore $M(\mathbb Z/p,n)$ es la cofibra homotópica de una aplicación de grado $p$ de $S^n$ en sí misma. Para $n\geq1$, definimos
+\[
+\Sph/p=F_nM(\mathbb Z/p,n).
+\]
+La elección de $n$ no modifica su tipo de homotopía estable. La suspensión del mapa de grado $p$ de $S^1$ determina el morfismo eventual representado por
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+*\arrow[r]\arrow[d]&S^1\arrow[r]\arrow[d,"p"]&S^2\arrow[r]\arrow[d,"p"]&\cdots\\
+S^0\arrow[r]&S^1\arrow[r]&S^2\arrow[r]&\cdots.
+\end{tikzcd}
+\]
+Las flechas horizontales representan las aplicaciones estructurales, con sus suspensiones. El dominio es $F_1S^1$, y el mapa canónico $u\colon F_1S^1\to\Sph$ es una equivalencia estable.
+
+\Needspace{7\baselineskip}
+\begin{ejer}\label{ejer:grado-p}
+Comprobar que el morfismo eventual anterior representa $p$ veces la identidad de $\Sph$.
+\end{ejer}
+\begin{sol}
+La identificación $[\Sph,\Sph]_s=\pi_0(\Sph)\cong\mathbb Z$ asigna a un representante $S^m\to S^m$ su grado. La aplicación $u$ tiene grado $1$ en todos los niveles positivos, mientras que el morfismo considerado tiene grado $p$. Sus clases corresponden, respectivamente, a $1$ y $p$ en $\mathbb Z$. Por tanto, tras identificar $F_1S^1$ con $\Sph$, la segunda clase es $p\,\id_{\Sph}$. Esta es la suma de morfismos del telescopio de racionalización. Por tanto, la bilinealidad del smash da también $\id_E\wedge(p\,\id_{\Sph})=p\,\id_{E\wedge\Sph}$.
+\end{sol}
+
+En la categoría homotópica estable obtenemos el diagrama de sucesiones cofibradas
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\Sph\arrow[r,"p"]&\Sph\arrow[r]&\Sph/p\\
+F_1S^1\arrow[u,"u","\simeq"']\arrow[r,"p"]&\Sph\arrow[u,equal]\arrow[r]&\Sph/p\arrow[u,equal].
+\end{tikzcd}
+\]
+En la fila inferior, $p$ denota el representante eventual descrito arriba; su cofibra puede modelarse por $F_1M(\mathbb Z/p,1)$.
+
+\Needspace{8\baselineskip}
+\subsection{La sucesión de coeficientes}\label{sub:sucesion-coeficientes}
+\Needspace{7\baselineskip}
+\begin{defi}\label{defi:homotopia-modulo}
+Los grupos de homotopía de $E$ con coeficientes en $\mathbb Z/p$ son
+\[
+\pi_k(E;\mathbb Z/p):=\pi_k(E\wedge\Sph/p).
+\]
+\end{defi}
+La exactitud del smash, probada en la \cref{prop:smash-exacto}, proporciona
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+E\wedge\Sph\arrow[r,"1\wedge p"]\arrow[d,"\rho_E","\simeq"']
+&E\wedge\Sph\arrow[r]\arrow[d,"\rho_E","\simeq"']&E\wedge\Sph/p\arrow[d,equal]\\
+E\arrow[r,"p"]&E\arrow[r]&E\wedge\Sph/p.
+\end{tikzcd}
+\]
+Aplicando grupos de homotopía resulta la sucesión exacta
+\[
+\cdots\longrightarrow\pi_k(E)\xrightarrow{p}\pi_k(E)
+\longrightarrow\pi_k(E;\mathbb Z/p)
+\longrightarrow\pi_{k-1}(E)\xrightarrow{p}\pi_{k-1}(E)\longrightarrow\cdots.
+\]
+Si ${}_pA=\{a\in A:pa=0\}$, podemos escribir su tramo central como
+\[
+0\longrightarrow\pi_k(E)/p\pi_k(E)
+\longrightarrow\pi_k(E;\mathbb Z/p)
+\longrightarrow{}_p\pi_{k-1}(E)\longrightarrow0.
+\]
+La resolución libre
+\[
+0\longrightarrow\mathbb Z\xrightarrow{p}\mathbb Z\longrightarrow\mathbb Z/p\longrightarrow0
+\]
+identifica el extremo izquierdo con $\pi_k(E)\otimes\mathbb Z/p$ y el derecho con el correspondiente grupo de torsión. Obtenemos la sucesión de coeficientes
+\[
+0\longrightarrow\pi_k(E)\otimes\mathbb Z/p
+\longrightarrow\pi_k(E;\mathbb Z/p)
+\longrightarrow\operatorname{Tor}^{\mathbb Z}_1(\pi_{k-1}(E),\mathbb Z/p)
+\longrightarrow0.
+\]
+En general, la homotopía módulo $p$ no se obtiene solo tensorizando los grupos integrales.
+
+Para precisar dónde interviene la estabilidad, consideremos el sistema de grupos por niveles. En el cálculo de $\pi_k$ basta su región cofinal $k+a+b\geq2$. En los índices iniciales en los que no haya un grupo abeliano, el esquema solo indica la posición de los niveles. Escribimos
+\[
+A_{a,b}=\pi_{k+a+b}(E_a\wedge S^b).
+\]
+El sistema que calcula $\pi_k(E\wedge\Sph)$ tiene la forma
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\vdots&\vdots&\\
+A_{0,1}\arrow[u]\arrow[r]&A_{1,1}\arrow[u]\arrow[r]&\cdots\\
+A_{0,0}\arrow[u]\arrow[r]&A_{1,0}\arrow[u]\arrow[r]&\cdots,
+\end{tikzcd}
+\qquad
+\begin{tikzcd}[column sep=large,row sep=large]
+\vdots&\vdots&\\
+A_{0,1}\arrow[u]\arrow[r]&A_{1,1}\arrow[u]\arrow[r]&\cdots\\
+0\arrow[u]\arrow[r]&0\arrow[u]\arrow[r]&\cdots.
+\end{tikzcd}
+\]
+El segundo sistema calcula $\pi_k(E\wedge F_1S^1)$: solo se ha sustituido la fila inferior por ceros. Las filas con $b\geq1$ son cofinales, por lo que la comparación induce
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+\pi_k(E\wedge F_1S^1)\arrow[r,"1\wedge u","\simeq"']\arrow[d,"(1\wedge p)_*"']
+&\pi_k(E\wedge\Sph)\arrow[d,"p"]\\
+\pi_k(E\wedge\Sph)\arrow[r,equal]&\pi_k(E\wedge\Sph).
+\end{tikzcd}
+\]
+En cambio, antes de pasar al colímite, para $k\geq1$ la poscomposición por $1\wedge p$ sobre
+\[
+\pi_{k+1}(E_0\wedge S^1)=[S^{k+1},E_0\wedge S^1]_*
+\]
+no tiene por qué ser multiplicación por $p$. Consideremos, por ejemplo, la aplicación de grado $p$ de $S^2$ en sí misma actuando sobre $\pi_3(S^2)$. Al identificar este grupo con $\mathbb Z$ mediante el invariante de Hopf, la poscomposición multiplica por $p^2$, pues multiplica por $p$ la clase de grado dos y por $p^2$ su cuadrado en el cono. La igualdad con $p$ en los grupos estables procede de la aditividad del smash y del cálculo del ejercicio anterior, sin suponer que la poscomposición actúe de ese modo en cada uno de los niveles del espectro.
+
+\Needspace{8\baselineskip}
+\subsection{Localización en un primo y homología ordinaria}\label{sub:homologia-local}
+La situación racional es especial. Aunque $\Sph_{\mathbb Q}\simeq H\mathbb Q$, no podemos identificar la esfera $p$-local con $H\mathbb Z_{(p)}$, ni la esfera módulo $p$ con $H(\mathbb Z/p)$. Lo que sí tenemos es
+\[
+\Sph_{(p)}\wedge H\mathbb Z\simeq H\mathbb Z_{(p)}.
+\]
+Para comprobarlo, construimos $\Sph_{(p)}$ mediante el telescopio de aplicaciones de grados $q_1,q_2,\ldots$, ninguno divisible por $p$, en el que todo primo distinto de $p$ aparece como factor infinitas veces. La compatibilidad del smash con este telescopio da
+\begin{align*}
+\pi_j(\Sph_{(p)}\wedge H\mathbb Z)
+&\cong\varinjlim\nolimits_r\pi_j(H\mathbb Z)
+&&\text{con transiciones de grados }q_r\\
+&\cong
+\begin{cases}
+\mathbb Z_{(p)},&j=0,\\
+0,&j\ne0.
+\end{cases}
+\end{align*}
+La \cref{prop:unicidad-em} identifica el espectro resultante por la unicidad de Eilenberg--Mac Lane.
+
+Escribamos $L_{(p)}X=X\wedge\Sph_{(p)}$. Si $f\colon X\to Y$ es una $\Sph_{(p)}$-equivalencia, $L_{(p)}f$ es una equivalencia estable y, por tanto, induce isomorfismos en homología. Por naturalidad obtenemos
+\[
+\begin{tikzcd}[column sep=large,row sep=normal]
+L_{(p)}X\arrow[r,"L_{(p)}f","\simeq"']\arrow[d,rightsquigarrow]&L_{(p)}Y\arrow[d,rightsquigarrow]\\
+H_j(L_{(p)}X)\arrow[r,"\simeq"]\arrow[d,equal]&H_j(L_{(p)}Y)\arrow[d,equal]\\
+\pi_j(L_{(p)}X\wedge H\mathbb Z)\arrow[r,"\simeq"]\arrow[d,equal]
+&\pi_j(L_{(p)}Y\wedge H\mathbb Z)\arrow[d,equal]\\
+\pi_j(X\wedge\Sph_{(p)}\wedge H\mathbb Z)\arrow[r,"\simeq"]\arrow[d,"\simeq"']
+&\pi_j(Y\wedge\Sph_{(p)}\wedge H\mathbb Z)\arrow[d,"\simeq"]\\
+\pi_j(X\wedge H\mathbb Z_{(p)})\arrow[r,"\simeq"]\arrow[d,equal]
+&\pi_j(Y\wedge H\mathbb Z_{(p)})\arrow[d,equal]\\
+H_j(X;\mathbb Z_{(p)})\arrow[r,"\simeq"]&H_j(Y;\mathbb Z_{(p)}).
+\end{tikzcd}
+\]
+Las flechas onduladas indican la aplicación del funtor de homología. La primera fila indica el morfismo al que se aplica homología; las restantes forman el diagrama de grupos. Concluimos que toda $\Sph_{(p)}$-equivalencia es una $H\mathbb Z_{(p)}$-equivalencia. La recíproca requiere una hipótesis adicional, como veremos al aplicar el criterio homológico de Whitehead.
+
+\Needspace{8\baselineskip}
+\subsection{Coeficientes locales y módulo \texorpdfstring{$p$}{p}}\label{sub:criterios-locales}
+\Needspace{7\baselineskip}
+\begin{prop}\label{prop:comparacion-equivalencias}
+Toda $\Sph_{(p)}$-equivalencia es una $H\mathbb Z_{(p)}$-equivalencia, y toda $\Sph/p$-equivalencia es una $H(\mathbb Z/p)$-equivalencia. Para morfismos entre espectros acotados por abajo, ambas implicaciones son equivalencias.
+\end{prop}
+
+\begin{proof}
+Ya demostramos la primera implicación. Si $f\colon X\to Y$ es una $H\mathbb Z_{(p)}$-equivalencia entre espectros acotados por abajo, las identificaciones naturales anteriores dan
+\[
+\begin{tikzcd}[column sep=large,row sep=small]
+H_j(X;\mathbb Z_{(p)})\arrow[r,"\simeq"]\arrow[d,equal]&H_j(Y;\mathbb Z_{(p)})\arrow[d,equal]\\
+\pi_j(X\wedge H\mathbb Z_{(p)})\arrow[r,"\simeq"]\arrow[d,"\simeq"']
+&\pi_j(Y\wedge H\mathbb Z_{(p)})\arrow[d,"\simeq"]\\
+\pi_j(X\wedge\Sph_{(p)}\wedge H\mathbb Z)\arrow[r,"\simeq"]\arrow[d,equal]
+&\pi_j(Y\wedge\Sph_{(p)}\wedge H\mathbb Z)\arrow[d,equal]\\
+H_j(X\wedge\Sph_{(p)})\arrow[r,"\simeq"]&H_j(Y\wedge\Sph_{(p)}).
+\end{tikzcd}
+\]
+Los espectros $X\wedge\Sph_{(p)}$ e $Y\wedge\Sph_{(p)}$ siguen acotados por abajo, pues
+\[
+\pi_j(X\wedge\Sph_{(p)})\cong\pi_j(X)\otimes\mathbb Z_{(p)},
+\]
+y análogamente para $Y$. El \cref{coro:whitehead} implica que $L_{(p)}f$ es una equivalencia estable. Esto significa precisamente que $f$ es una $\Sph_{(p)}$-equivalencia.
+
+Para los coeficientes módulo $p$, aplicamos $H\mathbb Z\wedge(-)$ a la sucesión que define $\Sph/p$. La cofibra de $p\colon H\mathbb Z\to H\mathbb Z$ tiene $\mathbb Z/p$ en grado cero y cero en los demás grados. La unicidad estable de los espectros de Eilenberg--Mac Lane proporciona
+\[
+H\mathbb Z\wedge\Sph/p\simeq H(\mathbb Z/p).
+\]
+Por tanto, si $f\wedge\Sph/p$ es una equivalencia estable, también lo es $f\wedge H(\mathbb Z/p)$.
+
+Recíprocamente, una $H(\mathbb Z/p)$-equivalencia $f$ induce isomorfismos en la homología integral de $X\wedge\Sph/p\to Y\wedge\Sph/p$. Si $X$ e $Y$ están acotados por abajo, sus productos con $\Sph/p$ también lo están, por la sucesión de coeficientes. El \cref{coro:whitehead} demuestra que $f\wedge\Sph/p$ es una equivalencia estable.
+\end{proof}
+
+En las dos recíprocas la cota inferior permite aplicar el criterio homológico. El telescopio periódico que construiremos al final del capítulo mostrará que esta precaución es esencial.

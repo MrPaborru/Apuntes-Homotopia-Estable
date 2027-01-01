@@ -1,0 +1,96 @@
+\Needspace{15\baselineskip}
+\section{Esferas racionales y locales en un primo}\label{sec:esferas-locales}
+
+¿Cómo invertir enteros mediante una construcción de espectros? Un mapa de grado $m$ actúa por multiplicación por $m$ en los grupos estables. Al encadenar mapas de este tipo podremos escoger los denominadores que se admiten.
+
+\Needspace{8\baselineskip}
+\subsection{El espectro esfera racional}\label{sub:esfera-racional}
+Para $n\ge1$, consideremos el espacio de Moore
+\[
+M(\mathbb Q,n)=\operatorname*{hocolim}
+\bigl(S^n\xrightarrow{\ 2\ }S^n\xrightarrow{\ 3\ }S^n
+\xrightarrow{\ 4\ }\cdots\bigr).
+\]
+Su homología reducida es $\mathbb Q$ en grado $n$ y cero en los demás grados: la homología conmuta con este telescopio y el sistema en grado $n$ es $\mathbb Z\xrightarrow{2}\mathbb Z\xrightarrow{3}\cdots$. Definimos la \emph{esfera racional}
+\[
+\Sph_{\mathbb Q}:=F_nM(\mathbb Q,n)
+=\sh^{-n}\Sigma^\infty M(\mathbb Q,n).
+\]
+El tipo estable no depende de $n$, pues la suspensión preserva el telescopio. Se obtiene
+\[
+\Sph_{\mathbb Q}\simeq
+\operatorname*{hocolim}\bigl(\Sph\xrightarrow{2}\Sph
+\xrightarrow{3}\Sph\xrightarrow{4}\cdots\bigr).
+\]
+Calcularemos primero la teoría que representa esta esfera. Después identificaremos el espectro resultante por sus grupos de homotopía.
+
+El smash derivado preserva colímites homotópicos y la pequeñez de las esferas permite calcular los grupos de un telescopio estable por el colímite de sus grupos. Así,
+\[
+\begin{aligned}
+(\Sph_{\mathbb Q})_k(X)
+&=\pi_k(X\wedge F_1M(\mathbb Q,1))\\
+&\cong\pi_k\Bigl(\operatorname*{hocolim}
+\bigl(X\wedge\Sph\xrightarrow{1\wedge2}
+X\wedge\Sph\xrightarrow{1\wedge3}\cdots\bigr)\Bigr)\\
+&\cong\varinjlim\bigl(\pi_k(X)\xrightarrow{2}\pi_k(X)
+\xrightarrow{3}\pi_k(X)\xrightarrow{4}\cdots\bigr)\\
+&\cong\pi_k(X)\otimes\mathbb Q.
+\end{aligned}
+\]
+En el último paso, si la primera etapa se numera con $j=1$, el elemento $a$ de la etapa $j$ se envía a $a/j!$. La relación de transición se respeta porque $(j+1)a/(j+1)!=a/j!$, y todo denominador divide algún factorial. El cálculo vale también para grupos con torsión.
+
+\Needspace{8\baselineskip}
+\subsection{Homotopía estable y homología racional}\label{sub:homologia-racional}
+El cálculo del telescopio de la esfera da
+\[
+\pi_k(\Sph_{\mathbb Q})\cong\pi_k(\Sph)\otimes\mathbb Q.
+\]
+Los grupos estables de las esferas son cero en grados negativos, $\mathbb Z$ en grado cero y finitos en grados positivos. Esta última afirmación es la consecuencia estable del teorema de finitud de Serre que admitimos aquí. Al tensorizar con $\mathbb Q$, obtenemos
+\[
+\pi_k(\Sph_{\mathbb Q})\cong
+\begin{cases}
+\mathbb Q,&k=0,\\
+0,&k\ne0.
+\end{cases}
+\]
+Aplicamos la \cref{prop:unicidad-em} al único grupo no nulo y obtenemos
+\[
+\Sph_{\mathbb Q}\simeq H\mathbb Q.
+\]
+En particular, ambas teorías detectan las mismas equivalencias y tienen los mismos objetos locales. Sus funtores de localización se identifican salvo isomorfismo natural en la categoría estable:
+\[
+L_{\Sph_{\mathbb Q}}X\simeq L_{H\mathbb Q}X.
+\]
+Para todo espectro $X$, el cálculo anterior y el cambio de coeficientes proporcionan
+\[
+\pi_k(X)\otimes\mathbb Q
+\cong\pi_k(X\wedge\Sph_{\mathbb Q})
+\cong\pi_k(X\wedge H\mathbb Q)
+=H_k(X;\mathbb Q).
+\]
+Así, la homotopía estable racional y la homología racional coinciden.
+Una $H\mathbb Q$-equivalencia se llama \emph{equivalencia racional}. La correspondiente categoría se denota también por
+\[
+\Ho(\Sp_{H\mathbb Q}^{\mathbb N})=\Ho(\Sp_{\mathbb Q}^{\mathbb N}).
+\]
+
+\Needspace{8\baselineskip}
+\subsection{Localización en un primo}\label{sub:esfera-local}
+Fijemos un primo $p$. Sea $q_1,q_2,\ldots$ la lista creciente de los enteros mayores que uno no divisibles por $p$. Repetimos la construcción anterior omitiendo los múltiplos de $p$:
+\[
+M(\mathbb Z_{(p)},n)=\operatorname*{hocolim}
+\bigl(S^n\xrightarrow{q_1}S^n\xrightarrow{q_2}S^n\longrightarrow\cdots\bigr),
+\qquad\Sph_{(p)}:=F_nM(\mathbb Z_{(p)},n).
+\]
+Cada entero primo con $p$ divide algún producto $q_1\cdots q_j$, y ninguna de esas transiciones invierte $p$. El mismo cálculo da
+\[
+(\Sph_{(p)})_k(X)
+=\pi_k(X\wedge\Sph_{(p)})
+\cong\pi_k(X)\otimes\mathbb Z_{(p)}
+=\pi_k(X)_{(p)}.
+\]
+Una $\Sph_{(p)}$-equivalencia es una \emph{equivalencia $p$-local}, y escribimos
+\[
+\Ho(\Sp_{\Sph_{(p)}}^{\mathbb N})=\Ho(\Sp_{(p)}^{\mathbb N}).
+\]
+Esta construcción conserva la información en el primo $p$ y permite invertir los restantes primos en los grupos de homotopía estables.

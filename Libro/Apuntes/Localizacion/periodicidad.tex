@@ -1,0 +1,100 @@
+\Needspace{15\baselineskip}
+\section{Periodicidad y límites del criterio homológico}\label{sec:periodicidad}
+
+¿Cómo aislar la información de una altura y conservarla al desuspender indefinidamente? La respuesta permitirá examinar la hipótesis de acotación del criterio homológico.
+
+\Needspace{8\baselineskip}
+\subsection{Periodicidad y telescopios}\label{sub:periodicidad}
+Un espectro finito $p$-local es un retracto de un espectro obtenido a partir de un número finito de esferas desplazadas $\sh^a\Sph_{(p)}$ mediante cofibras. Por ejemplo, dos pasos de una construcción celular pueden representarse por
+\[
+\begin{tikzcd}[column sep=large,row sep=1.4em]
+\sh^{-a}\Sph_{(p)}\arrow[r]&X\arrow[r]&Y\\
+\sh^{-b}\Sph_{(p)}\arrow[r]&Y\arrow[r]&Z.
+\end{tikzcd}
+\]
+La repetición de $Y$ indica que la segunda sucesión continúa la construcción de la primera.
+
+\Needspace{7\baselineskip}
+\begin{defi}\label{defi:tipo-cromatico}
+Un espectro finito $p$-local $V$ tiene tipo cromático $n$ si
+\[
+K(m)_*(V)=0\quad(0\leq m<n),
+\qquad K(n)_*(V)\ne0.
+\]
+\end{defi}
+
+\Needspace{7\baselineskip}
+\begin{teo}[Periodicidad de Hopkins--Smith]\label{teo:periodicidad}
+Sea $V$ un espectro finito $p$-local de tipo $n\geq1$. Existe un morfismo de grado positivo
+\[
+v\colon\sh^dV\longrightarrow V,\qquad d>0,
+\]
+que induce un isomorfismo en $K(n)_*$ y actúa nilpotentemente en $K(m)_*$ para $m\ne n$. Se denomina una autoaplicación $v_n$-periódica.
+\end{teo}
+Admitimos este teorema de periodicidad. Sustituyendo $v$ por una potencia adecuada, puede hacerse cero su acción en las otras teorías K. Para construir el telescopio desplazamos el mapa:
+\[
+w=\sh^{-d}v\colon V\longrightarrow\sh^{-d}V,
+\]
+y definimos
+\[
+T(V,v):=\operatorname*{hocolim}\left(
+V\xrightarrow{w}\sh^{-d}V
+\xrightarrow{\sh^{-d}w}\sh^{-2d}V\longrightarrow\cdots\right).
+\]
+Los desplazamientos negativos proceden de desuspender la autoaplicación.
+
+\anclaLibro{bousfield}La clase de Bousfield de este telescopio depende solo de la altura $n$ y del primo; un representante se denota por $T(n)$. Esto significa que los espectros $T(V,v)$ obtenidos así tienen los mismos espectros acíclicos para el smash. La independencia hasta equivalencia estable sería más fuerte.\footnote{La formulación de la clase 24 afirmaba independencia del espectro. Lo que se conserva es su clase de Bousfield.} En efecto, reemplazar $V$ por $V\vee V$ reemplaza el telescopio por dos copias. Su homología K de Morava tiene el doble de rango y no da, en general, el mismo espectro. La independencia que permite escribir $L_{T(n)}$ es la de la clase de Bousfield.
+
+La conjetura del telescopio afirmaba que, para todo espectro $X$,
+\[
+L_{T(n)}X\simeq L_{K(n)}X.
+\]
+Es cierta en altura $1$, pero falla en todas las alturas $n\geq2$ y en todos los primos, por el resultado de \textcite{bhls2023}. Admitimos este resultado, que compara localizaciones. No se afirma que $T(n)$ y $K(n)$ sean equivalentes como espectros. En cambio, el \cref{teo:convergencia} reconstruye un espectro finito localizado en $p$ a partir de toda la torre.
+
+\Needspace{8\baselineskip}
+\subsection{Un espectro no nulo con homología ordinaria nula}\label{sub:contraejemplo-cromatico}
+Tomemos un espectro finito $p$-local $V$ de tipo $n\geq1$ y una autoaplicación como en el \cref{teo:periodicidad}. Sea $X=T(V,v)$. La homología conmuta con este telescopio, de modo que
+\[
+H_j(X;\mathbb Z_{(p)})
+\cong\varinjlim\nolimits_r H_{j+rd}(V;\mathbb Z_{(p)})=0.
+\]
+En efecto, la homología ordinaria de $V$ está concentrada en un intervalo finito de grados y $d>0$. Cada grupo del sistema acaba siendo cero. Por tanto,
+\[
+X\wedge H\mathbb Z_{(p)}\simeq0.
+\]
+En cambio, en homología K de Morava los mapas de transición son isomorfismos y
+\[
+K(n)_*(X)
+\cong\varinjlim\nolimits_r K(n)_*(\sh^{-rd}V)
+\cong K(n)_*(V)\ne0.
+\]
+Así, $X\not\simeq0$. Como $X$ es $p$-local, $X\to0$ es una $H\mathbb Z_{(p)}$-equivalencia y no es una $\Sph_{(p)}$-equivalencia. Además, $X\wedge H\mathbb Z\simeq X\wedge\Sph_{(p)}\wedge H\mathbb Z\simeq0$. Por el \cref{coro:whitehead}, $X$ no puede estar acotado por abajo.\footnote{En la clase 24 se escribió $X\simeq0$ en el cálculo de homología. La equivalencia con cero se refiere al smash con $H\mathbb Z_{(p)}$.}
+
+\anclaLibro{adams-modulo}Para $p=2$ puede concretarse la construcción con el espectro de Moore
+\[
+M_2:=\operatorname{hocofib}\bigl(2\colon\Sph_{(2)}\to\Sph_{(2)}\bigr).
+\]
+Existe una autoaplicación de Adams
+\[
+\alpha\colon\sh^8M_2\longrightarrow M_2
+\]
+que induce un isomorfismo en teoría K compleja. Admitimos la existencia de esta aplicación. La sucesión de coeficientes da
+\[
+KU_*(M_2)\cong(\mathbb Z/2)[\beta^{\pm1}],
+\]
+y, con las identificaciones de periodicidad, $\alpha_*$ multiplica por $\beta^4$ salvo una unidad. Por ello el telescopio
+\[
+X=\operatorname*{hocolim}\left(
+M_2\longrightarrow\sh^{-8}M_2\longrightarrow\sh^{-16}M_2\longrightarrow\cdots\right)
+\]
+tiene $KU_*(X)\ne0$ y homología ordinaria nula.
+
+Para comprobar la última afirmación distingamos la homología con coeficientes locales de la homología con coeficientes en el cuerpo residual.
+\[
+H_j(M_2;\mathbb Z_{(2)})=
+\begin{cases}\mathbb Z/2,&j=0,\\0,&j\ne0,\end{cases}
+\qquad
+H_j(M_2;\mathbb F_2)=
+\begin{cases}\mathbb F_2,&j=0,1,\\0,&\text{en otro caso}.\end{cases}
+\]
+La primera fórmula se sigue de la inyectividad de $2\colon\mathbb Z_{(2)}\to\mathbb Z_{(2)}$. Para la segunda, multiplicar por $2$ en $\mathbb F_2$ es cero.\footnote{En la clase 24 se asignaron dos grupos no nulos a los coeficientes en $\mathbb Z_{(2)}$. Ese cálculo corresponde a $\mathbb F_2$.} En ambos casos los grupos están concentrados en un intervalo finito y desaparecen en el telescopio. En particular, $X\to0$ es también una $H\mathbb F_2$-equivalencia. No es una $\Sph/2$-equivalencia, pues $\pi_*(KU\wedge X)$ es no nulo y está anulado por $2$. La sucesión de coeficientes inyecta este grupo en $\pi_*(KU\wedge X\wedge\Sph/2)$. De este modo fallan las dos recíprocas de la \cref{prop:comparacion-equivalencias} al quitar la hipótesis de acotación inferior.

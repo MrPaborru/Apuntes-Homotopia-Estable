@@ -1,0 +1,184 @@
+\Needspace{15\baselineskip}
+\section{Equivalencias y objetos locales}\label{sec:locales}
+
+Fijemos un espectro $E$. Queremos invertir exactamente los mapas que la teoría de homología representada por $E$ convierte en isomorfismos.
+
+\Needspace{8\baselineskip}
+\subsection{Equivalencias locales y estructura de modelos}\label{sub:modelos-locales}
+\Needspace{7\baselineskip}
+\begin{defi}\label{defi:equivalencia-local}
+Un morfismo de espectros $f\colon X\to Y$ es una \emph{equivalencia $E$-local}, o \emph{$E$-equivalencia}, si induce isomorfismos
+\[
+E_n(f)\colon E_n(X)\xrightarrow{\ \simeq\ }E_n(Y)
+\qquad\text{para todo }n\in\mathbb Z.
+\]
+\end{defi}
+
+Toda equivalencia estable es una $E$-equivalencia, porque el smash derivado y los grupos de homotopía estables son funtores sobre la categoría estable. La recíproca no vale para un $E$ arbitrario. La categoría homotópica estable $E$-local es la localización
+\[
+\Ho(\Sp_E^{\mathbb N})
+=\Sp^{\mathbb N}[\{\text{$E$-equivalencias}\}^{-1}].
+\]
+Sus morfismos son clases de zigzags que permiten invertir las $E$-equivalencias; escribiremos $[X,Y]_E$ para esos grupos de morfismos.
+
+\Needspace{7\baselineskip}
+\begin{teo}[Estructura de modelos localizada]\label{teo:modelos-locales}
+Para cualquier espectro $E$, existe una estructura de modelos cofibrantemente generada $\Sp_E^{\mathbb N}$ cuyas equivalencias débiles son las $E$-equivalencias y cuyas cofibraciones son las de la estructura estable. Es una localización izquierda de Bousfield de la estructura de modelos estable de espectros secuenciales.
+\end{teo}
+
+Admitimos este teorema de localización. Como las cofibraciones son las mismas, las cofibraciones acíclicas de la nueva estructura son precisamente las cofibraciones que además son $E$-equivalencias. Las fibraciones quedan determinadas por la propiedad de levantamiento a la derecha frente a esas aplicaciones. La estructura localizada puede, por tanto, tener menos fibraciones que la estructura original.
+
+Si $E=\Sph$, entonces
+\[
+\Sph_n(X)=\pi_n(X\wedge\Sph)\cong\pi_n(X).
+\]
+Una $\Sph$-equivalencia es, por tanto, exactamente una equivalencia estable, y
+\[
+\Ho(\Sp_{\Sph}^{\mathbb N})=\Ho(\Sp^{\mathbb N}).
+\]
+
+\Needspace{8\baselineskip}
+\subsection{Los objetos locales}\label{sub:objetos-locales}
+\Needspace{7\baselineskip}
+\begin{defi}\label{defi:espectro-local}
+Un espectro $Z$ es \emph{$E$-local} si, para toda $E$-equivalencia $f\colon X\to Y$, la precomposición induce un isomorfismo
+\[
+f^*\colon[Y,Z]_s\xrightarrow{\ \simeq\ }[X,Z]_s.
+\]
+\end{defi}
+
+Esta condición expresa existencia y unicidad de la factorización en la categoría homotópica estable. Se compara con la factorización que ya proporciona una equivalencia estable:
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+X\arrow[r,"{[u]_s}"]\arrow[d,"f"']&Z\\
+Y\arrow[ur,dashed,"{\exists!\,[v]_s}"']&
+\end{tikzcd}
+\qquad
+\begin{tikzcd}[column sep=large,row sep=large]
+X\arrow[r,"{[u]_s}"]\arrow[d,"\simeq"']&Z\\
+Y\arrow[ur,dashed,"{\exists!\,[v]_s}"']&
+\end{tikzcd}
+\]
+En el primer triángulo, $f$ es una $E$-equivalencia y $Z$ es local. En el segundo no hace falta la hipótesis de localidad de $Z$. La unicidad se refiere a la clase estable del morfismo, que puede representarse mediante un zigzag.
+
+\Needspace{7\baselineskip}
+\begin{lema}\label{lema:equivalencia-entre-locales}
+Una $E$-equivalencia $f\colon W\to Z$ entre espectros $E$-locales es una equivalencia estable.
+\end{lema}
+\begin{proof}
+Por la localidad de $W$ y de $Z$, tenemos los isomorfismos
+\[
+[Z,W]_s\xrightarrow{\ f^*\ }[W,W]_s,
+\qquad[Z,Z]_s\xrightarrow{\ f^*\ }[W,Z]_s.
+\]
+Por sobreyectividad del primero, existe $[g]_s$ con $[gf]_s=[1_W]_s$. Entonces
+\[
+f^*([fg]_s)=[fgf]_s=[f]_s=f^*([1_Z]_s).
+\]
+La inyectividad del segundo implica $[fg]_s=[1_Z]_s$. Así, $[g]_s$ es la inversa de $[f]_s$ en la categoría estable, lo que prueba la afirmación.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\subsection{Reemplazo fibrante y localización de un espectro}\label{sub:reemplazo-local}
+En la estructura de modelos $\Sp_E^{\mathbb N}$, los objetos fibrantes son exactamente los $\Omega$-espectros $E$-locales. Para comprobar que un objeto fibrante $Z$ es $E$-local, consideremos los levantamientos de su aplicación a $*$ en los cuadrados
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+A\arrow[r]\arrow[d,hook,"i"']&Z\arrow[d]\\
+B\arrow[r]\arrow[ur,dashed]&*.
+\end{tikzcd}
+\]
+Aquí $i$ es una cofibración y una $E$-equivalencia. En particular, hay levantamientos para las cofibraciones estables acíclicas, de modo que $Z$ es fibrante para la estructura estable y, por tanto, un $\Omega$-espectro.
+
+Para $i$ entre objetos cofibrantes, el levantamiento y su versión con homotopías muestran que
+\[
+[B,Z]_s\xrightarrow{\ \simeq\ }[A,Z]_s.
+\]
+El lema de Ken Brown, aplicado en sentido contravariante, extiende la afirmación desde las cofibraciones acíclicas a las $E$-equivalencias entre cofibrantes. Reemplazando los dominios por objetos cofibrantes, sin cambiar sus clases estables, se obtiene la condición para toda $E$-equivalencia. Así, $Z$ es $E$-local. Para la recíproca, si $Z$ es local y fibrante estable, tomemos su reemplazo fibrante localizado $Z\to L_EZ$. Por el lema anterior es una equivalencia estable. Como es una cofibración y $Z$ es fibrante estable, admite una retracción por levantamiento frente a $Z\to *$. Así, $Z$ es retracto de un objeto fibrante localizado y también es fibrante en esa estructura.
+
+\anclaLibro{unidad-local}El reemplazo fibrante en la estructura localizada se denota
+\[
+\eta_X\colon X\longrightarrow L_EX
+\]
+y recibe el nombre de \emph{$E$-localización de $X$}. El espectro $L_EX$ es un $\Omega$-espectro $E$-local y $\eta_X$ es una $E$-equivalencia. La definición de objeto local da su propiedad universal:
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+X\arrow[r,"u"]\arrow[dr,"\eta_X"']&Z\\
+&L_EX\arrow[u,dashed,"{\exists!\,[\bar u]_s}"']
+\end{tikzcd}
+\qquad
+\eta_X^*\colon[L_EX,Z]_s\xrightarrow{\ \simeq\ }[X,Z]_s
+\quad(Z\text{ local}).
+\]
+Para una $E$-equivalencia $f\colon X\to Y$, la factorización universal toma la forma
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+X\arrow[r,"f"]\arrow[dr,"\eta_X"']&Y\arrow[d,dashed,"{\exists!\,[v]_s}"]\\
+&L_EX.
+\end{tikzcd}
+\]
+
+\begin{nota}
+La unidad $\eta_X$ es siempre una $E$-equivalencia. Es una equivalencia estable si y solo si $X$ es $E$-local. En un sentido aplicamos el \cref{lema:equivalencia-entre-locales} y en el otro usamos que la localidad se conserva por isomorfismos estables.\footnote{En la clase 21 se indicó una equivalencia estable para la unidad sin exigir que $X$ fuera local.} La unicidad de las factorizaciones es la de la clase estable y no la de una aplicación concreta.
+\end{nota}
+
+\Needspace{8\baselineskip}
+\subsection{La localización como subcategoría completa}\label{sub:subcategoria-local}
+Consideremos la subcategoría completa
+\[
+\left.\Ho(\Sp^{\mathbb N})\right|_{E\text{-locales}}.
+\]
+Sus objetos son los espectros $E$-locales y sus morfismos son los de la categoría estable original. Un zigzag que representa uno de estos morfismos puede pasar por espectros no locales:
+\[
+\begin{tikzcd}[column sep=large]
+A\arrow[r]&X_0&X_1\arrow[l,"\simeq"']\arrow[r]&\cdots\arrow[r]&B.
+\end{tikzcd}
+\]
+Los extremos $A,B$ son locales; no se exige esa condición a los $X_i$.
+
+La inclusión seguida del funtor de localización define $\varphi$:
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\left.\Ho(\Sp^{\mathbb N})\right|_{E\text{-locales}}
+\arrow[r,hook]\arrow[dr,"\varphi"']
+&\Ho(\Sp^{\mathbb N})\arrow[d,"q"]\\
+&\Ho(\Sp_E^{\mathbb N}).
+\end{tikzcd}
+\]
+En objetos, $\varphi$ conserva el espectro. En morfismos, permite interpretar el mismo zigzag estable como un zigzag que invierte $E$-equivalencias.
+
+La naturalidad del reemplazo fibrante proporciona, para cualquier $E$-equivalencia $f$, el cuadrado
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+X\arrow[r,"f"]\arrow[d,"\eta_X"']
+&Y\arrow[d,"\eta_Y"]\\
+L_EX\arrow[r,"L_Ef"']&L_EY.
+\end{tikzcd}
+\]
+Tres de sus flechas son $E$-equivalencias y la cuarta también lo es por dos de tres. Como los objetos inferiores son locales, $L_Ef$ es una equivalencia estable. Por la propiedad universal de invertir morfismos, $L_E$ desciende al funtor que aparece en el diagrama
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\Sp^{\mathbb N}\arrow[r,"L_E"]\arrow[d,"q"']
+&\left.\Ho(\Sp^{\mathbb N})\right|_{E\text{-locales}}\\
+\Ho(\Sp_E^{\mathbb N})\arrow[ur,"L_E"']&
+\end{tikzcd}
+\]
+
+Si $X$ es $E$-local, la unidad $X\to L_EX$ es una $E$-equivalencia entre objetos locales y, por tanto, un isomorfismo estable. Por naturalidad, las unidades dan
+\[
+1_{\left.\Ho(\Sp^{\mathbb N})\right|_{E\text{-locales}}}
+\xRightarrow{\ \simeq\ }L_E\varphi.
+\]
+Para un espectro arbitrario $X$, la misma unidad es un isomorfismo en la categoría localizada. Obtenemos también
+\[
+1_{\Ho(\Sp_E^{\mathbb N})}\xRightarrow{\ \simeq\ }\varphi L_E.
+\]
+Los dos funtores son, pues, inversos salvo isomorfismo natural:
+\[
+\left.\Ho(\Sp^{\mathbb N})\right|_{E\text{-locales}}
+\simeq\Ho(\Sp_E^{\mathbb N}).
+\]
+Esto permite tratar la categoría localizada como una subcategoría completa de la categoría estable, entendiendo siempre la identificación salvo equivalencia. Así obtenemos
+\[
+[X,Y]_E\cong[L_EX,L_EY]_s\cong[X,L_EY]_s.
+\]
+La segunda identificación es nuevamente la propiedad universal, aplicada al objeto local $L_EY$.

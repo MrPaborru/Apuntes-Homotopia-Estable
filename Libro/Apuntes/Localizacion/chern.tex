@@ -1,0 +1,43 @@
+\Needspace{15\baselineskip}
+\section{Teoría K racional y carácter de Chern}\label{sec:chern}
+
+La clasificación racional es válida sin condición de finitud. Al aplicarla al cálculo de la cohomología de un dominio fijo, la situación cambia.
+
+\Needspace{8\baselineskip}
+\subsection{Descomposición racional de la teoría K compleja}\label{sub:chern}
+Por el cálculo de la clase de Bott del \S\ref{sec:coeficientes-bott}, los grupos de homotopía de la teoría $K$ compleja periódica son
+\[
+\pi_m(KU)\cong
+\begin{cases}
+\mathbb Z,&m\text{ par},\\
+0,&m\text{ impar}.
+\end{cases}
+\]
+La clasificación racional y la equivalencia $\Sph_{\mathbb Q}\simeq H\mathbb Q$ implican
+\[
+KU_{\mathbb Q}\simeq\bigvee_{n\in\mathbb Z}\sh^{2n}\Sph_{\mathbb Q}
+\simeq\bigvee_{n\in\mathbb Z}\sh^{2n}H\mathbb Q.
+\]
+Para un espectro finito $X$, la compacidad del dominio permite sacar el coproducto del conjunto de morfismos. La misma compacidad, aplicada al telescopio de racionalización del \S\ref{sub:telescopio-racional}, permite racionalizar los coeficientes de la cohomología:
+\[
+\begin{aligned}
+KU^0(X)\otimes\mathbb Q
+&\cong KU_{\mathbb Q}^{\,0}(X)\\
+&\cong\left[X,\bigvee_{n\in\mathbb Z}\sh^{2n}H\mathbb Q\right]_s\\
+&\cong\bigoplus_{n\in\mathbb Z}H^{2n}(X;\mathbb Q).
+\end{aligned}
+\]
+La compacidad de un espectro finito se obtiene de la pequeñez de las esferas por inducción sobre sus celdas y las sucesiones exactas de cofibra, o mediante su imagen en $\SW$. Sus aplicaciones y homotopías se representan en una etapa finita del telescopio.
+
+Si $X$ es un CW complejo punteado finito, aplicamos lo anterior a $\Sigma^\infty X$:
+\[
+\widetilde K^0(X)\otimes\mathbb Q
+\cong\bigoplus_{n\in\mathbb Z}\widetilde H^{2n}(X;\mathbb Q).
+\]
+Este isomorfismo tiene la forma del carácter de Chern racional. Para identificar el mapa obtenido con el carácter de Chern usual debemos normalizar sus componentes. En efecto, cambiar el generador en un grado par por un múltiplo racional no nulo conserva la equivalencia y cambia la componente correspondiente. Dejamos pendiente la comprobación de esa normalización.
+
+\begin{nota}
+La finitud interviene dos veces.\footnote{La hipótesis de finitud se incorporó al final de la clase 22 mediante una corrección oral.} Para pasar de los morfismos hacia un coproducto a la suma directa se usa que $X$ sea compacto, en particular un CW complejo finito en la aplicación a espacios. Tampoco puede intercambiarse sin hipótesis la racionalización del espectro representante con la tensorización de sus grupos de cohomología sobre un dominio arbitrario. Por eso los dos isomorfismos anteriores se afirman con dominio finito.
+\end{nota}
+
+Para un CW-complejo infinito siguen existiendo las componentes del carácter hacia los grupos de cohomología, y se puede formar un mapa al producto de esos grupos. Eso no prueba que $\widetilde K^0(X)\otimes\mathbb Q$ sea isomorfo al producto. Al pasar por la filtración por esqueletos aparece, además del límite inverso, el término $\varprojlim^1$ de la sucesión de Milnor. Por ejemplo, para $X=\bigvee_{i\geq1}S^2$ la comparación en grado dos, con la normalización usual, es $(\prod_i\mathbb Z)\otimes\mathbb Q\to\prod_i\mathbb Q$. Su imagen consta de las familias con denominador común. La familia $(1/i)_{i\geq1}$ no pertenece a ella.

@@ -1,0 +1,59 @@
+\Needspace{15\baselineskip}
+\section{Completación y grupo de Prüfer}\label{sec:completacion}
+
+La sucesión de coeficientes contiene un cociente y un núcleo. Ambos intervienen al pasar de los coeficientes módulo $p$ a los coeficientes módulo las potencias de $p$.
+
+\Needspace{8\baselineskip}
+\subsection{La torre de potencias de \texorpdfstring{$p$}{p}}\label{sub:torre-potencias}
+Las aplicaciones de grado determinan mapas entre espacios de Moore mediante
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+S^1\arrow[r,"p^{r+1}"]\arrow[d,"p"']&S^1\arrow[r]\arrow[d,equal]
+&M(\mathbb Z/p^{r+1},1)\arrow[d,dashed]\\
+S^1\arrow[r,"p^r"]&S^1\arrow[r]&M(\mathbb Z/p^r,1).
+\end{tikzcd}
+\]
+El cuadrado izquierdo conmuta porque $p^rp=p^{r+1}$. Aplicando $F_1$ obtenemos la torre
+\[
+\cdots\longrightarrow\Sph/p^{r+1}\longrightarrow\Sph/p^r
+\longrightarrow\cdots\longrightarrow\Sph/p.
+\]
+Su límite homotópico define la esfera completada en $p$:
+\[
+\Sph_p^{\wedge}:=\operatorname*{holim}_r\Sph/p^r.
+\]
+
+\Needspace{7\baselineskip}
+\begin{defi}\label{defi:completacion}
+Un espectro es \emph{$p$-completo} si es $\Sph/p$-local.
+
+Su \emph{completación $p$-ádica} es la localización
+\[
+X_p^{\wedge}:=L_{\Sph/p}X.
+\]
+Una $\Sph/p$-equivalencia se llama también \emph{equivalencia $p$-ádica}.
+\end{defi}
+
+La esfera $\Sph_p^{\wedge}$ es $p$-completa y el mapa canónico $\Sph\to\Sph_p^{\wedge}$ es una equivalencia $p$-ádica. Por la propiedad universal de la localización,
+\[
+L_{\Sph/p}\Sph\simeq\Sph_p^{\wedge}.
+\]
+Admitimos esta identificación. En \textcite[lema~A.2.2.5]{malkiewich} se demuestra la propiedad universal con un modelo equivalente de espectro de funciones.
+
+No se puede trasladar sin más la fórmula de la racionalización a la completación: para un espectro arbitrario no se tiene en general
+\[
+X_p^{\wedge}\simeq X\wedge\Sph_p^{\wedge}.
+\]
+La fórmula sí vale cuando $X$ es un espectro finito, es decir, un objeto de la categoría de Spanier--Whitehead. La finitud permite que el smash con $X$ conmute con el límite homotópico: su dualidad hace que ese funtor sea también un adjunto derecho. Con el modelo $X_p^{\wedge}\simeq\operatorname*{holim}_r(X\wedge\Sph/p^r)$ se obtiene la identificación. Admitimos el modelo general y su propiedad universal. La comparación de modelos se propone en \textcite[ejercicio~4.4.30]{malkiewich}.
+
+La analogía algebraica es la completación de un grupo abeliano mediante los cocientes por $p^r$. Para grupos finitamente generados, la completación ordinaria coincide con la tensorización por los enteros $p$-ádicos $\mathbb Z_p^{\wedge}$; no se deduce esa fórmula para grupos arbitrarios ni un cálculo general de los grupos de homotopía de $X_p^{\wedge}$.
+
+\Needspace{8\baselineskip}
+\subsection{La completación del grupo de Prüfer}\label{sub:prufer}
+El grupo de Prüfer $A=\mathbb Z/p^\infty=\mathbb Z[1/p]/\mathbb Z$ permite ver por qué la completación de un espectro no se calcula completando sus grupos por separado. Probaremos que
+\[
+\bigl(H(\mathbb Z/p^\infty)\bigr)_p^\wedge
+\simeq\sh^1H(\mathbb Z_p^\wedge),
+\qquad \mathbb Z_p^\wedge=\varprojlim\nolimits_r\mathbb Z/p^r.
+\]
+La multiplicación por $p^r$ en $A$ es sobreyectiva, con núcleo $A[p^r]\cong\mathbb Z/p^r$. Por la sucesión exacta de la cofibra, $HA\wedge\Sph/p^r$ tiene un único grupo no nulo, en grado $1$, igual a ese núcleo. Las transiciones de la torre inducen $p\colon A[p^{r+1}]\to A[p^r]$, que se identifican con las reducciones habituales. Son sobreyectivas; su límite es $\mathbb Z_p^\wedge$ y su $\varprojlim^1$ es cero. La sucesión de Milnor y el modelo de completación por la torre de potencias dan la equivalencia escrita. En cambio, $\varprojlim_r A/p^rA=0$: completar únicamente $\pi_0(HA)$ perdería el grupo que aparece desplazado.

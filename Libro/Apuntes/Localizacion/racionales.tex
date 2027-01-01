@@ -1,0 +1,308 @@
+\Needspace{15\baselineskip}
+\section{Clasificación racional y racionalización}\label{sec:racionales}
+
+Escribimos $X_{\mathbb Q}=L_{H\mathbb Q}X$ y $X_{(p)}=L_{\Sph_{(p)}}X$. Para reconocer los objetos locales empezaremos por la condición que deben satisfacer sus grupos de homotopía. $R$ denota el reemplazo fibrante estable.
+
+\Needspace{8\baselineskip}
+\subsection{Divisibilidad única y estructura vectorial}\label{sub:divisibilidad}
+\Needspace{7\baselineskip}
+\begin{ejer}\label{ejer:vectorial-racional}
+Demostrar que las siguientes condiciones sobre un grupo abeliano $B$ son equivalentes. \begin{enumerate}\item El mapa $B\to B\otimes\mathbb Q$, $b\mapsto b\otimes1$, es un isomorfismo.\item Multiplicar por cada entero no nulo es un automorfismo de $B$.\item El grupo $B$ admite una estructura de espacio vectorial sobre $\mathbb Q$ compatible con su suma.\end{enumerate} Probar también la unicidad de esa estructura cuando existe.
+\end{ejer}
+\begin{sol}
+Si $B\to B\otimes\mathbb Q$ es un isomorfismo, transportamos a $B$ la estructura vectorial del tensor. En un espacio vectorial racional, multiplicar por un entero no nulo es invertible.
+
+Si cada $L_c\colon B\to B$, $b\mapsto cb$, es invertible para $c\ne0$, definimos la multiplicación por racionales:
+\[
+\frac ac\,b=L_c^{-1}(ab).
+\]
+Si $a/c=a'/c'$, las dos expresiones se hacen iguales al multiplicarlas por $cc'$, porque $ac'=a'c$. La inyectividad de $L_{cc'}$ prueba que son iguales antes de multiplicar. Esto demuestra que la operación está bien definida. Los axiomas de suma y producto de escalares se verifican del mismo modo, multiplicando por un denominador común y usando las leyes del grupo abeliano. La operación por enteros coincide con la original.
+
+La aplicación bilineal $B\times\mathbb Q\to B$, $(b,q)\mapsto qb$, induce
+\[
+B\otimes\mathbb Q\longrightarrow B,
+\qquad b\otimes\frac ac\longmapsto L_c^{-1}(ab).
+\]
+Es inversa de $b\mapsto b\otimes1$. En cualquier estructura vectorial compatible, $(a/c)b$ debe ser el único elemento cuya multiplicación por $c$ sea $ab$, por lo que la estructura es única.
+\end{sol}
+
+\Needspace{17\baselineskip}
+\subsection{Caracterización de los espectros racionales}\label{sub:criterio-racional}
+\Needspace{7\baselineskip}
+\begin{lema}\label{lema:local-racional}
+Un espectro $Z$ es $H\mathbb Q$-local si y solo si la aplicación natural
+\[
+\pi_*(Z)\longrightarrow\pi_*(Z)\otimes\mathbb Q
+\]
+es un isomorfismo. Equivalentemente, cada $\pi_k(Z)$ es un espacio vectorial racional con su estructura aditiva original.
+\end{lema}
+\begin{proof}
+Supongamos que $Z$ es local. Para $n\ne0$, el mapa $n\colon\sh^k\Sph\to\sh^k\Sph$ es una equivalencia racional. En efecto, el cálculo por niveles da el diagrama
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+H_m(\sh^k\Sph;\mathbb Q)\arrow[r,"n_*"]\arrow[d,"\simeq"']
+&H_m(\sh^k\Sph;\mathbb Q)\arrow[d,"\simeq"]\\
+\displaystyle\varinjlim_\ell\widetilde H_{m+\ell}(S^{k+\ell};\mathbb Q)
+\arrow[r,"\varinjlim n_*"']
+&\displaystyle\varinjlim_\ell\widetilde H_{m+\ell}(S^{k+\ell};\mathbb Q).
+\end{tikzcd}
+\]
+Se toman niveles suficientemente altos para que las dimensiones de las esferas sean no negativas. En grado $m=k$ aparece el automorfismo $n\colon\mathbb Q\to\mathbb Q$; en los otros grados, el isomorfismo $0\to0$.
+
+Por la localidad de $Z$, la precomposición induce un isomorfismo
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+{[\sh^k\Sph,Z]_s}\arrow[r,"n^*","\simeq"']\arrow[d,"\simeq"']
+&{[\sh^k\Sph,Z]_s}\arrow[d,"\simeq"]\\
+\pi_k(Z)\arrow[r,"n^*"']&\pi_k(Z).
+\end{tikzcd}
+\]
+El mapa de grado $n$ representa $n\cdot1$ en el grupo de endomorfismos de la esfera desplazada. La bilinealidad de la composición, probada en el \cref{teo:categoria-aditiva}, implica
+\[
+n^*(f)=f\circ(n\cdot1)=n(f\circ1)=nf.
+\]
+Por tanto, $\pi_k(Z)$ es únicamente divisible, y el \cref{ejer:vectorial-racional} proporciona la estructura vectorial y el isomorfismo requeridos.
+
+Para el recíproco usamos la construcción de la estructura racional por localización en los mapas de grado no nulo. Partimos de las cofibraciones estables acíclicas generadoras $J$ y consideramos, para $i\geq0$, $d\geq1$ y $n\ne0$, los mapas
+\[
+F_iS^d\xrightarrow{\ n\ }F_iS^d.
+\]
+Admitimos esta descripción de la localización. Sustituimos cada mapa por la inclusión de su dominio en el cilindro de la aplicación. Añadimos a $J$ los productos de empuje de esas inclusiones con las inclusiones de las fronteras de los discos, incluida $\varnothing\to D^0$. Por adjunción, la condición de levantamiento frente a estos generadores equivale a que la restricción entre los espacios de aplicaciones sea una fibración acíclica.
+
+Reemplacemos $Z$ por $RZ$, sin alterar sus grupos estables ni su eventual localidad. Los mapas adjuntos del $\Omega$-espectro identifican, para $d\ge1$ y $r\ge0$,
+\[
+\pi_r\Map_*(S^d,(RZ)_i)
+\cong\pi_{r+d}((RZ)_i)
+\cong\pi_{r+d-i}(Z).
+\]
+Para $r=0$ se entiende el grupo de componentes. Podemos elegir $d$ suficientemente grande, y los enteros $d-i$ recorren todos los grados estables. La precomposición con el grado $n$ multiplica por $n$ en estos grupos; lo mismo vale en las demás componentes, identificadas por las traslaciones del espacio de lazos. Por hipótesis, todos esos mapas son isomorfismos. Así, la precomposición es una equivalencia débil de espacios de aplicaciones.
+
+Tras sustituir el mapa de grado por su inclusión en el cilindro, el mapa inducido de espacios de aplicaciones es además una fibración, pues el dominio es cofibrante y $RZ$ es fibrante estable. Es, por tanto, una fibración acíclica. Esto proporciona los levantamientos frente a los nuevos generadores, incluidos los de sus parámetros de homotopía; los generadores de $J$ ya tienen levantamientos por la fibrancia estable de $RZ$. Así, $RZ$ es fibrante racional y local.
+
+Veamos también el último paso directamente sobre clases de aplicaciones. El funtor $[-,Z]_s$ envía las cofibraciones racionales acíclicas entre objetos cofibrantes a isomorfismos. El lema de Ken Brown da entonces la misma propiedad para las equivalencias racionales entre cofibrantes. Para una equivalencia racional arbitraria $f\colon Y\to W$, elegimos los reemplazos cofibrantes de ambos objetos en la estructura \emph{estable}:
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+QY\arrow[r,"Qf"]\arrow[d,"q_Y","\simeq"']
+&QW\arrow[d,"q_W","\simeq"']\\
+Y\arrow[r,"f"']&W.
+\end{tikzcd}
+\]
+Las flechas verticales son equivalencias estables y también racionales; por dos de tres, $Qf$ es racional. Obtenemos el cuadrado
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+{[W,Z]_s}\arrow[r,"f^*"]\arrow[d,"q_W^*","\simeq"']
+&{[Y,Z]_s}\arrow[d,"q_Y^*","\simeq"']\\
+{[QW,Z]_s}\arrow[r,"(Qf)^*","\simeq"']&{[QY,Z]_s}.
+\end{tikzcd}
+\]
+Las otras tres flechas son isomorfismos y, en consecuencia, también lo es $f^*$. Esto es precisamente la localidad de $Z$.
+\end{proof}
+
+\begin{nota}
+Los cilindros aseguran que estamos usando cofibraciones y los discos permiten controlar las homotopías de todos los órdenes. Una biyección en clases de homotopía, por sí sola, no da los levantamientos requeridos para las composiciones celulares.\footnote{En la clase 22 se indicaron como generadores los propios mapas de grado. Se precisó oralmente que los reemplazos $QY$ y $QW$ deben tomarse en la estructura estable.}
+\end{nota}
+
+\Needspace{8\baselineskip}
+\subsection{Descomposición como coproducto de esferas racionales}\label{sub:descomposicion-racional}
+La equivalencia con la subcategoría de objetos locales del \S\ref{sub:subcategoria-local} da, para todo $E$,
+\[
+L_E\colon\Ho(\Sp_E^{\mathbb N})
+\xrightarrow{\ \simeq\ }
+\left.\Ho(\Sp^{\mathbb N})\right|_{E\text{-locales}}.
+\]
+En particular,
+\[
+[X,Y]_E\cong[L_EX,L_EY]_s
+\xrightarrow[\simeq]{\ \eta_X^*\ }[X,L_EY]_s.
+\]
+La última biyección solo requiere localizar el codominio, porque $L_EY$ es local.
+
+Sea $X$ un espectro. La aplicación $X\to X_{\mathbb Q}$ es una equivalencia racional y $X_{\mathbb Q}$ es local. Por el \cref{lema:local-racional}, esto identifica naturalmente
+\[
+\pi_n(X_{\mathbb Q})\cong\pi_n(X)\otimes\mathbb Q.
+\]
+Elijamos una base $J_n$ de este espacio vectorial y escribamos
+\[
+\pi_n(X_{\mathbb Q})\cong\mathbb Q[J_n],
+\qquad J=\coprod_{n\in\mathbb Z}J_n,
+\qquad |x|=n\quad(x\in J_n).
+\]
+Aquí $\mathbb Q[J_n]$ denota el espacio vectorial libre, es decir, una suma directa de copias de $\mathbb Q$. Como $RX_{\mathbb Q}$ es un $\Omega$-espectro, cada elemento $x$ de la base tiene un representante mediante un morfismo desde $\sh^{|x|}\Sph$; si hace falta, se usa su cola celular cofinal. Reunidos, estos representantes dan
+\[
+a\colon\bigvee_{x\in J}\sh^{|x|}\Sph
+\longrightarrow RX_{\mathbb Q}.
+\]
+El codominio es local, de modo que $a$ factoriza de manera única en la categoría estable por la racionalización del dominio. Además,
+\[
+\Bigl(\bigvee_{x\in J}\sh^{|x|}\Sph\Bigr)_{\mathbb Q}
+\simeq\bigvee_{x\in J}\sh^{|x|}\Sph_{\mathbb Q}.
+\]
+Para comprobarlo sin anticipar la descripción por smash, el mapa desde el coproducto original al coproducto racional es una equivalencia racional, por aditividad de la homotopía. El codominio tiene grupos de homotopía racionales y es local por el lema anterior, de modo que cumple la propiedad de la racionalización. El argumento incluye la conmutación con los desplazamientos.
+
+Obtenemos así un morfismo en la categoría homotópica estable
+\[
+\varphi\colon\bigvee_{x\in J}\sh^{|x|}\Sph_{\mathbb Q}
+\longrightarrow RX_{\mathbb Q}.
+\]
+No se afirma que esta factorización sea una aplicación estricta para los modelos elegidos: puede representarse por un zigzag.
+
+Veamos que $\varphi$ es una equivalencia estable. Los dos coproductos intervienen mediante la aplicación de racionalización
+\[
+\eta\colon\bigvee_{x\in J}\sh^{|x|}\Sph
+\longrightarrow\bigvee_{x\in J}\sh^{|x|}\Sph_{\mathbb Q}.
+\]
+Por la \cref{prop:esfera-pequena}, los grupos de homotopía de los coproductos son las sumas de los grupos de los sumandos. Tras racionalizar, cada esfera desplazada solo contribuye en su propio grado. La aplicación $a_*\otimes1$ lleva el generador de cada sumando $x\in J_n$ al mismo elemento $x$, y es la identidad bajo las identificaciones con $\mathbb Q[J_n]$. El diagrama completo es
+\[
+\begin{tikzcd}[column sep=5em,row sep=3.6em]
+\mathbb Q[J_n]\arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(i)}"]\arrow[r,"1"]\arrow[d,"\simeq"']
+&\mathbb Q[J_n]\arrow[d,"\simeq"]\\
+\pi_n(\textstyle\bigvee_{x\in J}\sh^{|x|}\Sph)\otimes\mathbb Q\arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(ii)}" {pos=.32,xshift=-3.2em,yshift=.55em}]\arrow[r,"a_*\otimes1","\simeq"']
+\arrow[d,"\eta_*\otimes1","\simeq"']
+&\pi_n(RX_{\mathbb Q})\otimes\mathbb Q\\
+\pi_n(\textstyle\bigvee_{x\in J}\sh^{|x|}\Sph_{\mathbb Q})\otimes\mathbb Q\arrow[ur,"\varphi_*\otimes1","\simeq"']&{}\\
+\pi_n(\textstyle\bigvee_{x\in J}\sh^{|x|}\Sph_{\mathbb Q})\arrow[ur,phantom,"\textcolor{grisCIMAT}{\scriptstyle(iii)}" {pos=.52,xshift=-.8em}]\arrow[u,"\simeq"]\arrow[r,"\varphi_*"']
+&\pi_n(RX_{\mathbb Q})\arrow[uu,"\simeq"'].
+\end{tikzcd}
+\]
+\begin{regiones}
+\item Las bases identifican $a_*\otimes1$ con la identidad del espacio libre.
+\item La factorización de $a$ por la racionalización da $\varphi\eta=a$ en la categoría estable. Como $\eta$ es una equivalencia racional, también $\varphi_*\otimes1$ es un isomorfismo.
+\item La aplicación de un grupo a su racionalización es natural. Para los dos grupos de la fila inferior es un isomorfismo, pues ambos espectros son locales.
+\end{regiones}
+Por tanto, $\varphi_*$ es un isomorfismo en cada grado y concluimos que
+\[
+X_{\mathbb Q}\simeq RX_{\mathbb Q}
+\simeq\bigvee_{x\in J}\sh^{|x|}\Sph_{\mathbb Q}.
+\]
+La descomposición depende de la elección de bases; su existencia vale para todo espectro, sin hipótesis de finitud ni de acotación de sus grupos.
+
+\Needspace{15\baselineskip}
+\subsection{Cálculo de todos los morfismos racionales}\label{sub:mapas-racionales}
+Para dos espectros $X,Y$, usemos la descomposición anterior del dominio. La propiedad universal del coproducto y la localidad de $Y_{\mathbb Q}$ dan
+\[
+\begin{aligned}
+[X,Y]_{\mathbb Q}
+&\cong[X_{\mathbb Q},Y_{\mathbb Q}]_s\\
+&\cong\left[\bigvee_{x\in J}\sh^{|x|}\Sph_{\mathbb Q},Y_{\mathbb Q}\right]_s\\
+&\cong\prod_{x\in J}[\sh^{|x|}\Sph_{\mathbb Q},Y_{\mathbb Q}]_s\\
+&\cong\prod_{x\in J}\pi_{|x|}(Y_{\mathbb Q})\\
+&\cong\prod_{n\in\mathbb Z}\operatorname{Fun}(J_n,\pi_n(Y_{\mathbb Q}))\\
+&\cong\prod_{n\in\mathbb Z}\Hom_{\mathbb Q}
+\bigl(\mathbb Q[J_n],\pi_n(Y_{\mathbb Q})\bigr)\\
+&\cong\prod_{n\in\mathbb Z}\Hom_{\mathbb Q}
+\bigl(\pi_n(X_{\mathbb Q}),\pi_n(Y_{\mathbb Q})\bigr).
+\end{aligned}
+\]
+En el cuarto paso se usa
+\[
+[\sh^n\Sph_{\mathbb Q},Y_{\mathbb Q}]_s
+\cong[\sh^n\Sph,Y_{\mathbb Q}]_s=\pi_n(Y_{\mathbb Q}).
+\]
+El penúltimo paso es la propiedad universal del espacio vectorial libre: una función sobre la base se extiende de manera única a una aplicación lineal. Por eso aparece un producto de grupos de morfismos, aunque cada espacio libre se defina mediante una suma directa.
+
+El isomorfismo compuesto envía un morfismo a sus aplicaciones inducidas en homotopía. Para comprobarlo, basta restringirlo al sumando correspondiente a cada elemento de la base: la imagen es precisamente el valor del morfismo inducido sobre ese elemento. Así, aunque elegimos bases para demostrar la biyección, la biyección final es canónica y natural.
+
+\Needspace{8\baselineskip}
+\subsection{Equivalencia con los espacios vectoriales graduados}\label{sub:vectoriales-graduados}
+Denotemos por $\Vect_{\mathbb Q}^{\mathbb Z}$ la categoría de espacios vectoriales racionales graduados por $\mathbb Z$, con aplicaciones lineales de grado cero.
+
+\Needspace{7\baselineskip}
+\begin{teo}\label{teo:clasificacion-racional}
+El funtor
+\[
+\pi_*\colon\Ho(\Sp_{\mathbb Q}^{\mathbb N})
+\longrightarrow\Vect_{\mathbb Q}^{\mathbb Z},
+\qquad X\longmapsto\pi_*(X_{\mathbb Q}),
+\]
+que en morfismos toma las aplicaciones inducidas, es una equivalencia de categorías.
+\end{teo}
+\begin{proof}
+El cálculo anterior demuestra que es completamente fiel. En efecto, identifica cada grupo de morfismos con el grupo de aplicaciones lineales de grado cero entre las imágenes. La acción del funtor sobre un morfismo y sus extremos queda descrita por
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+E\arrow[d,"f"']\arrow[r,mapsto]&\pi_*(E_{\mathbb Q})\arrow[d,"f_*"]\\
+F\arrow[r,mapsto]&\pi_*(F_{\mathbb Q}).
+\end{tikzcd}
+\]
+Es también esencialmente sobreyectivo. Si $V_*$ es un espacio vectorial graduado, elijamos bases $J_n$ con $V_n\cong\mathbb Q[J_n]$, pongamos $J=\coprod_nJ_n$ y consideremos
+\[
+\bigvee_{x\in J}\sh^{|x|}\Sph_{\mathbb Q}.
+\]
+Su grupo de homotopía en grado $n$ es $\mathbb Q[J_n]\cong V_n$. Por tanto, $V_*$ es isomorfo a la imagen de este espectro. Las dos propiedades probadas caracterizan las equivalencias de categorías.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\subsection{El telescopio de los múltiplos de la identidad}\label{sub:telescopio-racional}
+En la categoría estable, la aditividad permite considerar $m\cdot1_X$ para cada entero $m$. Elijamos representantes compatibles con un modelo del telescopio y formemos
+\[
+T_X=\operatorname*{hocolim}\bigl(X\xrightarrow{\ 2\ }X
+\xrightarrow{\ 3\ }X\xrightarrow{\ 4\ }\cdots\bigr).
+\]
+Se pueden escoger aplicaciones estrictas tras reemplazos adecuados; la fórmula designa el telescopio homotópico de esos representantes. Los grupos de homotopía estables conmutan con los telescopios y la bilinealidad identifica los mapas inducidos con la multiplicación por los enteros correspondientes. Así obtenemos el diagrama
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\pi_k(X)\arrow[r]\arrow[ddr,bend right=30,"b\mapsto b\otimes1"']
+&\pi_k(T_X)\arrow[d,"\simeq"]\\
+&\displaystyle\varinjlim\bigl(\pi_k(X)\xrightarrow{2}\pi_k(X)
+\xrightarrow{3}\cdots\bigr)\arrow[d,"\simeq"]\\
+&\pi_k(X)\otimes\mathbb Q.
+\end{tikzcd}
+\]
+El último isomorfismo se calcula como para la esfera racional. Si numeramos las etapas desde $j=1$, un elemento $b$ de la etapa $j$ representa $b\otimes1/j!$. La compatibilidad resulta de
+\[
+(j+1)b\otimes\frac1{(j+1)!}=b\otimes\frac1{j!}.
+\]
+Todo denominador divide algún factorial, lo que da la sobreyectividad. Si $b\otimes1/j!$ es cero, algún entero no nulo anula $b$, y un producto de enteros de etapas posteriores contiene ese factor; por tanto, la clase de $b$ ya es cero en el colímite. Esto prueba la inyectividad.
+
+La aplicación natural $X\to T_X$ es una equivalencia racional, y $T_X$ es local por el \cref{lema:local-racional}. La unicidad de la racionalización da
+\[
+X_{\mathbb Q}\simeq T_X.
+\]
+Si exigimos que el modelo sea fibrante en la estructura racional, tomamos $RT_X$. El reemplazo no altera su clase estable ni su propiedad universal.
+
+\Needspace{8\baselineskip}
+\subsection{Racionalización y localización en un primo mediante smash}\label{sub:smash-racional}
+Usaremos la compatibilidad
+\[
+E\wedge\operatorname*{hocolim}_{i\in I}X(i)
+\simeq\operatorname*{hocolim}_{i\in I}\bigl(E\wedge X(i)\bigr).
+\]
+En un modelo monoidal adecuado de espectros, después de los reemplazos cofibrantes, el smash con $E$ es un funtor de Quillen izquierdo; su derivado preserva los colímites homotópicos. Esta justificación requiere un modelo monoidal y no se aplica directamente al smash secuencial de Adams. Para los telescopios que necesitamos basta usar la presentación por la cofibra de $1$ menos el desplazamiento en un coproducto. El smash derivado preserva ese coproducto por adjunción y la cofibra por exactitud.
+
+Aplicándolo al telescopio de la esfera, tenemos
+\[
+\begin{aligned}
+X\wedge\Sph_{\mathbb Q}
+&\simeq X\wedge\operatorname*{hocolim}
+\bigl(\Sph\xrightarrow{2}\Sph\xrightarrow{3}\cdots\bigr)\\
+&\simeq\operatorname*{hocolim}
+\bigl(X\wedge\Sph\xrightarrow{1\wedge2}X\wedge\Sph
+\xrightarrow{1\wedge3}\cdots\bigr).
+\end{aligned}
+\]
+La unidad derecha y la bilinealidad del smash dan el diagrama
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+X\wedge\Sph\arrow[r,"1\wedge2"]\arrow[d,"\rho_X","\simeq"']
+&X\wedge\Sph\arrow[r,"1\wedge3"]\arrow[d,"\rho_X","\simeq"']
+&X\wedge\Sph\arrow[r]\arrow[d,"\rho_X","\simeq"']&\cdots\\
+X\arrow[r,"2"']&X\arrow[r,"3"']&X\arrow[r]&\cdots.
+\end{tikzcd}
+\]
+En efecto, $1_X\wedge(n\cdot1_{\Sph})=n(1_X\wedge1_{\Sph})$, y las unidades identifican esta aplicación con $n\cdot1_X$. El colímite homotópico de la fila inferior es el telescopio anterior. Concluimos
+\[
+X\wedge\Sph_{\mathbb Q}\simeq X_{\mathbb Q}.
+\]
+El mismo razonamiento se aplica a la localización en un primo. Si enumeramos los enteros positivos mayores que $1$ y coprimos con $p$ como $a_1,a_2,\ldots$, entonces
+\[
+\begin{aligned}
+X_{(p)}
+&\simeq\operatorname*{hocolim}
+\bigl(X\xrightarrow{a_1}X\xrightarrow{a_2}X\longrightarrow\cdots\bigr)\\
+&\simeq X\wedge\Sph_{(p)},
+\qquad\pi_k(X_{(p)})\cong\pi_k(X)\otimes\mathbb Z_{(p)}.
+\end{aligned}
+\]
+En efecto, la demostración del \cref{lema:local-racional} se aplica a los grados primos con $p$ en lugar de a todos los grados no nulos. Caracteriza los espectros $p$-locales por la invertibilidad de esos enteros en cada grupo de homotopía. La inclusión de la primera etapa induce la localización algebraica, de modo que es una equivalencia $p$-local con codominio local.
+
+La unicidad del espectro de Eilenberg--Mac Lane, probada por adjunción de celdas en el capítulo~\ref{cap:torres} permitió reconocer la esfera racional. Ahora podemos aplicar la clasificación a un espectro con grupos no nulos en infinitos grados.
