@@ -1,0 +1,55 @@
+\Needspace{13\baselineskip}
+\section{Módulos y el problema del producto relativo}\label{sec:modulos-relativo}
+
+\Needspace{8\baselineskip}
+\subsection{La acción sobre los coeficientes de Eilenberg--Mac Lane}\label{sub:accion-em}
+
+Sea $R$ un anillo conmutativo con unidad y $M$ un $R$-módulo. La acción $R\otimes_{\mathbb Z}M\to M$ da el producto cruzado
+\[
+\widetilde H^m(X;R)\otimes_{\mathbb Z}\widetilde H^n(Y;M)
+\longrightarrow \widetilde H^{m+n}(X\wedge Y;M).
+\]
+Se usa la construcción del producto ordinario con la acción escalar en el paso de cambio de coeficientes. En particular, tomando $m,n\geq1$, la acción determina, mediante Künneth, Hurewicz y coeficientes universales, la clase de una aplicación
+\[
+K(R,m)\wedge K(M,n)\longrightarrow K(M,m+n).
+\]
+Las comparaciones naturales del \S\ref{sec:multiplicacion-em} se aplican con $M$ en el segundo factor y en el codominio. La clase de cada compuesto con las funciones estructurales corresponde a la misma acción escalar. Así se obtiene un morfismo $\mu_M\colon HR\wedge HM\to HM$ en $\Ho(\Sp^{\mathbb N})$. Los dos recorridos de la asociatividad inducen $(rs)x$ y $r(sx)$ en $\pi_0$. La unidad induce $x\mapsto1_Rx$. Estos cálculos detectan las igualdades requeridas, por el argumento del \cref{ejer:deteccion-pi0}, aplicado ahora a mapas con codominio $HM$. En efecto, para $Z$ conectivo, el mismo cálculo de cocadenas da $[Z,HM]_s\cong\Hom_{\mathbb Z}(\pi_0(Z),M)$, pues solo usa la estructura de grupo abeliano del coeficiente.
+
+Decimos que $HM$ es un $HR$-módulo en la categoría homotópica. Si $A$ y $B$ son dos módulos de este tipo, un morfismo de módulos es un mapa estable $f\colon A\to B$ para el cual conmuta
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+HR\wedge A\arrow[r,"1\wedge f"]\arrow[d,"\mu_A"']&
+HR\wedge B\arrow[d,"\mu_B"]\\
+A\arrow[r,"f"']&B.
+\end{tikzcd}
+\]
+Las acciones y la igualdad de los dos recorridos están dadas en $\Ho(\Sp^{\mathbb N})$.
+
+\Needspace{8\baselineskip}
+\subsection{El coecualizador de las dos acciones}\label{sub:balance}
+
+Para módulos $M$ y $N$ sobre un anillo conmutativo $R$, el tensor sobre $R$ es el coecualizador
+\[
+\begin{tikzcd}[column sep=huge]
+R\otimes_{\mathbb Z}M\otimes_{\mathbb Z}N
+\arrow[r,shift left=.55ex,"\mu_M\otimes1"]
+\arrow[r,shift right=.55ex,"(1\otimes\mu_N)(B_{R,M}\otimes1)"']&
+M\otimes_{\mathbb Z}N\arrow[r]&M\otimes_RN.
+\end{tikzcd}
+\]
+Las dos flechas envían $r\otimes x\otimes y$ a $rx\otimes y$ y a $x\otimes ry$, respectivamente. El cociente impone la relación de balanceo entre ambas acciones.
+
+\anclaLibro{balance-modulos}Para un espectro anillo conmutativo $R$ y módulos $A,B$ sobre él, buscamos un objeto $A\wedge_R B$ mediante el mismo patrón
+\[
+\begin{tikzcd}[column sep=huge]
+R\wedge A\wedge B
+\arrow[r,shift left=.55ex,"\mu_A\wedge1"]
+\arrow[r,shift right=.55ex,"(1\wedge\mu_B)(B_{R,A}\wedge1)"']&
+A\wedge B\arrow[r,dashed]&A\wedge_R B.
+\end{tikzcd}
+\]
+Se sobreentienden los asociadores. La simetría permite usar la acción izquierda de $R$ sobre $A$ como acción derecha sobre el mismo módulo. La flecha discontinua indica el cociente que buscamos. En efecto, si existiera este coecualizador, dar un morfismo de $A\wedge_R B$ a un espectro $Z$ equivaldría a dar un morfismo $b\colon A\wedge B\to Z$ para el cual $b(\mu_A\wedge1)=b(1\wedge\mu_B)(B_{R,A}\wedge1)$. Esta es la condición de balance sobre $R$.
+
+La categoría homotópica estable carece, en general, de los límites y colímites ordinarios que requiere esta estrategia. Los límites y colímites homotópicos se construyen a partir de diagramas de espectros con mapas efectivos. Para obtener las propiedades de un producto relativo, también hacen falta las compatibilidades de las acciones. Un modelo de espectros con smash simétrico monoidal permite formularlas antes de localizar. Al localizar, buscamos una equivalencia con $\Ho(\Sp^{\mathbb N})$.
+
+La pregunta que queda planteada para la construcción del producto relativo es la siguiente. ¿Cómo elegir el smash, las acciones y sus compatibilidades de manera que el coecualizador imponga la relación de balance y, tras derivar, proporcione un producto sobre módulos que respete las equivalencias? La obstrucción de Lewis delimitará qué condiciones son compatibles.

@@ -1,0 +1,132 @@
+\Needspace{13\baselineskip}
+\section{Productos externos, internos y signos}\label{sec:productos-clases}
+
+\Needspace{8\baselineskip}
+\subsection{Producto externo y homomorfismos de conexión}\label{sub:producto-externo}
+
+\anclaLibro{producto-externo}En una teoría reducida $\widetilde h^{\,*}$ consideremos aplicaciones bilineales naturales
+\[
+\mu_{X,Y}^{n,m}\colon
+\widetilde h^{\,n}(X)\otimes\widetilde h^{\,m}(Y)
+\longrightarrow\widetilde h^{\,n+m}(X\wedge Y).
+\]
+Escribiremos $a\times b=\mu(a\otimes b)$ para el \emph{producto externo}. La naturalidad se entiende en ambos espacios. La compatibilidad con la estructura cohomológica incluye los homomorfismos de conexión.
+
+Si $A\hookrightarrow X$ es una cofibración, los cuadrados requeridos son
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\widetilde h^{\,n}(A)\otimes\widetilde h^{\,m}(Y)
+ \arrow[r,"\delta\otimes1"]\arrow[d,"\mu"']&
+\widetilde h^{\,n+1}(X/A)\otimes\widetilde h^{\,m}(Y)\arrow[d,"\mu"]\\
+\widetilde h^{\,n+m}(A\wedge Y)\arrow[r,"\delta"]&
+\widetilde h^{\,n+m+1}((X/A)\wedge Y),
+\end{tikzcd}
+\]
+y, para la conexión en el segundo factor,
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\widetilde h^{\,n}(Y)\otimes\widetilde h^{\,m}(A)
+ \arrow[r,"(-1)^n(1\otimes\delta)"]\arrow[d,"\mu"']&
+\widetilde h^{\,n}(Y)\otimes\widetilde h^{\,m+1}(X/A)\arrow[d,"\mu"]\\
+\widetilde h^{\,n+m}(Y\wedge A)\arrow[r,"\delta"]&
+\widetilde h^{\,n+m+1}(Y\wedge(X/A)).
+\end{tikzcd}
+\]
+En términos de elementos, estas condiciones dicen
+\[
+\delta(a\times b)=\delta a\times b,
+\qquad
+\delta(b\times a)=(-1)^{|b|}b\times\delta a,
+\]
+con la conexión y la cofibración correspondientes en cada fórmula.
+
+En la segunda igualdad la operación de grado uno atraviesa la clase $b$. En particular, para la inclusión en el cono, la conexión es el isomorfismo de suspensión. Suspender el segundo factor introduce entonces un signo si el grado del primero es impar. Esta diferencia entre las variables será importante al representar el producto.
+
+\Needspace{8\baselineskip}
+\subsection{Asociatividad, unidad y conmutatividad graduada}\label{sub:axiomas-externos}
+
+La asociatividad compara los dos productos triples mediante el asociador del smash.
+
+\Needspace{7\baselineskip}
+\begin{ejer}\label{ejer:asociatividad}
+Escribir el diagrama que expresa la asociatividad del producto externo.
+\end{ejer}
+\begin{sol}
+Identifiquemos canónicamente las dos asociaciones del producto tensorial triple. Para $\alpha_{X,Y,Z}\colon(X\wedge Y)\wedge Z\to X\wedge(Y\wedge Z)$ obtenemos el diagrama
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\widetilde h^{\,n}(X)\otimes\widetilde h^{\,m}(Y)\otimes\widetilde h^{\,k}(Z)\arrow[r,"\mu\otimes1"]\arrow[d,"1\otimes\mu"']&
+\widetilde h^{\,n+m}(X\wedge Y)\otimes\widetilde h^{\,k}(Z)\arrow[d,"\mu"]\\
+\widetilde h^{\,n}(X)\otimes\widetilde h^{\,m+k}(Y\wedge Z)\arrow[d,"\mu"']&
+\widetilde h^{\,n+m+k}((X\wedge Y)\wedge Z)\\
+\widetilde h^{\,n+m+k}(X\wedge(Y\wedge Z))\arrow[ur,"\alpha_{X,Y,Z}^{*}"']&
+\end{tikzcd}
+\]
+Así, $\mu(\mu(a,b),c)=\alpha_{X,Y,Z}^{*}\mu(a,\mu(b,c))$. La flecha inducida por $\alpha$ apunta en ese sentido porque la cohomología es contravariante. Esta igualdad es precisamente el axioma de asociatividad, escrito con todos sus dominios.
+\end{sol}
+
+Una unidad es una clase $1\in\widetilde h^{\,0}(S^0)$ para la cual conmutan los siguientes triángulos en cada grado $n$ y para todo espacio $X$.
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\widetilde h^{\,n}(X)\arrow[r,"1\otimes(-)"]\arrow[dr,equal]&
+\widetilde h^{\,0}(S^0)\otimes\widetilde h^{\,n}(X)\arrow[d,"\lambda_X^{*\,-1}\mu"]\\
+&\widetilde h^{\,n}(X),
+\end{tikzcd}
+\]
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\widetilde h^{\,n}(X)\arrow[r,"(-)\otimes1"]\arrow[dr,equal]&
+\widetilde h^{\,n}(X)\otimes\widetilde h^{\,0}(S^0)\arrow[d,"\rho_X^{*\,-1}\mu"]\\
+&\widetilde h^{\,n}(X).
+\end{tikzcd}
+\]
+Aquí las flechas verticales incluyen el producto hacia $S^0\wedge X$ o $X\wedge S^0$ y después el isomorfismo inducido por el inverso de la unidad del smash. En particular, para $a\in\widetilde h^{\,n}(X)$ obtenemos $1\times a=a$ y $a\times1=a$ bajo esas identificaciones.
+
+La conmutatividad graduada se expresa mediante
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\widetilde h^{\,n}(X)\otimes\widetilde h^{\,m}(Y)
+ \arrow[r,"\mu"]\arrow[d,"(-1)^{nm}\,T"']&
+\widetilde h^{\,n+m}(X\wedge Y)\arrow[d,"B_{Y,X}^{*}"]\\
+\widetilde h^{\,m}(Y)\otimes\widetilde h^{\,n}(X)\arrow[r,"\mu"]&
+\widetilde h^{\,n+m}(Y\wedge X).
+\end{tikzcd}
+\]
+Aquí $T(a\otimes b)=b\otimes a$ y $B$ es la simetría del smash. El signo procede del intercambio de los grados. En efecto, para pasar una suspensión de grado $n$ a través de otra de grado $m$ interviene la simetría de las esferas, de grado $(-1)^{nm}$.
+
+\Needspace{8\baselineskip}
+\subsection{El producto cup}\label{sub:producto-cup}
+
+\Needspace{7\baselineskip}
+\begin{ejer}\label{ejer:cup}
+Suponiendo los axiomas anteriores, para un espacio no punteado $X$, definir un producto en $h^*(X)=\widetilde h^{\,*}(X_+)$ y comprobar que es natural, asociativo, unitario y graduadamente conmutativo. Relacionar el producto interno con el externo.
+\end{ejer}
+\begin{sol}
+La diagonal punteada $\Delta_X\colon X_+\to X_+\wedge X_+$ define
+\[
+a\smile b:=\Delta_X^*(a\times b).
+\]
+La naturalidad y la bilinealidad se heredan del producto externo y de la diagonal. La igualdad de los dos mapas diagonales triples y la asociatividad de $\mu$ dan
+\[
+(a\smile b)\smile c=a\smile(b\smile c).
+\]
+Sea $\epsilon_X\colon X_+\to S^0$ el mapa que envía $X$ al punto no base. La clase $1_X=\epsilon_X^*(1)$ es unidad porque componer $\Delta_X$ con $\epsilon_X\wedge\id$ o con $\id\wedge\epsilon_X$ da, tras las identificaciones de unidad, la identidad de $X_+$. Finalmente, $B\Delta_X=\Delta_X$ y la conmutatividad graduada externa implican
+\[
+a\smile b=(-1)^{nm}b\smile a,
+\qquad a\in h^n(X),\quad b\in h^m(X).
+\]
+Así, $h^*(X)$ es un anillo graduado con unidad. La misma afirmación de unidad no se extiende sin más a la teoría reducida de un espacio punteado arbitrario.
+
+Por ejemplo, en cohomología ordinaria integral reducida de $S^1$ el grupo de grado uno es $\mathbb Z$ y el de grado cero es nulo. Ninguna clase de grado cero puede actuar como identidad sobre un generador de grado uno.
+
+Usando $(X\times Y)_+\cong X_+\wedge Y_+$, se recupera el producto externo mediante
+\[
+a\times b=\operatorname{pr}_1^*a\smile\operatorname{pr}_2^*b.
+\]
+Para comprobarlo, la naturalidad de $\mu$ identifica el lado derecho con el pullback de $a\times b$ por
+\[
+(X\times Y)_+\xrightarrow{\Delta}(X\times Y)_+\wedge(X\times Y)_+
+\xrightarrow{\operatorname{pr}_1\wedge\operatorname{pr}_2}X_+\wedge Y_+.
+\]
+Este compuesto es la identificación canónica anterior. A la inversa, el pullback del producto externo por $\Delta_X$ es, por definición, el producto cup. Así recuperamos una operación de la otra para los espacios con punto base disjunto que intervienen en $h^*$.
+\end{sol}

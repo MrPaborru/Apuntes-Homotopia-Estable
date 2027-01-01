@@ -1,0 +1,101 @@
+\Needspace{13\baselineskip}
+\section{Objetos anillo en homotopía y generación par}\label{sec:anillos-homotopia}
+
+\Needspace{8\baselineskip}
+\subsection{Los axiomas de un objeto anillo}\label{sub:axiomas-anillo}
+
+\anclaLibro{h-anillo}Un \emph{$H$-anillo conmutativo} consta de un espectro $E$ y de morfismos
+\[
+u\colon\Sph\longrightarrow E,
+\qquad m\colon E\wedge E\longrightarrow E,
+\]
+que satisfacen asociatividad, las dos condiciones de unidad y conmutatividad. Sus diagramas son
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+(E\wedge E)\wedge E\arrow[rr,"m\wedge1"]\arrow[d,"\alpha"']&&E\wedge E\arrow[d,"m"]\\
+E\wedge(E\wedge E)\arrow[r,"1\wedge m"]&E\wedge E\arrow[r,"m"]&E,
+\end{tikzcd}
+\]
+es decir,
+\[
+m(m\wedge1)=m(1\wedge m)\alpha.
+\]
+Las unidades y la simetría se expresan por
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\Sph\wedge E\arrow[r,"u\wedge1","\textcolor{grisCIMAT}{\scriptstyle(i)}"' {pos=.75}]\arrow[dr,"\lambda_E"']&E\wedge E\arrow[d,"m"]&
+E\wedge\Sph\arrow[l,"1\wedge u"',"\textcolor{grisCIMAT}{\scriptstyle(ii)}" {pos=.75}]\arrow[dl,"\rho_E"]\\
+&E&
+\end{tikzcd}
+\qquad
+\begin{tikzcd}[column sep=large,row sep=large]
+E\wedge E\arrow[r,"B"]\arrow[dr,"m"']&E\wedge E\arrow[d,"m"]\\
+&E.
+\end{tikzcd}
+\]
+\begin{regiones}
+\item La unidad izquierda exige $m(u\wedge1)=\lambda_E$.
+\item La unidad derecha exige $m(1\wedge u)=\rho_E$.
+\end{regiones}
+El último triángulo exige $mB=m$. Todas las igualdades se formulan en la categoría homotópica. No exigimos una multiplicación estrictamente conmutativa en una categoría de modelos ni una estructura $E_\infty$.
+
+El argumento sobre la unidad aún no da $\theta=\id_E$. El mismo problema aparece al comparar los dos productos triples y los productos intercambiados. Los axiomas sobre clases representadas por espacios no eliminan automáticamente los defectos de los mapas de espectros. Esto impide concluir por ese argumento que el representante elegido sea un objeto anillo conmutativo. Tampoco excluye que otra elección de la multiplicación o del representante satisfaga todos los axiomas.
+
+¿Dónde aparecen las obstrucciones a elegir representantes compatibles? Consideremos el criterio que parte de productos y unidades por niveles
+\[
+E_n\wedge E_k\longrightarrow E_{n+k},
+\qquad S^n\longrightarrow E_n,
+\]
+con las compatibilidades homotópicas correspondientes, y una condición escrita como
+\[
+\varprojlim\nolimits_n^{1}\,\widetilde E^{\,n-1}(E_n)=0.
+\]
+El criterio propone ajustar los representantes para obtener una estructura de anillo en homotopía. Es importante precisar qué parte de la cuestión controla la anulación escrita arriba.\footnote{La clase 24 enunció este criterio sin precisar todas las compatibilidades del sistema ni dar una demostración. Tampoco se presentó un ejemplo que excluyera toda elección de estructura multiplicativa.}
+
+La sucesión de Milnor para un telescopio $Z\simeq\operatorname*{hocolim}_n Z_n$ tiene la forma
+\[
+0\longrightarrow\varprojlim\nolimits_n^{1}E^{q-1}(Z_n)
+\longrightarrow E^q(Z)
+\longrightarrow\varprojlim\nolimits_n E^q(Z_n)
+\longrightarrow0.
+\]
+Tomando la presentación $E\simeq\operatorname*{hocolim}_nF_nE_n$, tenemos
+\[
+E^q(F_nE_n)\cong\widetilde E^{\,q+n}(E_n),
+\]
+y para $q=0$ el término de límite derivado es precisamente el grupo indicado. Las transiciones están inducidas por la estructura del espectro y los isomorfismos de suspensión. En efecto, un elemento de la torre en grado $q$ es una clase sobre $E_{n+1}$ que, para pasar al índice $n$, se restringe a $E_n\wedge S^1$ mediante la función estructural y se desuspende. La sobreyectividad en la sucesión de Milnor da una extensión de cada familia compatible en grado cero. El grupo de límite derivado mide el núcleo de la restricción de los mapas $E\to E$ a las etapas de esta presentación. Si se anula, dos endomorfismos que coinciden en todas las etapas son iguales. Para las comparaciones con dominio $E\wedge E$ o $E\wedge E\wedge E$ se necesitan las compatibilidades y las condiciones de obstrucción correspondientes. La igualdad aislada no justifica todos los axiomas multiplicativos.
+
+\Needspace{8\baselineskip}
+\subsection{Clases de morfismos y coherencias}\label{sub:coherencias-anillo}
+
+Recordemos que un espectro $H$-anillo conmutativo es un objeto monoide conmutativo en la categoría homotópica estable. Consta de un espectro $E$ y de morfismos
+\[
+m\colon E\wedge E\longrightarrow E,
+\qquad u\colon\Sph\longrightarrow E,
+\]
+que satisfacen los diagramas del \S\ref{sub:axiomas-anillo} en $\Ho(\Sp^{\mathbb N})$.
+
+Esta estructura conserva las clases de los mapas, pero no registra las homotopías ni las compatibilidades entre ellas. Al trabajar con espectros anillo antes de pasar a la categoría homotópica, se busca una categoría de espectros con un smash simétrico monoidal adecuado. Las estructuras $A_\infty$ y $E_\infty$ también registran coherencias adicionales. Su construcción no se desarrolla aquí.
+
+\Needspace{8\baselineskip}
+\subsection{Finitud par y generación par}\label{sub:generacion-par}
+
+\Needspace{7\baselineskip}
+\begin{defi}\label{defi:generacion-par}
+Un espectro finito $X$ es \emph{par} si $H_*(X;\mathbb Z)$ es libre como grupo abeliano y está concentrado en grados pares. Un espectro $Y$ está \emph{generado parejamente} si todo morfismo $f\colon Z\to Y$ con $Z$ finito admite una factorización
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+Z\arrow[rr,"f"]\arrow[dr]&&Y\\
+&X\arrow[ur]&
+\end{tikzcd}
+\]
+con $X$ finito par. La paridad de $X$ se refiere aquí a la homología. Conviene distinguirla de la construcción $X^{\mathrm{even}}$ de la \cref{defi:espectro-par}, que selecciona los niveles de índice par. La condición sobre $Y$ se denomina \emph{evenly generated}.
+\end{defi}
+
+\Needspace{7\baselineskip}
+\begin{teo}\label{teo:anulacion-fantasmas}
+Si $E$ está generado parejamente y $\pi_j(F)=0$ para todo $j$ impar, todo morfismo fantasmal $E\to F$ es cero.
+\end{teo}
+\begin{nota}
+Admitimos este criterio, cuya demostración se encuentra en \textcite[lección~17, proposición~10]{lurie2010chromatic}. La generación par es una propiedad de factorización desde espectros finitos. La paridad de los grupos de homotopía del dominio no forma parte de su definición. Para eliminar los defectos de los axiomas multiplicativos hay que considerar cada dominio, incluidos los productos smash del representante. En el caso de la cohomología ordinaria comprobaremos directamente las igualdades sin recurrir al criterio.
+\end{nota}

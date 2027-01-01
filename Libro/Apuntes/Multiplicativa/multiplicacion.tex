@@ -1,0 +1,198 @@
+\Needspace{13\baselineskip}
+\section{La multiplicación de Eilenberg--Mac Lane}\label{sec:multiplicacion-em}
+
+\Needspace{8\baselineskip}
+\subsection{La multiplicación del anillo determina los productos de espacios}\label{sub:productos-em}
+
+Sea $R$ un anillo conmutativo con unidad y escribamos $K_n=K(R,n)$. El producto externo de la cohomología ordinaria se representa mediante el diagrama
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\widetilde H^n(X;R)\otimes\widetilde H^k(Y;R)\arrow[r,"\times"]\arrow[d,"\cong"']&
+\widetilde H^{n+k}(X\wedge Y;R)\arrow[d,"\cong"]\\
+{[X,K_n]_*}\otimes{[Y,K_k]_*}\arrow[r]&{[X\wedge Y,K_{n+k}]_*}.
+\end{tikzcd}
+\]
+Construiremos aplicaciones $\mu_{n,k}\colon K_n\wedge K_k\to K_{n+k}$ que dan la flecha inferior por composición con el smash de representantes.
+
+Tomemos $n,k\geq1$. Cada $K_n$ es $(n-1)$-conexo y Hurewicz identifica su primer grupo de homología con $\pi_n(K_n)\cong R$. Para $n=1$ usamos que $\pi_1(K_1)$ ya es abeliano. La fórmula reducida de Künneth proporciona
+\[
+\widetilde H_i(K_n\wedge K_k)=0\quad(i<n+k),
+\qquad
+\widetilde H_{n+k}(K_n\wedge K_k)
+\cong\widetilde H_n(K_n)\otimes\widetilde H_k(K_k).
+\]
+En ese primer grado, los demás sumandos tensoriales y todos los términos $\operatorname{Tor}$ son cero por conectividad. No se necesita que $R$ sea libre como grupo abeliano.
+
+El término $\operatorname{Ext}$ de coeficientes universales también es cero, pues involucra $\widetilde H_{n+k-1}$. Obtenemos la cadena de isomorfismos
+\[
+\begin{aligned}
+[K_n\wedge K_k,K_{n+k}]_*
+&\cong\widetilde H^{n+k}(K_n\wedge K_k;R)\\
+&\cong\Hom_{\mathbb Z}(\widetilde H_{n+k}(K_n\wedge K_k),R)\\
+&\cong\Hom_{\mathbb Z}(\widetilde H_n(K_n)\otimes\widetilde H_k(K_k),R)\\
+&\cong\Hom_{\mathbb Z}(\pi_n(K_n)\otimes\pi_k(K_k),R)\\
+&\cong\Hom_{\mathbb Z}(R\otimes R,R).
+\end{aligned}
+\]
+La multiplicación $m_R\colon R\otimes R\to R$ determina una única clase $[\mu_{n,k}]$ mediante estas identificaciones.
+
+\begin{nota}
+La conmutatividad de $R$ es necesaria para concluir que $HR$ es un $H$-anillo conmutativo. Si $R$ solo es asociativo y unitario, la misma construcción da esos dos axiomas. Además, los cálculos de conectividad anteriores se hacen en grados positivos. No se aplica Hurewicz a $K(R,0)$ como si su homología reducida de grado cero fuera $R$. Los niveles positivos bastan para los argumentos estables, pasando a un subsistema cofinal.
+\end{nota}
+
+Para identificar esta clase, consideremos las clases universales de $K_n$ y $K_k$, correspondientes a las identidades de ambos espacios. Su producto cruzado usual evalúa sobre el producto de los ciclos que representan $r$ y $s$ como $rs$. Puesto que esos productos generan la homología en grado $n+k$, obtenemos precisamente $[\mu_{n,k}]$. Por naturalidad, si $a$ y $b$ están representados por $f\colon X\to K_n$ y $g\colon Y\to K_k$, respectivamente, su producto está representado por
+\[
+X\wedge Y\xrightarrow{f\wedge g}K_n\wedge K_k
+\xrightarrow{\mu_{n,k}}K_{n+k}.
+\]
+Los representantes $\mu_{n,k}$ solo están determinados hasta homotopía. Por eso comprobaremos compatibilidades hasta homotopía con las funciones estructurales, que es lo que exige la definición de morfismo débil de espectros.
+
+\Needspace{8\baselineskip}
+\subsection{Isomorfismos compatibles y funciones estructurales}\label{sub:estructura-em}
+
+Fijamos isomorfismos $\alpha_n\colon\pi_n(K_n)\to R$. La función estructural derecha
+\[
+\xi_n\colon K_n\wedge S^1\longrightarrow K_{n+1}
+\]
+se elige para que su clase corresponda a la identidad de $R$ en
+\[
+\begin{aligned}
+\widetilde H^{n+1}(K_n\wedge S^1;R)
+&\cong\widetilde H^n(K_n;R)\\
+&\cong\Hom_{\mathbb Z}(\widetilde H_n(K_n),R)\\
+&\cong\Hom_{\mathbb Z}(\pi_n(K_n),R)
+\cong\Hom_{\mathbb Z}(R,R).
+\end{aligned}
+\]
+La primera identificación es la suspensión. Las restantes son naturales. Escogemos las clases correspondientes a $1_R$ en los grupos de la cohomología de las esferas compatibles con la conexión de suspensión. Con esta elección conmuta el diagrama siguiente.
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\widetilde H^n(S^n;R)\arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(i)}"]\arrow[r,"\delta","\simeq"']\arrow[d,"\cong"']&
+\widetilde H^{n+1}(S^{n+1};R)\arrow[d,"\cong"]\\
+\pi_n(K_n)\arrow[r,"\cong","\textcolor{grisCIMAT}{\scriptstyle(ii)}"' {pos=.69}]&\pi_{n+1}(K_{n+1})\\
+&R\arrow[ul,"\alpha_n^{-1}"]\arrow[u,"\alpha_{n+1}^{-1}"']
+\end{tikzcd}
+\]
+
+\begin{regiones}
+\item La flecha de la segunda fila es la suspensión seguida de $(\xi_n)_*$. Corresponde a la conexión de suspensión en cohomología por la elección de $\xi_n$.
+\item En las identificaciones con $R$, la misma flecha corresponde a la identidad. Una elección inicial determina las siguientes.
+\end{regiones}
+
+Como $\alpha_n$ tiene codominio $R$, las flechas que salen de $R$ llevan las etiquetas $\alpha_n^{-1}$ y $\alpha_{n+1}^{-1}$.
+
+Para $q=m+n$, queremos comprobar el cuadrado
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+(K_m\wedge K_n)\wedge S^1\arrow[r,"\mu_{m,n}\wedge1"]\arrow[d,"1\wedge\xi_n"']&
+K_q\wedge S^1\arrow[d,"\xi_q"]\\
+K_m\wedge K_{n+1}\arrow[r,"\mu_{m,n+1}"']&K_{q+1}.
+\end{tikzcd}
+\]
+En la flecha izquierda se incluye el asociador que permite aplicar $\xi_n$. Ambos recorridos terminan en $K_{q+1}$ y, por tanto, pueden compararse como clases de cohomología.
+
+\Needspace{8\baselineskip}
+\subsection{La primera composición y la naturalidad de los isomorfismos}\label{sub:naturalidad-em}
+
+Para seguir la clase de la función estructural hasta la multiplicación de $R$, escribamos
+\[
+q=m+n,
+\qquad D(A)=\Hom_{\mathbb Z}(A,R),
+\qquad K_j=K(R,j).
+\]
+En las dos cadenas de comparaciones que siguen, $H_i$ denota homología reducida de espacios. Sigamos el recorrido superior y derecho del cuadrado.
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\widetilde H^{q+1}(K_q\wedge S^1;R)
+ \arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(i)}"]\arrow[r,"(\mu_{m,n}\wedge1)^*"]\arrow[d,"\cong"']&
+\widetilde H^{q+1}((K_m\wedge K_n)\wedge S^1;R)\arrow[d,"\cong"]\\
+D(H_{q+1}(K_q\wedge S^1))
+ \arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(ii)}"]\arrow[r,"D((\mu_{m,n}\wedge1)_*)"]\arrow[d,"\cong"']&
+D(H_{q+1}((K_m\wedge K_n)\wedge S^1))\arrow[d,"\cong"]\\
+D(H_q(K_q))\arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(iii)}"]\arrow[r,"D((\mu_{m,n})_*)"]\arrow[d,"\cong"']&
+D(H_q(K_m\wedge K_n))\arrow[d,"\cong"]\\
+D(\pi_q(K_q))\arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(iv)}"]\arrow[r,"D((\mu_{m,n})_*)"]\arrow[d,"\cong"']&
+D(\pi_q(K_m\wedge K_n))\arrow[d,"\cong"]\\
+D(R)\arrow[r,"m_R^*"']&D(R\otimes R).
+\end{tikzcd}
+\]
+\begin{regiones}
+\item Aplicamos la naturalidad de coeficientes universales. Los términos $\operatorname{Ext}$ se anulan porque $K_q\wedge S^1$ y $(K_m\wedge K_n)\wedge S^1$ son $q$-conexos.
+\item El isomorfismo de suspensión en homología es natural respecto de $\mu_{m,n}$.
+\item El homomorfismo de Hurewicz es natural y es un isomorfismo en el primer grado posible, pues $K_m\wedge K_n$ es $(q-1)$-conexo.
+\item Künneth identifica el primer grupo de homología de $K_m\wedge K_n$ con $R\otimes R$. En estas coordenadas $\mu_{m,n}$ induce $m_R$ por construcción.
+\end{regiones}
+
+El recorrido izquierdo envía $[\xi_q]$ a $\id_R$, por su elección. La última flecha horizontal envía $\id_R$ a $m_R$. En consecuencia,
+\[
+[\xi_q\circ(\mu_{m,n}\wedge1)]
+\quad\text{corresponde a}\quad m_R\in D(R\otimes R).
+\]
+Este cálculo determina la clase del compuesto sin elegir una homotopía.
+
+\Needspace{8\baselineskip}
+\subsection{La segunda composición y el paso a un morfismo estable}\label{sub:estabilizar-producto}
+
+Partimos ahora de $[\mu_{m,n+1}]$ y la restringimos a lo largo de la aplicación
+\[
+1\wedge\xi_n\colon K_m\wedge(K_n\wedge S^1)
+\longrightarrow K_m\wedge K_{n+1}.
+\]
+Mantenemos $q=m+n$ y $D(A)=\Hom_{\mathbb Z}(A,R)$. Todas las homologías del diagrama son reducidas. La identidad de la columna izquierda permite aislar la suspensión en la columna derecha y comparar ambas composiciones fila por fila.
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\widetilde H^{q+1}(K_m\wedge K_{n+1};R)\arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(i)}"]\arrow[r,"(1\wedge\xi_n)^*"]\arrow[d,"\cong"']&
+\widetilde H^{q+1}(K_m\wedge(K_n\wedge S^1);R)\arrow[d,"\cong"]\\
+D(H_{q+1}(K_m\wedge K_{n+1}))\arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(ii)}"]\arrow[r,"D((1\wedge\xi_n)_*)"]\arrow[d,"\cong"']&
+D(H_{q+1}(K_m\wedge(K_n\wedge S^1)))\arrow[d,"\cong"]\\
+D(H_m(K_m)\otimes H_{n+1}(K_{n+1}))
+ \arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(iii)}"]\arrow[r,"D(1\otimes(\xi_n)_*)"]\arrow[d,equal]&
+D(H_m(K_m)\otimes H_{n+1}(K_n\wedge S^1))\arrow[d,"\cong"]\\
+D(H_m(K_m)\otimes H_{n+1}(K_{n+1}))
+ \arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(iv)}"]\arrow[r]\arrow[d,"\cong"']&
+D(H_m(K_m)\otimes H_n(K_n))\arrow[d,"\cong"]\\
+D(R\otimes R)\arrow[r,equal]&D(R\otimes R).
+\end{tikzcd}
+\]
+\begin{regiones}
+\item La precomposición es compatible con la evaluación de una clase en homología por la naturalidad de coeficientes universales.
+\item En el grado $q+1$, Künneth identifica $(1\wedge\xi_n)_*$ con $1\otimes(\xi_n)_*$.
+\item La flecha sin etiqueta compone la anterior con la suspensión de la derecha.
+\item La elección compatible de los $\alpha_j$ convierte esta última flecha en la identidad de $D(R\otimes R)$.
+\end{regiones}
+La clase $[\mu_{m,n+1}]$ corresponde por definición a $m_R$. El recorrido inferior muestra que
+\[
+[\mu_{m,n+1}\circ(1\wedge\xi_n)]
+\quad\text{corresponde también a}\quad m_R.
+\]
+Los dos recorridos del cuadrado anterior definen, por tanto, la misma clase y obtenemos
+\[
+\mu_{m,n+1}\circ(1\wedge\xi_n)
+\simeq\xi_{m+n}\circ(\mu_{m,n}\wedge1).
+\]
+
+Para incrementar el primer índice usamos el intercambio de la \cref{defi:smash-artesanal}, dado por
+\[
+\tau_n\colon K_n\wedge S^1\longrightarrow S^1\wedge K_n,
+\qquad [y,z]\longmapsto[z^{(-1)^n},y].
+\]
+La transición del smash es entonces
+\[
+a_{m,n}=(\xi_m\wedge1)\circ(1\wedge\tau_n)
+\colon(K_m\wedge K_n)\wedge S^1\longrightarrow K_{m+1}\wedge K_n.
+\]
+En el primer grupo de homología, intercambiar las dimensiones $n$ y $1$ aporta $(-1)^n$. La conjugación de la coordenada de $S^1$ aporta otro $(-1)^n$. Se cancelan, y las identificaciones $\alpha_j$ vuelven a convertir la transición en la identidad del factor correspondiente. Al repetir la comparación por naturalidad obtenemos la conmutatividad del cuadrado
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+(K_m\wedge K_n)\wedge S^1\arrow[r,"\mu_{m,n}\wedge1"]\arrow[d,"a_{m,n}"']&
+K_{m+n}\wedge S^1\arrow[d,"\xi_{m+n}"]\\
+K_{m+1}\wedge K_n\arrow[r,"\mu_{m+1,n}"']&K_{m+n+1}
+\end{tikzcd}
+\]
+hasta homotopía. Usar solo la permutación ordinaria dejaría un signo sin compensar.\footnote{En la clase 25 se desarrolló la compatibilidad en el segundo factor y se indicó completar la del primero. Aquí se explicitan ambos signos.}
+
+En el modelo de Adams del smash, los pasos de una partición incrementan de uno en uno los índices y ambos crecen sin cota. Podemos omitir el segmento inicial hasta que los dos sean positivos, pues la cola es cofinal. Las aplicaciones $\mu_{m,n}$ definen así un morfismo débil del modelo de $HR\wedge HR$ hacia $HR$. El \cref{teo:zigzag-morfismo-debil} permite sustituirlo por un zigzag de equivalencias y un mapa de espectros. Obtenemos el morfismo
+\[
+m\colon HR\wedge HR\longrightarrow HR
+\]
+de la categoría homotópica estable. Este es el candidato a multiplicación. La construcción utiliza los niveles y sus funciones estructurales.

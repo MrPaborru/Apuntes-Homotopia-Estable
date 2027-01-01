@@ -6,7 +6,7 @@ Apuntes de Pablo Jair Aranda Pérez para Temas Selectos de Topología II, curso 
 
 ## Organización de la edición
 
-La edición crece por capítulos. El PDF actual reúne los tres capítulos de la **Parte I · La categoría de Spanier–Whitehead**, los cuatro capítulos de la **Parte II · Teoría de espectros** y los dos primeros de la **Parte III · Homología y cohomología generalizadas**. Los [créditos y la guía de lectura](Apuntes/Guia.tex) ocupan el folio i. El índice general comienza en el folio 1 y permite abrir cada parte o capítulo. Tras las referencias se encuentran la [tabla de símbolos](Apuntes/Notacion.tex) y el [índice analítico](Apuntes/IndiceAnalitico.tex). Ambos enlazan con los pasajes correspondientes.
+La edición crece por capítulos. El PDF actual reúne los tres capítulos de la **Parte I · La categoría de Spanier–Whitehead**, los cuatro capítulos de la **Parte II · Teoría de espectros** y los tres primeros de la **Parte III · Homología y cohomología generalizadas**. Los [créditos y la guía de lectura](Apuntes/Guia.tex) ocupan el folio i. El índice general comienza en el folio 1 y permite abrir cada parte o capítulo. Tras las referencias se encuentran la [tabla de símbolos](Apuntes/Notacion.tex) y el [índice analítico](Apuntes/IndiceAnalitico.tex). Ambos enlazan con los pasajes correspondientes.
 
 | Parte prevista | Capítulos |
 |---|---|
@@ -167,9 +167,26 @@ El capítulo contiene diez resultados numerados, cinco definiciones numeradas y 
 
 El capítulo contiene tres resultados numerados, cuatro definiciones, un ejercicio resuelto y 25 diagramas. El criterio homológico se demuestra para espectros acotados por abajo. El cálculo de la cofibra entre cubiertas permite comparar las torres, y la cubierta conectiva de la teoría K compleja ilustra qué información se conserva.
 
+### Capítulo 10 · Cohomología multiplicativa
+
+¿Cómo se representa un producto de clases de cohomología mediante un morfismo de espectros? El [capítulo 10](Apuntes/Multiplicativa/capitulo.tex) sigue la construcción desde los homomorfismos de conexión hasta el producto de módulos. El caso de la cohomología ordinaria permite comprobar los axiomas en grado cero. En teoría K se comparan el cuadrado interno de la clase de Bott y su producto externo.
+
+| Sección | Contenido | Folio inicial |
+|---|---|---|
+| [10.1](Apuntes/Multiplicativa/productos.tex) | Productos externos, internos y signos | 329 |
+| [10.2](Apuntes/Multiplicativa/representacion.tex) | Multiplicaciones representadas y superfantasmas | 332 |
+| [10.3](Apuntes/Multiplicativa/anillos.tex) | Objetos anillo en homotopía y generación par | 336 |
+| [10.4](Apuntes/Multiplicativa/multiplicacion.tex) | La multiplicación de Eilenberg–Mac Lane | 338 |
+| [10.5](Apuntes/Multiplicativa/unidad.tex) | Unidad y compatibilidades | 343 |
+| [10.6](Apuntes/Multiplicativa/coeficientes.tex) | Coeficientes graduados y periodicidad de Bott | 347 |
+| [10.7](Apuntes/Multiplicativa/modulos.tex) | Módulos y el problema del producto relativo | 351 |
+| [Lecturas](Apuntes/Multiplicativa/bibliografia.tex) | Orientaciones bibliográficas | 352 |
+
+El capítulo contiene tres resultados numerados, una definición numerada, seis ejercicios resueltos y 38 diagramas. La última sección plantea la condición de balance que debe satisfacer el producto relativo.
+
 ### Navegación
 
-El PDF tiene 340 páginas. El índice general y los marcadores agrupan los capítulos por partes. La entrada de cada parte lleva a una portadilla propia. Su título enlaza con la apertura del primer capítulo de esa parte. Cada apertura permite consultar las secciones y las orientaciones bibliográficas. Los marcadores del PDF permiten consultar también las subsecciones.
+El PDF tiene 367 páginas. El índice general y los marcadores agrupan los capítulos por partes. La entrada de cada parte lleva a una portadilla propia. Su título enlaza con la apertura del primer capítulo de esa parte. Cada apertura permite consultar las secciones y las orientaciones bibliográficas. Los marcadores del PDF permiten consultar también las subsecciones.
 
 El número de página del cuerpo enlaza al índice. El encabezado derecho vuelve a la apertura de capítulo. El título del ejercicio lleva a su solución y el título de la solución vuelve al enunciado.
 

@@ -1,0 +1,146 @@
+\Needspace{13\baselineskip}
+\section{Unidad y compatibilidades}\label{sec:unidad-em}
+
+\Needspace{8\baselineskip}
+\subsection{La unidad y la detección de mapas en grado cero}\label{sub:detectar-unidad}
+
+Los isomorfismos compatibles $\alpha_n$ inducen $\alpha\colon\pi_0(HR)\to R$. Definimos $u\colon\Sph\to HR$ mediante
+\[
+R\xrightarrow{\alpha^{-1}}\pi_0(HR)=[\Sph,HR]_s,
+\qquad 1_R\longmapsto[u].
+\]
+Esta es la clase $1\in\widetilde H^0(S^0;R)$. La unidad izquierda exige que el diagrama
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+HR\arrow[r,"\lambda_{HR}^{-1}"]\arrow[dr,equal]&
+\Sph\wedge HR\arrow[r,"u\wedge1"]&HR\wedge HR\arrow[dl,"m"]\\
+&HR&
+\end{tikzcd}
+\]
+conmute en la categoría homotópica. La convención $\lambda_Z\colon\Sph\wedge Z\to Z$ obliga a usar $\lambda_Z^{-1}$ en la flecha que sale de $Z$.
+
+\Needspace{7\baselineskip}
+\begin{ejer}\label{ejer:deteccion-pi0}
+Comprobar que la identificación siguiente envía la clase de un mapa $f$ al homomorfismo que induce en $\pi_0$, usando $\alpha\colon\pi_0(HR)\cong R$.
+\[
+[HR,HR]_s\cong\Hom_{\mathbb Z}(R,R).
+\]
+\end{ejer}
+\begin{sol}
+Demostramos la identificación más general $[Z,HR]_s\cong\Hom_{\mathbb Z}(\pi_0(Z),R)$ para $Z$ conectivo, que usaremos también para los axiomas restantes. La representabilidad identifica $[Z,HR]_s$ con $H^0(Z;R)$. La construcción celular del \S\ref{sub:modelo-conectivo} permite tomar un modelo de $Z$ sin celdas negativas. En su complejo celular, $C_{-1}=0$, y el grado cero del complejo de cocadenas da
+\[
+H^0(Z;R)
+\cong\ker\bigl(\Hom(C_0,R)\to\Hom(C_1,R)\bigr)
+\cong\Hom(H_0(Z),R).
+\]
+Es el caso de coeficientes universales del \S\ref{sub:coeficientes-universales} en el que el término $\operatorname{Ext}(H_{-1}(Z),R)$ es cero. El \cref{teo:hurewicz-espectros} identifica naturalmente $\pi_0(Z)$ con $H_0(Z)$, y la clase de un mapa a $HR$ se envía a su homomorfismo en ese grupo. En efecto, evaluar sobre $z\in\pi_0(Z)$ equivale por naturalidad a precomponer con $z\colon\Sph\to Z$ y evaluar en la clase de la identidad de la esfera. El resultado es $\alpha(f_*z)$. Así se obtiene el isomorfismo propuesto. En particular, para $Z=HR$, la identidad corresponde a $\id_R$ y la aplicación es inyectiva.
+\end{sol}
+
+\Needspace{8\baselineskip}
+\subsection{La comparación natural que demuestra la unidad}\label{sub:comparar-unidad}
+
+La evaluación de las clases de cohomología toma valores en el dual con coeficientes en $R$. Escribamos
+\[
+D(G)=\Hom_{\mathbb Z}(G,R),
+\qquad D(f)(\varphi)=\varphi\circ f.
+\]
+Los espectros $HR$, $\Sph\wedge HR$ y $HR\wedge HR$ son conectivos. Para verlo en el smash, tomemos los modelos celulares sin celdas negativas del \S\ref{sub:modelo-conectivo}. El smash de dos celdas tiene por dimensión estable la suma de sus dimensiones. Comparemos los grupos de cohomología en grado cero.
+\[
+\begin{tikzcd}[column sep=3em,row sep=large]
+H^0(HR\wedge HR;R)\arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(i)}"]\arrow[r,"(u\wedge1)^*"]\arrow[d,"\cong"']&
+H^0(\Sph\wedge HR;R)\arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(ii)}"]\arrow[r,"(\lambda_{HR}^{-1})^*",rojoCIMAT]\arrow[d,"\cong"]&H^0(HR;R)\arrow[d,"\cong"]\\
+D(H_0(HR\wedge HR))\arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(iii)}"]\arrow[r]\arrow[d,"\cong"']&D(H_0(\Sph\wedge HR))\arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(iv)}"]\arrow[r]\arrow[d,"\cong"]&D(H_0(HR))\arrow[d,"\cong"]\\
+D(\pi_0(HR\wedge HR))\arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(v)}"]\arrow[r]\arrow[d,"\cong"']&D(\pi_0(\Sph\wedge HR))\arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(vi)}"]\arrow[r]\arrow[d,"\cong"]&D(\pi_0(HR))\arrow[d,"\cong"]\\
+D(R\otimes R)\arrow[r,"(j\otimes1)^*"']&D(\mathbb Z\otimes R)\arrow[r,"\kappa^*"']&D(R).
+\end{tikzcd}
+\]
+\begin{regiones}
+\item La evaluación en homología es natural para $u\wedge1$.
+\item La misma naturalidad se aplica a $\lambda_{HR}^{-1}$.
+\item Usamos Hurewicz en grado cero para $u\wedge1$.
+\item Aplicamos el mismo isomorfismo a la inversa de la unidad izquierda.
+\item Por naturalidad del producto en homología, $u$ actúa en el primer factor por el homomorfismo $j$ que calcularemos enseguida.
+\item La inversa de la unidad inserta el generador de la esfera en el primer factor, como comprobaremos por niveles.
+\end{regiones}
+En las filas intermedias aplicamos $D$ a los homomorfismos inducidos en homología y homotopía. Las identificaciones inferiores utilizan
+\[
+j\colon\mathbb Z\longrightarrow R,\quad a\longmapsto a1_R,
+\qquad
+\kappa\colon R\longrightarrow\mathbb Z\otimes R,\quad r\longmapsto1\otimes r.
+\]
+La clase $[m]$ corresponde a $m_R$ por la construcción por niveles. Al seguir la fila inferior, la imagen de esta clase se calcula mediante la composición
+\[
+\kappa^*(j\otimes1)^*(m_R)
+=m_R\circ(j\otimes1)\circ\kappa=\id_R,
+\]
+pues $m_R((j\otimes1)(1\otimes r))=m_R(1_R\otimes r)=r$. Por la inyectividad del ejercicio anterior,
+\[
+m\circ(u\wedge1)\circ\lambda_{HR}^{-1}=\id_{HR}.
+\]
+Justifiquemos las dos flechas inferiores. Empecemos por $\kappa^*$ y volvamos después a $(j\otimes1)^*$.
+
+La unidad del smash está inducida por funciones estructurales. En cada nivel tenemos
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\pi_i(K_n)\arrow[r,"\Sigma"]\arrow[dr]&
+\pi_{i+1}(K_n\wedge S^1)\arrow[d,"(\xi_n)_*",rojoCIMAT]\\
+&\pi_{i+1}(K_{n+1}).
+\end{tikzcd}
+\]
+La diagonal es la transición del sistema que calcula la homotopía estable. Para $\pi_0$, Hurewicz y Künneth permiten seguir la identificación completa en el diagrama
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\pi_0(\Sph\wedge HR)\arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(i)}"]\arrow[r,"(\lambda_{HR})_*"]\arrow[d,"\cong"']&
+\pi_0(HR)\arrow[d,"\cong"]\\
+H_0(\Sph\wedge HR)\arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(ii)}"]\arrow[r]\arrow[d,"\cong"']&H_0(HR)\arrow[d,"\cong"]\\
+\varinjlim\nolimits_n\widetilde H_n(S^0\wedge K_n)\arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(iii)}"]\arrow[r]\arrow[d,"\cong"']&
+\varinjlim\nolimits_n\widetilde H_n(K_n)\arrow[d,"\cong"]\\
+\varinjlim\nolimits_n\bigl(\widetilde H_0(S^0)\otimes\widetilde H_n(K_n)\bigr)
+ \arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(iv)}"]\arrow[r]\arrow[d,"\cong"']&R\arrow[d,equal]\\
+\mathbb Z\otimes R\arrow[r,"\kappa^{-1}"']&R.
+\end{tikzcd}
+\]
+\begin{regiones}
+\item La primera región expresa la naturalidad de Hurewicz para $\lambda_{HR}$.
+\item La descripción de la homología por niveles identifica la unidad con el paso de $S^0\wedge K_n$ a $K_n$. Las suspensiones adicionales de la esfera se eliminan mediante los isomorfismos de suspensión y las transiciones anteriores.
+\item El producto con el generador de $\widetilde H_0(S^0)$ da la identificación de Künneth.
+\item Al pasar al colímite, la flecha inferior envía $a\otimes r$ a $ar$.
+\end{regiones}
+Su inversa envía $r$ a $1\otimes r$ y es el mapa que se usa al precomponer con $\lambda_{HR}^{-1}$.
+
+\begin{nota}
+La aplicación inducida por $\Sph\wedge HR\to HR$ es $\kappa^{-1}$, mientras que el contorno de la unidad usa $\kappa$. El factor $\mathbb Z$ de la última fila procede de $\widetilde H_0(S^0)$.\footnote{En la clase 25 se corrigió oralmente la dirección del cálculo. En el esquema de niveles se escribió $K(\mathbb Z,n)$ donde para $HR$ corresponde $K(R,n)$.}
+\end{nota}
+
+Por último, $u$ se eligió para representar $1_R$. La identificación $\Hom(\mathbb Z,R)\cong R$ evalúa en $1$, de modo que $u_*$ corresponde a $j$. El cuadrado relevante es
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\pi_0(\Sph)\arrow[r,"u_*"]\arrow[d,"\cong"']&\pi_0(HR)\arrow[d,"\alpha","\simeq"']\\
+\mathbb Z\arrow[r,"j"']&R.
+\end{tikzcd}
+\]
+Al tensorizar con el segundo factor y aplicar la naturalidad de Künneth, obtenemos $j\otimes1$. Esto completa las justificaciones del diagrama de la unidad.
+
+\Needspace{8\baselineskip}
+\subsection{Los demás axiomas}\label{sub:axiomas-em}
+
+\Needspace{7\baselineskip}
+\begin{prop}\label{prop:hr-anillo}
+Con $m$ y $u$, el espectro $HR$ es un $H$-anillo conmutativo.
+\end{prop}
+\begin{proof}
+Ya comprobamos la unidad izquierda. Para tratar los tres axiomas restantes necesitamos controlar el grado cero del smash de espectros conectivos.
+
+Para espectros conectivos, el primer grado de Künneth, calculado por niveles, da
+\[
+\pi_0(X\wedge Y)\cong\pi_0(X)\otimes\pi_0(Y).
+\]
+En efecto, elegimos modelos celulares sin celdas negativas. En los niveles $a,b$ suficientemente altos, el primer grado posible de homología reducida del smash es $a+b$. Künneth lo identifica con el tensor de los grupos en grados $a$ y $b$, sin término de torsión. Al incrementar el primer índice se cancelan los signos del intercambio y de la conjugación. Al incrementar el segundo se aplica la suspensión derecha. Pasamos al colímite a lo largo de la partición cofinal y usamos que el tensor conmuta con colímites en ambas variables. Hurewicz identifica los tres grupos estables de homología con los de homotopía en grado cero. En el caso presente son los mismos cálculos con $K_m\wedge K_n$ y su colímite cofinal. Iterándolos se identifica $\pi_0(HR^{\wedge3})$ con $R\otimes R\otimes R$. Como estos productos smash son conectivos, el \cref{ejer:deteccion-pi0} permite comparar sus mapas a $HR$ mediante el homomorfismo inducido en grado cero.
+
+Identificando $R\otimes\mathbb Z$ con $R$ mediante $r\otimes1\mapsto r$, los dos mapas del axioma de unidad derecha inducen $r\mapsto r1_R=r$. Los dos mapas de asociatividad inducen, sobre $R\otimes R\otimes R$, las funciones
+\[
+r\otimes s\otimes t\longmapsto(rs)t,
+\qquad r\otimes s\otimes t\longmapsto r(st).
+\]
+Coinciden por asociatividad de $R$. Finalmente, $m$ y $mB$ inducen $r\otimes s\mapsto rs$ y $r\otimes s\mapsto sr$. Coinciden porque $R$ es conmutativo. La detección en grado cero convierte todas estas igualdades en igualdades de morfismos estables, y demuestra los axiomas completos.
+\end{proof}

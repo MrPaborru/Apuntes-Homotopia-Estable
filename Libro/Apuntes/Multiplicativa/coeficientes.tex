@@ -1,0 +1,173 @@
+\Needspace{13\baselineskip}
+\section{Coeficientes graduados y periodicidad de Bott}\label{sec:coeficientes-bott}
+
+\Needspace{8\baselineskip}
+\subsection{El producto en los grupos de homotopía}\label{sub:homotopia-anillo}
+
+\anclaLibro{anillo-coeficientes}Sea ahora $\mathcal R$ un espectro $H$-anillo conmutativo, con multiplicación $m$. Definimos
+\[
+\pi_*(\mathcal R)=\bigoplus_{n\in\mathbb Z}\pi_n(\mathcal R).
+\]
+La multiplicación de grados $j$ y $n-j$ se obtiene mediante
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+&\pi_n(\mathcal R\wedge\mathcal R)\arrow[dr,"m_*"]&\\
+\pi_j(\mathcal R)\otimes\pi_{n-j}(\mathcal R)\arrow[ur]\arrow[rr]&&\pi_n(\mathcal R).
+\end{tikzcd}
+\]
+Para representantes $f\colon\sh^j\Sph\to\mathcal R$ y $g\colon\sh^{n-j}\Sph\to\mathcal R$, la primera flecha se describe por
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\sh^j\Sph\wedge\sh^{n-j}\Sph\arrow[rr,"f\wedge g"]&&\mathcal R\wedge\mathcal R\\
+&\sh^n(\Sph\wedge\Sph)\arrow[ul,"\cong"']&\\
+&\sh^n\Sph\arrow[u,"\cong"]\arrow[uur]&
+\end{tikzcd}
+\]
+La flecha oblicua final es el representante del producto antes de aplicar $m$. La bilinealidad del smash permite pasar de representantes a un homomorfismo definido en el producto tensorial de grupos.
+
+\Needspace{7\baselineskip}
+\begin{ejer}\label{ejer:anillo-graduado}
+Comprobar que este producto hace de $\pi_*(\mathcal R)$ un anillo graduado conmutativo con unidad.
+\end{ejer}
+\begin{sol}
+La bilinealidad da la distributividad y el grado del producto es la suma de los grados. Para tres representantes, los dos productos iterados difieren únicamente por los asociadores de los smash de sus dominios y por los mapas $m(m\wedge1)$ y $m(1\wedge m)\alpha$. La coherencia de las identificaciones de desplazamientos y la asociatividad de $m$ identifican esos recorridos. El producto es asociativo.
+
+La clase $[u]\in\pi_0(\mathcal R)$ es unidad. Los dos productos con un representante $f$ se reducen a $f$ por los axiomas izquierdo y derecho de unidad, junto con la naturalidad de $\lambda$ y $\rho$.
+
+La simetría de $\sh^p\Sph\wedge\sh^q\Sph$, identificada con $\sh^{p+q}\Sph$, actúa por $(-1)^{pq}$. Esta es la regla de signos obtenida del intercambio de dos esferas de dimensión uno, de grado $-1$, extendida por la coherencia y la invertibilidad de la suspensión a todos los enteros $p,q$. Por naturalidad de $B$ y la igualdad $mB=m$, deducimos la regla de conmutación
+\[
+xy=(-1)^{pq}yx,
+\qquad x\in\pi_p(\mathcal R),\quad y\in\pi_q(\mathcal R).
+\]
+Así se cumple la conmutatividad graduada. La suma directa permite extender las operaciones a elementos con un número finito de componentes homogéneas.
+\end{sol}
+
+\Needspace{8\baselineskip}
+\subsection{Comparación con los coeficientes de la cohomología}\label{sub:comparar-coeficientes}
+
+Sea $\widetilde h^{\,*}$ la teoría representada por $\mathcal R$, con el producto inducido por $m$. Aditivamente tenemos
+\[
+\pi_n(\mathcal R)\cong\widetilde h^{-n}(S^0)=h^{-n}(\mathrm{pt}).
+\]
+El producto de la derecha es el producto interno obtenido por la diagonal, tal como se demostró en el \cref{ejer:cup}. Para representantes $f\colon\Sph\to\sh^{-p}\mathcal R$ y $g\colon\Sph\to\sh^{-q}\mathcal R$, se obtiene el producto interno al recorrer el contorno superior y derecho del diagrama
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\Sigma^\infty S^0\arrow[r,"\Sigma^\infty\Delta"]\arrow[dddrr,"f\smile g",description]&
+\Sigma^\infty(S^0\wedge S^0)\arrow[r,"\cong"]&\Sph\wedge\Sph\arrow[d,"f\wedge g"]\\
+&&\sh^{-p}\mathcal R\wedge\sh^{-q}\mathcal R\arrow[d,"\cong"]\\
+&&\sh^{-p-q}(\mathcal R\wedge\mathcal R)\arrow[d,"\sh^{-p-q}m"]\\
+&&\sh^{-p-q}\mathcal R.
+\end{tikzcd}
+\]
+La diagonal $S^0\to S^0\wedge S^0$ es el inverso de la identificación con la unidad. Por ello coincide con la identificación utilizada al definir el producto de homotopía.
+
+\Needspace{7\baselineskip}
+\begin{prop}\label{prop:coeficientes-anillo}
+Las identificaciones anteriores dan un isomorfismo de anillos graduados
+\[
+\pi_*(\mathcal R)\cong\widetilde h^{\,-*}(S^0)\cong h^{-*}(\mathrm{pt}).
+\]
+\end{prop}
+\begin{proof}
+Ponemos $a=p+q$, $\delta=\Sigma^\infty\Delta$ y $\mathcal R^{\wedge2}=\mathcal R\wedge\mathcal R$. Comparemos los productos sin invertir el orden de los factores.
+\[
+\begin{tikzcd}[column sep=1.7em,row sep=large,ampersand replacement=\&]
+{[\Sph,\sh^{-p}\mathcal R]_s}\otimes{[\Sph,\sh^{-q}\mathcal R]_s}
+ \arrow[ddr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(i)}"]\arrow[r,"\cong"]\arrow[d,"\wedge"']\&
+{[\sh^p\Sph,\mathcal R]_s}\otimes{[\sh^q\Sph,\mathcal R]_s}\arrow[d,"\wedge"]\\
+{[\Sph\wedge\Sph,\sh^{-p}\mathcal R\wedge\sh^{-q}\mathcal R]_s}\arrow[d,"\cong"']\&
+{[\sh^p\Sph\wedge\sh^q\Sph,\mathcal R^{\wedge2}]_s}\arrow[d,"\cong"]\\
+{[\Sph\wedge\Sph,\sh^{-a}(\mathcal R^{\wedge2})]_s}
+ \arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(ii)}"]\arrow[r,"\cong"]\arrow[d,"\delta^*"']\&
+{[\sh^a(\Sph\wedge\Sph),\mathcal R^{\wedge2}]_s}\arrow[d,"(\sh^a\delta)^*"]\\
+{[\Sph,\sh^{-a}(\mathcal R^{\wedge2})]_s}
+ \arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(iii)}"]\arrow[r,"\cong"]\arrow[d,"(\sh^{-a}m)_*"']\&
+{[\sh^a\Sph,\mathcal R^{\wedge2}]_s}\arrow[d,"m_*"]\\
+{[\Sph,\sh^{-a}\mathcal R]_s}\arrow[r,"\cong"]\&{[\sh^a\Sph,\mathcal R]_s}.
+\end{tikzcd}
+\]
+\begin{regiones}
+\item El primer rectángulo compara conjuntamente los dos pasos verticales. La compatibilidad del smash con los desplazamientos permite desplazar los dos representantes antes o después de tomar su producto. Así se comparan directamente las filas primera y tercera.
+\item La segunda región conmuta por naturalidad respecto de la diagonal $\delta$.
+\item Desplazar es un funtor y respeta la composición con $m$.
+\end{regiones}
+
+Así, los recorridos completos definen el mismo producto bajo los isomorfismos de los extremos. La clase de unidad también coincide. En ambos casos es $[u]\in[\Sph,\mathcal R]_s$. Esto demuestra el isomorfismo multiplicativo, con la inversión de grados indicada.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\subsection{La clase de Bott y los grados positivos}\label{sub:bott-positivo}
+
+Para $HR$, la construcción recupera $\pi_*(HR)\cong R$, concentrado en grado cero y con el producto original de $R$. Consideremos ahora la teoría K compleja.
+
+En la graduación módulo dos se utiliza
+\[
+K^0(S^2)\cong\mathbb Z[H]/(H-1)^2,
+\qquad K^1(S^2)=0,
+\]
+donde $H$ es la clase del fibrado lineal canónico sobre $S^2=\mathbb{CP}^1$. En particular,
+\[
+K^0(S^2)=\mathbb Z\cdot1\oplus\mathbb Z\cdot H,
+\qquad\widetilde K^0(S^2)=\mathbb Z\cdot(H-1).
+\]
+La aplicación de aumento toma el rango y envía tanto $1$ como $H$ a $1$. \anclaLibro{bott-coeficientes}La clase reducida de Bott es $H-1$. Por suspensión determina
+\[
+\beta\in\widetilde K^{-2}(S^0)\cong\pi_2(KU).
+\]
+Usaremos también $\beta$ para su representante $H-1$ en $\widetilde K^0(S^2)$ cuando se indique el grupo. La descripción módulo dos no es la suma de todos los grupos $K^j$. Estos últimos conservan por separado los grados que se repiten periódicamente.
+
+Para calcular $\beta^2$ comparamos los productos mediante
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\pi_2(KU)\otimes\pi_2(KU)\arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(i)}"]\arrow[r]\arrow[d,"\cong"']&\pi_4(KU)\arrow[d,"\cong"]\\
+\widetilde K^{-2}(S^0)\otimes\widetilde K^{-2}(S^0)\arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(ii)}"]\arrow[r]\arrow[d,"\cong"']&
+\widetilde K^{-4}(S^0)\arrow[d,"\cong"]\\
+\widetilde K^0(S^2)\otimes\widetilde K^0(S^2)\arrow[r,"\times"]&\widetilde K^0(S^4)\\
+\widetilde K^0(S^2)\arrow[u,"\beta\otimes(-)"]\arrow[ur,"\textcolor{grisCIMAT}{\scriptstyle(iii)}" {above=7pt},"B_\beta","\simeq"']&
+\end{tikzcd}
+\]
+\begin{regiones}
+\item El isomorfismo de la \cref{prop:coeficientes-anillo} compara los productos en homotopía y cohomología.
+\item Suspender los dos factores lleva el producto de coeficientes al externo en $S^2\wedge S^2$. Los dos grados son pares.
+\item El triángulo es la definición de la multiplicación externa por $\beta$.
+\end{regiones}
+La periodicidad de Bott, en su forma multiplicativa, afirma que
+\[
+B_\beta\colon\widetilde K^0(X)\longrightarrow\widetilde K^0(S^2\wedge X),
+\qquad a\longmapsto\beta\times a,
+\]
+es un isomorfismo para los espacios considerados. Aquí basta aplicarla a esferas. Admitimos este resultado, demostrado para espacios compactos Hausdorff en \textcite[teorema~2.11]{hatcher2017vbkt}.
+
+Como $\beta$ genera $\widetilde K^0(S^2)$, su imagen $\beta\times\beta$ genera $\widetilde K^0(S^4)$. Por el diagrama, $\beta^2$ genera $\pi_4(KU)$. Iterando la periodicidad se obtiene que $\beta^n$ genera $\pi_{2n}(KU)$ para $n\geq0$.
+
+Es esencial distinguir los dos productos. La relación $(H-1)^2=0$ es un producto interno en $K^0(S^2)$. El producto de los coeficientes se calcula aquí como producto externo hacia $S^2\wedge S^2=S^4$, donde $\beta\times\beta$ no es cero.
+
+\Needspace{8\baselineskip}
+\subsection{El inverso de Bott y el anillo de Laurent}\label{sub:bott-inverso}
+
+Para los grados negativos empleamos el mismo argumento, ahora con
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\widetilde K^2(S^0)\otimes\widetilde K^{-2}(S^0)\arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(i)}"]\arrow[r]\arrow[d,"\cong"']&
+\widetilde K^0(S^0)\arrow[d,"\cong"]\\
+\widetilde K^2(S^0)\otimes\widetilde K^0(S^2)\arrow[r,"\times"]&\widetilde K^2(S^2)\\
+\widetilde K^2(S^0)\arrow[u,"(-)\otimes\beta"]\arrow[ur,"\textcolor{grisCIMAT}{\scriptstyle(ii)}" {above=7pt},"B_\beta","\simeq"']&
+\end{tikzcd}
+\]
+\begin{regiones}
+\item El cuadrado expresa la compatibilidad del producto con la suspensión del segundo factor. El primer grado es par, de modo que el signo es positivo.
+\item El triángulo multiplica por $\beta$ a la derecha. La simetría y la paridad de los grados lo identifican con el isomorfismo de Bott, tras identificar $S^0\wedge S^2$ con $S^2\wedge S^0$.
+\end{regiones}
+Para ver por qué se aplica la periodicidad también aquí, usamos la graduación módulo dos para identificar $K^2$ con $K^0$. En esta graduación la flecha oblicua es el producto externo de Bott sobre $S^0$. Volvemos luego a la graduación entera, en la que los grados de los factores son opuestos. Elijamos un generador $\gamma$ de $\pi_{-2}(KU)$. Entonces $\gamma\beta$ genera $\pi_0(KU)=\mathbb Z\cdot1$, de modo que
+\[
+\gamma\beta=\pm1.
+\]
+Si es $-1$, reemplazamos $\gamma$ por $-\gamma$. Obtenemos $\beta^{-1}\beta=1$. La conmutatividad graduada da también $\beta\beta^{-1}=1$, pues los dos grados son pares. Sus potencias generan los grupos $\pi_{-2n}(KU)$ para $n\geq0$.
+
+Así, cada grado par tiene el generador indicado y los impares son cero. No hay relaciones adicionales entre grados distintos. Obtenemos el isomorfismo de anillos graduados
+\[
+\pi_*(KU)\cong\mathbb Z[\beta,\beta^{-1}],
+\qquad |\beta|=2.
+\]
+
+El siguiente problema es construir espectros que se comporten como módulos y disponer de un producto tensorial que utilice esa acción. El smash de los espectros subyacentes no incorpora por sí solo la relación de balanceo sobre el espectro anillo, del mismo modo que $M\otimes_{\mathbb Z}N$ no es, en general, $M\otimes_RN$. Esta necesidad motiva introducir un smash relativo y coherencias antes de pasar a la categoría homotópica.

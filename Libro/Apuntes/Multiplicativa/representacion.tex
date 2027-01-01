@@ -1,0 +1,150 @@
+\Needspace{13\baselineskip}
+\section{Multiplicaciones representadas y superfantasmas}\label{sec:multiplicacion-representada}
+
+\Needspace{8\baselineskip}
+\subsection{Las dos aplicaciones de representabilidad}\label{sub:levantar-producto}
+
+Sea $E$ un $\Omega$-espectro representante de $\widetilde h^{\,*}$. Queremos realizar el producto mediante un morfismo $m\colon E\wedge E\to E$ de modo que conmute el cuadrado
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\widetilde h^{\,n}(X)\otimes\widetilde h^{\,k}(Y)\arrow[r,"\mu"]\arrow[d,"\cong"']&
+\widetilde h^{\,n+k}(X\wedge Y)\arrow[d,"\cong"]\\
+{[\Sigma^\infty X,\sh^nE]_s}\otimes{[\Sigma^\infty Y,\sh^kE]_s}\arrow[r]&{[\Sigma^\infty(X\wedge Y),\sh^{n+k}E]_s}.
+\end{tikzcd}
+\]
+Fijemos primero $g\in[\Sigma^\infty Y,\sh^kE]_s$. La naturalidad del producto da una transformación en la variable $X$ que escribimos como
+\[
+T_g\colon[\Sigma^\infty X,\sh^nE]_s\longrightarrow[\Sigma^\infty(X\wedge Y),\sh^{n+k}E]_s.
+\]
+El smash de espectros de suspensión y la adjunción con el espectro de funciones derivado proporcionan el diagrama
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+{[\Sigma^\infty X,\sh^nE]_s}\arrow[r,"T_g"]\arrow[ddr]&
+{[\Sigma^\infty(X\wedge Y),\sh^{n+k}E]_s}\arrow[d,"\cong"]\\
+&{[\Sigma^\infty X\wedge \Sigma^\infty Y,\sh^{n+k}E]_s}\arrow[d,"\cong"]\\
+&{[\Sigma^\infty X,\mathrm RF(\Sigma^\infty Y,\sh^{n+k}E)]_s}.
+\end{tikzcd}
+\]
+Al variar $n$ obtenemos una transformación graduada, compatible con la suspensión por la regla de la primera variable. Por la plenitud del funtor de teorías sobre espacios (\S\ref{sub:cociente-superfantasmas}), podemos levantarla a un morfismo que en grado $n$ escribimos como
+\[
+m_g\colon \sh^nE\longrightarrow \mathrm RF(\Sigma^\infty Y,\sh^{n+k}E).
+\]
+Dos representantes de la misma transformación pueden diferir por un superfantasma.
+
+Volvamos a considerar $g$ como variable. Para ello usamos las adjunciones
+\[
+\begin{aligned}
+[\sh^nE,\mathrm RF(\Sigma^\infty Y,\sh^{n+k}E)]_s
+&\cong[\sh^nE\wedge \Sigma^\infty Y,\sh^{n+k}E]_s\\
+&\cong[\Sigma^\infty Y,\mathrm RF(\sh^nE,\sh^{n+k}E)]_s.
+\end{aligned}
+\]
+Si conseguimos que la asignación $g\mapsto m_g$ sea aditiva, natural en $Y$ y compatible con la suspensión en la segunda variable, con el signo indicado en el \S\ref{sub:producto-externo}, podemos volver a aplicar la representabilidad. El morfismo resultante sería de la forma $\sh^kE\to \mathrm RF(\sh^nE,\sh^{n+k}E)$. Su adjunto determinaría una clase en
+\[
+\begin{aligned}
+[\sh^kE,\mathrm RF(\sh^nE,\sh^{n+k}E)]_s
+&\cong[\sh^kE\wedge \sh^nE,\sh^{n+k}E]_s\\
+&\cong[\sh^{n+k}(E\wedge E),\sh^{n+k}E]_s\\
+&\cong[E\wedge E,E]_s.
+\end{aligned}
+\]
+En el cambio de orden empleamos la simetría correspondiente. Al identificar los desplazamientos agrupamos los factores en el orden del producto original.
+
+La dificultad del segundo paso reside en la elección de los $m_g$. Para una aplicación punteada $v\colon Y^{\prime}\to Y$ debemos comparar $m_{v^*g}$ con el compuesto de $m_g$ y la precomposición por $\Sigma^\infty v$ en el espectro de funciones. Ambos inducen la misma transformación, pues $(1\wedge v)^*(a\times g)=a\times v^*g$. Por la \cref{defi:superfantasma}, su diferencia solo tiene por qué ser superfantasmal. La plenitud no asegura que podamos elegir representantes compatibles para todos los $g$ a la vez.
+
+Para el producto de la teoría multiplicativa admitimos la existencia de un morfismo que lo representa, tal como se enuncia en \textcite[\S6]{baker2002}. Fijemos uno de esos morfismos $m$.\footnote{En la clase 24 se presentaron las dos aplicaciones de representabilidad sin desarrollar la rectificación de las elecciones intermedias.} El esquema de las dos adjunciones permite ahora leer la fórmula del producto.
+
+\Needspace{7\baselineskip}
+\begin{ejer}\label{ejer:producto-representado}
+Escribir y comprobar la fórmula del producto en términos de $m$ y de representantes $f\colon \Sigma^\infty X\to \sh^nE$, $g\colon \Sigma^\infty Y\to \sh^kE$.
+\end{ejer}
+\begin{sol}
+El producto está representado por el recorrido superior y derecho del diagrama
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\Sigma^\infty X\wedge \Sigma^\infty Y\arrow[r,"f\wedge g"]\arrow[drr,"f\times g",description]\arrow[rr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(i)}" {pos=.76,below=7pt}]\arrow[drr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(ii)}" {pos=.34,below=9pt}]&
+\sh^nE\wedge \sh^kE\arrow[r,"\cong"]&\sh^{n+k}(E\wedge E)\arrow[d,"\sh^{n+k}m"]\\
+\Sigma^\infty(X\wedge Y)\arrow[u,"\simeq"]\arrow[rr,"f\times g"']&&\sh^{n+k}E.
+\end{tikzcd}
+\]
+\begin{regiones}
+\item La diagonal representa el producto sobre el smash de los dos espectros de suspensión, obtenido por la composición superior y derecha.
+\item La flecha inferior se obtiene al precomponer con el isomorfismo de la izquierda.
+\end{regiones}
+La fórmula completa es
+\[
+\Sigma^\infty(X\wedge Y)\cong \Sigma^\infty X\wedge \Sigma^\infty Y
+\xrightarrow{f\wedge g}\sh^nE\wedge \sh^kE
+\cong\sh^{n+k}(E\wedge E)
+\xrightarrow{\sh^{n+k}m}\sh^{n+k}E.
+\]
+Fijado $g$, la adjunta del compuesto con $1\wedge g$ proporciona un representante $m_g$ para $T_g$. Componer con $f$ y deshacer las dos adjunciones recupera $\mu([f]\otimes[g])$. La compatibilidad con la suspensión da la misma fórmula en todos los grados.
+\end{sol}
+
+\Needspace{8\baselineskip}
+\subsection{La unidad y el defecto superfantasmal}\label{sub:unidad-superfantasma}
+
+La unidad determina una clase
+\[
+1\in\widetilde h^{\,0}(S^0)=[\Sph,E]_s,
+\]
+es decir, un morfismo $u\colon\Sph\to E$. Para cada grado $k$ y cada espacio $X$, el axioma de unidad izquierda da el siguiente triángulo conmutativo.
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+{[\Sigma^\infty X,\sh^kE]_s}\arrow[r,"{[u]\otimes(-)}"]\arrow[dr,equal]&
+{[\Sph,E]_s}\otimes{[\Sigma^\infty X,\sh^kE]_s}\arrow[d,"(\lambda_X^*)^{-1}\mu"]\\
+&{[\Sigma^\infty X,\sh^kE]_s}.
+\end{tikzcd}
+\]
+En representantes, el recorrido que induce la flecha vertical es
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\Sph\wedge \Sigma^\infty X\arrow[r,"u\wedge a"]&E\wedge \sh^kE
+ \arrow[r,"\cong"]&\sh^k(E\wedge E)\arrow[d,"\sh^km"]\\
+\Sigma^\infty X\arrow[u,"\lambda_{\Sigma^\infty X}^{-1}"]\arrow[rr,"a"']&&\sh^kE.
+\end{tikzcd}
+\]
+El contorno conmuta porque expresa $1\times[a]=[a]$. Nuestra convención es $\lambda_Z\colon\Sph\wedge Z\to Z$. Por eso la flecha que sale de $\Sigma^\infty X$ lleva la inversa de la unidad izquierda.\footnote{En la clase 24 se denominó $\lambda$ al mapa de sentido inverso.}
+
+En grado cero, la naturalidad de la unidad permite descomponer el recorrido anterior. Observemos con cuidado qué parte del diagrama conmuta.
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\Sph\wedge \Sigma^\infty X\arrow[dr,phantom,"\textcolor{grisCIMAT}{\scriptstyle(i)}"]\arrow[r,"1\wedge a"]\arrow[rr,bend left=32,"u\wedge a","\textcolor{grisCIMAT}{\scriptstyle(ii)}"']&
+\Sph\wedge E\arrow[r,"u\wedge1"]&E\wedge E\arrow[r,"m"]&E\\
+\Sigma^\infty X\arrow[u,"\lambda_{\Sigma^\infty X}^{-1}"]\arrow[r,"a"']&
+E\arrow[u,"\lambda_E^{-1}"]\arrow[urr,equal,"\textcolor{grisCIMAT}{\scriptstyle(iii)}" {above=6pt}]&&
+\end{tikzcd}
+\]
+\begin{regiones}
+\item El cuadrado izquierdo conmuta por naturalidad de $\lambda^{-1}$.
+\item El arco superior es el compuesto de las dos flechas por funtorialidad del smash.
+\item La región derecha compara un endomorfismo de $E$ con la identidad. El contorno completo conmuta, pero en esta región solo conocemos la igualdad después de precomponer con $a$.
+\end{regiones}
+Definamos
+\[
+\theta:=m\circ(u\wedge1)\circ\lambda_E^{-1}\colon E\longrightarrow E.
+\]
+
+\Needspace{7\baselineskip}
+\begin{ejer}\label{ejer:unidad-fantasma}
+Comprobar que la condición de unidad implica que $\theta$ induce la identidad en la teoría representada, y precisar qué puede concluirse sobre $\theta-\id_E$.
+\end{ejer}
+\begin{sol}
+Por naturalidad, $(1\wedge a)\lambda_{\Sigma^\infty X}^{-1}=\lambda_E^{-1}a$. Sustituyendo en el contorno anterior obtenemos $\theta a=a$. El mismo argumento en grado $k$ da $(\sh^k\theta)a=a$ para todo $a\colon \Sigma^\infty X\to\sh^kE$. Así, las dos aplicaciones inducidas en el grupo de clases estables
+\[
+\begin{tikzcd}[column sep=huge]
+{[\Sigma^\infty X,\sh^kE]_s}\arrow[r,shift left=.65ex,"(\sh^k\theta)_*"]
+\arrow[r,shift right=.65ex,"1_*"']&{[\Sigma^\infty X,\sh^kE]_s}
+\end{tikzcd}
+\]
+coinciden. Desplazando el dominio, la composición de $\theta-\id_E$ con cualquier $\sh^{-k}\Sigma^\infty X\to E$ es cero. Por la \cref{defi:superfantasma}, $\theta-\id_E$ es superfantasmal y, en particular, fantasmal. Si solo se probara la igualdad con espacios finitos, se obtendría únicamente la conclusión fantasmal. Ninguna de estas condiciones implica, en general, que el morfismo sea cero.
+\end{sol}
+
+Así, el triángulo que querríamos conmutativo
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+E\arrow[r,"(u\wedge1)\lambda_E^{-1}"]\arrow[dr,equal]&E\wedge E\arrow[d,"m"]\\
+&E
+\end{tikzcd}
+\]
+conmuta en el cociente por los superfantasmas. Aún falta justificar la igualdad en $\Ho(\Sp^{\mathbb N})$.
